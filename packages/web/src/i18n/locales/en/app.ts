@@ -100,7 +100,7 @@ export default {
     'Snap and Flatpak Chromium builds are often sandboxed away from raw USB devices; the `.deb` or `.rpm` build is the reliable one.',
   /** `<zadig>…</zadig>` becomes the link to zadig.akeo.ie. */
   'platform.windows':
-    'Windows needs the WinUSB driver bound to the camera before any browser can reach it. Use <zadig>Zadig</zadig>: *Options → List All Devices*, then in the dropdown pick the entry named after your camera — for example `CompactPRO FF` — choose **WinUSB** as the driver, and click Replace Driver. If your camera appears more than once, take the entry labelled *(Interface 0)*. This takes the device away from the vendor software until you revert it in Device Manager (*Uninstall device → Delete driver*, then replug).',
+    'Windows needs the WinUSB driver bound to the camera before any browser can reach it. Use <zadig>Zadig</zadig>: *Options → List All Devices*, then in the dropdown pick the entry named after your camera — for example `CompactPRO FF`, `PIR206 Thermal Camera` or `com.thermal.pir206.1` — choose **WinUSB** as the driver, and click Replace Driver. Do not pick the entry named `iAP Interface`. Tested with WinUSB 4.0.0 and 6.1.7600. This takes the device away from the vendor software until you revert it in Device Manager (*Uninstall device → Delete driver*, then replug).',
   'platform.android':
     'Works in Chrome for Android with a USB-OTG cable, provided the phone can supply bus power to the camera. Android grants USB access through its own permission dialog. The download lands in your Downloads folder like any other file.',
   'platform.ios.name': 'iPhone and iPad',

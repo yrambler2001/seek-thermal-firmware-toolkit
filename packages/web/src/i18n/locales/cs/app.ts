@@ -101,7 +101,7 @@ export default {
     'Sestavení Chromia ze Snapu a Flatpaku bývají v sandboxu odříznutá od přímého přístupu k zařízením USB; spolehlivé je sestavení `.deb` nebo `.rpm`.',
   /** `<zadig>…</zadig>` becomes the link to zadig.akeo.ie. */
   'platform.windows':
-    'Windows potřebují, aby byl ke kameře přiřazen ovladač WinUSB, než se k ní dostane jakýkoli prohlížeč. Použijte <zadig>Zadig</zadig>: *Options → List All Devices*, pak v rozbalovacím seznamu vyberte položku pojmenovanou podle vaší kamery — například `CompactPRO FF` — jako ovladač zvolte **WinUSB** a klikněte na Replace Driver. Pokud se kamera objeví víckrát, vyberte položku označenou *(Interface 0)*. Tím zařízení přestane fungovat se softwarem výrobce, dokud změnu nevrátíte ve Správci zařízení (*Odinstalovat zařízení → Odstranit ovladač*, potom kameru znovu připojte).',
+    'Windows potřebují, aby byl ke kameře přiřazen ovladač WinUSB, než se k ní dostane jakýkoli prohlížeč. Použijte <zadig>Zadig</zadig>: *Options → List All Devices*, pak v rozbalovacím seznamu vyberte položku pojmenovanou podle vaší kamery — například `CompactPRO FF`, `PIR206 Thermal Camera` nebo `com.thermal.pir206.1` — jako ovladač zvolte **WinUSB** a klikněte na Replace Driver. Nevybírejte položku `iAP Interface`. Testováno s WinUSB 4.0.0 a 6.1.7600. Tím zařízení přestane fungovat se softwarem výrobce, dokud změnu nevrátíte ve Správci zařízení (*Odinstalovat zařízení → Odstranit ovladač*, potom kameru znovu připojte).',
   'platform.android':
     'Funguje v Chromu pro Android s kabelem USB-OTG, pokud telefon dokáže kameru napájet ze sběrnice. Android povoluje přístup k USB vlastním dialogem oprávnění. Stažený soubor se uloží do složky Stažené soubory jako každý jiný.',
   'platform.ios.name': 'iPhone a iPad',

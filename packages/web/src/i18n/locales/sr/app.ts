@@ -101,7 +101,7 @@ export default {
     'Snap i Flatpak izdanja Chromiuma često su izolovana od sirovih USB uređaja; pouzdano je izdanje `.deb` ili `.rpm`.',
   /** `<zadig>…</zadig>` becomes the link to zadig.akeo.ie. */
   'platform.windows':
-    'Windows zahteva da WinUSB drajver bude dodeljen kameri pre nego što joj bilo koji pregledač može pristupiti. Koristite <zadig>Zadig</zadig>: *Options → List All Devices*, zatim u padajućoj listi izaberite stavku nazvanu po vašoj kameri — na primer `CompactPRO FF` — izaberite **WinUSB** kao drajver i kliknite Replace Driver. Ako se vaša kamera pojavljuje više puta, uzmite stavku označenu sa *(Interface 0)*. Time se uređaj oduzima softveru proizvođača dok to ne poništite u Upravljaču uređajima (*Deinstaliraj uređaj → Izbriši drajver*, pa ponovo priključite kameru).',
+    'Windows zahteva da WinUSB drajver bude dodeljen kameri pre nego što joj bilo koji pregledač može pristupiti. Koristite <zadig>Zadig</zadig>: *Options → List All Devices*, zatim u padajućoj listi izaberite stavku nazvanu po vašoj kameri — na primer `CompactPRO FF`, `PIR206 Thermal Camera` ili `com.thermal.pir206.1` — izaberite **WinUSB** kao drajver i kliknite Replace Driver. Nemojte birati stavku `iAP Interface`. Testirano sa WinUSB 4.0.0 i 6.1.7600. Time se uređaj oduzima softveru proizvođača dok to ne poništite u Upravljaču uređajima (*Deinstaliraj uređaj → Izbriši drajver*, pa ponovo priključite kameru).',
   'platform.android':
     'Radi u pregledaču Chrome za Android sa USB-OTG kablom, pod uslovom da telefon može da napaja kameru preko USB-a. Android odobrava pristup USB-u kroz sopstveni dijalog za dozvole. Preuzeta datoteka završava u fascikli Preuzimanja, kao i svaka druga.',
   'platform.ios.name': 'iPhone i iPad',

@@ -4,6 +4,10 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- The Windows platform note on the Info tab, in every language: it names more Zadig entries to pick (`CompactPRO FF`, `PIR206 Thermal Camera` or `com.thermal.pir206.1`), says not to pick `iAP Interface` instead of naming the interface number to take, and says the page was tested with WinUSB 4.0.0 and 6.1.7600.
+
 ### Fixed
 
 - Preserve on Windows: after the restart that starts the patched firmware, the read of the whole flash no longer fails with "the post-reset read window never came up". Windows can still open the camera for a moment after it has restarted, and both of the read's attempts were spent on that camera within milliseconds, before it had even left. The read now waits for the camera that comes back: it asks every second, up to 30 times, and only then counts an attempt as failed.

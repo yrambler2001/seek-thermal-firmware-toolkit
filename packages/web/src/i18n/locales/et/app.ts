@@ -101,7 +101,7 @@ export default {
     'Snapi ja Flatpaki Chromiumi järgud on toorestest USB-seadmetest sageli liivakastiga eraldatud; usaldusväärne on `.deb`- või `.rpm`-järk.',
   /** `<zadig>…</zadig>` becomes the link to zadig.akeo.ie. */
   'platform.windows':
-    'Windowsis peab kaameraga olema seotud WinUSB-draiver, enne kui ükski brauser sellele ligi pääseb. Kasutage programmi <zadig>Zadig</zadig>: *Options → List All Devices*, seejärel valige ripploendist kirje, mis kannab teie kaamera nime — näiteks `CompactPRO FF` —, valige draiveriks **WinUSB** ja klõpsake Replace Driver. Kui kaamera on loendis mitu korda, võtke kirje märgisega *(Interface 0)*. Seejärel ei saa tootja tarkvara seadet kasutada, kuni võtate muudatuse seadmehalduris tagasi (*Desinstalli seade → Kustuta draiver*, seejärel ühendage uuesti).',
+    'Windowsis peab kaameraga olema seotud WinUSB-draiver, enne kui ükski brauser sellele ligi pääseb. Kasutage programmi <zadig>Zadig</zadig>: *Options → List All Devices*, seejärel valige ripploendist kirje, mis kannab teie kaamera nime — näiteks `CompactPRO FF`, `PIR206 Thermal Camera` või `com.thermal.pir206.1` —, valige draiveriks **WinUSB** ja klõpsake Replace Driver. Ärge valige kirjet `iAP Interface`. Testitud WinUSB versioonidega 4.0.0 ja 6.1.7600. Seejärel ei saa tootja tarkvara seadet kasutada, kuni võtate muudatuse seadmehalduris tagasi (*Desinstalli seade → Kustuta draiver*, seejärel ühendage uuesti).',
   'platform.android':
     "Töötab Androidi Chrome'is USB-OTG-kaabliga, kui telefon suudab kaamerale toidet anda. Android annab USB-juurdepääsu oma loadialoogi kaudu. Allalaaditud fail jõuab kausta Allalaadimised nagu iga teine fail.",
   'platform.ios.name': 'iPhone ja iPad',

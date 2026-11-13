@@ -98,7 +98,7 @@ export default {
     'Snap 和 Flatpak 版的 Chromium 常被沙盒隔离，无法访问原始 USB 设备；`.deb` 或 `.rpm` 版才可靠。',
   /** `<zadig>…</zadig>` becomes the link to zadig.akeo.ie. */
   'platform.windows':
-    'Windows 需要先为相机绑定 WinUSB 驱动，浏览器才能访问它。使用 <zadig>Zadig</zadig>：*Options → List All Devices*，然后在下拉列表中选择以你的相机命名的条目——例如 `CompactPRO FF`——驱动选择 **WinUSB**，再点击 Replace Driver。如果你的相机出现不止一次，请选择标有 *(Interface 0)* 的条目。这样做之后，厂商软件将无法使用该设备，直到你在设备管理器中撤销（*卸载设备 → 删除驱动程序*，然后重新插上）。',
+    'Windows 需要先为相机绑定 WinUSB 驱动，浏览器才能访问它。使用 <zadig>Zadig</zadig>：*Options → List All Devices*，然后在下拉列表中选择以你的相机命名的条目——例如 `CompactPRO FF`、`PIR206 Thermal Camera` 或 `com.thermal.pir206.1`——驱动选择 **WinUSB**，再点击 Replace Driver。请不要选择名为 `iAP Interface` 的条目。已在 WinUSB 4.0.0 和 6.1.7600 上测试。这样做之后，厂商软件将无法使用该设备，直到你在设备管理器中撤销（*卸载设备 → 删除驱动程序*，然后重新插上）。',
   'platform.android':
     '在 Android 版 Chrome 中配合 USB-OTG 线使用，前提是手机能为相机提供总线供电。Android 会通过它自己的权限对话框授予 USB 访问权限。下载的文件会像其他文件一样保存到“下载”文件夹。',
   'platform.ios.name': 'iPhone 和 iPad',
