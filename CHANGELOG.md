@@ -4,6 +4,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [2.1.1] - 2026-11-13
+
 ### Changed
 
 - The Windows platform note on the Info tab, in every language: it names more Zadig entries to pick (`CompactPRO FF`, `PIR206 Thermal Camera` or `com.thermal.pir206.1`), says not to pick `iAP Interface` instead of naming the interface number to take, and says the page was tested with WinUSB 4.0.0 and 6.1.7600.
@@ -116,7 +118,8 @@ The original single-file page: `index.html`, run in the browser over WebUSB.
 - Offline mode: decrypt a flash image you already have, in any browser and with no camera.
 - **Firmware and flashing** view (`#flash`): read what the camera runs, then write a new plaintext firmware image to it through the camera's own upgrade path. This works on the 2018-and-later cameras (Compact, Compact PRO, Compact PRO FF, Compact XR, Nano 300).
 
-[Unreleased]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.1.1...HEAD
+[2.1.1]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/releases/tag/v1.0.0
