@@ -100,7 +100,7 @@ import {
   writeRunArtifact,
 } from '../preserve-store.js';
 import { resolveArtifactPath, writeOutputs, type WrittenOutput } from '../output.js';
-import { openSession, type Session } from './shared.js';
+import { openSession, waitForRestartedCameraToLeave, type Session } from './shared.js';
 
 /** The artifacts land here when --out is not given. */
 const DEFAULT_OUT = 'preserve-run';
@@ -613,8 +613,15 @@ async function runSteps(
    * re-enumerates, so open() retries until the camera is back (or the run is
    * cancelled) — 60 attempts, 1 s apart, covers a full boot of silence. */
   let current: Session | null = null;
+  /* Set when a closed session sent the restart command: the next open first
+   * waits for the camera it left to leave the device list (Windows only). */
+  let restarted = false;
   const opener: SessionOpener = {
     open: async () => {
+      if (restarted) {
+        restarted = false;
+        await waitForRestartedCameraToLeave(ctx);
+      }
       for (let attempt = 0; ; attempt++) {
         /* Core's own cancellation type: describeError maps it to exit 130,
          * the same code a SIGINT mid-transfer takes. */
@@ -637,6 +644,7 @@ async function runSteps(
     close: async () => {
       const session = current;
       current = null;
+      if (session?.device.restartSent === true) restarted = true;
       await session?.close();
     },
   };

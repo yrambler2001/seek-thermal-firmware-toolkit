@@ -78,6 +78,13 @@ const openGates = new Map<PreserveStepId, () => void>();
 let tokenStep: PreserveStepId | null = null;
 /** A step that stops as the drain does when the start entered a bank the run did not patch. */
 let stopStep: PreserveStepId | null = null;
+/** Which step restarts the camera as the drain does: one session sends the
+ *  restart command and closes, and the step then waits at `reopenGate` (if
+ *  set) before it opens the camera again through the REAL opener. */
+let restartStep: PreserveStepId | null = null;
+let restartClosed = false;
+let reopenGate: Promise<void> | null = null;
+let reopened = false;
 /** The sites the fake patch step records — empty is a patch without the arm
  *  tail's cursor reset, which owes the replug after the drain. */
 let fakePatchSites: { name: string; offset: number; before: number[]; after: number[] }[] = [];
@@ -175,6 +182,17 @@ async function fakeRunStep(
     );
   }
   const outcome = fakeOutcome(step, state);
+  if (step === restartStep) {
+    const session = await opener.open();
+    session.restartSent = true; /* what `resetDevice` marks when the command left */
+    await opener.close(session);
+    restartClosed = true;
+    if (reopenGate !== null) await reopenGate;
+    const again = await opener.open();
+    reopened = true;
+    await opener.close(again);
+    return outcome;
+  }
   if (step === tokenStep) {
     const session = await opener.open();
     session.noteBeginAccepted(new Uint8Array(18));
@@ -265,8 +283,8 @@ class FakeUsb {
 }
 
 /** A unit the transport can open and close — enough for the opener ladder;
- *  no transfer is ever sent to it. */
-function fakeCameraUnit(pid: number): USBDevice {
+ *  no transfer is ever sent to it. `opens` counts the sessions opened on it. */
+function fakeCameraUnit(pid: number): USBDevice & { opens: number } {
   const unit = {
     vendorId: 0x289d,
     productId: pid,
@@ -274,9 +292,11 @@ function fakeCameraUnit(pid: number): USBDevice {
     productName: 'PIR206 Thermal Camera',
     serialNumber: '',
     opened: false,
+    opens: 0,
     configuration: { configurationValue: 1 },
     open: () => {
       unit.opened = true;
+      unit.opens += 1;
       return Promise.resolve();
     },
     close: () => {
@@ -287,7 +307,7 @@ function fakeCameraUnit(pid: number): USBDevice {
     claimInterface: () => Promise.resolve(),
     releaseInterface: () => Promise.resolve(),
   };
-  return unit as unknown as USBDevice;
+  return unit as unknown as USBDevice & { opens: number };
 }
 
 let usb: FakeUsb;
@@ -342,6 +362,10 @@ beforeEach(() => {
   openingStep = null;
   openGates.clear();
   tokenStep = null;
+  restartStep = null;
+  restartClosed = false;
+  reopenGate = null;
+  reopened = false;
   fakePatchSites = [];
   fakeArmResetsCursor = undefined;
   handed.length = 0;
@@ -727,6 +751,94 @@ describe('the reset is not a swap — the guard and the opener ladder cooperate'
      * prove them); the wizard's job is only to never hand a step a state
      * the previous step did not vouch for. */
     mounted.unmount();
+  });
+});
+
+describe('after a restart, the device the camera left is not opened again (Windows)', () => {
+  async function stopPhase(mounted: Mounted): Promise<void> {
+    act(() => {
+      current(mounted).runner.cancel();
+    });
+    await waitFor(() => current(mounted).panel.activePhase === null);
+    mounted.unmount();
+  }
+
+  it('the next open waits while the old device is still held, and opens the camera that came back', async () => {
+    const unitA = fakeCameraUnit(0x0010);
+    const mounted = mountPanel([unitA]);
+    await waitFor(() => current(mounted).device.device !== null);
+    await runTo(mounted, 'read-build', () => current(mounted).panel.state?.nextStep === 'commit');
+
+    restartStep = 'drain';
+    act(() => {
+      void current(mounted).panel.runPhase('patch-dump');
+    });
+    await waitFor(() => restartClosed);
+    await waitFor(() =>
+      linesOf(current(mounted).panel, 'patch-dump').includes(
+        'waiting for its old connection to close',
+      ),
+    );
+    /* Chrome on Windows still offers the device the camera left: nothing
+     * opens it while the page holds it. */
+    const opensOnOld = unitA.opens;
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(reopened).toBe(false);
+    expect(unitA.opens).toBe(opensOnOld);
+
+    /* The old device goes, and the camera comes back as a new one. */
+    usb.authorized = [];
+    act(() => {
+      usb.fire('disconnect', unitA);
+    });
+    const unitA2 = fakeCameraUnit(0x0010);
+    usb.authorized = [unitA2];
+    act(() => {
+      usb.fire('connect', unitA2);
+    });
+    await waitFor(() => reopened);
+    expect(unitA.opens).toBe(opensOnOld);
+    expect(unitA2.opens).toBe(1);
+    await stopPhase(mounted);
+  });
+
+  it('a camera already back before the next open is opened at once — nothing waits', async () => {
+    const unitA = fakeCameraUnit(0x0010);
+    const mounted = mountPanel([unitA]);
+    await waitFor(() => current(mounted).device.device !== null);
+    await runTo(mounted, 'read-build', () => current(mounted).panel.state?.nextStep === 'commit');
+
+    restartStep = 'drain';
+    let release: () => void = () => undefined;
+    reopenGate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    act(() => {
+      void current(mounted).panel.runPhase('patch-dump');
+    });
+    await waitFor(() => restartClosed);
+
+    /* The camera restarts and is back before the step opens it again. */
+    usb.authorized = [];
+    act(() => {
+      usb.fire('disconnect', unitA);
+    });
+    const unitA2 = fakeCameraUnit(0x0010);
+    usb.authorized = [unitA2];
+    act(() => {
+      usb.fire('connect', unitA2);
+    });
+    await waitFor(() => current(mounted).device.device === unitA2);
+
+    act(() => {
+      release();
+    });
+    await waitFor(() => reopened);
+    expect(unitA2.opens).toBe(1);
+    expect(linesOf(current(mounted).panel, 'patch-dump')).not.toContain(
+      'waiting for its old connection to close',
+    );
+    await stopPhase(mounted);
   });
 });
 

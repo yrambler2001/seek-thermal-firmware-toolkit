@@ -180,7 +180,7 @@ import {
  * ==================================================================== */
 
 /** The six steps, in run order. */
-import { errorCoreMessage } from '../errors.js';
+import { errorCoreMessage, errorMessage } from '../errors.js';
 import type { CoreMessage, CoreParam } from '../message.js';
 
 /** A failed record without its error code: a later failure records its own, or none. */
@@ -2686,6 +2686,105 @@ function enteredUnpatchedRefusal(
   );
 }
 
+/**
+ * After the drain's restart, how many sessions may ask whether the camera is back before a drain
+ * attempt is spent, and how far apart they are. Two things answer nothing for a while, and neither
+ * is a failed drain:
+ *  - a host that can still open the camera it just restarted. On Windows the old device stays
+ *    open-able for a moment after the camera leaves the bus, so the first sessions after the
+ *    restart reach a camera that is no longer there, and every request fails at once. Both of the
+ *    drain's attempts used to be spent there within milliseconds of each other, before the camera
+ *    had even gone (the drain then ended in the post-reset wedge error);
+ *  - a camera that is back and refuses every request while it starts (TESTING.md sec. 18).
+ * An ask is a session that opened: the opener's own wait for the camera to come back, and for the
+ * person's "Connect device" pick on the page, is not counted.
+ */
+export const RESTART_ASKS = 30;
+export const RESTART_ASK_SPACING_MS = 1000;
+
+/** A pause of `ms` that a cancel ends early. */
+function pauseFor(ms: number, signal: AbortSignal | undefined): Promise<void> {
+  assertLive(signal);
+  return new Promise((resolve, reject) => {
+    const onAbort = (): void => {
+      clearTimeout(timer);
+      reject(new CancelledError());
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
+/**
+ * A session on the camera that came back from the drain's restart, once it answers, with the
+ * active-slot word it gave (null when it gave none). The ask is the active-slot word on a camera
+ * that answered it at the backup, and the version read (GetFirmwareInfo, which every build
+ * answers) on one that did not. Neither is a window read, so nothing of the reader's budget is
+ * spent. A session that gets no answer is closed, and the next one opens `RESTART_ASK_SPACING_MS`
+ * later. Null when none of `RESTART_ASKS` sessions got an answer.
+ */
+async function awaitRestartedCamera(
+  opener: SessionOpener,
+  state: PreserveRunState,
+  slotWordAnswered: boolean,
+  reporter: Reporter,
+  signal: AbortSignal | undefined,
+): Promise<{ device: SeekDevice; slotWord: number | null } | null> {
+  for (let ask = 1; ask <= RESTART_ASKS; ask++) {
+    if (ask > 1) await pauseFor(RESTART_ASK_SPACING_MS, signal);
+    assertLive(signal);
+    const device = await opener.open();
+    /* No version GATE on these sessions (the reset session gated it); the
+     * reader op comes from the state's pinned version. */
+    applyReaderOp(device, state.expectedVersion);
+    let slotWord: number | null = null;
+    let answered = false;
+    try {
+      if (slotWordAnswered) {
+        slotWord = await readActiveSlotWord(device);
+        answered = bankOfActiveSlotWord(slotWord) !== null;
+      } else {
+        try {
+          await readVersion(device);
+          answered = true;
+        } catch (error) {
+          if (error instanceof CancelledError) throw error;
+          reporter.log(
+            `  the version read after the restart: no answer (${errorMessage(error)})`,
+            'detail',
+          );
+        }
+        if (answered) slotWord = await readActiveSlotWord(device);
+      }
+    } catch (error) {
+      await opener.close(device);
+      throw error;
+    }
+    if (answered) {
+      if (ask > 1) {
+        reporter.log(
+          `The camera answered after the restart (session ${String(ask)} of up to ` +
+            `${String(RESTART_ASKS)}).`,
+          'detail',
+        );
+      }
+      return { device, slotWord };
+    }
+    await opener.close(device);
+    if (ask === 1) {
+      reporter.log(
+        'The camera has not answered since the restart yet — it is still restarting. Asking ' +
+          `again every second, up to ${String(RESTART_ASKS)} times.`,
+        'info',
+      );
+    }
+  }
+  return null;
+}
+
 async function runDrainStep(
   state: PreserveRunState,
   opener: SessionOpener,
@@ -2752,10 +2851,24 @@ async function runDrainStep(
   let drainEntered: BankKey | null = null;
   let lastError = 'not attempted';
   for (let n = 1; n <= attempts && rawDump === null; n++) {
-    const device = await opener.open();
-    /* No version read happens on an attempt session (the reset session gates
-     * it); the reader op comes from the state's pinned version. */
-    applyReaderOp(device, state.expectedVersion);
+    /* THE CAMERA THAT CAME BACK, before an attempt is spent: sessions ask, a
+     * second apart, until the restarted camera answers (`awaitRestartedCamera`).
+     * An opener that cannot open the camera at all still ends the step with
+     * its own error, as before. */
+    const back = await awaitRestartedCamera(opener, state, slotWordAnswered, reporter, signal);
+    if (back === null) {
+      lastError =
+        `attempt ${String(n)}: ` +
+        (slotWordAnswered
+          ? 'the camera did not answer the active-slot word after the restart (it did at the ' +
+            `backup) on any of ${String(RESTART_ASKS)} sessions a second apart, so it is not ` +
+            'ready yet'
+          : 'the camera did not answer the version read after the restart on any of ' +
+            `${String(RESTART_ASKS)} sessions a second apart, so it is not ready yet`);
+      reporter.log(`drain attempt failed: ${lastError}`, 'warn');
+      continue;
+    }
+    const { device, slotWord } = back;
     try {
       /* THE BANK THE START ENTERED, before a single window is armed: the
        * active-slot word is the bootloader's own record (TESTING.md 42.56). A
@@ -2764,18 +2877,9 @@ async function runDrainStep(
        * refuses the arm (the 2016 guard), or faults the camera (0.8.0.0 and
        * 0.7.0.8, TESTING.md 42.92 §1) — so the step stops here. On a camera
        * that did not answer the word at the backup either, it says nothing
-       * either way, and the drain goes on as it always has. */
-      const slotWord = await readActiveSlotWord(device);
+       * either way, and the drain goes on as it always has. (A camera that
+       * answered it at the backup has answered it now: the wait asked.) */
       const entered = bankOfActiveSlotWord(slotWord);
-      if (entered === null && slotWordAnswered) {
-        /* The camera answered the word at the backup, so a missing answer now
-         * is a camera still starting: this attempt ends, and the next one
-         * asks again before anything is armed. */
-        throw new Error(
-          'the camera did not answer the active-slot word after the restart (it did at the ' +
-            'backup), so it is not ready yet',
-        );
-      }
       if (entered === null) {
         reporter.log(
           'the bank the camera entered after the restart could not be read (the active-slot ' +

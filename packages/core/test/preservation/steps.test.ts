@@ -36,7 +36,7 @@
  *    restored flash == the original, verify 0 diffs, nextStep done.
  * ==================================================================== */
 
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { hexToBytes, sha256hex } from '../../src/bytes.js';
 import { collectingReporter, silentReporter, type Reporter } from '../../src/events.js';
@@ -110,6 +110,8 @@ import {
   bankImageRefusal,
   PRESERVE_UNPATCHED_START_NEXT,
   preserveStoppedForRestore,
+  RESTART_ASKS,
+  RESTART_ASK_SPACING_MS,
 } from '../../src/preservation/steps.js';
 import {
   blockSweepWords,
@@ -246,6 +248,45 @@ function fakeOpener(camera: FakeCamera): SessionOpener {
       await camera.close();
     },
   };
+}
+
+/** `opener`, counting its opens. */
+function countingOpener(opener: SessionOpener): { opener: SessionOpener; count: () => number } {
+  let count = 0;
+  return {
+    opener: {
+      open: () => {
+        count += 1;
+        return opener.open();
+      },
+      close: (device) => opener.close(device),
+    },
+    count: () => count,
+  };
+}
+
+/**
+ * `work` with `setTimeout` on vitest's fake clock, which is advanced a second at a time until the
+ * work settles: the drain's asks after the restart are a second apart, and thirty of them on the
+ * wall clock would hold a test for a minute. `setImmediate` stays real, so the hashing the step
+ * does still completes.
+ */
+async function onFakeClock<T>(work: () => Promise<T>): Promise<T> {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  try {
+    const progress = { settled: false };
+    const running = work().finally(() => {
+      progress.settled = true;
+    });
+    running.catch(() => undefined);
+    while (!progress.settled) {
+      await vi.advanceTimersByTimeAsync(RESTART_ASK_SPACING_MS);
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+    return await running;
+  } finally {
+    vi.useRealTimers();
+  }
 }
 
 /** A device whose wire-79 data reads stall — the exhausted reader's measured
@@ -1207,14 +1248,20 @@ describe('a reset the host refused', () => {
   it("is 'refused', and a reset the wire dropped is still 'dropped'", async () => {
     const camera = v1Camera(plain);
     await camera.open();
-    expect(await resetDevice(new RefusedResetDevice(camera, [null]))).toBe('refused');
+    const refused = new RefusedResetDevice(camera, [null]);
+    expect(await resetDevice(refused)).toBe('refused');
+    /* The camera did not restart, so the opener has no departure to wait for. */
+    expect(refused.restartSent).toBe(false);
     class DroppedResetDevice extends CfgServeDevice {
       override async rpcOut(op: number, payload: Uint8Array, timeoutMs?: number): Promise<void> {
         if (op === RESET_OP) throw new SeekError('usb/transfer-failed', 'the device went away');
         return super.rpcOut(op, payload, timeoutMs);
       }
     }
-    expect(await resetDevice(new DroppedResetDevice(camera, [null]))).toBe('dropped');
+    const dropped = new DroppedResetDevice(camera, [null]);
+    expect(await resetDevice(dropped)).toBe('dropped');
+    /* The usual answer to a reset that worked: the session is marked. */
+    expect(dropped.restartSent).toBe(true);
   });
 
   it('the reader probe says the camera was not rebooted', async () => {
@@ -2716,7 +2763,7 @@ describe('the banks a run writes — the next start, one bank, every bank', () =
   );
 
   it(
-    'a camera that answered the active-slot word at the backup and does not after the restart is not ready: the drain arms nothing on that attempt',
+    'a camera that answered the active-slot word at the backup and never does after the restart is not ready: every session asks, a second apart, and the drain arms nothing',
     { timeout: 180_000 },
     async () => {
       const fwInfo = cp1030FwInfo(0);
@@ -2727,21 +2774,67 @@ describe('the banks a run writes — the next start, one bank, every bank', () =
         state = await step(id, camera, state, store);
       }
       expect(state.boot?.activeSlotWord).toBe(0);
-      /* After the restart the selector does not answer, on every attempt. */
+      /* After the restart the selector does not answer, on every session. */
       fwInfo.delete(10);
       const armsBefore = camera.arms.length;
-      const error: unknown = await runPreserveStep(
-        'drain',
-        fakeOpener(camera),
-        state,
-        store.load,
-        silentReporter,
+      const opens = countingOpener(fakeOpener(camera));
+      const error: unknown = await onFakeClock(() =>
+        runPreserveStep('drain', opens.opener, state, store.load, silentReporter),
       ).catch((e: unknown) => e);
       expect((error as Error).name).toBe('PostResetWedgeError');
       expect((error as Error).message).toMatch(
-        /did not answer the active-slot word after the restart \(it did at the backup\)/,
+        /did not answer the active-slot word after the restart \(it did at the backup\) on any of 30 sessions a second apart/,
       );
       expect(camera.arms.slice(armsBefore)).toEqual([]);
+      /* The reset's own session, then every ask of both attempts. */
+      expect(opens.count()).toBe(1 + 2 * RESTART_ASKS);
+    },
+  );
+
+  it(
+    'a camera that answers nothing for the first sessions after the restart (Windows still opens the camera that left) drains on the first attempt once it answers',
+    { timeout: 180_000 },
+    async () => {
+      const fwInfo = cp1030FwInfo(0);
+      const camera = cp1030Camera(cp1030Flash(), fwInfo);
+      const store = memoryStore();
+      let state = (await createPreserveRun({ runId: 'windows-restart' })).state;
+      for (const id of ['backup', 'patch', 'commit'] as const) {
+        state = await step(id, camera, state, store);
+      }
+      const roots = fwInfo.get(10);
+      if (roots === undefined) throw new Error('the fixture answers selector 10');
+      /* Session 1 sends the reset; sessions 2..4 reach a camera that does not
+       * answer; session 5 reaches the camera that came back. */
+      const silent = 3;
+      const base = fakeOpener(camera);
+      let opened = 0;
+      const armsAt: number[] = [];
+      const opener: SessionOpener = {
+        open: async () => {
+          opened += 1;
+          if (opened === 2) fwInfo.delete(10);
+          if (opened === 2 + silent) fwInfo.set(10, roots);
+          armsAt.push(camera.arms.length);
+          return base.open();
+        },
+        close: (device) => base.close(device),
+      };
+      const reporter = collectingReporter();
+      const outcome = await onFakeClock(() =>
+        runPreserveStep('drain', opener, state, store.load, reporter),
+      );
+      expect(opened).toBe(2 + silent);
+      expect(outcome.state.drainEntered).toBe('a');
+      expect(outcome.state.steps.drain?.status).toBe('done');
+      /* Nothing was armed before the camera answered. */
+      expect(new Set(armsAt.slice(1))).toEqual(new Set([armsAt[0]]));
+      const lines = reporter.events.flatMap((event) => (event.type === 'log' ? [event] : []));
+      expect(lines.some((line) => line.message.startsWith('drain attempt failed'))).toBe(false);
+      expect(lines.filter((line) => line.level === 'info').map((line) => line.message)).toContain(
+        'The camera has not answered since the restart yet — it is still restarting. Asking ' +
+          'again every second, up to 30 times.',
+      );
     },
   );
 });

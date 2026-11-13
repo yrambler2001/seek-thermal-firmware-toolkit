@@ -773,13 +773,19 @@ export async function commitToBank(
  *  WebUSB SecurityError: a browser policy, or the e2e write guard), so the
  *  camera was not reset. It used to read as 'dropped', the usual answer to a
  *  reset that worked, and a run then carried on as if the camera had
- *  rebooted. A caller says so instead. */
+ *  rebooted. A caller says so instead.
+ *
+ *  A reset that left marks the session (`restartSent`), so the opener does not
+ *  hand the device the camera just left back out to the next session. */
 export async function resetDevice(device: SeekDevice): Promise<'sent' | 'dropped' | 'refused'> {
   try {
     await device.rpcOut(RESET_OP, u16Payload(0), 3000);
+    device.restartSent = true;
     return 'sent';
   } catch (error) {
-    return refusedByHost(error) ? 'refused' : 'dropped';
+    if (refusedByHost(error)) return 'refused';
+    device.restartSent = true;
+    return 'dropped';
   }
 }
 

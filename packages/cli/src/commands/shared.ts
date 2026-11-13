@@ -5,6 +5,7 @@
  */
 
 import {
+  CancelledError,
   probeLineOf,
   SeekDevice,
   bytesToHex,
@@ -152,6 +153,42 @@ export async function openSession(ctx: CommandContext): Promise<Session> {
       }
     },
   };
+}
+
+/**
+ * After a session that sent the restart command, how long the next open waits for the camera to
+ * leave the device list, and how often it looks. Windows can list (and open) the old device for a
+ * moment after the camera has dropped off the bus, and every request on it fails at once. The camera
+ * takes about 3 s to come back, so one still listed after 5 s is not leaving, and the open goes on.
+ * macOS drops it at once (measured), so the wait runs on Windows only.
+ */
+export const RESTART_LEAVE_WAIT_MS = 5000;
+export const RESTART_LEAVE_POLL_MS = 100;
+
+/** Waits, on Windows, until no camera is listed (the restarted one has left), or the cap passes. */
+export async function waitForRestartedCameraToLeave(ctx: CommandContext): Promise<void> {
+  if (ctx.io.platform !== 'win32') return;
+  const backend = backendFor(ctx, { recipient: ctx.options.recipient });
+  const until = Date.now() + RESTART_LEAVE_WAIT_MS;
+  for (;;) {
+    if (ctx.signal.aborted) throw new CancelledError();
+    let listed: number;
+    try {
+      listed = (await backend.listDevices()).length;
+    } catch {
+      return; /* the open that follows reports what is wrong with the bus */
+    }
+    if (listed === 0) return;
+    if (Date.now() >= until) {
+      ctx.reporter.log(
+        `the camera was still listed ${String(RESTART_LEAVE_WAIT_MS / 1000)} s after the restart ` +
+          '— opening it anyway',
+        'detail',
+      );
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, RESTART_LEAVE_POLL_MS));
+  }
 }
 
 export function workflowContext(

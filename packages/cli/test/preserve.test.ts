@@ -530,6 +530,85 @@ describe('preserve — Compact PRO 1.0.3.0 with the board patch', () => {
 });
 
 /* ==================================================================== *
+ * after a restart, the camera the restart left is not opened (Windows)
+ * ==================================================================== */
+
+/**
+ * A bus that lists the camera after each restart (ResetDevice 0x59) as Windows can: still listed
+ * for `staleListings` looks, as the device it left; then gone for one look; then back. Each open of
+ * the camera records which of those the bus was in at the last look before it.
+ */
+function restartingBus(
+  camera: FakeCamera,
+  staleListings: number,
+): { backend: (options: BackendOptions) => UsbBackend; opens: string[] } {
+  let resetsSeen = 0;
+  let stale = 0;
+  let gone = 0;
+  let state: 'ready' | 'stale' | 'gone' = 'ready';
+  const opens: string[] = [];
+  const open = camera.open.bind(camera);
+  camera.open = (): Promise<void> => {
+    opens.push(state);
+    return open();
+  };
+  const backend = (_options: BackendOptions): UsbBackend => ({
+    listDevices: () => {
+      const resets = camera.calls.filter((c) => c.direction === 'out' && c.op === 0x59).length;
+      if (resets > resetsSeen) {
+        resetsSeen = resets;
+        stale = staleListings;
+        gone = 1;
+      }
+      if (stale > 0) {
+        stale -= 1;
+        state = 'stale';
+        return Promise.resolve([camera]);
+      }
+      if (gone > 0) {
+        gone -= 1;
+        state = 'gone';
+        return Promise.resolve([]);
+      }
+      state = 'ready';
+      return Promise.resolve([camera]);
+    },
+    requestDevice: () => Promise.resolve(camera),
+  });
+  return { backend, opens };
+}
+
+describe('preserve — after a restart, the camera it left is not opened again', () => {
+  it(
+    'on Windows the next session waits until the restarted camera has left the device list',
+    { timeout: 180_000 },
+    async () => {
+      const camera = cp1030Camera();
+      const bus = restartingBus(camera, 3);
+      const test = testIo({ backend: bus.backend, platform: 'win32' });
+      const code = await run(['preserve', '--out', runDir(), '--yes'], test.io, signal());
+      expect(code, test.stderr.text).toBe(EXIT_OK);
+      expect(camera.calls.filter((c) => c.direction === 'out' && c.op === 0x59)).toHaveLength(2);
+      expect(bus.opens).not.toContain('stale');
+      expect((await loadState()).verify).toEqual({ diffBytes: 0, windowsRead: 31, badWindows: [] });
+    },
+  );
+
+  it(
+    'elsewhere it does not wait (macOS drops the device at once), so the same bus is opened stale',
+    { timeout: 180_000 },
+    async () => {
+      const camera = cp1030Camera();
+      const bus = restartingBus(camera, 3);
+      const test = testIo({ backend: bus.backend, platform: 'linux' });
+      const code = await run(['preserve', '--out', runDir(), '--yes'], test.io, signal());
+      expect(code, test.stderr.text).toBe(EXIT_OK);
+      expect(bus.opens).toContain('stale');
+    },
+  );
+});
+
+/* ==================================================================== *
  * the spent-reader retry gate: a failed backup re-runs only past the
  * power-cycle acknowledgement (the 2026-10-02 incident: a backup attempt +
  * retry back-to-back with no reset served stale and blank descriptor bytes)

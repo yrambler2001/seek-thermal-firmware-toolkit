@@ -4,6 +4,11 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Fixed
+
+- Preserve on Windows: after the restart that starts the patched firmware, the read of the whole flash no longer fails with "the post-reset read window never came up". Windows can still open the camera for a moment after it has restarted, and both of the read's attempts were spent on that camera within milliseconds, before it had even left. The read now waits for the camera that comes back: it asks every second, up to 30 times, and only then counts an attempt as failed.
+- Preserve on Windows, every restart (the read's, the restore's, and the ones the backup, the write, the restore and the check make when the camera's reader is not ready): the page, and the CLI on Windows, no longer reopen the device the camera has just left. They wait up to 5 s for it to go, and a camera that is already back is opened at once. Before, a session on the old device could use up all four tries of a block's start-up check in a moment, and the check then said to power-cycle the camera.
+
 ## [2.1.0] - 2026-11-02
 
 ### Changed

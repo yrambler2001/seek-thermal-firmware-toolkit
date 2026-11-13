@@ -95,6 +95,13 @@ export class SeekDevice {
    * sweep alike. The CLI and the page read it after a run to say so; nothing gates on it.
    */
   unlockTokenAccepted = false;
+  /**
+   * True once this session has sent the restart command (ResetDevice, 0x59) and the host let it leave
+   * (`resetDevice` in preservation/pipeline.ts sets it). The camera then drops off the bus and comes back as a
+   * new device. An opener reads it when the session closes: on Windows the old device can still be opened
+   * for a moment after the camera has left, so the next open waits for it to go.
+   */
+  restartSent = false;
 
   constructor(transport: UsbTransport, options: SeekDeviceOptions = {}) {
     this.transport = transport;

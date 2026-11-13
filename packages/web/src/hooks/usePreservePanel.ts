@@ -124,6 +124,15 @@ export const OPEN_ATTEMPTS_PATIENT = 600;
  *  — the same ten minutes the patient ladder gives the Connect click. Its
  *  steps are recorded before it starts, so running out only leaves a warning. */
 export const REPLUG_WAIT_MS = OPEN_ATTEMPTS_PATIENT * 1000;
+/**
+ * After a session that sent the restart command, how long the next open waits for the device the
+ * camera left to go, and how often it looks. On Windows Chrome can still open that device for a
+ * moment after the camera has dropped off the bus, and every request on it fails at once: a
+ * session opened there spends a retry on a camera that is no longer there. The camera takes about
+ * 3 s to come back, so a device still here after 5 s is not leaving, and the open goes on as before.
+ */
+export const RESTART_LEAVE_WAIT_MS = 5000;
+export const RESTART_LEAVE_POLL_MS = 50;
 
 export function phasePanelId(phase: PreservePhaseId): string {
   return `${PHASE_PANEL_PREFIX}${phase}`;
@@ -377,12 +386,18 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
       /* The sessions this opener made, so a close can say whether any of them
        * sent the unlock token before its transport goes. */
       const sessions: SeekDevice[] = [];
+      /* The USB device each session was opened on, and the one a session sent
+       * the restart command through: the next open waits for it to leave. */
+      const unitOf = new Map<SeekDevice, USBDevice>();
+      let restartedUnit: USBDevice | null = null;
       const closeAll = async (): Promise<void> => {
         /* Each session that sent the token marks the camera's flag, on the connection it was opened on (TESTING.md 42.59). */
         for (const session of sessions) {
           if (session.unlockTokenAccepted) deviceRef.current.markUnlocked(session.transport);
+          if (session.restartSent) restartedUnit = unitOf.get(session) ?? restartedUnit;
         }
         sessions.splice(0);
+        unitOf.clear();
         for (const transport of opened.splice(0)) {
           try {
             await transport.close();
@@ -403,12 +418,39 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
            * click, once, at the moment it matters. */
           const attempts = patient ? OPEN_ATTEMPTS_PATIENT : OPEN_ATTEMPTS;
           let instructed = false;
+          /* THE DEVICE THE CAMERA LEFT: after a session sent the restart, the
+           * camera drops off the bus, but Chrome on Windows can still open
+           * the old device for a moment, and every request on it fails at
+           * once. Wait for it to go before the ladder opens anything; the
+           * disconnect event clears it (or replaces it, on a quick return). */
+          const left = restartedUnit;
+          restartedUnit = null;
+          if (left !== null && deviceRef.current.device === left) {
+            rep.log(
+              'the camera was restarted — waiting for its old connection to close before ' +
+                'opening it again',
+              'detail',
+            );
+            const until = Date.now() + RESTART_LEAVE_WAIT_MS;
+            while (deviceRef.current.device === left && Date.now() < until) {
+              if (signal.aborted) throw new CancelledError('cancelled while opening the camera');
+              await waitMs(RESTART_LEAVE_POLL_MS, signal);
+            }
+            if (deviceRef.current.device === left) {
+              rep.log(
+                `the camera's old connection was still open ${String(RESTART_LEAVE_WAIT_MS / 1000)} s ` +
+                  'after the restart — opening it anyway',
+                'detail',
+              );
+            }
+          }
           for (let attempt = 0; attempt < attempts; attempt++) {
             if (signal.aborted) throw new CancelledError('cancelled while opening the camera');
             try {
               /* makeTransport reads the LIVE device, so an attempt that
                * lands after the reset's re-enumeration opens the camera
                * that came back, not the object that dropped. */
+              const unit = deviceRef.current.device;
               const transport = deviceRef.current.makeTransport({
                 recipient: options.recipient,
                 onWarning: (message) => {
@@ -418,6 +460,7 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
               opened.push(transport);
               const client = new SeekDevice(transport, { reporter: rep.reporter, signal });
               sessions.push(client);
+              if (unit !== null) unitOf.set(client, unit);
               await transport.open();
               if (instructed) clearReconnect();
               return client;
