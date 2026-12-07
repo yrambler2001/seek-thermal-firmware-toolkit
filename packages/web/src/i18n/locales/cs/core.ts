@@ -990,6 +990,12 @@ export default {
   /** `{error}`: the patch builder's refusal, in English (it has no code). */
   'preserve.image.noImage':
     'neodvozuje se z něj žádný obraz, který by běh mohl záplatovat ({error})',
+  'preserve.image.ownPatchWords':
+    'obsahuje dočasnou čtecí záplatu z nedokončeného běhu na původním firmwaru {version} a tento běh do něj nedokáže vrátit původní obraz. Chcete-li tento slot zahrnout, načtěte soubor toho běhu na kartě 0.x/1.x a dokončete jeho krok obnovy, který původní obraz zapíše zpět, a potom spusťte nový běh',
+  'preserve.image.ownPatchRefusal':
+    '{name} obsahuje dočasnou čtecí záplatu z nedokončeného běhu na původním firmwaru {version} a tento běh do něj nedokáže vrátit původní obraz, takže se zastaví tady, dřív než se cokoli zapíše. Načtěte soubor toho běhu na kartě 0.x/1.x a dokončete jeho krok obnovy, který původní obraz zapíše zpět do {bank:gen}, a potom spusťte nový běh.',
+  'preserve.bank.heldReadPatch':
+    '{name} obsahuje dočasnou čtecí záplatu, kterou zanechal běh zastavený před krokem obnovy, na původním firmwaru {version}. Tento běh přečte původní obraz pod ní, před čtením celé paměti flash tam nic nezapíše (slot záplatu už obsahuje) a jeho krok obnovy do něj zapíše zpět původní obraz.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'tento běh je hotový — všechny kroky dokončeny (běh {run})',

@@ -997,6 +997,12 @@ export default {
   /** `{error}`: the patch builder's refusal, in English (it has no code). */
   'preserve.image.noImage':
     'iš jo negaunamas joks atvaizdas, kurį seansas galėtų pataisyti ({error})',
+  'preserve.image.ownPatchWords':
+    'jame yra laikinas nebaigto seanso skaitymo pataisymas, uždėtas ant gamyklinės {version} mikroprogramos, ir šis seansas negali grąžinti į jį gamyklinio atvaizdo. Norėdami įtraukti šį lizdą, įkelkite to seanso failą kortelėje 0.x/1.x ir užbaikite jo atkūrimo žingsnį, kuris įrašo gamyklinį atvaizdą atgal, tada pradėkite naują seansą',
+  'preserve.image.ownPatchRefusal':
+    '{name} turi laikiną nebaigto seanso skaitymo pataisymą, uždėtą ant gamyklinės {version} mikroprogramos, ir šis seansas negali grąžinti į jį gamyklinio atvaizdo, todėl sustoja čia, dar prieš ką nors įrašydamas. Įkelkite to seanso failą kortelėje 0.x/1.x ir užbaikite jo atkūrimo žingsnį, kuris įrašo gamyklinį atvaizdą atgal į {bank:acc}, tada pradėkite naują seansą.',
+  'preserve.bank.heldReadPatch':
+    '{name} turi laikiną skaitymo pataisymą, kurį paliko prieš atkūrimo žingsnį sustojęs seansas, uždėtą ant gamyklinės {version} mikroprogramos. Šis seansas nuskaito po juo esantį gamyklinį atvaizdą, prieš nuskaitydamas visą flash atmintį ten nieko neįrašo (lizde pataisymas jau yra), o jo atkūrimo žingsnis įrašo gamyklinį atvaizdą atgal.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'šis seansas baigtas — atlikti visi žingsniai (seansas {run})',

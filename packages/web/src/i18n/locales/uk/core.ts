@@ -996,6 +996,12 @@ export default {
     '{name} містить прошивку {image}, а не {camera}, яку виконує камера, тож у цього прогону немає там образу для патча, і він відмовляється записувати поверх нього.',
   /** `{error}`: the patch builder's refusal, in English (it has no code). */
   'preserve.image.noImage': 'з нього не виходить образу, який прогін може пропатчити ({error})',
+  'preserve.image.ownPatchWords':
+    'у ньому тимчасовий патч читання Preserve від незавершеного прогону поверх заводської прошивки {version}, і цей прогін не може повернути в нього заводський образ. Щоб включити цей слот, завантажте файл того прогону на вкладці 0.x/1.x і завершіть його крок відновлення, який записує заводський образ назад, потім почніть новий прогін',
+  'preserve.image.ownPatchRefusal':
+    '{name} містить тимчасовий патч читання Preserve від незавершеного прогону поверх заводської прошивки {version}, і цей прогін не може повернути в нього заводський образ, тож зупиняється тут, ще до будь-якого запису. Завантажте файл того прогону на вкладці 0.x/1.x і завершіть його крок відновлення, який записує заводський образ назад у {bank:acc}, потім почніть новий прогін.',
+  'preserve.bank.heldReadPatch':
+    '{name} містить тимчасовий патч читання Preserve, який залишив прогін, що зупинився до кроку відновлення, поверх заводської прошивки {version}. Цей прогін читає заводський образ під ним, нічого туди не пише до читання всієї флеш-пам’яті (слот уже містить патч), а його крок відновлення записує туди заводський образ назад.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'цей прогін завершено — усі кроки виконано (прогін {run})',

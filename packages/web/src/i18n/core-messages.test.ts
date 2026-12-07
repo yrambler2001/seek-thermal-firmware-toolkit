@@ -162,6 +162,9 @@ import {
   frameRateImageWordsMessage,
   unknownImageRefusalMessage,
   unknownImageWordsMessage,
+  ownReadPatchWordsMessage,
+  ownReadPatchRefusalMessage,
+  heldReadPatchMessage,
   PRESERVE_DERIVE_WORDS,
   PRESERVE_GATE,
   COPY_REFUSAL,
@@ -1147,6 +1150,12 @@ function samples(base: DeviceState): CoreMessage[] {
   add(preWideningRefusalMessage('0.3.0.1'));
   add(unknownImageWordsMessage('1.3.0.8'));
   add(unknownImageRefusalMessage('r', '1.3.0.8'));
+  /* A bank that holds Preserve's own temporary read patch (TESTING.md 42.113). */
+  add(ownReadPatchWordsMessage('1.3.0.0'));
+  for (const bank of ['a', 'b', 'r'] as const) {
+    add(ownReadPatchRefusalMessage(bank, '1.3.0.0'));
+    add(heldReadPatchMessage(bank, '1.3.0.0'));
+  }
   for (const build of [
     { hz: 32, earlierPatch: false },
     { hz: 16, earlierPatch: true },

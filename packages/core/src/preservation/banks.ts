@@ -286,12 +286,19 @@ export interface PreserveBankRecord {
     readonly label: string;
     readonly balanceWord: number;
   };
+  /** Set when the bank held Preserve's own temporary read patch at the backup (a run stopped
+   *  before its restore left it): the run took the stock image under it as the bank's firmware,
+   *  its capture file holds the bank with that stock image back in it, and the run writes the
+   *  bank (its restore puts the stock image back). `patchedSha256` is the image the bank held. */
+  readonly heldReadPatch?: { readonly patchedSha256: string };
   /** The patch built for this bank, after the patch step. */
   readonly patch?: PreservePatchSummary;
 }
 
-/** The facts a choice is judged on. */
-export type PreserveChoiceFacts = Pick<PreserveRunState, 'boot' | 'banks'>;
+/** The facts a choice is judged on (`expectedVersion`: the firmware the camera reported, for the
+ *  words about a bank that holds Preserve's own read patch). */
+export type PreserveChoiceFacts = Pick<PreserveRunState, 'boot' | 'banks'> &
+  Partial<Pick<PreserveRunState, 'expectedVersion'>>;
 
 /** What a choice writes, or why the run cannot do it. */
 export interface PreserveChoiceVerdict {
@@ -535,6 +542,48 @@ export function unknownImageRefusalMessage(bank: BankKey, cameraVersion: string)
   );
 }
 
+/** A bank that holds Preserve's own temporary read patch, in the table's words ("it" is the bank),
+ *  when the run cannot put the stock image back to it: the run that left it can. */
+export function ownReadPatchWordsMessage(cameraVersion: string): CoreMessage {
+  return coreMessage(
+    'preserve.image.ownPatchWords',
+    { version: cameraVersion },
+    `it holds Preserve’s temporary read patch from an unfinished run, on the stock ${cameraVersion} ` +
+      'firmware, and this run cannot put the stock image back to it. To include this bank, load ' +
+      'that run’s file on the Preserve page and finish its restore step, which writes the stock ' +
+      'image back, then start a new run',
+  );
+}
+
+/** The run's refusal when a bank holds Preserve's own temporary read patch that this run cannot
+ *  put back (the stock image under it does not come back with certainty, or this run cannot write
+ *  the bank): nothing is written, and the run that left it is the one to finish. */
+export function ownReadPatchRefusalMessage(bank: BankKey, cameraVersion: string): CoreMessage {
+  const words = bankWordsOf(bank);
+  return coreMessage(
+    'preserve.image.ownPatchRefusal',
+    { name: bankParam(bank, 'name'), version: cameraVersion, bank: bankParam(bank) },
+    `${words.charAt(0).toUpperCase()}${words.slice(1)} holds Preserve’s temporary read patch from ` +
+      `an unfinished run, on the stock ${cameraVersion} firmware, and this run cannot put the ` +
+      'stock image back to it, so it stops here, before anything is written. Load that run’s ' +
+      'file on the Preserve page and finish its restore step, which writes the stock image back ' +
+      `to ${words}, then start a new run.`,
+  );
+}
+
+/** What the run does with a bank that holds Preserve's own temporary read patch it can put back. */
+export function heldReadPatchMessage(bank: BankKey, cameraVersion: string): CoreMessage {
+  const words = bankWordsOf(bank);
+  return coreMessage(
+    'preserve.bank.heldReadPatch',
+    { name: bankParam(bank, 'name'), version: cameraVersion },
+    `${words.charAt(0).toUpperCase()}${words.slice(1)} holds Preserve’s temporary read patch, ` +
+      `left by a run that stopped before its restore step, on the stock ${cameraVersion} firmware. ` +
+      'This run reads the stock image under it, writes nothing there before the whole-flash read ' +
+      '(the bank already holds the patch), and its restore step writes the stock image back to it.',
+  );
+}
+
 /** One bank of the run in words: its build and that the run can write it, or why it cannot. */
 export function bankRecordWords(bank: PreserveBankRecord): string {
   return bankRecordMessage(bank).text;
@@ -652,8 +701,16 @@ export function preserveChoiceOf(
       ),
     );
   }
-  const offered = (targets: readonly BankKey[], what: CoreMessage): PreserveChoiceVerdict => {
-    const warnings = choiceWarnings(facts, targets);
+  const offered = (chosen: readonly BankKey[], what: CoreMessage): PreserveChoiceVerdict => {
+    /* A bank that holds Preserve's own temporary read patch is always written: the run's restore
+     * is what puts its stock image back (the commit finds the patch there and writes nothing). */
+    const held = BANK_KEYS.filter((key) => banks[key].heldReadPatch !== undefined);
+    const targets = BANK_KEYS.filter((key) => chosen.includes(key) || held.includes(key));
+    const version = facts.expectedVersion ?? '';
+    const warnings = [
+      ...choiceWarnings(facts, targets),
+      ...held.map((key) => heldReadPatchMessage(key, version)),
+    ];
     return {
       choice,
       banks: targets,

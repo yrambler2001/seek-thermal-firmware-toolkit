@@ -21,7 +21,9 @@
  *  - the derivation gates refuse, with their reason: two reads that
  *    disagree, a scrambled slot whose verbatim header window no family can
  *    read, a camera whose version contradicts the slot image's header, and
- *    an already-patched bank (the before-byte gate on the DERIVED image);
+ *    an already-patched bank the run cannot take back out (the before-byte
+ *    gate on the DERIVED image; Preserve's own read patch is taken back out,
+ *    TESTING.md 42.113);
  *  - every step-ordering gate refuses, with its reason (a --from-step must
  *    never run against a torn run directory);
  *  - a completed commit moves nextStep to drain, and a re-run of commit
@@ -76,6 +78,9 @@ import {
   frameRateImageRefusal,
   frameRateImageWords,
   unknownImageWords,
+  heldReadPatchMessage,
+  ownReadPatchRefusalMessage,
+  ownReadPatchWordsMessage,
   type PreserveArtifactLoader,
   type PreserveRunState,
   type PreserveStepId,
@@ -83,6 +88,7 @@ import {
 } from '../../src/preservation/index.js';
 import { PAGE_SHIFT_ANCHOR, isPageShiftedHead } from '../../src/preservation/windows.js';
 import {
+  ARM_CURSOR_RESET_BEFORE,
   REBALANCE_WORD_OFFSET,
   V1_2014_PATCH_SITES,
   buildV1Patch,
@@ -581,36 +587,6 @@ describe('runPreserveStep(backup) — the double read and the derived-image gate
       const said = ((error as SeekError).detail?.reasons as string[]).join('\n');
       expect(said).toMatch(
         /read as stored, unencrypted \(as the 2014 Compact keeps its firmware\): it says firmware 1\.2\.0\.0, not the 1\.3\.0\.0 the camera runs/,
-      );
-      for (const name of PRESERVE_CODE_NAMES) expect(said).not.toMatch(name);
-    },
-  );
-
-  it(
-    'refuses an already-patched bank at the before-bytes of the derived image',
-    { timeout: 120_000 },
-    async () => {
-      /* The bank holds the PATCHED image: the derivation solves it (identity
-       * — a patched plain chain bank still parses), the version cross-check
-       * passes (the patch never touches the version word), and the build
-       * table refuses it — an already-patched bank has no factory build. */
-      const patched = buildV1Patch(plain).patched;
-      const camera = v1Camera(patched);
-      const store = memoryStore();
-      const created = await createPreserveRun({ runId: 'already-patched' });
-      const error: unknown = await step('backup', camera, created.state, store).catch(
-        (e: unknown) => e,
-      );
-      expect(error).toBeInstanceOf(SeekError);
-      /* An image Preserve cannot derive from a factory image is an unknown image, in plain
-       * words (TESTING.md 42.95); the gate each candidate failed is in the detail and the log. */
-      expect((error as Error).message).toBe(unknownImageRefusal('a', EXPECTED_VERSION));
-      const reasons = ((error as SeekError).detail?.codeReasons as string[]).join('\n');
-      expect(reasons).toMatch(/does not carry the v1 2014 update machinery/);
-      expect(reasons).toMatch(/failed its build gates/);
-      const said = ((error as SeekError).detail?.reasons as string[]).join('\n');
-      expect(said).toMatch(
-        /read as stored, unencrypted .*: it says firmware 1\.3\.0\.0, but it is not the stock image this run can patch/,
       );
       for (const name of PRESERVE_CODE_NAMES) expect(said).not.toMatch(name);
     },
@@ -3182,4 +3158,198 @@ describe('recordStepFailure and message codes', () => {
     expect(again.steps.backup?.error).toBe('plain');
     expect(again.steps.backup?.errorCode).toBeUndefined();
   });
+});
+
+/* ==================================================================== *
+ * Preserve's own read patch, left by a run stopped before its restore (TESTING.md 42.113)
+ * ==================================================================== */
+
+describe('a bank that holds Preserve’s own read patch — a new run takes it back out (TESTING.md 42.113)', () => {
+  const plain = syntheticPlain();
+  const patched = buildV1Patch(plain).patched;
+  const BANK = 0x10000;
+
+  /** A 2014-chain part: blank boot word (slot A first), the given images in A and R, B erased. */
+  function chainFlash(a: Uint8Array, r: Uint8Array): Uint8Array {
+    const flash = new Uint8Array(FLASH_SIZE).fill(0xff);
+    new DataView(flash.buffer).setUint32(BOOT_CFG_OFFSET, 0xffffffff, true);
+    flash.set(a, BANK_A_OFFSET);
+    flash.set(r, RECOVERY_OFFSET);
+    return flash;
+  }
+
+  /** `patched` as an earlier release built it: the arm tail's cursor reset not among the sites,
+   *  the adjust word moved so the word sum stays 0 (the four-site set). */
+  function fourSitePatched(): Uint8Array {
+    const out = patched.slice();
+    const reset = V1_2014_PATCH_SITES[4];
+    if (reset === undefined) throw new Error('no arm-tail site');
+    out.set(ARM_CURSOR_RESET_BEFORE, reset.offset);
+    const dv = new DataView(out.buffer);
+    dv.setUint32(REBALANCE_WORD_OFFSET, 0, true);
+    dv.setUint32(REBALANCE_WORD_OFFSET, (0 - wordSum(out)) >>> 0, true);
+    return out;
+  }
+
+  it(
+    'the owner’s case: slot A holds the patch, R stock, B erased — the run writes nothing before the drain and ends with the stock image back',
+    { timeout: 180_000 },
+    async () => {
+      const stockFlash = chainFlash(plain, plain);
+      const camera = v1Camera(plain, { flash: chainFlash(patched, plain) });
+      const asFound = new Uint8Array(camera.flash);
+      const store = memoryStore();
+      const collected = collectingReporter();
+      let state = (await createPreserveRun({ runId: 'own-patch' })).state;
+      const backup = await runPreserveStep(
+        'backup',
+        fakeOpener(camera),
+        state,
+        store.load,
+        collected,
+      );
+      store.add(backup);
+      state = backup.state;
+
+      /* The bank is named, and the stock image under it is the run's factory image. */
+      expect(state.anchor).toBe('a');
+      expect(state.banks?.a.refused).toBeNull();
+      expect(state.banks?.a.heldReadPatch).toEqual({ patchedSha256: await sha256hex(patched) });
+      expect(state.banks?.a.imageSha256).toBe(await sha256hex(plain));
+      expect(state.banks?.r.heldReadPatch).toBeUndefined();
+      expect(state.banks?.b.refused).toBe('it is erased');
+      expect(state.targets).toEqual(['a']);
+      expect(await store.load(preservePlainFile('a'))).toEqual(plain);
+      /* The capture the run restores and swaps back is the bank with the stock image in it; the
+       * reads the camera served (the patched bank) stay in the record. */
+      const stockBank = stockFlash.slice(BANK_A_OFFSET, BANK_A_OFFSET + BANK);
+      expect(await store.load(preserveCaptureFile('a'))).toEqual(stockBank);
+      expect(state.banks?.a.slotReadShas?.[0]).toBe(
+        await sha256hex(asFound.subarray(BANK_A_OFFSET, BANK_A_OFFSET + BANK)),
+      );
+      const windows = (await store.load(PRESERVE_BACKUP_FILE))!;
+      expect(windows.subarray(BANK_A_OFFSET, BANK_A_OFFSET + BANK)).toEqual(stockBank);
+      expect(state.steps.backup?.notes).toMatch(
+        /slot A held Preserve's temporary read patch \(a run stopped before its restore left it\)/,
+      );
+      const said = collected.events
+        .flatMap((event) => (event.type === 'log' ? [event.message] : []))
+        .join('\n');
+      expect(said).toMatch(
+        /Slot A holds Preserve’s temporary read patch, left by a run that stopped/,
+      );
+      /* The choice says so too, and the bank table names the build, not an unknown image. */
+      expect(preserveChoiceOf(state, state.choice).warnings).toContain(
+        heldReadPatchMessage('a', EXPECTED_VERSION).text,
+      );
+      expect(bankRecordWords(state.banks!.a)).toBe('Compact 1.x firmware (2014) — can be written');
+
+      state = await step('patch', camera, state, store);
+      expect(bankRecordWords(state.banks!.a)).toMatch(/can be written; the patch changes 13 bytes/);
+      expect(state.banks?.a.patch?.patchedSha256).toBe(await sha256hex(patched));
+      /* The commit finds the patch already there and writes nothing. */
+      state = await step('commit', camera, state, store);
+      expect(camera.flash).toEqual(asFound);
+      expect(state.steps.commit?.notes).toMatch(
+        /slot A: already held the patch \(Preserve's temporary read patch, found by the backup\); not written/,
+      );
+      state = await step('drain', camera, state, store);
+      expect(await store.load(PRESERVE_DUMP_ORIGINAL_FILE)).toEqual(stockFlash);
+      expect(await store.load(PRESERVE_DUMP_PATCHED_FILE)).toEqual(asFound);
+      for (const id of ['restore', 'verify'] as const) state = await step(id, camera, state, store);
+      expect(camera.flash).toEqual(stockFlash);
+      expect(state.verify).toEqual({ diffBytes: 0, windowsRead: 31, badWindows: [] });
+    },
+  );
+
+  it(
+    'recovery R holds the patch and the next start is slot A: R joins the banks the run writes, and both end stock',
+    { timeout: 180_000 },
+    async () => {
+      const stockFlash = chainFlash(plain, plain);
+      const camera = v1Camera(plain, { flash: chainFlash(plain, patched) });
+      const store = memoryStore();
+      let state = (await createPreserveRun({ runId: 'own-patch-r' })).state;
+      state = await step('backup', camera, state, store);
+      expect(state.anchor).toBe('a');
+      expect(state.banks?.r.heldReadPatch).toBeDefined();
+      expect(state.banks?.a.heldReadPatch).toBeUndefined();
+      /* The next start enters A; R is written because its restore is what puts R's stock back. */
+      expect(state.targets).toEqual(['a', 'r']);
+      for (const id of ['patch', 'commit'] as const) state = await step(id, camera, state, store);
+      expect(state.steps.commit?.notes).toMatch(/recovery R: already held the patch \(Preserve's/);
+      expect(state.steps.commit?.notes).toMatch(/slot A: \d+ chunks staged/);
+      for (const id of ['drain', 'restore', 'verify'] as const) {
+        state = await step(id, camera, state, store);
+      }
+      expect(await store.load(PRESERVE_DUMP_ORIGINAL_FILE)).toEqual(stockFlash);
+      expect(camera.flash).toEqual(stockFlash);
+      expect(state.verify).toEqual({ diffBytes: 0, windowsRead: 31, badWindows: [] });
+    },
+  );
+
+  it(
+    'a patch this release does not build (the four-site set): the run names it and refuses, nothing written',
+    { timeout: 120_000 },
+    async () => {
+      const camera = v1Camera(plain, { flash: chainFlash(fourSitePatched(), plain) });
+      const asFound = new Uint8Array(camera.flash);
+      const created = await createPreserveRun({ runId: 'own-patch-older' });
+      const error: unknown = await step('backup', camera, created.state, memoryStore()).catch(
+        (e: unknown) => e,
+      );
+      expect(error).toBeInstanceOf(SeekError);
+      expect((error as SeekError).message).toBe(
+        ownReadPatchRefusalMessage('a', EXPECTED_VERSION).text,
+      );
+      expect((error as SeekError).message).toMatch(
+        /^Slot A holds Preserve’s temporary read patch from an unfinished run, on the stock 1\.3\.0\.0 firmware, .* Load that run’s file on the Preserve page and finish its restore step, which writes the stock image back to slot A, then start a new run\.$/,
+      );
+      expect((error as SeekError).detail?.ownReadPatch).toBe(true);
+      expect(camera.flash).toEqual(asFound);
+      /* Another bank that holds it is recorded with the same words, and left alone. */
+      expect(bankImageRefusal(fourSitePatched(), EXPECTED_VERSION, 'r')).toBe(
+        ownReadPatchWordsMessage(EXPECTED_VERSION).text,
+      );
+      /* An image Preserve's patch does not explain stays an unknown image. */
+      const other = patched.slice();
+      other[0x1000] = (other[0x1000] ?? 0) ^ 0xff;
+      other[0x1001] = (other[0x1001] ?? 0) ^ 0xff;
+      expect(bankImageRefusal(other, EXPECTED_VERSION, 'r')).toBe(
+        unknownImageWords(EXPECTED_VERSION),
+      );
+    },
+  );
+
+  it(
+    'the 2016 line (Compact PRO 1.0.3.0 with the board patch): every bank holds the read patch on it — taken back out, the board patch kept',
+    { timeout: 180_000 },
+    async () => {
+      const asBooted = cp1030Flash();
+      const first = cp1030Camera(new Uint8Array(asBooted));
+      const store1 = memoryStore();
+      let run1 = (await createPreserveRun({ runId: 'cp-first', banks: 'all' })).state;
+      for (const id of ['backup', 'patch', 'commit'] as const) {
+        run1 = await step(id, first, run1, store1);
+      }
+      /* The first run stops here, every bank patched: a new run starts from step 1. */
+      const camera = cp1030Camera(new Uint8Array(first.flash));
+      const store = memoryStore();
+      let state = (await createPreserveRun({ runId: 'cp-second' })).state;
+      state = await step('backup', camera, state, store);
+      for (const key of ['a', 'b', 'r'] as const) {
+        expect(state.banks?.[key].heldReadPatch, key).toBeDefined();
+        expect(state.banks?.[key].imageDerivation?.id).toBe(BOARD_PATCH.id);
+        const at = { a: 0x50000, b: 0x60000, r: 0x70000 }[key];
+        expect(await store.load(preserveCaptureFile(key))).toEqual(asBooted.slice(at, at + BANK));
+      }
+      expect(state.targets).toEqual(['a', 'b', 'r']);
+      for (const id of ['patch', 'commit', 'drain', 'restore', 'verify'] as const) {
+        state = await step(id, camera, state, store);
+      }
+      expect(await store.load(PRESERVE_DUMP_ORIGINAL_FILE)).toEqual(asBooted);
+      expect(camera.flash).toEqual(asBooted);
+      expect(state.verify).toEqual({ diffBytes: 0, windowsRead: 31, badWindows: [] });
+    },
+  );
 });

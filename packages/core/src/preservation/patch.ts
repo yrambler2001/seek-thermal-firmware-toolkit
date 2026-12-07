@@ -55,7 +55,7 @@
  * landed.
  */
 
-import { bytesToHex, findAll, hexToBytes, hexUp, viewOf } from '../bytes.js';
+import { bytesToHex, equalBytes, findAll, hexToBytes, hexUp, viewOf } from '../bytes.js';
 import { coreMessage, type CoreMessage } from '../message.js';
 import { SeekError } from '../errors.js';
 import { parseImageHeader } from '../image/header.js';
@@ -1667,6 +1667,225 @@ function buildWithProfile(
         ? null
         : { derivation: derived.derivation, balanceWord: derived.balanceWord },
   };
+}
+
+/* ---- Preserve's own read patch, found in a bank --------------------------------
+ *
+ * A run stopped after its commit and before its restore leaves a bank holding
+ * the image this builder made: the stock image with the sites' after-bytes and
+ * the adjust word moved. A new run on that camera reads the patched image, and
+ * `buildV1Patch` refuses it (its before-byte gates). `locateOwnReadPatch` finds
+ * the stock image under it, and takes it only when it comes back with
+ * certainty:
+ *  - each site goes back to its before-bytes where the PATCHED shapes name it:
+ *    the widen tail with #0x400000 in it (the anchor; there is always one),
+ *    the guard's b.n, the mode-2 body's nop; the reader trio (each layout) and
+ *    the arm tail's cursor reset at their widen-relative offsets; the 1.0.3.2
+ *    hook's two nops, whose call bytes are the one 32-bit value that brings
+ *    the word sum back to 0 (the adjust word is 0 under them: no known edit
+ *    sits on those builds, and `buildV1Patch` refuses any other);
+ *  - the adjust word goes back to 0 (the factory value, and the FF build's),
+ *    or to the value that puts the word sum back to 0 (a known edit's balance
+ *    under the patch);
+ *  - the image that comes back passes every factory gate `buildV1Patch` runs
+ *    (the build table's detect hooks, the before-byte gates, the family's
+ *    word-sum rule), and the patch it builds there IS the bank's image, byte
+ *    for byte. Every combination of the reverts above is tried, and exactly
+ *    one stock image may pass; two that pass is ambiguity, never a guess.
+ * A stock image that passes the gates but whose patch is not the bank's image
+ * byte for byte (another release's patch: the four-site set before the arm
+ * tail's reset joined it) is reported as `shape`: the run names it and does
+ * not take it back out. */
+
+/** What `locateOwnReadPatch` found: `exact` when `patch` (built on `stock`) is
+ *  the bank's image byte for byte; `shape` when the stock image under the
+ *  bank's image passes the factory gates but this release's patch on it is not
+ *  that image (or more than one stock image would do). */
+export interface OwnReadPatch {
+  readonly kind: 'exact' | 'shape';
+  /** The stock image: every site's before-bytes back, the adjust word back. */
+  readonly stock: Uint8Array;
+  /** The patch `buildV1Patch` builds on `stock`. */
+  readonly patch: V1Patch;
+}
+
+/** The widen site's bytes, as the patch writes them in both widen shapes. */
+const WIDEN_BEFORE: readonly number[] = [0x4f, 0xf4, 0x80, 0x33];
+const WIDEN_AFTER: readonly number[] = [0x4f, 0xf4, 0x80, 0x03];
+/** The 1.0.3.2 hook after the patch: `nop; nop` where the call was. */
+const HOOK_AFTER: readonly number[] = [0x00, 0xbf, 0x00, 0xbf];
+
+/** The guard and the widen tails as Preserve's read patch leaves them (its after-bytes in the
+ *  needle): the shapes a bank that holds the patch carries where a stock bank carries the needles. */
+export const NEEDLE_GUARD_PATCHED = patchedNeedle(NEEDLE_GUARD, 2, [0x06, 0xd1], [0x06, 0xe0]);
+export const NEEDLE_WIDEN_2014_PATCHED = patchedNeedle(
+  NEEDLE_WIDEN_2014,
+  0,
+  WIDEN_BEFORE,
+  WIDEN_AFTER,
+);
+export const NEEDLE_WIDEN_2016_PATCHED = patchedNeedle(
+  NEEDLE_WIDEN_2016,
+  2,
+  WIDEN_BEFORE,
+  WIDEN_AFTER,
+);
+
+/** A forward needle with a site's after-bytes in it at `at`: the shape the
+ *  patched image carries where the stock one carried `needle`. */
+function patchedNeedle(
+  needle: string,
+  at: number,
+  before: readonly number[],
+  after: readonly number[],
+): string {
+  const was = bytesToHex(Uint8Array.from(before));
+  if (needle.slice(at * 2, (at + before.length) * 2) !== was) {
+    throw new Error(`needle ${needle} does not carry ${was} at ${String(at)}`);
+  }
+  return (
+    needle.slice(0, at * 2) +
+    bytesToHex(Uint8Array.from(after)) +
+    needle.slice((at + before.length) * 2)
+  );
+}
+
+/** One revert: `before` back at `offset`; null `before` is the hook's call, solved from the sum. */
+interface Revert {
+  readonly offset: number;
+  readonly before: readonly number[] | null;
+}
+
+/** The places in `plain` where a patched shape sits, each as the revert that undoes it. */
+function revertsAt(
+  plain: Uint8Array,
+  needle: string,
+  at: number,
+  before: readonly number[],
+  after: readonly number[],
+): Revert[] {
+  return occurrences(plain, patchedNeedle(needle, at, before, after)).map((hit) => ({
+    offset: hit + at,
+    before,
+  }));
+}
+
+/** The candidate revert sets for `plain`: one mandatory widen, then every
+ *  combination of the optional sites the patched shapes name. */
+function revertSetsOf(plain: Uint8Array): Revert[][] {
+  /* The widen by its patched tail shapes, and the 1.x builds' fixed site (their table entry
+   * locates every site at a fixed offset, not by the tail). */
+  const fixed = V1_2014_PATCH_SITES[0];
+  const widens = [
+    ...revertsAt(plain, NEEDLE_WIDEN_2014, 0, WIDEN_BEFORE, WIDEN_AFTER),
+    ...revertsAt(plain, NEEDLE_WIDEN_2016, 2, WIDEN_BEFORE, WIDEN_AFTER),
+    ...(fixed !== undefined && hasBytesAt(plain, fixed.offset, fixed.after)
+      ? [{ offset: fixed.offset, before: fixed.before }]
+      : []),
+  ].filter((widen, at, all) => all.findIndex((other) => other.offset === widen.offset) === at);
+  const guards = revertsAt(plain, NEEDLE_GUARD, 2, [0x06, 0xd1], [0x06, 0xe0]);
+  const derefs = revertsAt(plain, NEEDLE_MODE2_INDIRECT, 2, [0x1b, 0x68], [0x00, 0xbf]);
+  const hooks: Revert[] = occurrences(plain, bytesToHex(Uint8Array.from(HOOK_AFTER)) + NEEDLE_TAIL)
+    .filter((hit) => hit % 2 === 0)
+    .map((hit) => ({ offset: hit, before: null }));
+  const sets: Revert[][] = [];
+  for (const widen of widens) {
+    /* Each group is one choice: none of it, or one of its alternatives. */
+    const trio: Revert[][] = [[]];
+    for (const layout of [TRIO_LAYOUT_A, TRIO_LAYOUT_B, TRIO_LAYOUT_C]) {
+      const sites = layout.map((delta, i) => ({
+        offset: widen.offset + delta,
+        before: TRIO_BEFORE[i] ?? [],
+        after: TRIO_AFTER[i] ?? [],
+      }));
+      if (sites.every((site) => hasBytesAt(plain, site.offset, site.after))) {
+        trio.push(sites.map(({ offset, before }) => ({ offset, before })));
+      }
+    }
+    const armAt = widen.offset + ARM_CURSOR_RESET_FROM_WIDEN;
+    const groups: Revert[][][] = [
+      trio,
+      hasBytesAt(plain, armAt, ARM_CURSOR_RESET_AFTER)
+        ? [[], [{ offset: armAt, before: ARM_CURSOR_RESET_BEFORE }]]
+        : [[]],
+      ...[guards, derefs, hooks].map((found) => [[], ...found.map((revert) => [revert])]),
+    ];
+    let combos: Revert[][] = [[widen]];
+    for (const group of groups) {
+      combos = combos.flatMap((combo) => group.map((choice) => [...combo, ...choice]));
+    }
+    sets.push(...combos);
+  }
+  return sets;
+}
+
+/** The candidate stock images one revert set gives: the adjust word at 0, and
+ *  at the value that puts the word sum back to 0 (with a hook, only the first,
+ *  and the hook's call bytes then carry the sum). None when two reverts of the
+ *  set overlap. */
+function stockCandidatesOf(plain: Uint8Array, reverts: readonly Revert[]): Uint8Array[] {
+  const base = new Uint8Array(plain);
+  const touched = new Set<number>();
+  let hook: number | null = null;
+  for (const revert of reverts) {
+    const length = revert.before?.length ?? HOOK_AFTER.length;
+    for (let i = 0; i < length; i++) {
+      if (touched.has(revert.offset + i)) return [];
+      touched.add(revert.offset + i);
+    }
+    if (revert.before === null) hook = revert.offset;
+    else base.set(revert.before, revert.offset);
+  }
+  if (touched.has(REBALANCE_WORD_OFFSET)) return [];
+  const dv = viewOf(base);
+  dv.setUint32(REBALANCE_WORD_OFFSET, 0, true);
+  if (hook !== null) {
+    /* The call's four bytes are the one value that brings the sum back to 0:
+     * one word when the call is word-aligned, else the high half of one word
+     * and the low half of the next — a 32-bit value either way. */
+    base.fill(0, hook, hook + HOOK_AFTER.length);
+    const value = (0 - wordSum(base)) >>> 0;
+    const first = hook % 4 === 0 ? value & 0xffff : value >>> 16;
+    const second = hook % 4 === 0 ? value >>> 16 : value & 0xffff;
+    base.set([first & 0xff, first >>> 8, second & 0xff, second >>> 8], hook);
+    return [base];
+  }
+  const balanced = new Uint8Array(base);
+  viewOf(balanced).setUint32(REBALANCE_WORD_OFFSET, (0 - wordSum(base)) >>> 0, true);
+  return equalBytes(balanced, base) ? [base] : [base, balanced];
+}
+
+/**
+ * The stock image under `plain` when `plain` is Preserve's own read patch
+ * (`buildV1Patch`'s output) on it, or null when it is not. `exact` only when
+ * exactly one stock image passes every factory gate and the patch built on it
+ * is `plain` byte for byte.
+ */
+export function locateOwnReadPatch(plain: Uint8Array): OwnReadPatch | null {
+  if (plain.length & 3 || plain.length < REBALANCE_WORD_OFFSET + 4) return null;
+  const exact: OwnReadPatch[] = [];
+  const shape: OwnReadPatch[] = [];
+  const seen = (list: readonly OwnReadPatch[], stock: Uint8Array): boolean =>
+    list.some((found) => equalBytes(found.stock, stock));
+  for (const reverts of revertSetsOf(plain)) {
+    for (const stock of stockCandidatesOf(plain, reverts)) {
+      let patch: V1Patch;
+      try {
+        patch = buildV1Patch(stock);
+      } catch {
+        continue; /* not a stock image: a factory gate refuses it */
+      }
+      if (equalBytes(patch.patched, plain)) {
+        if (!seen(exact, stock)) exact.push({ kind: 'exact', stock, patch });
+      } else if (!seen(shape, stock)) {
+        shape.push({ kind: 'shape', stock, patch });
+      }
+    }
+  }
+  const only = exact.length === 1 ? exact[0] : undefined;
+  if (only !== undefined) return only;
+  const first = exact[0] ?? shape[0];
+  return first === undefined ? null : { ...first, kind: 'shape' };
 }
 
 /* ---- the staged forms -------------------------------------------------------- */

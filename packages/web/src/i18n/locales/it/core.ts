@@ -1006,6 +1006,12 @@ export default {
   /** `{error}`: the patch builder's refusal, in English (it has no code). */
   'preserve.image.noImage':
     'non se ne ricava alcuna immagine a cui l’esecuzione possa applicare la patch ({error})',
+  'preserve.image.ownPatchWords':
+    'contiene la patch temporanea di lettura di Preserve lasciata da un’esecuzione non finita, sul firmware {version} originale, e questa esecuzione non può rimetterci l’immagine originale. Per includere questo slot, carica il file di quell’esecuzione nella scheda 0.x/1.x e completa il suo passaggio di ripristino, che riscrive l’immagine originale, poi avvia una nuova esecuzione',
+  'preserve.image.ownPatchRefusal':
+    '{name}: contiene la patch temporanea di lettura di Preserve lasciata da un’esecuzione non finita, sul firmware {version} originale, e questa esecuzione non può rimetterci l’immagine originale, quindi si ferma qui, prima di scrivere qualsiasi cosa. Carica il file di quell’esecuzione nella scheda 0.x/1.x e completa il suo passaggio di ripristino, che riscrive l’immagine originale {bank:loc}, poi avvia una nuova esecuzione.',
+  'preserve.bank.heldReadPatch':
+    '{name}: contiene la patch temporanea di lettura di Preserve, lasciata da un’esecuzione fermata prima del suo passaggio di ripristino, sul firmware {version} originale. Questa esecuzione legge l’immagine originale che c’è sotto, non ci scrive nulla prima della lettura di tutta la flash (lo slot contiene già la patch) e il suo passaggio di ripristino ci riscrive l’immagine originale.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone':

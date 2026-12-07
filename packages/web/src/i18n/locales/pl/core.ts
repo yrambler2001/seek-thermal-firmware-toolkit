@@ -1005,6 +1005,12 @@ export default {
   /** `{error}`: the patch builder's refusal, in English (it has no code). */
   'preserve.image.noImage':
     'nie da się z niego wyprowadzić obrazu, który przebieg mógłby załatać ({error})',
+  'preserve.image.ownPatchWords':
+    'zawiera tymczasową łatkę odczytu Preserve z niedokończonego przebiegu, na oryginalnym firmware {version}, a ten przebieg nie może przywrócić w nim oryginalnego obrazu. Aby uwzględnić ten slot, wczytaj plik tamtego przebiegu na karcie 0.x/1.x i dokończ jego krok przywracania, który zapisuje z powrotem oryginalny obraz, a potem rozpocznij nowy przebieg',
+  'preserve.image.ownPatchRefusal':
+    '{name} zawiera tymczasową łatkę odczytu Preserve z niedokończonego przebiegu, na oryginalnym firmware {version}, a ten przebieg nie może przywrócić w nim oryginalnego obrazu, więc zatrzymuje się tutaj, zanim cokolwiek zostanie zapisane. Wczytaj plik tamtego przebiegu na karcie 0.x/1.x i dokończ jego krok przywracania, który zapisuje z powrotem oryginalny obraz w {bank:loc}, a potem rozpocznij nowy przebieg.',
+  'preserve.bank.heldReadPatch':
+    '{name} zawiera tymczasową łatkę odczytu Preserve, pozostawioną przez przebieg zatrzymany przed krokiem przywracania, na oryginalnym firmware {version}. Ten przebieg odczytuje oryginalny obraz pod nią, przed odczytem całej pamięci flash niczego tam nie zapisuje (slot już zawiera łatkę), a jego krok przywracania zapisuje tam z powrotem oryginalny obraz.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone':

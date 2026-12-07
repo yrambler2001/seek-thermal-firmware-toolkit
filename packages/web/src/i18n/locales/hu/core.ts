@@ -1101,6 +1101,12 @@ export default {
   /** `{error}`: the patch builder's refusal, in English (it has no code). */
   'preserve.image.noImage':
     'nem származtatható belőle olyan lemezkép, amelyet a futtatás módosítani tud ({error})',
+  'preserve.image.ownPatchWords':
+    'egy befejezetlen futtatás ideiglenes olvasási javítását tartalmazza a gyári {version} firmware-en, és ez a futtatás nem tudja visszaírni bele a gyári lemezképet. A slot bevonásához töltse be annak a futtatásnak a fájlját a 0.x/1.x lapon, és fejezze be a visszaállítási lépését, amely visszaírja a gyári lemezképet, majd indítson új futtatást',
+  'preserve.image.ownPatchRefusal':
+    '{name}: egy befejezetlen futtatás ideiglenes olvasási javítását tartalmazza a gyári {version} firmware-en, és ez a futtatás nem tudja visszaírni bele a gyári lemezképet, ezért itt leáll, még mielőtt bármi íródna. Töltse be annak a futtatásnak a fájlját a 0.x/1.x lapon, és fejezze be a visszaállítási lépését, amely visszaírja a gyári lemezképet {bank:ill}, majd indítson új futtatást.',
+  'preserve.bank.heldReadPatch':
+    '{name}: egy, a visszaállítási lépése előtt leállt futtatás által hagyott ideiglenes olvasási javítást tartalmaz a gyári {version} firmware-en. Ez a futtatás beolvassa az alatta lévő gyári lemezképet, a teljes flash kiolvasása előtt nem ír oda semmit (a slot már tartalmazza a javítást), a visszaállítási lépése pedig visszaírja oda a gyári lemezképet.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'ez a futtatás kész – minden lépés befejeződött (futtatás: {run})',

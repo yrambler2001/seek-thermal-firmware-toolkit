@@ -80,7 +80,8 @@
  *      segmented container (code-payload descriptor at 0x290), the reset
  *      vector agreeing with the header's entry word at 0x210, the window
  *      ladder, the mode-2 guard and the family's widen tail in the Begin
- *      window, and the wire-82 token;
+ *      window (each as stock, or as Preserve's own read patch leaves it),
+ *      and the wire-82 token;
  *   5. the family's key blocks are found BY VALUE, each exactly once (the
  *      app-key-table rule);
  *   6. the closing identity: `capture ^ plain`, off the header window, must
@@ -114,10 +115,13 @@ import {
   CODE_WINDOW_BEFORE_LADDER,
   KEY_PAIRS,
   NEEDLE_GUARD,
+  NEEDLE_GUARD_PATCHED,
   NEEDLE_LADDER,
   NEEDLE_TOKEN_82,
   NEEDLE_WIDEN_2014,
+  NEEDLE_WIDEN_2014_PATCHED,
   NEEDLE_WIDEN_2016,
+  NEEDLE_WIDEN_2016_PATCHED,
   keyWordsOf,
   keystream,
   wordSum,
@@ -162,6 +166,8 @@ interface FamilySolve {
   readonly acceptanceSum: number;
   /** The family's widen tail, in the Begin window. */
   readonly widen: string;
+  /** The same tail as Preserve's read patch leaves it. */
+  readonly widenPatched: string;
   /** The key pairs this family's builds carry (found by value, each half
    *  exactly once). */
   readonly pairs: readonly {
@@ -176,12 +182,14 @@ const FAMILY_SOLVES: Record<Exclude<PreserveFamilyId, 'v1-2014'>, FamilySolve> =
   'v1-2014-ff': {
     acceptanceSum: 0xffff,
     widen: NEEDLE_WIDEN_2014,
+    widenPatched: NEEDLE_WIDEN_2014_PATCHED,
     pairs: [KEY_PAIRS.ff1308],
     forms: ['device', 'two-stream'],
   },
   'compact-2016': {
     acceptanceSum: 0,
     widen: NEEDLE_WIDEN_2016,
+    widenPatched: NEEDLE_WIDEN_2016_PATCHED,
     pairs: [KEY_PAIRS.cp103, KEY_PAIRS.cp1032ff],
     forms: ['device'],
   },
@@ -302,8 +310,15 @@ function solveCipher(
   }
   const ladder = findAll(plain, hexToBytes(NEEDLE_LADDER))[0] ?? 0;
   const from = Math.max(0, ladder - CODE_WINDOW_BEFORE_LADDER);
-  const guards = countNeedle(plain, NEEDLE_GUARD, from, ladder);
-  const widens = countNeedle(plain, rules.widen, from, ladder);
+  /* Each as stock, or as Preserve's own read patch leaves it (a run stopped before its restore):
+   * the derive names that image, and takes the stock image under it only when it comes back
+   * exactly (`locateOwnReadPatch`). The shapes are the same machinery's bytes either way. */
+  const guards =
+    countNeedle(plain, NEEDLE_GUARD, from, ladder) +
+    countNeedle(plain, NEEDLE_GUARD_PATCHED, from, ladder);
+  const widens =
+    countNeedle(plain, rules.widen, from, ladder) +
+    countNeedle(plain, rules.widenPatched, from, ladder);
   if (guards !== 1 || widens !== 1) {
     return refuse(
       family,

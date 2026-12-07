@@ -107,6 +107,8 @@ import {
   restoreOrderOf,
   frameRateImageRefusalMessage,
   frameRateImageWordsMessage,
+  ownReadPatchRefusalMessage,
+  ownReadPatchWordsMessage,
   unknownImageRefusalMessage,
   unknownImageWordsMessage,
   warmBootMarkOf,
@@ -145,6 +147,7 @@ import {
   buildV1Patch,
   clearsArmCursor,
   conjugateCapture,
+  locateOwnReadPatch,
   outsideLineRefusalMessage,
   preWideningRefusalMessage,
   stagedAcceptanceSum,
@@ -1494,6 +1497,37 @@ interface Derived {
   readonly plain: Uint8Array;
   readonly patch: V1Patch;
   readonly method: string;
+  /** Set when the bank holds Preserve's own temporary read patch on `plain` (a run stopped before
+   *  its restore left it): `patched` is the image the bank holds, `stockCapture` the bank as the
+   *  reader would serve it with `plain` back in it (the capture the run records, restores and
+   *  swaps into the delivered dump). */
+  readonly heldReadPatch?: { readonly patched: Uint8Array; readonly stockCapture: Uint8Array };
+}
+
+/**
+ * The bank with Preserve's own read patch taken back out, when that is certain: `capture` with the
+ * stock image's bytes back where `patched` (the image derived from it) differs from `stock`. Every
+ * family's at-rest form is the image XOR a fixed stream (none on the 2014 chain), so the bytes move
+ * by the same mask in the bank as in the image (the commit's own pre-check, `conjugateCapture`).
+ * Null unless the family's own solve of the result gives `stock` back byte for byte and the patch's
+ * conjugation of it is `capture` again.
+ */
+function stockCaptureOf(
+  capture: Uint8Array,
+  family: PreserveFamilyId,
+  patched: Uint8Array,
+  stock: Uint8Array,
+  patch: V1Patch,
+): Uint8Array | null {
+  if (patched.length !== stock.length || capture.length < stock.length) return null;
+  const out = new Uint8Array(capture);
+  for (let i = 0; i < stock.length; i++) {
+    out[i] = ((out[i] ?? 0) ^ (patched[i] ?? 0) ^ (stock[i] ?? 0)) & 0xff;
+  }
+  const solved = solvePlainFromCapture(family, out);
+  if (!solved.ok || !equalBytes(solved.plain, stock)) return null;
+  if (!equalBytes(conjugateCapture(out, patch), capture.subarray(0, stock.length))) return null;
+  return out;
 }
 
 /**
@@ -1575,6 +1609,8 @@ function deriveFactoryImage(capture: Uint8Array, cameraVersion: string, bank: Ba
   let buildGate: string | null = null;
   /* A known frame-rate build: the image is named, and its remedy given, instead of "unknown". */
   let frameRate: FrameRateBuild | null = null;
+  /* Preserve's own temporary read patch whose stock image does not come back with certainty. */
+  let ownPatch = false;
   /* The spent-reader check comes FIRST: a capture carrying one of those
    * shapes is a reader state, not an image, and the refusal must say the one
    * thing that un-blocks the camera before any cipher talk. */
@@ -1610,6 +1646,42 @@ function deriveFactoryImage(capture: Uint8Array, cameraVersion: string, bank: Ba
       const why = error instanceof Error ? error.message : String(error);
       const known = frameRateBuildOf(attempt.plain);
       frameRate ??= known;
+      /* PRESERVE'S OWN READ PATCH, left by a run stopped before its restore: the stock image
+       * under it is the bank's firmware when it comes back with certainty — every factory gate
+       * on it, the patch built on it IS the bank's image byte for byte (`locateOwnReadPatch`),
+       * the camera's version, and the family's own solve of the bank with it back in. */
+      const own = known === null ? locateOwnReadPatch(attempt.plain) : null;
+      if (own !== null) {
+        const stockSays = parseImageHeader(own.stock)?.versionStr;
+        const stockCapture =
+          own.kind === 'exact' && stockSays === cameraVersion
+            ? stockCaptureOf(capture, attempt.family, attempt.plain, own.stock, own.patch)
+            : null;
+        if (stockCapture !== null) {
+          return {
+            plain: own.stock,
+            patch: own.patch,
+            method: attempt.method,
+            heldReadPatch: { patched: attempt.plain, stockCapture },
+          };
+        }
+        ownPatch = true;
+        reasons.push(
+          `${way}: it says firmware ${says ?? cameraVersion}, and it is that firmware with ` +
+            'Preserve’s temporary read patch, but the stock image under it does not come back ' +
+            'with certainty',
+        );
+        const fault =
+          own.kind !== 'exact'
+            ? 'the patch this release builds on the stock image under it is not the bank’s image'
+            : stockSays !== cameraVersion
+              ? `the stock image under it says ${stockSays ?? 'no version'}`
+              : 'the bank with the stock image back in it does not solve to that image';
+        codeReasons.push(
+          `the ${attempt.method} candidate holds Preserve's read patch, but ${fault}`,
+        );
+        continue;
+      }
       reasons.push(
         `${way}: it says firmware ${says ?? cameraVersion}, but ` +
           (known === null
@@ -1629,8 +1701,9 @@ function deriveFactoryImage(capture: Uint8Array, cameraVersion: string, bank: Ba
     codeReasons,
     imageVersion,
     buildGate,
-    unknownImage: !otherFirmware && frameRate === null,
+    unknownImage: !otherFirmware && frameRate === null && !ownPatch,
     ...(frameRate === null ? {} : { frameRate }),
+    ...(ownPatch && !otherFirmware && frameRate === null ? { ownReadPatch: true } : {}),
   };
   if (spent !== null) {
     const message = spentReaderDeriveMessage(spent, reasons);
@@ -1644,7 +1717,9 @@ function deriveFactoryImage(capture: Uint8Array, cameraVersion: string, bank: Ba
     ? PRESERVE_DERIVE_WORDS.otherFirmwareRefusal(bank, imageVersion ?? '', cameraVersion)
     : frameRate !== null
       ? frameRateImageRefusalMessage(bank, cameraVersion, frameRate)
-      : unknownImageRefusalMessage(bank, cameraVersion);
+      : ownPatch
+        ? ownReadPatchRefusalMessage(bank, cameraVersion)
+        : unknownImageRefusalMessage(bank, cameraVersion);
   throw new SeekError('pipeline/refused', refusal.text, { detail, coreMessage: refusal });
 }
 
@@ -1693,6 +1768,7 @@ function derivationRefusalMessageOf(error: unknown, cameraVersion: string): Core
   const detail = error instanceof SeekError ? error.detail : undefined;
   const frameRate = frameRateOfDetail(detail?.frameRate);
   if (frameRate !== null) return frameRateImageWordsMessage(cameraVersion, frameRate);
+  if (detail?.ownReadPatch === true) return ownReadPatchWordsMessage(cameraVersion);
   if (detail?.unknownImage === true) return unknownImageWordsMessage(cameraVersion);
   const imageVersion = detail?.imageVersion;
   if (typeof imageVersion === 'string') {
@@ -1861,35 +1937,44 @@ async function captureAnchor(
   const archiveRows: ReadonlyMap<number, Uint8Array> =
     capture === sweepRow ? byAddress : new Map(byAddress).set(address, capture);
 
+  let derived: Derived | null = null;
+  let refusal: unknown = null;
+  try {
+    derived = deriveFactoryImage(capture, version, bank);
+  } catch (error) {
+    refusal = error;
+  }
+  /* The bank with the stock image back in it, when it holds Preserve's own read patch: that is
+   * the capture the run records, restores and swaps back, and the backup's row says the same. */
+  const stockCapture = derived?.heldReadPatch?.stockCapture ?? capture;
+
   /* The strongest keyless gate that survives, when the slot key is known
    * (the emulator's donor): the capture must be the factory image as the
    * cipher stores it. */
   if (
     expectedPrefix !== undefined &&
-    !equalBytes(capture.subarray(0, expectedPrefix.length), expectedPrefix)
+    !equalBytes(stockCapture.subarray(0, expectedPrefix.length), expectedPrefix)
   ) {
     fail(PRESERVE_FAIL.notFactory(bank));
   }
 
-  let derived: Derived;
-  try {
-    derived = deriveFactoryImage(capture, version, bank);
-  } catch (error) {
-    const reasons = derivationReasonsOf(error);
+  if (derived === null) {
+    const reasons = derivationReasonsOf(refusal);
     if (reasons.length > 0) {
       reporter.log(
         `${sentence(words)}: every way to read it was tried:\n  - ${reasons.join('\n  - ')}`,
         'detail',
       );
     }
-    throw error;
+    throw refusal;
   }
   logDerived(reporter, bank, derived);
   return {
-    capture,
+    capture: stockCapture,
     slotReadShas,
     readModes: [planEntry.subcmd, bankEntry.subcmd] as const,
-    byAddress: archiveRows,
+    byAddress:
+      stockCapture === capture ? archiveRows : new Map(archiveRows).set(address, stockCapture),
     serveNote,
     derived,
   };
@@ -1899,6 +1984,16 @@ async function captureAnchor(
  *  method id, the build and family ids and the edit's id stay in the run file. */
 function logDerived(reporter: Reporter, bank: BankKey, derived: Derived): void {
   reporter.log(bankDerivedWords(bank, derived.method, derived.patch.label), 'info');
+  if (derived.heldReadPatch !== undefined) {
+    reporter.log(
+      `${sentence(bankWordsOf(bank))} holds Preserve’s temporary read patch, left by a run that ` +
+        'stopped before its restore step. The stock image under it came back exactly (the patch ' +
+        'built on it is the bank’s image, byte for byte): the run takes that stock image as the ' +
+        'bank’s firmware, the commit finds the patch already there, and the restore writes the ' +
+        'stock image back.',
+      'info',
+    );
+  }
   const edit = derived.patch.derivation;
   if (edit !== null) {
     reporter.log(
@@ -2051,7 +2146,9 @@ async function captureOther(
   try {
     const derived = deriveFactoryImage(row, version, bank);
     logDerived(reporter, bank, derived);
-    return { holds, bytes: row, slotReadShas: shas, derived, refused: null };
+    /* A bank that holds Preserve's own read patch is recorded with the stock image back in it. */
+    const bytes = derived.heldReadPatch?.stockCapture ?? row;
+    return { holds, bytes, slotReadShas: shas, derived, refused: null };
   } catch (error) {
     if (error instanceof CancelledError) throw error;
     const reasons = derivationReasonsOf(error);
@@ -2271,6 +2368,11 @@ async function runBackupStep(
             imageSha256: await sha256hex(derived.plain),
             buildId: derived.patch.buildId,
             buildLabel: derived.patch.label,
+            ...(derived.heldReadPatch === undefined
+              ? {}
+              : {
+                  heldReadPatch: { patchedSha256: await sha256hex(derived.heldReadPatch.patched) },
+                }),
             ...(derived.patch.derivation === null
               ? {}
               : {
@@ -2289,7 +2391,31 @@ async function runBackupStep(
     }
   }
 
-  const assembled = assembleBackupImage(anchorRead.byAddress);
+  /* A BANK THAT HOLDS PRESERVE'S OWN READ PATCH (a run stopped before its restore left it) is
+   * written by this run, always: its restore is what puts the stock image back (the choice keeps
+   * it among the targets). A bank this run cannot write is the unfinished run's to put back, so
+   * the backup stops here, before anything is written, and says so. */
+  const held = BANK_KEYS.filter((key) => records[key].heldReadPatch !== undefined);
+  for (const key of held) {
+    const refused = records[key].refused;
+    if (refused !== null) {
+      reporter.log(
+        `${sentence(bankWordsOf(key))} holds Preserve’s temporary read patch, and this run cannot ` +
+          `write it (${refused}).`,
+        'warn',
+      );
+      fail(ownReadPatchRefusalMessage(key, version));
+    }
+  }
+
+  /* The backup's rows hold each such bank with the stock image back in it: the verify compares
+   * the restored part against them, and the archive decrypts the stock image. */
+  const rows = new Map(anchorRead.byAddress);
+  for (const key of held) {
+    const other = others.get(key);
+    if (other !== undefined) rows.set(bankOf(key).address, other.bytes);
+  }
+  const assembled = assembleBackupImage(rows);
 
   /* THE PRE-FLASH DUMP ARCHIVE, offline from the assembled backup: the same
    * decrypt/report path the `decrypt` command runs on a dump file — the
@@ -2345,7 +2471,11 @@ async function runBackupStep(
   ];
   const shas = await shasOf(allArtifacts);
 
-  const facts: Pick<PreserveRunState, 'boot' | 'banks'> = { boot, banks: records };
+  const facts: Pick<PreserveRunState, 'boot' | 'banks' | 'expectedVersion'> = {
+    boot,
+    banks: records,
+    expectedVersion: version,
+  };
   const resolved = preserveChoiceOf(facts, state.choice);
   const bankNotes = BANK_KEYS.map((key) => {
     const refused = records[key].refused;
@@ -2395,6 +2525,11 @@ async function runBackupStep(
           (resolved.banks === null
             ? `no banks chosen: ${resolved.what}`
             : `banks to write: ${bankList(resolved.banks)} (${resolved.what})`) +
+          (held.length === 0
+            ? ''
+            : `; ${bankList(held)} held Preserve's temporary read patch (a run stopped before its ` +
+              'restore left it): the stock image under it is recorded as the bank’s firmware, ' +
+              'and this run writes the stock image back') +
           `; dump archive: ${String(archive.slots.length)} slot(s) decrypted` +
           (backup.admissions === undefined
             ? ''
@@ -2603,13 +2738,29 @@ async function runCommitStep(
           );
         }
       }
-      if (landed.size === writes.length) {
+      /* A bank the backup found holding Preserve's own read patch holds it now as it did then: the
+       * commit has nothing to write there, and that is not a landed attempt of this run. */
+      const heldAtBackup = (key: BankKey): boolean =>
+        state.banks?.[key].heldReadPatch !== undefined;
+      if (landed.size === writes.length && writes.some((write) => !heldAtBackup(write.key))) {
         fail(PRESERVE_FAIL.landed(order));
       }
 
       const done: string[] = [];
       for (const write of writes) {
         const words = bankWordsOf(write.key);
+        if (landed.has(write.key) && heldAtBackup(write.key)) {
+          reporter.log(
+            `${sentence(words)} already holds the patch: Preserve’s temporary read patch, which the ` +
+              'backup found there — not written.',
+            'info',
+          );
+          done.push(
+            `${words}: already held the patch (Preserve's temporary read patch, found by the ` +
+              'backup); not written',
+          );
+          continue;
+        }
         if (landed.has(write.key)) {
           reporter.log(
             `${sentence(words)} already holds the patch (a previous attempt landed) — not written again.`,

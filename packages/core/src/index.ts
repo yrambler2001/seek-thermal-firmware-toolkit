@@ -518,6 +518,8 @@ export {
   isPreserveStepId,
   keystream,
   locateDerivation,
+  locateOwnReadPatch,
+  type OwnReadPatch,
   nextStepAfter,
   postProcessDump,
   preservationWindows,
@@ -586,6 +588,9 @@ export {
   unknownImageWords,
   unknownImageWordsMessage,
   unknownImageRefusalMessage,
+  ownReadPatchWordsMessage,
+  ownReadPatchRefusalMessage,
+  heldReadPatchMessage,
   RECOVERY_ONLY_ROUTE_NOTE,
   routeNoteMessage,
 } from './preservation/index.js';

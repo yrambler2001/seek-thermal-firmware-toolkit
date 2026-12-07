@@ -975,6 +975,12 @@ export default {
   /** `{error}`: the patch builder's refusal, in English (it has no code). */
   'preserve.image.noImage':
     'от него не може да се извлече образ, към който сесията да приложи пач ({error})',
+  'preserve.image.ownPatchWords':
+    'в него е временният пач за четене на Preserve от незавършена сесия, върху заводския фърмуер {version}, и тази сесия не може да върне заводския образ в него. За да включите този слот, заредете файла на онази сесия в раздела 0.x/1.x и завършете стъпката ѝ за връщане, която записва заводския образ обратно, след това започнете нова сесия',
+  'preserve.image.ownPatchRefusal':
+    '{name:ins} съдържа временния пач за четене на Preserve от незавършена сесия, върху заводския фърмуер {version}, и тази сесия не може да върне заводския образ в него, така че спира тук, преди да бъде записано каквото и да е. Заредете файла на онази сесия в раздела 0.x/1.x и завършете стъпката ѝ за връщане, която записва заводския образ обратно в {bank:acc}, след това започнете нова сесия.',
+  'preserve.bank.heldReadPatch':
+    '{name:ins} съдържа временния пач за четене на Preserve, оставен от сесия, спряла преди стъпката си за връщане, върху заводския фърмуер {version}. Тази сесия чете заводския образ под него, не записва нищо там преди четенето на цялата флаш памет (слотът вече съдържа пача), а стъпката ѝ за връщане записва заводския образ обратно в него.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'тази сесия е завършена — всички стъпки са изпълнени (сесия {run})',

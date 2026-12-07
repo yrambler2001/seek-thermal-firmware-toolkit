@@ -29,6 +29,7 @@ import {
   buildV1Patch,
   conjugateCapture,
   locateDerivation,
+  locateOwnReadPatch,
   keyWordsOf,
   keystream,
   stagedAcceptanceSum,
@@ -1363,3 +1364,122 @@ describe('a known frame-rate build on every family Preserve writes — named, ne
     });
   }
 });
+
+/* ==================================================================== *
+ * Preserve's own read patch, left by a run stopped before its restore (TESTING.md 42.113)
+ * ==================================================================== */
+
+/** Every image in the corpus the build table detects as exactly one build, once per sha256. */
+function patchableImagesInCorpus(): { image: Uint8Array; profile: BuildPatchProfile }[] {
+  const out = new Map<string, { image: Uint8Array; profile: BuildPatchProfile }>();
+  if (EMU === null) return [];
+  const walk = (dir: string): void => {
+    for (const name of readdirSync(dir).sort()) {
+      const file = path.join(dir, name);
+      const stat = statSync(file);
+      if (stat.isDirectory()) walk(file);
+      else if (name.endsWith('.bin') && stat.size >= 0x8000 && stat.size <= 0x100000) {
+        const bytes = new Uint8Array(readFileSync(file));
+        const length = fpsImageLength(bytes);
+        if (length === null) continue;
+        const image = bytes.slice(0, length);
+        const profiles = BUILD_PATCH_PROFILES.filter((profile) => profile.detect(image));
+        const profile = profiles.length === 1 ? profiles[0] : undefined;
+        const sha = sha256(image);
+        if (profile !== undefined && !out.has(sha)) out.set(sha, { image, profile });
+      }
+    }
+  };
+  const root = path.join(EMU, 'data', 'corpus');
+  if (existsSync(root)) walk(root);
+  return [...out.values()];
+}
+
+describe('Preserve’s own read patch in a bank — the stock image taken back out on every build (TESTING.md 42.113)', () => {
+  const images = patchableImagesInCorpus();
+
+  it.skipIf(EMU === null)('the corpus holds every build the patch builder handles', () => {
+    expect(new Set(images.map(({ profile }) => profile.buildId))).toEqual(
+      new Set(BUILD_PATCH_PROFILES.map((profile) => profile.buildId)),
+    );
+  });
+
+  it.skipIf(EMU === null)(
+    'the owner’s camera (Compact 1.3.0.0, run stopped before its restore): slot A’s 8473b5e4 is the 862717a8 stock image with the patch',
+    () => {
+      const entry = images.find(({ image }) => sha256(image).startsWith('862717a8'));
+      expect(entry).toBeDefined();
+      const stock = entry?.image ?? new Uint8Array();
+      const patch = buildV1Patch(stock);
+      expect(sha256(patch.patched).slice(0, 8)).toBe('8473b5e4');
+      expect(patch.diffOffsets.length).toBe(13);
+      expect(patch.rebalanceWord).toBe(0x50c06240);
+      expect(patch.sites.length).toBe(5);
+      const found = locateOwnReadPatch(patch.patched);
+      expect(found?.kind).toBe('exact');
+      expect(sha256(found?.stock ?? new Uint8Array()).slice(0, 8)).toBe('862717a8');
+      /* The bank as the reader serves it: the patched image, then the bank's own tail. */
+      const bank = new Uint8Array(0x10000).fill(0xff);
+      bank.set(patch.patched, 0);
+      expect(buildV1PatchRefuses(patch.patched)).toBe(true);
+      expect(bankImageRefusal(bank, '1.3.0.0', 'a')).toBeNull();
+    },
+  );
+
+  for (const { image, profile } of images) {
+    const version = parseImageHeader(image)?.versionStr ?? '';
+    it(`${version} (${profile.buildId}): the patched bank derives to the stock image; a stock bank is not a patch`, () => {
+      const patch = buildV1Patch(image);
+      const found = locateOwnReadPatch(patch.patched);
+      expect(found?.kind).toBe('exact');
+      expect(found?.stock).toEqual(image);
+      expect(found?.patch.patched).toEqual(patch.patched);
+      expect(locateOwnReadPatch(image)).toBeNull();
+      expect(bankImageRefusal(storedBank(image, profile), version, 'a')).toBeNull();
+      if (profile.family === 'v1-2014-ff') {
+        /* The FF build's patched bank as its commit leaves it, plain (the record's only FF form
+         * with the patch in it: the emulator's donor); under the at-rest key the FF solver's
+         * 0xFFFF sentinel gate refuses the patched image, so it stays an unknown image there. */
+        const plain = new Uint8Array(0x10000).fill(0xff);
+        plain.set(patch.patched, 0);
+        expect(bankImageRefusal(plain, version, 'r')).toBeNull();
+        expect(bankImageRefusal(storedBank(patch.patched, profile), version, 'r')).toBe(
+          unknownImageWords(version),
+        );
+      } else {
+        expect(bankImageRefusal(storedBank(patch.patched, profile), version, 'a')).toBeNull();
+      }
+      /* One site short of this release's patch: named as Preserve's patch, never taken back out. */
+      const short = patch.patched.slice();
+      const site = patch.sites[patch.sites.length - 1];
+      if (site === undefined) throw new Error('no site');
+      short.set(site.before, site.offset);
+      const view = new DataView(short.buffer);
+      if (profile.family !== 'v1-2014-ff') {
+        view.setUint32(REBALANCE_WORD_OFFSET, 0, true);
+        view.setUint32(REBALANCE_WORD_OFFSET, (0 - wordSum(short)) >>> 0, true);
+      }
+      expect(locateOwnReadPatch(short)?.kind ?? null).not.toBe('exact');
+    });
+  }
+
+  it('the 2016 board patch under the read patch: the stock image that comes back keeps the edit', () => {
+    const held = boardPatched();
+    const patch = buildV1Patch(held);
+    const found = locateOwnReadPatch(patch.patched);
+    expect(found?.kind).toBe('exact');
+    expect(found?.stock).toEqual(held);
+    expect(found?.patch.derivation?.derivation.id).toBe(BOARD_PATCH.id);
+    expect(locateDerivation(found?.stock ?? new Uint8Array())?.base).toEqual(cp1030Plain());
+  });
+});
+
+/** Whether the patch builder refuses `image` (an already-patched image has no factory build). */
+function buildV1PatchRefuses(image: Uint8Array): boolean {
+  try {
+    buildV1Patch(image);
+    return false;
+  } catch {
+    return true;
+  }
+}

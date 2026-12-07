@@ -328,6 +328,14 @@ function bootAndBankLines(state: PreserveRunState): string[] {
   for (const key of BANK_KEYS) {
     const bank = banks[key];
     lines.push(`    ${key.toUpperCase()}  ${hexUp(bank.address, 8)}  ${bankRecordWords(bank)}`);
+    if (bank.heldReadPatch !== undefined) {
+      /* A run stopped before its restore left Preserve's read patch here (TESTING.md 42.113). */
+      lines.push(
+        '                     held Preserve’s temporary read patch (sha256 ' +
+          `${bank.heldReadPatch.patchedSha256.slice(0, 16)}…); the stock image under it`,
+        '                     is the image above, and the restore writes it back',
+      );
+    }
   }
   return lines;
 }
@@ -923,6 +931,12 @@ async function printStateCommand(ctx: CommandContext, runDir: string): Promise<C
         }
         if (bank.imageSha256 !== undefined) {
           say(`  ${bankWordsOf(key)} image   ${bank.imageSha256}`);
+        }
+        if (bank.heldReadPatch !== undefined) {
+          say(
+            `  read patch found   ${bankWordsOf(key)}: Preserve’s, from an unfinished run ` +
+              `(sha256 ${bank.heldReadPatch.patchedSha256})`,
+          );
         }
         if (bank.imageDerivation !== undefined) {
           say(

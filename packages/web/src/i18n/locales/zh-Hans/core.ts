@@ -830,6 +830,12 @@ export default {
     '{name} 存放的是固件 {image}，而不是相机运行的 {camera}，因此本次运行在那里没有可修补的镜像，宁可拒绝也不覆盖它。',
   /** `{error}`: the patch builder's refusal, in English (it has no code). */
   'preserve.image.noImage': '无法从中推导出本次运行可以修补的镜像（{error}）',
+  'preserve.image.ownPatchWords':
+    '其中是一次未完成运行留下的 Preserve 临时读取补丁，打在原厂 {version} 固件上，本次运行无法把原厂镜像放回其中。要包含这个槽位，请在 0.x/1.x 标签页加载那次运行的文件，完成它的恢复步骤（它会把原厂镜像写回），然后开始一次新的运行',
+  'preserve.image.ownPatchRefusal':
+    '{name}存放着一次未完成运行留下的 Preserve 临时读取补丁，打在原厂 {version} 固件上，本次运行无法把原厂镜像放回其中，所以在写入任何内容之前就在这里停止。请在 0.x/1.x 标签页加载那次运行的文件，完成它的恢复步骤（它会把原厂镜像写回{bank}），然后开始一次新的运行。',
+  'preserve.bank.heldReadPatch':
+    '{name}存放着 Preserve 的临时读取补丁，由一次在恢复步骤之前停止的运行留下，打在原厂 {version} 固件上。本次运行会读取其下的原厂镜像，在读取整个闪存之前不会向那里写入任何内容（该槽位已经带有补丁），它的恢复步骤会把原厂镜像写回那里。',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': '本次运行已完成——所有步骤都已完成（运行 {run}）',

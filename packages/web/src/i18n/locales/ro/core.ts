@@ -1004,6 +1004,12 @@ export default {
   /** `{error}`: the patch builder's refusal, in English (it has no code). */
   'preserve.image.noImage':
     'din el nu se derivă nicio imagine căreia rularea să-i poată aplica patch-ul ({error})',
+  'preserve.image.ownPatchWords':
+    'conține patch-ul temporar de citire al Preserve lăsat de o rulare neterminată, peste firmware-ul original {version}, iar această rulare nu poate pune la loc imaginea originală în el. Ca să includeți acest slot, încărcați fișierul acelei rulări în fila 0.x/1.x și terminați pasul ei de restaurare, care scrie la loc imaginea originală, apoi porniți o rulare nouă',
+  'preserve.image.ownPatchRefusal':
+    '{name:ins} conține patch-ul temporar de citire al Preserve lăsat de o rulare neterminată, peste firmware-ul original {version}, iar această rulare nu poate pune la loc imaginea originală în el, așa că se oprește aici, înainte să se scrie ceva. Încărcați fișierul acelei rulări în fila 0.x/1.x și terminați pasul ei de restaurare, care scrie la loc imaginea originală {bank:loc}, apoi porniți o rulare nouă.',
+  'preserve.bank.heldReadPatch':
+    '{name:ins} conține patch-ul temporar de citire al Preserve, lăsat de o rulare oprită înainte de pasul ei de restaurare, peste firmware-ul original {version}. Această rulare citește imaginea originală de sub el, nu scrie nimic acolo înainte de citirea întregii memorii flash (slotul conține deja patch-ul), iar pasul ei de restaurare scrie la loc acolo imaginea originală.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'această rulare s-a încheiat — toți pașii s-au terminat (rularea {run})',

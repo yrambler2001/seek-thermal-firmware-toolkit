@@ -998,6 +998,12 @@ export default {
     '{name} содержит прошивку {image}, а не {camera}, которая работает на камере, поэтому у этого прогона нет там образа, который можно пропатчить, и он отказывает, чтобы не писать поверх него.',
   /** `{error}`: the patch builder's refusal, in English (it has no code). */
   'preserve.image.noImage': 'из него не выводится образ, который прогон может пропатчить ({error})',
+  'preserve.image.ownPatchWords':
+    'в нём временный патч чтения Preserve от незавершённого прогона поверх заводской прошивки {version}, и этот прогон не может вернуть в него заводской образ. Чтобы включить этот слот, загрузите файл того прогона на вкладке 0.x/1.x и завершите его шаг восстановления, который записывает заводской образ обратно, затем начните новый прогон',
+  'preserve.image.ownPatchRefusal':
+    '{name} содержит временный патч чтения Preserve от незавершённого прогона поверх заводской прошивки {version}, и этот прогон не может вернуть в него заводской образ, поэтому останавливается здесь, ещё до какой-либо записи. Загрузите файл того прогона на вкладке 0.x/1.x и завершите его шаг восстановления, который записывает заводской образ обратно в {bank:acc}, затем начните новый прогон.',
+  'preserve.bank.heldReadPatch':
+    '{name} содержит временный патч чтения Preserve, оставленный прогоном, который остановился до шага восстановления, поверх заводской прошивки {version}. Этот прогон читает заводской образ под ним, ничего туда не пишет до чтения всей флеш-памяти (слот уже содержит патч), а его шаг восстановления записывает туда заводской образ обратно.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'этот прогон завершён — все шаги выполнены (прогон {run})',

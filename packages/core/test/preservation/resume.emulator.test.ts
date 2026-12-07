@@ -69,6 +69,7 @@ import {
   createPreserveRun,
   readVersion,
   runPreserveStep,
+  solvePlainFromCapture,
   type PreserveArtifactLoader,
   type PreserveRunState,
   type SessionOpener,
@@ -81,6 +82,7 @@ import {
   type StartOptions,
 } from '../emulator/harness.js';
 import { EMU_DIR, announceSkip, scratchFile, URB_TIMEOUT_MS } from '../emulator/suite.js';
+import { buildV1Patch } from '../../src/preservation/patch.js';
 import { assertRealHostPath } from '../emulator/webusb-over-usbip.js';
 
 /* ---- the boot description -------------------------------------------------- */
@@ -484,3 +486,160 @@ describe.skipIf(UNSUPPORTED !== null)('v1 preservation run — resumed (emulator
     },
   );
 });
+
+/* ==================================================================== *
+ * A run stopped before its restore, then a new run from step 1 (TESTING.md 42.113)
+ * ==================================================================== */
+
+describe.skipIf(UNSUPPORTED !== null)(
+  'v1 preservation run — a camera that still holds Preserve’s read patch (emulator)',
+  () => {
+    it(
+      'slot A holds the patch an unfinished run left: a new run backs up through the patched reader, writes nothing before the drain, and ends with the stock part',
+      { timeout: 5_400_000 },
+      async () => {
+        /* The part as the owner's camera was left (TESTING.md 42.113): the corpus 1.3.0.0 part
+         * with slot A holding the five-site patch, R and B as they were. */
+        const stockFlash = new Uint8Array(
+          readFileSync(
+            path.join(
+              EMU_DIR!,
+              'data',
+              'corpus',
+              'compact',
+              '2014.10.21-14.58.29-1.3.0.0',
+              '101310HSNEA2',
+              'compact_101310hsnea2_4mb.bin',
+            ),
+          ),
+        );
+        expect(sha256(stockFlash)).toBe(CORPUS_FLASH_SHA);
+        const solved = solvePlainFromCapture('v1-2014', stockFlash.subarray(0x50000, 0x60000));
+        if (!solved.ok) throw new Error(solved.reason);
+        const patch = buildV1Patch(solved.plain);
+        const heldFlash = stockFlash.slice();
+        heldFlash.set(patch.patched, 0x50000);
+        const heldPath = scratchFile('own_patch_held.bin');
+        writeFileSync(heldPath, heldFlash);
+
+        const { state: created } = await createPreserveRun({
+          runId: 'own-patch-emulator',
+          drainChunk: 64,
+        });
+        const store = memoryStore();
+        let state = created;
+
+        /* ---- SERVER A: backup, patch, commit, on the camera running the patched image ---- */
+        const firstRow = new RowEmulators('own patch A (backup+patch+commit)');
+        const firstOut = scratchFile('own_patch_first.bin');
+        {
+          const emu = await boot(firstRow, { flash: heldPath, flashOut: firstOut });
+          try {
+            for (const step of ['backup', 'patch', 'commit'] as const) {
+              const outcome = await runPreserveStep(
+                step,
+                singleServerOpener(emu),
+                state,
+                store.load,
+                progressReporter(step),
+              );
+              store.keep(outcome);
+              state = outcome.state;
+              process.stderr.write(`[own-patch] ${step} done -> next ${state.nextStep}\n`);
+            }
+          } catch (error) {
+            process.stderr.write(`--- emulator log tail after the failure ---\n${emu.log(80)}\n`);
+            throw error;
+          } finally {
+            await emu.stop(120_000);
+          }
+          await assertDelivery(firstRow);
+        }
+        expect(state.banks?.a.heldReadPatch?.patchedSha256).toBe(sha256(patch.patched));
+        expect(state.banks?.a.imageSha256).toBe(sha256(solved.plain));
+        expect(state.targets).toEqual(['a']);
+        expect(state.steps.commit?.notes).toMatch(
+          /slot A: already held the patch \(Preserve's temporary read patch, found by the backup\)/,
+        );
+        /* The commit wrote nothing: the server programmed nothing, so it left no `.final` (a
+         * read-only run writes none); one that did must hold the part as found. */
+        const afterCommit = `${firstOut}.final`;
+        if (existsSync(afterCommit)) {
+          expect(
+            diffOffsets(new Uint8Array(readFileSync(afterCommit)), heldFlash),
+            'the commit wrote nothing',
+          ).toEqual([]);
+        }
+
+        /* ---- SERVERS B..: the drain, through the patch already there ---- */
+        const drainRow = new RowEmulators('own patch B (drain)');
+        const drained = await runPreserveStep(
+          'drain',
+          drainOpener(drainRow, { flash: heldPath }),
+          state,
+          store.load,
+          progressReporter('drain'),
+        ).catch((error: unknown) => {
+          process.stderr.write(`--- last emulator log ---\n${drainRow.lastLog(120)}\n`);
+          throw error;
+        });
+        store.keep(drained);
+        state = drained.state;
+        await assertDelivery(drainRow);
+        const raw = (await store.load(PRESERVE_DUMP_PATCHED_FILE))!;
+        expect(diffOffsets(raw, heldFlash), 'raw dump vs the part as found').toEqual([]);
+        const delivered = (await store.load(PRESERVE_DUMP_ORIGINAL_FILE))!;
+        expect(sha256(delivered), 'the delivered dump is the stock part').toBe(CORPUS_FLASH_SHA);
+
+        /* ---- SERVER C: the restore ---- */
+        const restoreRow = new RowEmulators('own patch C (restore)');
+        const restoredPath = scratchFile('own_patch_restored.bin');
+        {
+          const emu = await boot(restoreRow, { flash: heldPath, flashOut: restoredPath });
+          try {
+            const outcome = await runPreserveStep(
+              'restore',
+              singleServerOpener(emu),
+              state,
+              store.load,
+              progressReporter('restore'),
+            );
+            store.keep(outcome);
+            state = outcome.state;
+          } catch (error) {
+            process.stderr.write(`--- emulator log tail after the restore ---\n${emu.log(80)}\n`);
+            throw error;
+          }
+          await new Promise((resolve) => setTimeout(resolve, 5000));
+          await emu.stop(120_000);
+          await assertDelivery(restoreRow);
+        }
+        const restored = new Uint8Array(readFileSync(`${restoredPath}.final`));
+        expect(sha256(restored), 'the part after the restore is the stock part').toBe(
+          CORPUS_FLASH_SHA,
+        );
+
+        /* ---- SERVER D: the verify, on a fresh boot of the restored part ---- */
+        const verifyRow = new RowEmulators('own patch D (verify)');
+        {
+          const emu = await boot(verifyRow, { flash: `${restoredPath}.final` });
+          try {
+            const outcome = await runPreserveStep(
+              'verify',
+              singleServerOpener(emu),
+              state,
+              store.load,
+              progressReporter('verify'),
+            );
+            state = outcome.state;
+          } finally {
+            await emu.stop();
+          }
+          await assertDelivery(verifyRow);
+        }
+        expect(state.nextStep).toBe('done');
+        expect(state.verify).toEqual({ diffBytes: 0, windowsRead: 31, badWindows: [] });
+      },
+    );
+  },
+);

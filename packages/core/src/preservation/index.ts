@@ -23,6 +23,8 @@ export {
   clearsArmCursor,
   conjugateCapture,
   locateDerivation,
+  locateOwnReadPatch,
+  type OwnReadPatch,
   keystream,
   preWideningRefusal,
   preWideningRefusalMessage,
@@ -109,6 +111,9 @@ export {
   unknownImageWords,
   unknownImageWordsMessage,
   unknownImageRefusalMessage,
+  ownReadPatchWordsMessage,
+  ownReadPatchRefusalMessage,
+  heldReadPatchMessage,
   warmBootMarkOf,
 } from './banks.js';
 export type {
