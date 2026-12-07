@@ -15230,3 +15230,93 @@ Banks A, B and R are handled the same way.
 - L4. The worktree had no `node_modules/@seek-fw` links, so `@seek-fw/core` resolved to the main checkout's `dist`. Links to this worktree's packages were added in its ignored `node_modules`.
 
 **7. Commits** (branch `fix/preserve-own-read-patch`, on `main` `14b7176`; not merged, not pushed): `7a9af4e` (the fix, its tests and the 20 dictionaries), and this section.
+
+### 42.114 Preserve's steps say where the run ends: step 03 "Temporary patch & whole-flash read", step 04 "Put the original firmware back & verify", "Step N of 4" on each step, and an amber box, a leave-page prompt, a run-file line and a CLI line while the camera still runs the patch (no hardware, 2026-12-07)
+
+**Summary.** Agent 42.114 (Opus 5.5), on `fix/preserve-step-names`, from `fix/preserve-own-read-patch` `acea4fc` (42.113). No camera, J-Link or switch. The owner's report: people take step 03 for the last step. The whole-flash read is what they came for, step 03 ended with a calm accent badge ("Stopped as planned — the restore is next"), and they left with the camera still running the temporary patch. The owner's decisions: the run file's stage labels (`STEP_FILE_LABEL`: `full-dump`, `patch-written`, …) and folder names stay; the steps are renamed so they point to the end; the calm badge becomes a clear warning, with a leave-page prompt; the restore is not automated (the planned stop between the whole-flash read and step 04, and the replug ask, stay).
+
+**1. The check of 42.113** [source; test]. Its diff (`14b7176..acea4fc`) was read: `locateOwnReadPatch`, the solver's patched needles, the derivation's `stockCaptureOf`, the backup's held-bank rows, the choice and the commit's skip. No fault was found in the logic, and its `steps.test.ts` block passes here. One thing was wrong for this task: its three new core sentences (`preserve.image.ownPatchWords`, `preserve.image.ownPatchRefusal`, `preserve.bank.heldReadPatch`) sent the person to "that run's restore step", which is no name the page shows. They now say "run its step 04, which puts the original firmware back (into slot A)" and "left by a run that stopped before its step 04 … its step 04 puts the original firmware back there", in English and in the 19 other `core.ts` files (the same sentences, only the step part changed). The English comment on `ownPatchWords` names step 04's label. PRESERVATION.md's P1 row now says the person "runs that run's step 04 (its restore: "Put the original firmware back & verify" on the page, `--resume <dir>` on the CLI)". The `steps.test.ts` pin of the refusal's words follows.
+
+**2. The names** [source; test]. English (`locales/en/preserve.ts`):
+
+| Key | Before | After |
+| --- | --- | --- |
+| `phase.patchDump.label` / `.inSentence` | Write & whole-flash read / write & whole-flash read | Temporary patch & whole-flash read / temporary patch & whole-flash read |
+| `phase.restoreVerify.label` / `.inSentence` | Restore & verify / restore & verify | Put the original firmware back & verify / putting the original firmware back |
+| start buttons | Start write & whole-flash read; Start restore & verify | Start temporary patch & whole-flash read; Start putting the original firmware back |
+| `phase.goRestore` | Go on to step 04: restore the banks | Go on to step 04: put the original firmware back |
+| `badge.plannedStop` (now amber, `warn`) | Stopped as planned — the restore is next | Stopped as planned — step 04 is required |
+| `phase.patchDump.description`, last sentence | Step 04 puts the original firmware back. | This is not the last step: the camera runs the patch until step 04 puts the original firmware back. |
+| `phase.restoreVerify.description`, first sentence | — | The last step, and a required one once step 03 has run. |
+| `how.fourSteps` (new bullet in "What to expect") | — | **The run ends with step 04.** Step 03 leaves the camera running a temporary patch; step 04 puts the original firmware back and checks it. |
+| `phase.stepOf` (new) | — | Step {step} of {total} |
+
+"Step N of 4" is each section's eyebrow over its title: "Step 2 of 4", "Step 3 of 4", "Step 4 of 4" on the three phases, and "Step 1 of 4" on Connect on the Preserve tab only (`ConnectSection` takes an optional `eyebrow`, which `App.tsx` passes when the route is `preserve`; the other tabs pass none and render as before). The two-digit chip ("02") stays. The `inSentence` of step 04 is a gerund so the buttons read "Start putting the original firmware back", "Try putting the original firmware back again" and "I replugged it — continue putting the original firmware back". Step 02 keeps "Read & build".
+
+**3. While the camera still runs the patch** [source; test]. Core `preservePatchOnCamera(state)` (`steps.ts`, next to `preserveStoppedForRestore`): the commit is on record as done, or the backup found a bank holding Preserve's own read patch (`heldReadPatch`, 42.113), and the restore is not done. A failed commit is not counted (the page's red past-commit box already speaks for it), nor the 1.3.0.8 FF build (`restoreForm: 'none'`: no step of the run takes its patch out). On it:
+
+- **The page, step 03.** An amber `Alert` (`tone="warn"`, `#preserve-patch-held`, the app's warning box) after any "Your turn" ask, and not while a phase runs: "**Your camera is still running a temporary patch.** Step 04 is required: it puts the original firmware back. Until it has run, keep the newest run file: loaded here, it lets you run step 04 later." It shows after a whole-flash read that completed, one that stopped as planned, one that failed after the write, a failed restore, and a run file loaded in any of those states. The planned stop's badge is amber.
+- **Leaving the page.** `usePreservePanel` adds a `beforeunload` handler (the same `event.preventDefault()` `useRunner` uses mid-run) while `preservePatchOnCamera` holds, and removes it when the restore is done, when another run file loaded in its place does not hold the patch, or when the panel unmounts. The page has no "close run" or "forget run" control: the run state is only ever replaced ("Forget device" revokes the camera's grant and leaves the run alone, so the prompt stays).
+- **The run file.** Its README gets a first line before "The complete flash image": "**Not finished: the camera still runs Preserve's temporary patch.** Load this file on the Preserve page and run step 04, which puts the original firmware back." The stage labels in the file name and the folders are unchanged.
+- **The CLI.** A run that ends with the patch on the camera (the planned stop, `--backup-only` after a held patch) ends with "NOT FINISHED: the camera still runs Preserve’s temporary patch. The restore is required: it puts the original firmware back. Continue with the restore: seek-fw preserve --resume <dir>" (after the planned stop's own "Next: …" sentence on the same line). A step that fails or is cancelled after the write logs the same line as a warning. The CLI already ran every step in one go; nothing else changed there.
+
+**4. The e2e runners and `beforeunload`** [source]. A dialog nobody answers hangs automation, so every path was read:
+
+- Electron (`e2e/electron/main.mjs`): every window, the second-window command's too, comes from `openWindow()`, whose `will-prevent-unload` handler lets the unload through and reports `unload-asked`. A reload, `app.quit()` or a window close never waits there. This covers the camera and bench suites (`camera*.e2e.ts`, `pages-bench*.e2e.ts`, `preserve-bench.e2e.ts`, `slots-*`, `fps-bench`, `forget.e2e.ts` on the camera) and `lib/pages-camera.ts`.
+- Chrome through puppeteer-core 25 (`lib/browser.ts`): puppeteer does not answer dialogs by itself; an unanswered `beforeunload` holds `page.reload()`/`page.goto()` until their timeout and blocks the page's later evaluates. `page.close()` (no `runBeforeUnload`) and `browser.close()` do not fire it. Before this change only `reloadAnswering` (`reload.e2e.ts`) answered it. The new prompt is live with the run idle, so a reload or goto after step 03 would have hung: `phone-layout-i18n.e2e.ts` loads `plannedStopRunState()` (commit done, restore not) and then goes to `about:blank` for the Decrypt tab, and `resume.e2e.ts` reloads after its FULL test (harmless when that test reaches Verified, a hang when it fails between 03 and 04). Chrome shows the dialog only after a user gesture, which these suites mostly lack (DOM clicks), but that is not something to lean on. `launchChrome` now answers every page's `beforeunload` with "Leave" (`targetcreated` plus the pages already open), so no Chrome suite can hang on it; `reloadAnswering` still sees the dialog and its second answer is caught as before.
+- No suite was found that relies on the page staying after a reload is asked.
+
+**5. Translations** [source]. The 19 languages' `preserve.ts` (the step names, both descriptions, `goRestore`, `plannedStop`, the three new keys) and the three `core.ts` sentences were written by this agent and are unreviewed. They keep each file's terms (run, step, run file, temporary patch, original firmware) and its existing grammar for `{phase}` in "Start {phase}" (an accusative or a noun phrase); French keeps U+202F before its colons and semicolons.
+
+| Language | Step 03 | Step 04 |
+| --- | --- | --- |
+| bg | Временен пач и пълно четене | Връщане на оригиналния фърмуер и проверка |
+| cs | Dočasná záplata a čtení celé paměti flash | Vrácení původního firmwaru a kontrola |
+| de | Vorübergehender Patch & volles Auslesen | Original-Firmware zurückspielen & prüfen |
+| es | Parche temporal y lectura completa | Volver a poner el firmware original y verificar |
+| et | Ajutine paik ja kogu välkmälu lugemine | Algse püsivara tagasipanek ja kontroll |
+| fr | Correctif temporaire et lecture complète | Remise du firmware d’origine et vérification |
+| hu | Ideiglenes módosítás és teljes flash kiolvasása | Az eredeti firmware visszatétele és ellenőrzés |
+| it | Patch temporanea e lettura completa | Ritorno al firmware originale e verifica |
+| lt | Laikina pataisa ir visos flash atminties nuskaitymas | Originalios mikroprogramos grąžinimas ir patikra |
+| lv | Pagaidu ielāps un visas zibatmiņas nolasīšana | Oriģinālās aparātprogrammatūras atlikšana atpakaļ un pārbaude |
+| pl | Tymczasowa łatka i pełny odczyt | Przywrócenie oryginalnego firmware i sprawdzenie |
+| pt | Patch temporário e leitura completa | Repor o firmware original e verificar |
+| ro | Patch temporar și citire completă | Punerea la loc a firmware-ului original și verificare |
+| ru | Временный патч и полное считывание | Возврат исходной прошивки и сверка |
+| sk | Dočasná záplata a čítanie celej pamäte flash | Vrátenie pôvodného firmvéru a kontrola |
+| sl | Začasni popravek in branje celotnega pomnilnika | Vrnitev izvirne vdelane programske opreme in preverjanje |
+| sr | Privremena zakrpa i čitanje celog fleša | Vraćanje originalnog firmvera i provera |
+| uk | Тимчасовий патч і повне зчитування | Повернення оригінальної прошивки й перевірка |
+| zh-Hans | 临时补丁并读取全闪存 | 放回原始固件并验证 |
+
+**6. Tests** [measured].
+
+- `steps.test.ts` (core): `preservePatchOnCamera` over the record (before the write, after it, a failed drain and restore, the restore done, a failed commit, the FF build, a held patch before the commit); the ownPatchRefusal pin follows the new words.
+- `preserve.test.ts` (CLI): the planned stop's last line now carries the NOT FINISHED sentence.
+- `PreserveView.test.tsx` (web): the labels everywhere; the planned stop shows the amber box; a new test shows the box after a done, failed or stopped whole-flash read and a failed restore, and not before the write, after the restore or on the FF build; a new test for "Step 2/3/4 of 4".
+- `usePreservePanel.adoption.test.tsx` (web): `beforeunload` is cancelled after the planned stop and not after unmount; a new test runs 02, 03 and 04 through the hook and checks the prompt is off before the write, on after 03 and off after 04.
+- `run-file.test.ts` (web): the README's first line after the title and save line while the patch is on the camera, and none before the write or after the restore.
+- e2e (not run except as listed below): `lib/wizard.ts` (`PHASE_LABEL`, and the start labels from a new `PHASE_IN_SENTENCE`), `preserve-bench.e2e.ts`, `camera-write.e2e.ts` and the slots bench's click guard follow the names.
+
+**Runs** [measured]:
+
+| Run | Result |
+| --- | --- |
+| `npm run typecheck` (once, for the core `dist` the web tests import) | core built; at that point only the expected missing-key errors in the 19 dictionaries |
+| `tsc --noEmit` on `packages/core`, `packages/cli`, `packages/web/tsconfig.app.json` and `e2e` after the translations | clean |
+| `npx vitest run packages/cli/test/preserve.test.ts packages/core/test/preservation/steps.test.ts` | 119 passed, 1 skipped (340 s) |
+| `npx vitest run --project web` (with `core-messages`, `locales`, `key-usage`, `pseudo-locale`) | 580 passed (47 files) |
+| `npm run e2e:phone` (no hardware) | 1 passed |
+| `npm run e2e:phone:i18n` (no hardware; the planned-stop run file, amber box and all, then the Decrypt tab through `about:blank`) | 1 passed: every language fits at 360 px in all 11 states |
+| eslint and prettier on the changed files | clean |
+
+**7. Leftovers.**
+
+- L1. The README screenshot `.github/readme/preserve.avif` shows steps 02 to 04 with the old names (it is cut from step 02 to step 04 by `e2e/readme-screenshots.ts`); not regenerated. The README's two video timelines now say "Start temporary patch & whole-flash read" and "Start putting the original firmware back", while the videos show the old buttons.
+- L2. The translations are this agent's and unreviewed (section 5).
+- L3. At 360 px every language fits, but the new start buttons, the amber badge and "Go on to step 04" now wrap to two lines in most languages (English: "Start temporary patch & whole-flash read", "Start putting the original firmware back", "Go on to step 04: put the original firmware back"), and Latvian's "Sākt oriģinālās aparātprogrammatūras atlikšanu atpakaļ" to three. The suite allows wrapping; shorter forms are the owner's call.
+- L4. A failed commit (the write not on record) gets no leave-page prompt: the camera may or may not be patched, and the page's red past-commit box covers it as before.
+- L5. No camera run.
+
+**8. Commits** (branch `fix/preserve-step-names`, on `acea4fc`; not merged, not pushed): `052e8ad` (the change, its tests, the 20 dictionaries, README and PRESERVATION.md), and this section.
