@@ -42,8 +42,8 @@ The **Info** tab tells you which firmware a camera runs and which tab reads it.
     <tr><td>Nano 200</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>✅ already 32 fps</td></tr>
     <tr><td>Nano 300</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>✅ already 27 fps</td></tr>
     <tr><th colspan="5" align="left">Mosaic</th></tr>
-    <tr><td>Mosaic</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>❌ no patch yet</td></tr>
-    <tr><td>Seek Scan</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>not tested</td><td>❌ AES encrypted</td></tr>
+    <tr><td>Mosaic / Seek Scan (CPU PCB glued to the sensor PCB)</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>no: AES encrypted</td><td>yes, theoretically</td><td>❌ AES encrypted: a patch is possible in theory, no patch yet</td></tr>
+    <tr><td>Mosaic (CPU PCB connected to the sensor PCB through a flex cable)</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>❌ no patch: the sensor sets the frame rate (see below)</td></tr>
   </tbody>
 </table>
 
@@ -53,7 +53,9 @@ The Seek Thermal app for Android draws the picture at a constant 15 fps, whateve
 
 To patch a camera with a Lightning connector (the iPhone model), plug it into the computer or an Android phone through a Lightning to USB-C adapter: see [this post](https://4pda.to/forum/index.php?showtopic=851614&view=findpost&p=141878777) and [this one](https://4pda.to/forum/index.php?showtopic=851614&view=findpost&p=141892858).
 
-There will be no frame-rate patch for cameras with the LPC43S30FET100 processor, a CPU with AES built in whose firmware is AES-encrypted: there is currently no known way to decrypt that firmware. AES is mostly used on Mosaic and HTI cores whose sensor board is glued to the CPU board; a Mosaic core whose sensor connects through a flex cable does not use AES.
+Cameras with the LPC43S30FET100 processor, a CPU with AES built in, have AES-encrypted firmware, and there is currently no known way to decrypt it. A frame-rate patch for them is possible in theory, but there is none yet. AES is mostly used on Mosaic and HTI cores whose sensor PCB is glued to the CPU PCB.
+
+A Mosaic core whose sensor PCB connects to the CPU PCB through a flex cable does not use AES: its firmware decrypts, but it gets no frame-rate patch either. Its frame rate is limited on the sensor side by a crystal oscillator under epoxy, and the sensor is calibrated for that lower frequency, so raising the frequency is not straightforward.
 
 "Write a bank" is the Work with firmware slots tab, on every build from 0.8.0.0. The details per build are in [HOW_IT_WORKS.md](HOW_IT_WORKS.md#which-cameras) and [PRESERVATION.md](PRESERVATION.md#the-supported-builds).
 
