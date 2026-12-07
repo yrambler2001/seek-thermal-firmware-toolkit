@@ -85,6 +85,7 @@ import {
   wireOf,
 } from './lib/target-tools.js';
 import {
+  DRAIN_NOTICE_TITLE,
   PHASE_FOLDER,
   PRESERVE_WRITE,
   Wizard,
@@ -642,6 +643,13 @@ describe.skipIf(reason !== null)(title, () => {
       expect.soft(rawSha, `${p.part.name}: the post-commit part`).toBe(p.part.postCommit);
       expect.soft(deliveredSha, `${p.part.name}: the part as it booted`).toBe(p.part.asBooted);
     }
+    /* The dialog at step 03's end said the flash is saved and step 04 is required; the wizard closed
+     * it with "Not now", and the amber box stays (42.116). */
+    expect.soft(run.notice, 'the end-of-step dialog').toContain(DRAIN_NOTICE_TITLE);
+    expect.soft(run.notice).toContain(run.runFile.name);
+    expect
+      .soft(await t.page.$('#preserve-patch-held'), 'the amber box after "Not now"')
+      .not.toBeNull();
     const text = await t.page.evaluate(() => document.body.innerText);
     expect.soft(text, 'no replug before step 04').not.toContain('Before step 04');
     expect

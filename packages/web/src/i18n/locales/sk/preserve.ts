@@ -125,6 +125,13 @@ export default {
 
   'patchHeld.warning':
     '**Vaša kamera stále beží s dočasnou záplatou.** Krok 04 je povinný: vráti pôvodný firmvér. Kým neprebehne, uschovajte si najnovší súbor behu: keď ho tu načítate, môžete krok 04 spustiť neskôr.',
+
+  'drainDone.title': 'Celá pamäť flash je uložená — krok 04 je stále povinný',
+  'drainDone.saved':
+    'Krok 03 prečítal celú pamäť flash (4 MB) a uložil ju do súboru behu, ktorý váš prehliadač práve stiahol: {file}.',
+  'drainDone.connectFirst':
+    'Kamera nie je pripojená: najprv stlačte „{connect}“ (krok 01), potom pokračujte krokom 04.',
+  'drainDone.notNow': 'Teraz nie',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Ste na rade',
   'yourTurn.reconnect.title': 'Ste na rade: stlačte „Pripojiť zariadenie“ a vyberte kameru.',

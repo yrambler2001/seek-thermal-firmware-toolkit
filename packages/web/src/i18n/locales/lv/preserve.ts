@@ -125,6 +125,13 @@ export default {
 
   'patchHeld.warning':
     '**Jūsu kamera joprojām darbojas ar pagaidu ielāpu.** 04. solis ir obligāts: tas atliek atpakaļ oriģinālo aparātprogrammatūru. Kamēr tas nav izpildīts, saglabājiet jaunāko sesijas failu: ielādējot to šeit, 04. soli varēsiet izpildīt vēlāk.',
+
+  'drainDone.title': 'Visa zibatmiņa ir saglabāta — 04. solis joprojām ir obligāts',
+  'drainDone.saved':
+    '03. solis nolasīja visu 4 MB zibatmiņu un saglabāja to sesijas failā, ko jūsu pārlūks tikko lejupielādēja: {file}.',
+  'drainDone.connectFirst':
+    'Kamera nav pievienota: vispirms nospiediet „{connect}“ (01. solis), pēc tam turpiniet ar 04. soli.',
+  'drainDone.notNow': 'Ne tagad',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Jūsu kārta',
   'yourTurn.reconnect.title': 'Jūsu kārta: nospiediet „Pievienot ierīci“ un izvēlieties kameru.',

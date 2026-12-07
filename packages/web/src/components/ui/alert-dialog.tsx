@@ -16,11 +16,22 @@ export const AlertDialogTrigger = Primitive.Trigger;
 export function AlertDialogContent({
   className,
   children,
+  onOverlayClick,
   ...props
-}: ComponentProps<typeof Primitive.Content>): ReactElement {
+}: ComponentProps<typeof Primitive.Content> & {
+  /**
+   * A click on the dimmed page around the dialog. Unset (the write confirmations), it does nothing;
+   * a dialog that asks for no write may close on it.
+   */
+  readonly onOverlayClick?: () => void;
+}): ReactElement {
   return (
     <Primitive.Portal>
-      <Primitive.Overlay className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0" />
+      <Primitive.Overlay
+        data-slot="alert-dialog-overlay"
+        onClick={onOverlayClick}
+        className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0"
+      />
       <Primitive.Content
         data-tone="danger"
         className={cn(

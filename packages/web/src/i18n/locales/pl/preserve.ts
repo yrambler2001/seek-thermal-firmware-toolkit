@@ -125,6 +125,13 @@ export default {
 
   'patchHeld.warning':
     '**Twoja kamera nadal działa z tymczasową łatką.** Krok 04 jest obowiązkowy: przywraca oryginalny firmware. Do tego czasu zachowaj najnowszy plik przebiegu: wczytany tutaj pozwoli ci wykonać krok 04 później.',
+
+  'drainDone.title': 'Cała pamięć flash jest zapisana — krok 04 nadal jest obowiązkowy',
+  'drainDone.saved':
+    'Krok 03 odczytał całe 4 MB pamięci flash i zapisał je w pliku przebiegu, który przeglądarka właśnie pobrała: {file}.',
+  'drainDone.connectFirst':
+    'Kamera nie jest podłączona: najpierw naciśnij „{connect}” (krok 01), a potem przejdź do kroku 04.',
+  'drainDone.notNow': 'Nie teraz',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Twoja kolej',
   'yourTurn.reconnect.title': 'Twoja kolej: naciśnij „Połącz urządzenie” i wybierz kamerę.',

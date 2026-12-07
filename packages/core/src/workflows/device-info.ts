@@ -52,8 +52,7 @@ import { WINDOW_SIZE } from '../protocol/ops.js';
 import type { SeekDevice } from '../protocol/client.js';
 import { wordSum32 } from '../image/bank.js';
 import { FPS_MEASURED_HZ, identifyFpsImage } from '../preservation/fps-patch.js';
-import { locateOwnReadPatch } from '../preservation/patch.js';
-import { KEY_PAIRS, locateFFKeys } from '../preservation/patch.js';
+import { KEY_PAIRS, locateFFKeys, locateOwnReadPatch } from '../preservation/patch.js';
 /* boot-choice.ts imports nothing that writes (the frame-rate warning built on it is fps-boot-warning.ts),
  * so this read names the next start through the function the page and the CLI call, with no cycle. */
 import { bootChoiceOf, bootRuleKnown } from '../slots/boot-choice.js';

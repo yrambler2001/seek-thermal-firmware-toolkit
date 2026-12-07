@@ -126,6 +126,13 @@ export default {
 
   'patchHeld.warning':
     '**Ihre Kamera läuft noch mit einem vorübergehenden Patch.** Schritt 04 ist Pflicht: Er spielt die Original-Firmware zurück. Bis dahin bewahren Sie die neueste Durchlaufdatei auf: Hier geladen, lässt sie Sie Schritt 04 später ausführen.',
+
+  'drainDone.title': 'Der gesamte Flash-Speicher ist gespeichert — Schritt 04 ist noch Pflicht',
+  'drainDone.saved':
+    'Schritt 03 hat den gesamten 4-MB-Flash-Speicher gelesen und in der Durchlaufdatei gespeichert, die Ihr Browser gerade heruntergeladen hat: {file}.',
+  'drainDone.connectFirst':
+    'Die Kamera ist nicht verbunden: Klicken Sie zuerst auf „{connect}“ (Schritt 01), dann geht es weiter mit Schritt 04.',
+  'drainDone.notNow': 'Nicht jetzt',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Sie sind dran',
   'yourTurn.reconnect.title':

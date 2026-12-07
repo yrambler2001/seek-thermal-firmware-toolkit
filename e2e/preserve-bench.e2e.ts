@@ -39,7 +39,13 @@ import { approveWrite } from './lib/supervised-write.js';
 import { closeSharedDevServer, openTarget, type TargetHandle } from './lib/target.js';
 import { guardInstalled, refusalsOf } from './lib/target-tools.js';
 import { benchGuardScript, checkChooserEntry } from './lib/bench/spec-page.js';
-import { phaseSection, type PhaseId, type PhaseRun, type UiGuard } from './lib/wizard.js';
+import {
+  DRAIN_NOTICE_TITLE,
+  phaseSection,
+  type PhaseId,
+  type PhaseRun,
+  type UiGuard,
+} from './lib/wizard.js';
 
 const SCRATCH =
   process.env.SEEK_E2E_SCRATCH ??
@@ -311,6 +317,9 @@ describe.skipIf(!RUNNABLE)(
       say(`step 03: ${error ?? run?.status ?? ''}`);
       expect(sent.get('out 0x51') ?? 0, 'one commit per chosen bank').toBe(banks);
       if (run !== null) keepRunFile(run, '03');
+      /* The dialog at step 03's end (42.116), closed by the wizard with "Not now": only after a
+       * whole-flash read that finished. */
+      writeFileSync(path.join(OUT, '03-notice.txt'), run?.notice ?? '(none)');
       step03Ended = run !== null ? 'done' : 'stopped';
       if (EXPECT === 'stop') {
         expect(error, 'the drain stops').not.toBeNull();
@@ -324,6 +333,7 @@ describe.skipIf(!RUNNABLE)(
         expect(stopped).not.toContain('Try temporary patch & whole-flash read again');
       } else {
         expect(error, 'step 03 finishes').toBeNull();
+        expect(run?.notice, 'the end-of-step dialog').toContain(DRAIN_NOTICE_TITLE);
       }
     });
 

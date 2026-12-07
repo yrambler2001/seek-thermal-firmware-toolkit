@@ -6,11 +6,12 @@
  * hand-offs (the Connect pick, the replug) asked for calmly, not in red.
  */
 
-import { act } from 'react';
+import { act, useState, type ReactElement } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { PreserveView } from './PreserveView';
 import type {
   DeliveredCheck,
+  DrainNotice,
   PreservePanelApi,
   PreservePhaseRunOptions,
   PreservePrompt,
@@ -73,6 +74,8 @@ interface Scenario {
   readonly activePhase?: PreservePhaseId | null;
   readonly prompt?: PreservePrompt | null;
   readonly lastSave?: RunFileSave | null;
+  readonly drainNotice?: DrainNotice | null;
+  readonly closeDrainNotice?: () => void;
   readonly deliveredCheck?: DeliveredCheck | null;
   readonly unlockNote?: boolean;
   readonly onConnect?: () => void;
@@ -91,6 +94,7 @@ function preserveStub(scenario: Scenario, ran: [PreservePhaseId, PreservePhaseRu
     prompt: scenario.prompt ?? null,
     loading: false,
     lastSave: scenario.lastSave ?? null,
+    drainNotice: scenario.drainNotice ?? null,
     deliveredCheck: scenario.deliveredCheck ?? null,
     unlockNote: scenario.unlockNote === true,
     runPhase: (phase: PreservePhaseId, options: PreservePhaseRunOptions = {}): Promise<void> => {
@@ -101,6 +105,7 @@ function preserveStub(scenario: Scenario, ran: [PreservePhaseId, PreservePhaseRu
     cancel: () => undefined,
     saveAgain: () => undefined,
     loadRunFile: (): Promise<void> => Promise.resolve(),
+    closeDrainNotice: scenario.closeDrainNotice ?? ((): void => undefined),
   } satisfies PreservePanelApi;
 }
 
@@ -418,6 +423,238 @@ describe('PreserveView', () => {
         runState({ ...written, drain: 'done' }, { nextStep: 'restore', restoreForm: 'none' }),
       ),
     ).toBeNull();
+  });
+
+  describe('the dialog at the end of a live step 03 (42.116)', () => {
+    const FILE = 'preserve-2026-12-07T10-00-00Z-2026-12-07T10-20-00Z-full-dump.zip';
+    const drained = (extra: Partial<PreserveRunState> = {}): PreserveRunState =>
+      runState(
+        { backup: 'done', patch: 'done', commit: 'done', drain: 'done' },
+        { nextStep: 'restore', ...extra },
+      );
+    const noticeOf = (runId = 'preserve-render-test'): DrainNotice => ({ runId, fileName: FILE });
+    const noticeDialog = (): HTMLElement | null => document.getElementById('preserve-drain-done');
+    const GO_ON = 'Go on to step 04: put the original firmware back';
+
+    /** The view with the hook's notice as state: closing it clears it, as `closeDrainNotice` does. */
+    function renderWithNotice(
+      scenario: Scenario,
+      ran: [PreservePhaseId, PreservePhaseRunOptions][] = [],
+    ) {
+      const base = preserveStub(scenario, ran);
+      const closes = { count: 0 };
+      function Harness(): ReactElement {
+        const [drainNotice, setDrainNotice] = useState<DrainNotice | null>(
+          scenario.drainNotice ?? null,
+        );
+        return (
+          <PreserveView
+            preserve={{
+              ...base,
+              drainNotice,
+              closeDrainNotice: () => {
+                closes.count += 1;
+                setDrainNotice(null);
+              },
+            }}
+            connected={scenario.connected}
+            busy={scenario.busy === true}
+          />
+        );
+      }
+      const view = render(<Harness />);
+      return { ...view, closes };
+    }
+
+    it('shows once step 03 has ended: the flash is in the file just downloaded, the patch still runs, step 04 is required', () => {
+      const view = renderWithNotice({ state: drained(), connected: true, drainNotice: noticeOf() });
+      const dialog = noticeDialog();
+      expect(dialog?.getAttribute('role')).toBe('alertdialog');
+      const name = document.getElementById(dialog?.getAttribute('aria-labelledby') ?? '');
+      expect(name?.textContent).toBe('The whole flash is saved — step 04 is still required');
+      const what = document.getElementById(dialog?.getAttribute('aria-describedby') ?? '');
+      expect(what?.textContent).toBe(
+        `Step 03 read the whole 4 MiB flash and saved it in the run file your browser just downloaded: ${FILE}.` +
+          'Your camera is still running a temporary patch. Step 04 is required: it puts the ' +
+          'original firmware back. Until it has run, keep the newest run file: loaded here, it lets ' +
+          'you run step 04 later.',
+      );
+      expect(
+        [...(dialog?.querySelectorAll('button') ?? [])].map((b) => b.textContent.trim()),
+      ).toEqual(['Not now', GO_ON]);
+      /* The focus starts on "Go on": it writes nothing, it opens step 04's own dialog. */
+      expect(document.activeElement).toBe(dialogButton(GO_ON));
+      view.unmount();
+    });
+
+    it('"Go on to step 04" does what step 03’s button does: step 04’s write dialog, and nothing runs before its Yes', () => {
+      const ran: [PreservePhaseId, PreservePhaseRunOptions][] = [];
+      const view = renderWithNotice(
+        { state: drained(), connected: true, drainNotice: noticeOf() },
+        ran,
+      );
+      act(() => {
+        dialogButton(GO_ON)?.click();
+      });
+      expect(view.closes.count).toBe(1);
+      expect(noticeDialog()).toBeNull();
+      const dialogs = [...document.body.querySelectorAll('[role="alertdialog"]')];
+      expect(dialogs).toHaveLength(1);
+      expect(dialogs[0]?.textContent).toContain(
+        'Put the original firmware back & verify — write to slot A?',
+      );
+      expect(dialogs[0]?.textContent).toContain(
+        'This writes your original firmware back into slot A.',
+      );
+      expect(ran).toEqual([]);
+      act(() => {
+        dialogButton('Yes — write to the camera')?.click();
+      });
+      expect(ran).toEqual([['restore-verify', {}]]);
+      view.unmount();
+    });
+
+    it('"Not now", Escape and a click outside close it for good; the amber box, the badge and step 04 stay', () => {
+      const closeWith = (how: (dialog: HTMLElement) => void): void => {
+        const ran: [PreservePhaseId, PreservePhaseRunOptions][] = [];
+        const view = renderWithNotice(
+          { state: drained(), connected: true, drainNotice: noticeOf() },
+          ran,
+        );
+        const dialog = noticeDialog();
+        if (dialog === null) throw new Error('the dialog is not open');
+        act(() => {
+          how(dialog);
+        });
+        expect(view.closes.count).toBe(1);
+        expect(noticeDialog()).toBeNull();
+        expect(document.body.querySelector('[role="alertdialog"]')).toBeNull();
+        const step03 = phaseRow(view.container, 'Temporary patch & whole-flash read');
+        expect(step03.querySelector('#preserve-patch-held')?.textContent).toContain(
+          'Your camera is still running a temporary patch.',
+        );
+        expect(step03.textContent).toContain('Done');
+        const step04 = phaseRow(view.container, 'Put the original firmware back & verify');
+        expect(step04.textContent).toContain('Up next');
+        expect(runButton(step04).disabled).toBe(false);
+        view.unmount();
+        expect(ran).toEqual([]);
+      };
+      closeWith(() => {
+        dialogButton('Not now')?.click();
+      });
+      closeWith((dialog) => {
+        dialog.dispatchEvent(
+          new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+        );
+      });
+      closeWith(() => {
+        document.body
+          .querySelector('[data-slot="alert-dialog-overlay"]')
+          ?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      });
+    });
+
+    it('once closed it stays closed: a re-render, step 04’s dialog opened and cancelled; "Not now" leaves the focus on the amber box', async () => {
+      const ran: [PreservePhaseId, PreservePhaseRunOptions][] = [];
+      const view = renderWithNotice(
+        { state: drained(), connected: true, drainNotice: noticeOf() },
+        ran,
+      );
+      act(() => {
+        dialogButton('Not now')?.click();
+      });
+      /* Radix moves the focus once the dialog's focus scope has gone, a tick later. */
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      expect(document.activeElement?.id).toBe('preserve-patch-held');
+      const step04 = phaseRow(view.container, 'Put the original firmware back & verify');
+      act(() => {
+        runButton(step04).click();
+      });
+      expect(noticeDialog()).toBeNull();
+      act(() => {
+        dialogButton('Cancel')?.click();
+      });
+      expect(noticeDialog()).toBeNull();
+      expect(document.body.querySelector('[role="alertdialog"]')).toBeNull();
+      expect(view.closes.count).toBe(1);
+      expect(ran).toEqual([]);
+      view.unmount();
+    });
+
+    it('not while step 03 still runs (the replug wait), not for another run, not without the patch on the camera, not without the notice', () => {
+      const shown = (scenario: Scenario): boolean => {
+        const view = renderPreserve(scenario);
+        const open = noticeDialog() !== null;
+        view.unmount();
+        return open;
+      };
+      expect(shown({ state: drained(), connected: true, drainNotice: noticeOf() })).toBe(true);
+      /* A run file loaded in that state: the hook sets no notice. */
+      expect(shown({ state: drained(), connected: true, drainNotice: null })).toBe(false);
+      expect(
+        shown({
+          state: drained(),
+          connected: true,
+          drainNotice: noticeOf(),
+          activePhase: 'patch-dump',
+          prompt: { phase: 'patch-dump', kind: 'replug' },
+        }),
+      ).toBe(false);
+      expect(
+        shown({ state: drained(), connected: true, drainNotice: noticeOf('preserve-another-run') }),
+      ).toBe(false);
+      expect(
+        shown({
+          state: drained({ restoreForm: 'none' }),
+          connected: true,
+          drainNotice: noticeOf(),
+        }),
+      ).toBe(false);
+      expect(shown({ state: null, connected: true, drainNotice: noticeOf() })).toBe(false);
+    });
+
+    it('with no camera, or the 1.x replug still owed, it says what to do first; "Go on" is off without a camera, as step 03’s button is', () => {
+      const away = renderWithNotice({
+        state: drained(),
+        connected: false,
+        drainNotice: noticeOf(),
+      });
+      expect(noticeDialog()?.textContent).toContain(
+        'The camera is not connected: press "Connect device" (step 01) first, then go on to step 04.',
+      );
+      expect(dialogButton(GO_ON)?.disabled).toBe(true);
+      expect(document.activeElement).toBe(dialogButton('Not now'));
+      away.unmount();
+
+      const ran: [PreservePhaseId, PreservePhaseRunOptions][] = [];
+      const replug = renderWithNotice(
+        {
+          state: drained(),
+          connected: true,
+          drainNotice: noticeOf(),
+          prompt: { phase: 'patch-dump', kind: 'replug-before-restore' },
+        },
+        ran,
+      );
+      expect(noticeDialog()?.textContent).toContain(
+        'Before step 04: unplug the camera, plug it back in, then press Connect device.',
+      );
+      expect(noticeDialog()?.textContent).not.toContain('The camera is not connected');
+      /* The ask stays on the page behind it, with its own Connect button. */
+      const step03 = phaseRow(replug.container, 'Temporary patch & whole-flash read');
+      expect(step03.textContent).toContain('Before step 04: unplug the camera');
+      act(() => {
+        dialogButton(GO_ON)?.click();
+      });
+      expect(document.body.querySelector('[role="alertdialog"]')?.textContent).toContain(
+        'Put the original firmware back & verify — write to slot A?',
+      );
+      expect(ran).toEqual([]);
+      replug.unmount();
+    });
   });
 
   it('every step says where it stands among the four: Step 2 of 4 … Step 4 of 4 (42.114)', () => {

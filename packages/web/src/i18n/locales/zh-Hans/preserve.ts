@@ -123,6 +123,11 @@ export default {
 
   'patchHeld.warning':
     '**你的相机仍在运行临时补丁。**必须执行步骤 04：它会把原始固件放回去。在此之前，请保留最新的运行文件：在这里加载它，就能稍后执行步骤 04。',
+
+  'drainDone.title': '整个闪存已保存——仍必须执行步骤 04',
+  'drainDone.saved': '步骤 03 已读出整个 4 MB 闪存，并保存在浏览器刚刚下载的运行文件中：{file}。',
+  'drainDone.connectFirst': '相机未连接：请先按“{connect}”（步骤 01），然后继续步骤 04。',
+  'drainDone.notNow': '暂不',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': '轮到你了',
   'yourTurn.reconnect.title': '轮到你了：请按“连接设备”并选择相机。',

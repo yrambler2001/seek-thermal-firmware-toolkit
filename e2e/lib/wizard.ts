@@ -97,6 +97,15 @@ export const PRESERVE_WRITE: UiGuard = {
   allowPhase: (phase) => phase === 'patch-dump' || phase === 'restore-verify',
 };
 
+/**
+ * The dialog a live step 03 shows when its whole-flash read has finished (TESTING.md 42.116): "The whole flash
+ * is saved — step 04 is still required", with "Not now" and "Go on to step 04: put the original firmware back".
+ */
+export const DRAIN_NOTICE = '#preserve-drain-done';
+export const DRAIN_NOTICE_TITLE = 'The whole flash is saved — step 04 is still required';
+export const DRAIN_NOTICE_GO_ON = 'Go on to step 04: put the original firmware back';
+export const DRAIN_NOTICE_NOT_NOW = 'Not now';
+
 export interface PhaseRun {
   readonly phase: PhaseId;
   /** How many "Your turn: press Connect device" asks were answered. */
@@ -107,6 +116,11 @@ export interface PhaseRun {
   readonly runFile: Download;
   readonly entries: readonly ZipEntry[];
   readonly status: string;
+  /**
+   * Step 03 only: the text of the dialog it showed when it ended (`DRAIN_NOTICE`), or null when none showed
+   * (a build no restore runs on). Null for the other phases.
+   */
+  readonly notice: string | null;
 }
 
 /** The calm blue ask is `info`; red would be `err`. */
@@ -487,6 +501,13 @@ export class Wizard {
       readonly timeoutMs: number;
       /** Called with each "Your turn" ask before it is answered (e.g. a screenshot). */
       readonly onAsk?: (ask: AskView) => Promise<void>;
+      /**
+       * Step 03 only: what to do with the dialog it shows at its end (`DRAIN_NOTICE`). 'not-now' (the
+       * default) closes it with "Not now", so the page is as it was before 42.116 and the next
+       * `runPhase('restore-verify')` presses step 04's own button; 'go-on' leaves it open, and the next
+       * `runPhase('restore-verify')` starts step 04 with the dialog's "Go on to step 04" button.
+       */
+      readonly afterDrain?: 'not-now' | 'go-on';
     },
   ): Promise<PhaseRun> {
     if (!this.guard.allowPhase(phase)) {
@@ -498,7 +519,19 @@ export class Wizard {
     const panel = `preserve-phase-${phase}`;
     const t0 = Date.now();
     const started = await this.watchStatus(`#${panel}-status`);
-    await this.click(section, Wizard.startLabel(phase));
+    /* Step 03's dialog, left open by `afterDrain: 'go-on'`: step 04 starts from its button, which opens
+     * the same write dialog as step 04's own; any other phase closes it first. */
+    if (await this.drainNoticeOpen()) {
+      if (phase === 'restore-verify') {
+        await this.click(DRAIN_NOTICE, DRAIN_NOTICE_GO_ON);
+        await this.drainNoticeGone();
+      } else {
+        await this.closeDrainNotice();
+        await this.click(section, Wizard.startLabel(phase));
+      }
+    } else {
+      await this.click(section, Wizard.startLabel(phase));
+    }
     if (options.confirm) {
       await this.page.waitForSelector('[role="alertdialog"]', { timeout: 10_000 });
       await this.click('[role="alertdialog"]', 'Yes — write to the camera');
@@ -560,7 +593,57 @@ export class Wizard {
     say(
       `${PHASE_LABEL[phase]}: done in ${(ms / 1000).toFixed(1)} s, ${String(asks)} ask(s) — ${runFile.name}`,
     );
-    return { phase, asks, askViews, ms, runFile, entries: readZip(runFile.bytes), status };
+    /* Step 03's end: the dialog that says the flash is saved and step 04 is still required (42.116). It
+     * opens as the phase ends, so it is up by the time the run file has downloaded. */
+    let notice: string | null = null;
+    if (phase === 'patch-dump') {
+      notice = await this.drainNoticeText(5_000);
+      say(
+        `${PHASE_LABEL[phase]}: ${notice === null ? 'no end-of-step dialog' : 'the end-of-step dialog is up'}`,
+      );
+      if (notice !== null && (options.afterDrain ?? 'not-now') === 'not-now') {
+        await this.closeDrainNotice();
+      }
+    }
+    return {
+      phase,
+      asks,
+      askViews,
+      ms,
+      runFile,
+      entries: readZip(runFile.bytes),
+      status,
+      notice,
+    };
+  }
+
+  /** Whether step 03's end-of-step dialog (`DRAIN_NOTICE`) is open now. */
+  async drainNoticeOpen(): Promise<boolean> {
+    return (await this.page.$(DRAIN_NOTICE)) !== null;
+  }
+
+  /** The end-of-step dialog's text once it is up, or null when it does not open within `timeoutMs`. */
+  async drainNoticeText(timeoutMs: number): Promise<string | null> {
+    const shown = await this.page
+      .waitForSelector(DRAIN_NOTICE, { timeout: timeoutMs })
+      .then(() => true)
+      .catch(() => false);
+    if (!shown) return null;
+    return this.text(DRAIN_NOTICE);
+  }
+
+  /** "Not now" on the end-of-step dialog, and waits for it to go. The amber box stays on the page. */
+  async closeDrainNotice(): Promise<void> {
+    await this.click(DRAIN_NOTICE, DRAIN_NOTICE_NOT_NOW);
+    await this.drainNoticeGone();
+  }
+
+  private async drainNoticeGone(): Promise<void> {
+    await this.page.waitForFunction(
+      (sel: string) => document.querySelector(sel) === null,
+      { timeout: 10_000, polling: 100 },
+      DRAIN_NOTICE,
+    );
   }
 
   /**

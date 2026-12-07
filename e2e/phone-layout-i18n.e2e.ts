@@ -6,8 +6,10 @@
  * added to the registry is covered without touching this file), each tab is
  * opened with `?lang=xx`, closed and with every fold-out open, plus the states
  * reachable without hardware: the Preserve summary of a verified run and of a
- * run stopped as planned (crafted run files), and the Decrypt tab after a file
- * it cannot use. Each state must have:
+ * run stopped as planned (crafted run files), the dialog at the end of a live
+ * step 03 (drawn on its own, with and without a camera: `drainNoticeScript`), and
+ * the Decrypt tab after a file it cannot use. Each state must have (with a
+ * dialog open, its own elements: the page behind it is covered):
  *
  *   - no horizontal page overflow, no element past the viewport's edge, and no
  *     button, tab or badge sticking out of the card or panel it sits in;
@@ -114,7 +116,10 @@ function findProblems(viewportWidth: number): Problem[] {
     });
   }
 
-  const all = [...document.querySelectorAll('body *')].filter(
+  /* An open dialog covers the page and makes it inert: only the dialog is on screen to check (the page
+   * behind it is checked in its own states). */
+  const modal = document.querySelector('[role="alertdialog"], [role="dialog"][aria-modal="true"]');
+  const all = [...(modal ?? document.body).querySelectorAll('*')].filter(
     (el) => visible(el) && !srOnly(el) && el.tagName !== 'svg' && el.closest('svg') === null,
   );
   const inScroller = (el: Element): boolean => {
@@ -304,6 +309,39 @@ function markWrapped(): string[] {
   return wrapped;
 }
 
+/** The run file's name as the page writes it after step 03 (`preserve-<start>-<saved>-full-dump.zip`). */
+const DRAIN_FILE = 'preserve-2026-12-07T10-00-00Z-2026-12-07T10-20-00Z-full-dump.zip';
+
+/**
+ * A module script for the page (the Vite dev server) that draws step 03's end-of-step dialog
+ * (`DrainDoneNotice`, TESTING.md 42.116) on its own React root and sets `window.__drainNoticeRender(connected)`.
+ * The dialog opens only after a whole-flash read that finished live on the page, which needs a camera. Here the
+ * page's own module, React and ReactDOM come from the dev server, at the addresses `main.tsx` imports them
+ * from: the same module instances the page runs, so the same `t` and language, and the dialog is drawn with
+ * the props the page gives it. `connected` false draws the variant that says to connect first.
+ */
+async function drainNoticeScript(baseUrl: string): Promise<string> {
+  const main = await (await fetch(new URL('src/main.tsx', baseUrl))).text();
+  const dep = (name: string): string => {
+    const found = new RegExp(`["']([^"']*/deps/${name}\\.js\\?v=\\w+)["']`).exec(main);
+    if (found?.[1] === undefined)
+      throw new Error(`main.tsx imports no ${name} from the dev server`);
+    return found[1];
+  };
+  return [
+    `import React from ${JSON.stringify(dep('react'))};`,
+    `import ReactDOM from ${JSON.stringify(dep('react-dom_client'))};`,
+    `import { DrainDoneNotice } from '/src/views/PreserveView.tsx';`,
+    `const host = document.createElement('div');`,
+    `document.body.appendChild(host);`,
+    `const root = ReactDOM.createRoot(host);`,
+    `window.__drainNoticeRender = (connected) => root.render(React.createElement(DrainDoneNotice, {`,
+    `  open: true, fileName: ${JSON.stringify(DRAIN_FILE)}, connected, busy: false, replugFirst: false,`,
+    `  onGoOn: () => undefined, onNotNow: () => undefined,`,
+    `}));`,
+  ].join('\n');
+}
+
 describe.skipIf(unavailable !== null)(
   `phone-width layout in every language (${String(WIDTH)}x${String(HEIGHT)})`,
   () => {
@@ -346,6 +384,7 @@ describe.skipIf(unavailable !== null)(
       });
 
       await page.goto(srv.url, { waitUntil: 'networkidle0' });
+      const noticeScript = await drainNoticeScript(srv.url);
       const languages = await page.$$eval('#language-switch option', (options) =>
         options.map((option) => option.value),
       );
@@ -496,6 +535,38 @@ describe.skipIf(unavailable !== null)(
         await check('preserve-stopped');
         await openFoldOuts();
         await check('preserve-stopped-open');
+
+        /* The dialog at the end of a live step 03 (42.116), over the Preserve tab: with a camera, and
+         * without one (its "connect first" line, "Go on" off). */
+        await open('#/preserve');
+        await page.addScriptTag({ type: 'module', content: noticeScript });
+        await page.waitForFunction(
+          () =>
+            (window as Window & { __drainNoticeRender?: unknown }).__drainNoticeRender !==
+            undefined,
+          { timeout: 15_000 },
+        );
+        for (const [state, connected] of [
+          ['preserve-drain-done', true],
+          ['preserve-drain-done-offline', false],
+        ] as const) {
+          await page.evaluate((online: boolean) => {
+            (
+              window as Window & { __drainNoticeRender?: (on: boolean) => void }
+            ).__drainNoticeRender?.(online);
+          }, connected);
+          await page.waitForSelector('#preserve-drain-done', { timeout: 15_000 });
+          await new Promise((resolve) => setTimeout(resolve, 400));
+          const shown = await page.$eval('#preserve-drain-done', (el) => ({
+            text: (el as HTMLElement).innerText,
+            off: [...el.querySelectorAll('button')].some((button) => button.disabled),
+          }));
+          expect(shown.text, `${lang}: the dialog names the run file`).toContain(DRAIN_FILE);
+          expect(shown.off, `${lang} ${state}: "Go on" is off only without a camera`).toBe(
+            !connected,
+          );
+          await check(state);
+        }
 
         await open('#/decrypt');
         await upload('#filePick', unusableFile);

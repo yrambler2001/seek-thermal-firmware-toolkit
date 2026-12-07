@@ -125,6 +125,13 @@ export default {
 
   'patchHeld.warning':
     '**Jūsų kamera vis dar veikia su laikina pataisa.** 04 žingsnis privalomas: jis grąžina originalią mikroprogramą. Kol jis neatliktas, pasilikite naujausią seanso failą: įkėlę jį čia, 04 žingsnį galėsite atlikti vėliau.',
+
+  'drainDone.title': 'Visa flash atmintis išsaugota — 04 žingsnis vis tiek privalomas',
+  'drainDone.saved':
+    '03 žingsnis nuskaitė visą 4 MB flash atmintį ir išsaugojo ją seanso faile, kurį jūsų naršyklė ką tik atsisiuntė: {file}.',
+  'drainDone.connectFirst':
+    'Kamera neprijungta: pirmiausia spustelėkite „{connect}“ (01 žingsnis), tada pereikite prie 04 žingsnio.',
+  'drainDone.notNow': 'Ne dabar',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Jūsų eilė',
   'yourTurn.reconnect.title': 'Jūsų eilė: spustelėkite „Prijungti įrenginį“ ir pasirinkite kamerą.',

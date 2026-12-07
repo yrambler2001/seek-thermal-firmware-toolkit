@@ -128,6 +128,9 @@ import { stepErrorText } from '@/lib/preserve/step-error';
 
 const RUN_ACCEPT = '.zip,application/zip';
 
+/** The amber box in step 03 while the camera runs the temporary patch; "Not now" puts the focus on it. */
+const PATCH_HELD_ID = 'preserve-patch-held';
+
 /** Connect is step 01, shared with the other views; the phases follow it. */
 const FIRST_PHASE_STEP = 2;
 
@@ -207,6 +210,18 @@ export function PreserveView({
    * jump. */
   const pastCommitLoud =
     state !== null && state.nextStep !== 'done' && state.steps.commit?.status === 'failed';
+
+  /* Step 03's whole-flash read finished here, live, and the camera still runs the temporary patch:
+   * once the phase has ended, a dialog says the flash is saved and that step 04 is still required.
+   * Once per run: closing it (either button, Escape, a click outside) ends it for good, and the
+   * amber box, the badge and the leave-page prompt stay (TESTING.md 42.116). */
+  const notice = preserve.drainNotice;
+  const noticeOpen =
+    notice !== null &&
+    state !== null &&
+    notice.runId === state.runId &&
+    preserve.activePhase === null &&
+    preservePatchOnCamera(state);
 
   return (
     <>
@@ -364,6 +379,23 @@ export function PreserveView({
           trimmed={preserve.loadReporter.trimmed}
         />
       </Section>
+
+      <DrainDoneNotice
+        open={noticeOpen}
+        fileName={notice?.fileName ?? ''}
+        connected={connected}
+        busy={busy}
+        replugFirst={preserve.prompt?.kind === 'replug-before-restore'}
+        onGoOn={() => {
+          preserve.closeDrainNotice();
+          /* The same action as step 03's "Go on to step 04" button: step 04's write dialog. */
+          setConfirming({ phase: 'restore-verify', jump: false });
+        }}
+        onNotNow={() => {
+          preserve.closeDrainNotice();
+        }}
+        returnFocusTo={() => document.getElementById(PATCH_HELD_ID)}
+      />
 
       <PhaseConfirm
         request={confirming}
@@ -594,7 +626,7 @@ function PhaseSection({
       {/* After the ask: the person's next action comes first, and this box says why the run is
        * not over. Not while a phase runs: the running step speaks then. */}
       {patchHeld && (
-        <Alert tone="warn" id="preserve-patch-held">
+        <Alert tone="warn" id={PATCH_HELD_ID} tabIndex={-1}>
           <p>{rich('preserve:patchHeld.warning')}</p>
         </Alert>
       )}
@@ -1242,6 +1274,109 @@ function PhaseConfirm({ request, state, onConfirm, onCancel }: PhaseConfirmProps
               ? t('preserve:confirm.yesJump')
               : t('preserve:confirm.yesWrite')}
           </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+/* ---- the end of step 03: the flash is saved, step 04 is still required ---- */
+
+export interface DrainDoneNoticeProps {
+  readonly open: boolean;
+  /** The run file the browser downloaded after the whole-flash read. */
+  readonly fileName: string;
+  readonly connected: boolean;
+  readonly busy: boolean;
+  /** The replug a patch made before the reader fix still owes before the restore (1.x). */
+  readonly replugFirst: boolean;
+  /** "Go on to step 04": opens step 04's write dialog, as step 03's own button does. */
+  readonly onGoOn: () => void;
+  /** "Not now", Escape or a click outside. */
+  readonly onNotNow: () => void;
+  /** Where the focus goes after "Not now" (the amber box), or null to leave it where it was. */
+  readonly returnFocusTo?: () => HTMLElement | null;
+}
+
+/**
+ * The dialog at the end of a live step 03 (TESTING.md 42.116): people took step 03 for the last step. It says
+ * the whole flash is read and saved in the run file just downloaded, that the camera still runs the temporary
+ * patch, and that step 04 is required. The app's alert dialog, as the write confirmation: the title names it,
+ * the focus stays inside, Escape closes it. Here a click outside closes it too, as "Not now". The focus starts
+ * on "Go on to step 04", which writes nothing: it opens step 04's own write dialog, whose focus starts on
+ * Cancel. Nothing starts without that dialog's click. Off while there is no camera to run step 04 on or a run
+ * is busy, as step 03's button is; then the dialog says what to do first.
+ */
+export function DrainDoneNotice({
+  open,
+  fileName,
+  connected,
+  busy,
+  replugFirst,
+  onGoOn,
+  onNotNow,
+  returnFocusTo,
+}: DrainDoneNoticeProps): ReactElement {
+  const goOnRef = useRef<HTMLButtonElement | null>(null);
+  /* "Go on" hands the focus to step 04's dialog, which opens as this one closes. */
+  const wentOn = useRef(false);
+  const canGoOn = connected && !busy;
+  const first = replugFirst
+    ? t('preserve:yourTurn.replugBeforeRestore.title')
+    : connected
+      ? null
+      : t('preserve:drainDone.connectFirst', { connect: t('app:connect.connect') });
+  return (
+    <AlertDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onNotNow();
+      }}
+    >
+      <AlertDialogContent
+        id="preserve-drain-done"
+        aria-describedby="preserve-drain-done-what"
+        onOverlayClick={onNotNow}
+        onOpenAutoFocus={(event) => {
+          wentOn.current = false;
+          if (!canGoOn) return;
+          event.preventDefault();
+          goOnRef.current?.focus({ preventScroll: true });
+        }}
+        onCloseAutoFocus={(event) => {
+          if (wentOn.current) {
+            event.preventDefault();
+            return;
+          }
+          const target = returnFocusTo?.() ?? null;
+          if (target === null) return;
+          event.preventDefault();
+          target.focus();
+        }}
+      >
+        <AlertDialogTitle>{t('preserve:drainDone.title')}</AlertDialogTitle>
+        <AlertDialogDescription
+          id="preserve-drain-done-what"
+          className="space-y-2 [overflow-wrap:anywhere]"
+        >
+          <span className="block">{t('preserve:drainDone.saved', { file: fileName })}</span>
+          <span className="block">{rich('preserve:patchHeld.warning')}</span>
+          {first !== null && <span className="block font-medium text-foreground">{first}</span>}
+        </AlertDialogDescription>
+        <AlertDialogFooter>
+          <AlertDialogCancel>{t('preserve:drainDone.notNow')}</AlertDialogCancel>
+          <Button
+            ref={goOnRef}
+            variant="default"
+            disabled={!canGoOn}
+            onClick={() => {
+              wentOn.current = true;
+              onGoOn();
+            }}
+          >
+            <Play />
+            {t('preserve:phase.goRestore')}
+          </Button>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

@@ -44,7 +44,13 @@ import {
 import { describeWire, entry, names, runState, sha256, wireSince } from './lib/checks.js';
 import { EmulatorBus } from './lib/emulator-bus.js';
 import { BENCH_PART_1300, knownPartByFlash } from './lib/preserve-expectations.js';
-import { EVERYTHING, PHASE_FOLDER, Wizard, type PhaseRun } from './lib/wizard.js';
+import {
+  DRAIN_NOTICE_TITLE,
+  EVERYTHING,
+  PHASE_FOLDER,
+  Wizard,
+  type PhaseRun,
+} from './lib/wizard.js';
 
 const CORPUS_ENTRY = '101310HSNEA2/dump';
 const JEDEC = '010215';
@@ -245,9 +251,20 @@ describe.skipIf(UNAVAILABLE !== null)('the web app on the emulated camera (bridg
 
   it('step 03 patches & dumps: the restart asks for the camera, the whole part comes back', async () => {
     const w = need(wizard, 'the wizard');
-    const run = await w.runPhase('patch-dump', { confirm: true, timeoutMs: 60 * 60_000 });
+    /* The dialog at step 03's end stays open: step 04 starts from its "Go on" button (42.116). */
+    const run = await w.runPhase('patch-dump', {
+      confirm: true,
+      timeoutMs: 60 * 60_000,
+      afterDrain: 'go-on',
+    });
     runs['patch-dump'] = run;
     expect(run.asks).toBeGreaterThanOrEqual(1);
+    expect(run.notice).toContain(DRAIN_NOTICE_TITLE);
+    expect(run.notice).toContain(
+      `Step 03 read the whole 4 MiB flash and saved it in the run file your browser just downloaded: ${run.runFile.name}.`,
+    );
+    expect(run.notice).toContain('Your camera is still running a temporary patch.');
+    expect(await w.drainNoticeOpen()).toBe(true);
 
     const all = names(run.entries);
     const folder = PHASE_FOLDER['patch-dump'];

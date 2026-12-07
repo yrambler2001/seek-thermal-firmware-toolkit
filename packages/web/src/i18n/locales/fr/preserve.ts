@@ -126,6 +126,13 @@ export default {
 
   'patchHeld.warning':
     '**Votre caméra tourne encore avec un correctif temporaire.** L’étape 04 est obligatoire : elle remet le firmware d’origine. D’ici là, gardez le fichier d’exécution le plus récent : chargé ici, il vous permet de lancer l’étape 04 plus tard.',
+
+  'drainDone.title': 'Toute la mémoire flash est enregistrée — l’étape 04 reste obligatoire',
+  'drainDone.saved':
+    'L’étape 03 a lu toute la mémoire flash de 4 Mo et l’a enregistrée dans le fichier d’exécution que votre navigateur vient de télécharger : {file}.',
+  'drainDone.connectFirst':
+    'La caméra n’est pas connectée : appuyez d’abord sur « {connect} » (étape 01), puis passez à l’étape 04.',
+  'drainDone.notNow': 'Pas maintenant',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'À vous',
   'yourTurn.reconnect.title': 'À vous : appuyez sur Connecter l’appareil et choisissez la caméra.',

@@ -125,6 +125,13 @@ export default {
 
   'patchHeld.warning':
     '**A sua câmara ainda está a funcionar com um patch temporário.** O passo 04 é obrigatório: repõe o firmware original. Até lá, guarde o ficheiro de execução mais recente: carregado aqui, permite fazer o passo 04 mais tarde.',
+
+  'drainDone.title': 'Toda a memória flash está guardada — o passo 04 continua obrigatório',
+  'drainDone.saved':
+    'O passo 03 leu toda a flash de 4 MB e guardou-a no ficheiro de execução que o seu navegador acabou de transferir: {file}.',
+  'drainDone.connectFirst':
+    'A câmara não está conectada: prima primeiro «{connect}» (passo 01) e depois avance para o passo 04.',
+  'drainDone.notNow': 'Agora não',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'É a sua vez',
   'yourTurn.reconnect.title': 'É a sua vez: prima «Conectar dispositivo» e escolha a câmara.',

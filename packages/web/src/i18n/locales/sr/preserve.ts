@@ -124,6 +124,13 @@ export default {
 
   'patchHeld.warning':
     '**Vaša kamera i dalje radi sa privremenom zakrpom.** Korak 04 je obavezan: on vraća originalni firmver. Dok se ne izvrši, sačuvajte najnoviju datoteku sesije: kada je učitate ovde, korak 04 možete da izvršite kasnije.',
+
+  'drainDone.title': 'Ceo fleš je sačuvan — korak 04 je i dalje obavezan',
+  'drainDone.saved':
+    'Korak 03 je pročitao ceo fleš od 4 MB i sačuvao ga u datoteku sesije koju je vaš pregledač upravo preuzeo: {file}.',
+  'drainDone.connectFirst':
+    'Kamera nije povezana: prvo pritisnite „{connect}“ (korak 01), pa nastavite na korak 04.',
+  'drainDone.notNow': 'Ne sada',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Vaš red',
   'yourTurn.reconnect.title': 'Vaš red: pritisnite „Poveži uređaj“ i izaberite kameru.',

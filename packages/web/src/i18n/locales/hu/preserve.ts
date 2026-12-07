@@ -126,6 +126,13 @@ export default {
 
   'patchHeld.warning':
     '**A kamera még mindig ideiglenes módosítással fut.** A 04. lépés kötelező: visszateszi az eredeti firmware-t. Amíg nem futott le, őrizze meg a legújabb futtatási fájlt: ha itt betölti, később lefuttathatja vele a 04. lépést.',
+
+  'drainDone.title': 'A teljes flash memória mentve – a 04. lépés továbbra is kötelező',
+  'drainDone.saved':
+    'A 03. lépés kiolvasta a teljes 4 MB-os flash memóriát, és elmentette abba a futtatási fájlba, amelyet a böngészője az imént töltött le: {file}.',
+  'drainDone.connectFirst':
+    'A kamera nincs csatlakoztatva: először nyomja meg az „{connect}” gombot (01. lépés), majd lépjen tovább a 04. lépésre.',
+  'drainDone.notNow': 'Most nem',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Önön a sor',
   'yourTurn.reconnect.title':

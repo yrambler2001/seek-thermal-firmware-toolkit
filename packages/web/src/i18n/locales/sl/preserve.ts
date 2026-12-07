@@ -126,6 +126,13 @@ export default {
 
   'patchHeld.warning':
     '**Vaša kamera še vedno teče z začasnim popravkom.** Korak 04 je obvezen: povrne izvirno vdelano programsko opremo. Dokler se ne izvede, shranite najnovejšo datoteko izvedbe: ko jo naložite tukaj, lahko korak 04 izvedete pozneje.',
+
+  'drainDone.title': 'Celoten bliskovni pomnilnik je shranjen — korak 04 je še vedno obvezen',
+  'drainDone.saved':
+    'Korak 03 je prebral celoten 4 MB bliskovni pomnilnik in ga shranil v datoteko izvedbe, ki jo je brskalnik pravkar prenesel: {file}.',
+  'drainDone.connectFirst':
+    'Kamera ni povezana: najprej pritisnite „{connect}“ (korak 01), nato nadaljujte s korakom 04.',
+  'drainDone.notNow': 'Ne zdaj',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Na vrsti ste',
   'yourTurn.reconnect.title': 'Na vrsti ste: pritisnite „Poveži napravo“ in izberite kamero.',

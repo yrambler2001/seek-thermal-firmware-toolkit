@@ -137,6 +137,21 @@ export default {
   'patchHeld.warning':
     '**Your camera is still running a temporary patch.** Step 04 is required: it puts the original firmware back. Until it has run, keep the newest run file: loaded here, it lets you run step 04 later.',
 
+  /*
+   * The dialog when step 03's whole-flash read has just finished on this page (people took step 03 for the
+   * last step). Its body is drainDone.saved, then patchHeld.warning; its buttons are phase.goRestore and
+   * drainDone.notNow ("Not now" closes it; the amber box stays). {file} is the run file's name, as
+   * preserve-2026-12-07T10-00-00Z-2026-12-07T10-20-00Z-full-dump.zip.
+   */
+  'drainDone.title': 'The whole flash is saved — step 04 is still required',
+  'drainDone.saved':
+    'Step 03 read the whole 4 MiB flash and saved it in the run file your browser just downloaded: {file}.',
+  /* Under the body when the camera is not connected (the "Go on" button is off until it is). {connect} is
+   * app:connect.connect, the button's own label. */
+  'drainDone.connectFirst':
+    'The camera is not connected: press "{connect}" (step 01) first, then go on to step 04.',
+  'drainDone.notNow': 'Not now',
+
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Your turn',
   'yourTurn.reconnect.title': 'Your turn: press Connect device and pick the camera.',

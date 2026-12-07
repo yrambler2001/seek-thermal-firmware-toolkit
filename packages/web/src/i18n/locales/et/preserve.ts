@@ -124,6 +124,13 @@ export default {
 
   'patchHeld.warning':
     '**Teie kaamera töötab endiselt ajutise paigaga.** Samm 04 on kohustuslik: see paneb algse püsivara tagasi. Kuni see pole tehtud, hoidke alles uusim seansifail: siin laaditult saate sellega sammu 04 hiljem teha.',
+
+  'drainDone.title': 'Kogu välkmälu on salvestatud — samm 04 on endiselt kohustuslik',
+  'drainDone.saved':
+    'Samm 03 luges kogu 4 MB välkmälu ja salvestas selle seansifaili, mille teie brauser just alla laadis: {file}.',
+  'drainDone.connectFirst':
+    'Kaamera pole ühendatud: vajutage esmalt „{connect}“ (samm 01), seejärel minge edasi sammu 04 juurde.',
+  'drainDone.notNow': 'Mitte praegu',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Teie kord',
   'yourTurn.reconnect.title': 'Teie kord: vajutage „Ühenda seade“ ja valige kaamera.',

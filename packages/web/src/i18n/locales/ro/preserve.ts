@@ -125,6 +125,13 @@ export default {
 
   'patchHeld.warning':
     '**Camera dvs. rulează încă un patch temporar.** Pasul 04 este obligatoriu: pune la loc firmware-ul original. Până atunci, păstrați cel mai nou fișier de rulare: încărcat aici, vă permite să rulați pasul 04 mai târziu.',
+
+  'drainDone.title': 'Toată memoria flash este salvată — pasul 04 rămâne obligatoriu',
+  'drainDone.saved':
+    'Pasul 03 a citit întreaga memorie flash de 4 MB și a salvat-o în fișierul de rulare pe care browserul dvs. tocmai l-a descărcat: {file}.',
+  'drainDone.connectFirst':
+    'Camera nu este conectată: apăsați mai întâi „{connect}” (pasul 01), apoi mergeți la pasul 04.',
+  'drainDone.notNow': 'Nu acum',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Rândul dumneavoastră',
   'yourTurn.reconnect.title':

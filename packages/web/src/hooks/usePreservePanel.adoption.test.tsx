@@ -237,10 +237,10 @@ vi.mock('@/lib/preserve/client', async (importOriginal) => {
   };
 });
 
-const downloads: { name: string; bytes: number }[] = [];
+const downloads: { name: string; bytes: number; data: Uint8Array }[] = [];
 vi.mock('@/lib/download', () => ({
   downloadBytes: (data: Uint8Array, name: string): void => {
-    downloads.push({ name, bytes: data.length });
+    downloads.push({ name, bytes: data.length, data });
   },
 }));
 
@@ -542,6 +542,12 @@ describe('the reset is not a swap — the guard and the opener ladder cooperate'
     });
     expect(current(mounted).panel.state?.steps.drain?.status).toBe('done');
     expect(downloads.length).toBe(2);
+    /* The whole-flash read finished: the page's "step 04 is still required" dialog is due, with the
+     * replug ask behind it (TESTING.md 42.116). */
+    expect(current(mounted).panel.drainNotice).toEqual({
+      runId: current(mounted).panel.state?.runId,
+      fileName: downloads.at(-1)?.name,
+    });
     mounted.unmount();
   }, 15_000); /* the ladder's real 1 s pauses: the ask lands on its third attempt */
 
@@ -580,6 +586,8 @@ describe('the reset is not a swap — the guard and the opener ladder cooperate'
     const log = linesOf(current(mounted).panel, 'patch-dump');
     expect(log).toContain('Stopped: after the restart the camera reports it entered slot A');
     expect(log).not.toContain('ERROR:');
+    /* Nothing was read: no "the flash is saved" dialog (TESTING.md 42.116). */
+    expect(current(mounted).panel.drainNotice).toBeNull();
     /* The patch is still on the camera: leaving the page asks first (TESTING.md 42.114). */
     expect(leaveAsks()).toBe(true);
     mounted.unmount();
@@ -608,6 +616,52 @@ describe('the reset is not a swap — the guard and the opener ladder cooperate'
     expect(current(mounted).panel.state?.steps.restore?.status).toBe('done');
     expect(leaveAsks()).toBe(false);
     mounted.unmount();
+  });
+
+  it('the whole-flash read that finishes here asks for the "step 04 is still required" dialog once; a run file never does (TESTING.md 42.116)', async () => {
+    fakePatchSites = [
+      { name: 'arm cursor reset', offset: 0x3dc6, before: [0xa5, 0x81], after: [0xe5, 0x60] },
+    ];
+    const unitA = fakeCameraUnit(0x0010);
+    const mounted = mountPanel([unitA]);
+    await waitFor(() => current(mounted).device.device !== null);
+    await runTo(mounted, 'read-build', () => current(mounted).panel.state?.nextStep === 'commit');
+    /* Step 02 reads, nothing is written yet: no dialog. */
+    expect(current(mounted).panel.drainNotice).toBeNull();
+    act(() => {
+      void current(mounted).panel.runPhase('patch-dump');
+    });
+    await waitFor(() => current(mounted).panel.activePhase === null);
+    expect(current(mounted).panel.state?.steps.drain?.status).toBe('done');
+    const saved = downloads.at(-1);
+    if (saved === undefined) throw new Error('no run file was saved after the whole-flash read');
+    expect(saved.name).toMatch(/-full-dump\.zip$/);
+    expect(current(mounted).panel.drainNotice).toEqual({
+      runId: current(mounted).panel.state?.runId,
+      fileName: saved.name,
+    });
+
+    /* Closed: it stays closed, through re-renders and a second save of the run file. */
+    act(() => {
+      current(mounted).panel.closeDrainNotice();
+    });
+    expect(current(mounted).panel.drainNotice).toBeNull();
+    mounted.rerender();
+    act(() => {
+      current(mounted).panel.saveAgain();
+    });
+    expect(current(mounted).panel.drainNotice).toBeNull();
+    mounted.unmount();
+
+    /* The same run file, loaded on a fresh page: the read did not run here, so no dialog. */
+    const fresh = mountPanel([fakeCameraUnit(0x0010)]);
+    await act(async () => {
+      await current(fresh).panel.loadRunFile(new File([Uint8Array.from(saved.data)], saved.name));
+    });
+    expect(current(fresh).panel.state?.steps.drain?.status).toBe('done');
+    expect(current(fresh).panel.state?.nextStep).toBe('restore');
+    expect(current(fresh).panel.drainNotice).toBeNull();
+    fresh.unmount();
   });
 
   it('phase ②: a build whose own arm tail resets the cursor (1.0.3.0) owes no replug, with no site for it', async () => {

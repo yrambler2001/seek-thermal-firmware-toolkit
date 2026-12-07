@@ -231,6 +231,17 @@ export interface PreservePrompt {
   readonly kind: 'reconnect' | 'replug' | 'replug-before-restore' | 'power-cycle';
 }
 
+/**
+ * Step 03's whole-flash read finished on this page, live (not read from a run file): the run it belongs to and
+ * the run file saved right after it. The page shows its "step 04 is still required" dialog once for it, when the
+ * phase has ended, until `closeDrainNotice` (TESTING.md 42.116).
+ */
+export interface DrainNotice {
+  readonly runId: string;
+  /** The run file the browser downloaded after the whole-flash read. */
+  readonly fileName: string;
+}
+
 export interface PreservePanelApi {
   readonly loadReporter: ReporterHandle;
   readonly phaseReporters: Readonly<Record<PreservePhaseId, ReporterHandle>>;
@@ -242,6 +253,8 @@ export interface PreservePanelApi {
   readonly prompt: PreservePrompt | null;
   readonly loading: boolean;
   readonly lastSave: RunFileSave | null;
+  /** The whole-flash read that finished live and whose dialog is not closed yet, or null. */
+  readonly drainNotice: DrainNotice | null;
   /** The delivered image against the backup, once both are in hand. */
   readonly deliveredCheck: DeliveredCheck | null;
   /**
@@ -260,6 +273,8 @@ export interface PreservePanelApi {
   cancel: () => void;
   saveAgain: () => void;
   loadRunFile: (file: File) => Promise<void>;
+  /** Closes the whole-flash read's dialog for good: it does not come back for that run. */
+  closeDrainNotice: () => void;
 }
 
 function lastCompletedStep(state: PreserveRunState): PreserveStepId | 'created' {
@@ -317,6 +332,10 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
   const [state, setState] = useState<PreserveRunState | null>(null);
   const [lastSave, setLastSave] = useState<RunFileSave | null>(null);
   const [prompt, setPrompt] = useState<PreservePrompt | null>(null);
+  const [drainNotice, setDrainNotice] = useState<DrainNotice | null>(null);
+  const closeDrainNotice = useCallback((): void => {
+    setDrainNotice(null);
+  }, []);
   /* The camera's unlock flag is the device's, shared with every panel (TESTING.md 42.59). A phase's sessions mark it at
    * each close, below. */
   const unlockNote = device.unlocked;
@@ -359,29 +378,34 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
   /* ---- the run file ---------------------------------------------------- */
 
   /* `label` names what the run had got to in the file name — the last
-   * completed step, or the step that failed or was cancelled. */
-  const saveRunFile = useCallback((after: RunFileSave['afterStep'], label?: string): void => {
-    const current = stateRef.current;
-    if (current === null) return;
-    const now = new Date();
-    const zip = buildRunFile(current, checkpoints.current, extra.current, now);
-    const fileName = runFileName(
-      current.runId,
-      now,
-      label ??
-        (after === 'created' || after === 'loaded' || after === 'manual'
-          ? after
-          : STEP_FILE_LABEL[after]),
-    );
-    downloadBytes(zip, fileName, 'application/zip');
-    setLastSave({
-      runId: current.runId,
-      afterStep: after,
-      at: now.toISOString(),
-      bytes: zip.length,
-      fileName,
-    });
-  }, []);
+   * completed step, or the step that failed or was cancelled. Returns the
+   * file's name, or null when there is no run to save. */
+  const saveRunFile = useCallback(
+    (after: RunFileSave['afterStep'], label?: string): string | null => {
+      const current = stateRef.current;
+      if (current === null) return null;
+      const now = new Date();
+      const zip = buildRunFile(current, checkpoints.current, extra.current, now);
+      const fileName = runFileName(
+        current.runId,
+        now,
+        label ??
+          (after === 'created' || after === 'loaded' || after === 'manual'
+            ? after
+            : STEP_FILE_LABEL[after]),
+      );
+      downloadBytes(zip, fileName, 'application/zip');
+      setLastSave({
+        runId: current.runId,
+        afterStep: after,
+        at: now.toISOString(),
+        bytes: zip.length,
+        fileName,
+      });
+      return fileName;
+    },
+    [],
+  );
 
   /* ---- the session opener ladder --------------------------------------- */
 
@@ -706,6 +730,7 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
         const meta = phaseMeta(phase);
         sawDisconnect.current = false;
         setPrompt(null);
+        setDrainNotice(null);
         rep.reset(
           meta.resetsCamera ? t('preserve:status.runningRestarts') : t('preserve:status.running'),
         );
@@ -816,7 +841,13 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
             ran.add(step);
             rep.reporter.log(`${stepMeta(step).label} — done`, 'ok');
           }
-          saveRunFile(lastCompletedStep(current));
+          const saved = saveRunFile(lastCompletedStep(current));
+          /* The whole-flash read ran here and finished: once the phase has ended (after the replug
+           * wait below, when one is owed), the page says the flash is saved and that step 04 is still
+           * required (TESTING.md 42.116). Not after a failed or cancelled read, nor from a run file. */
+          if (ran.has('drain') && saved !== null) {
+            setDrainNotice({ runId: current.runId, fileName: saved });
+          }
           deviceRef.current.setResetWindow(false);
           const lastStep = meta.steps.at(-1);
           const replugOwed =
@@ -922,6 +953,7 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
         async () => {
           const rep = loadReporter;
           rep.reset(t('preserve:status.readingFile'));
+          setDrainNotice(null);
           try {
             const bytes = new Uint8Array(await file.arrayBuffer());
             rep.reporter.log(`${file.name} — ${String(bytes.length)} B`, 'detail');
@@ -1050,6 +1082,7 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
       prompt,
       loading: runner.active === LOAD_PANEL_ID,
       lastSave,
+      drainNotice,
       deliveredCheck,
       unlockNote,
       runPhase,
@@ -1057,6 +1090,7 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
       cancel,
       saveAgain,
       loadRunFile,
+      closeDrainNotice,
     }),
     [
       loadReporter,
@@ -1066,6 +1100,7 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
       runner.active,
       prompt,
       lastSave,
+      drainNotice,
       deliveredCheck,
       unlockNote,
       runPhase,
@@ -1073,6 +1108,7 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
       cancel,
       saveAgain,
       loadRunFile,
+      closeDrainNotice,
     ],
   );
 }

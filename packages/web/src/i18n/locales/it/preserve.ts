@@ -126,6 +126,13 @@ export default {
 
   'patchHeld.warning':
     '**La termocamera funziona ancora con una patch temporanea.** Il passaggio 04 è obbligatorio: rimette il firmware originale. Finché non l’hai eseguito, conserva il file di esecuzione più recente: caricato qui, ti permette di eseguire il passaggio 04 più tardi.',
+
+  'drainDone.title': 'Tutta la memoria flash è salvata: il passaggio 04 resta obbligatorio',
+  'drainDone.saved':
+    'Il passaggio 03 ha letto tutta la flash da 4 MB e l’ha salvata nel file di esecuzione che il browser ha appena scaricato: {file}.',
+  'drainDone.connectFirst':
+    'La termocamera non è collegata: premi prima «{connect}» (passaggio 01), poi vai al passaggio 04.',
+  'drainDone.notNow': 'Non ora',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Tocca a te',
   'yourTurn.reconnect.title': 'Tocca a te: premi Collega dispositivo e seleziona la termocamera.',

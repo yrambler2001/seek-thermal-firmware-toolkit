@@ -449,6 +449,7 @@ function preserveStub(
     prompt: null,
     loading: false,
     lastSave: null,
+    drainNotice: null,
     deliveredCheck: null,
     unlockNote: false,
     runPhase: () => Promise.resolve(),
@@ -456,6 +457,7 @@ function preserveStub(
     cancel: () => undefined,
     saveAgain: () => undefined,
     loadRunFile: () => Promise.resolve(),
+    closeDrainNotice: () => undefined,
     ...over,
   };
 }
