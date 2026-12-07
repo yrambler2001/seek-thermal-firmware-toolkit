@@ -207,6 +207,12 @@ export default {
   'fps.notOffered': 'Correctif de fréquence d’images non proposé : {reason}',
   'fps.readFirst':
     'lisez d’abord les emplacements — le correctif est préparé à partir de l’image de l’emplacement lui-même',
+  'fps.readPatch':
+    'Correctif de fréquence d’images non proposé, car cet emplacement contient le correctif de lecture temporaire de Preserve (laissé par une exécution arrêtée avant son étape 04).',
+  'fps.readPatchFinish':
+    'Terminez l’exécution Preserve : choisissez le fichier de cette exécution (le .zip que la page Preserve a téléchargé) avec « {load} » dans l’onglet « {tab} », puis lancez l’étape 04, qui remet le firmware d’origine.',
+  'fps.readPatchCopy':
+    'Ou copiez un autre emplacement dans celui-ci. {source:ins} contient l’image d’origine {version} : appuyez sur « {button} » dans sa ligne.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Tous les emplacements',

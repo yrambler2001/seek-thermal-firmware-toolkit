@@ -208,6 +208,12 @@ export default {
   'fps.notOffered': 'Parche de velocidad de fotogramas no disponible: {reason}',
   'fps.readFirst':
     'primero lee las ranuras: el parche se planifica a partir de la propia imagen de la ranura',
+  'fps.readPatch':
+    'Parche de velocidad de fotogramas no disponible porque esta ranura contiene el parche temporal de lectura de Preserve (de una ejecución que se detuvo antes de su paso 04).',
+  'fps.readPatchFinish':
+    'Termina la ejecución de Preserve: elige el archivo de esa ejecución (el .zip que descargó la página de Preserve) con «{load}» en la pestaña «{tab}» y luego ejecuta el paso 04, que vuelve a poner el firmware original.',
+  'fps.readPatchCopy':
+    'O copia otra ranura en esta. {source:ins} contiene la imagen de serie {version}: pulsa «{button}» en su fila.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Todas las ranuras',

@@ -52,6 +52,7 @@ import { WINDOW_SIZE } from '../protocol/ops.js';
 import type { SeekDevice } from '../protocol/client.js';
 import { wordSum32 } from '../image/bank.js';
 import { FPS_MEASURED_HZ, identifyFpsImage } from '../preservation/fps-patch.js';
+import { locateOwnReadPatch } from '../preservation/patch.js';
 import { KEY_PAIRS, locateFFKeys } from '../preservation/patch.js';
 /* boot-choice.ts imports nothing that writes (the frame-rate warning built on it is fps-boot-warning.ts),
  * so this read names the next start through the function the page and the CLI call, with no cycle. */
@@ -800,7 +801,8 @@ export function unknownBootabilityWhyMessage(state: Pick<DeviceState, 'checkKey'
 /**
  * The frame rate a decrypted image carries, for its bank's line: a patched table entry (at its measured
  * rate where one is recorded, as fps-boot-warning.ts `fpsPatchHeldBy` gives it) or a corpus build of a
- * known rate.
+ * known rate. An image that is Preserve's temporary read patch, left by a run that stopped before its step
+ * 04 (`locateOwnReadPatch`), is named as that (TESTING.md 42.115).
  */
 export function frameRateNote(plain: Uint8Array | null): string {
   if (plain === null) return '';
@@ -812,6 +814,11 @@ export function frameRateNote(plain: Uint8Array | null): string {
   /* A corpus build of a known rate, said without its table name (compact_pro-1.0.3.0-FF is an id, not a
    * name a person reads; TESTING.md 42.86). */
   if (identity.known !== null) return `, runs at ${String(identity.known.hz)} Hz`;
+  if (identity.length !== null && identity.stockEntries.length === 0) {
+    if (locateOwnReadPatch(plain.subarray(0, identity.length)) !== null) {
+      return ', Preserve’s temporary read patch (from a run that stopped before its step 04)';
+    }
+  }
   return '';
 }
 

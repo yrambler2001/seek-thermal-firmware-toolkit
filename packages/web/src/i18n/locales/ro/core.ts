@@ -649,6 +649,8 @@ export default {
     '{bank:acc} nu are nicio imagine decriptată căreia să i se aplice patch-ul (este gol)',
   'fps.plan.noImage':
     '{bank:acc} nu are nicio imagine decriptată căreia să i se aplice patch-ul (nu a fost citit sau nicio cheie nu îl deschide)',
+  'fps.plan.readPatch':
+    'acest slot conține patch-ul temporar de citire al Preserve (de la o rulare oprită înainte de pasul ei 04)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name:ins} a fost scris, dar recitirea lui nu diferă de slotul salvat doar așa cum s-a planificat, așa că sloturile de după el nu au fost scrise',

@@ -209,6 +209,12 @@ export default {
   /* {reason} is core's, or fps.readFirst. */
   'fps.notOffered': 'Záplata snímkové frekvence se nenabízí: {reason}',
   'fps.readFirst': 'nejdřív přečtěte sloty — záplata se plánuje z vlastního obrazu slotu',
+  'fps.readPatch':
+    'Záplata snímkové frekvence se nenabízí, protože tento slot obsahuje dočasnou čtecí záplatu Preserve (z běhu, který se zastavil před svým krokem 04).',
+  'fps.readPatchFinish':
+    'Dokončete běh Preserve: tlačítkem „{load}“ na kartě „{tab}“ vyberte soubor toho běhu (.zip, který stáhla stránka Preserve), potom proveďte krok 04, který vrátí původní firmware.',
+  'fps.readPatchCopy':
+    'Nebo do něj zkopírujte jiný slot. {source} obsahuje původní obraz {version}: stiskněte „{button}“ v jeho řádku.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Všechny sloty',

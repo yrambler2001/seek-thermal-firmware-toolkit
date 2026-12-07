@@ -27,6 +27,7 @@ import {
   recordedParam,
   supportReasonMessage,
   type FpsPlan,
+  type FpsReadPatchHeld,
   type SlotInputKind,
   type SlotKey,
   type SlotView,
@@ -111,8 +112,34 @@ export function fpsOffNote(plan: FpsPlan, supported: boolean): string | null {
     if (plan.earlierPatch === true) return t('slots:fps.earlierPatch', { hz: plan.hz });
     return t('slots:fps.atRate', { hz: plan.hz });
   }
+  /* Preserve's temporary read patch, left by a run that stopped before its step 04 (TESTING.md 42.115): the
+   * row lists the ways out under it (readPatchWays). */
+  if (plan.readPatch !== undefined) return t('slots:fps.readPatch');
   /* A reason core gives no code yet (the patch table's own, the build's support) stays English. */
   return t('slots:fps.notOffered', { reason: coreText(plan.reasonMessage ?? plan.reason) });
+}
+
+/**
+ * The ways out for bank `key` when it holds Preserve's temporary read patch (TESTING.md 42.115): finish the
+ * run that left it (its step 04 puts the original firmware back), and, only when another bank holds the stock
+ * image under the patch byte for byte (core's `readPatchHeldBy`), copy that bank into this one with the copy
+ * button on its row. The copy is the ordinary write: into the booted bank it asks the extra confirmation the
+ * row names, sends no reset, and takes effect after a replug, as the write's dialog says.
+ */
+export function readPatchWays(key: SlotKey, held: FpsReadPatchHeld): string[] {
+  const finish = t('slots:fps.readPatchFinish', {
+    load: t('preserve:runFile.load'),
+    tab: t('app:tab.preserve'),
+  });
+  if (held.copyFrom === null) return [finish];
+  return [
+    finish,
+    t('slots:fps.readPatchCopy', {
+      source: bankNameRef(held.copyFrom),
+      version: held.stockVersion ?? t('slots:table.unknownVersion'),
+      button: copyLabel(key),
+    }),
+  ];
 }
 
 /**
@@ -554,6 +581,13 @@ export function SlotTable({
                     <span className="block text-[0.75rem] leading-snug text-muted-foreground">
                       {fpsOff}
                     </span>
+                  )}
+                  {fpsOff !== null && fps.status === 'refused' && fps.readPatch !== undefined && (
+                    <ul className="list-disc space-y-1 pl-4 text-[0.75rem] leading-snug text-muted-foreground">
+                      {readPatchWays(key, fps.readPatch).map((way) => (
+                        <li key={way}>{way}</li>
+                      ))}
+                    </ul>
                   )}
                 </div>
               </TableCell>

@@ -711,6 +711,8 @@ export default {
   'fps.plan.empty': '{bank:ine} pole dekrüptitud kujutist, mida paigata (pesa on tühi)',
   'fps.plan.noImage':
     '{bank:ine} pole dekrüptitud kujutist, mida paigata (seda ei loetud või ükski võti seda ei ava)',
+  'fps.plan.readPatch':
+    'selles pesas on Preserve’i ajutine lugemispaik (seansist, mis peatus enne oma sammu 04)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name} kirjutati, kuid selle tagasilugemine ei erine salvestatud pesast ainult plaanitud viisil, nii et järgmisi pesasid ei kirjutatud',

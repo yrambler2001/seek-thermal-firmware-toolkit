@@ -24,6 +24,7 @@ export const NAME_PARAMS = {
   'slots:status.cancelled.many': ['banks'],
   'slots:table.caption': ['a', 'b', 'r'],
   'slots:table.copyTo': ['bank'],
+  'slots:fps.readPatchCopy': ['source'],
   'slots:table.risk.recovery': ['bank'],
   'slots:everyBank.note': ['order'],
   'slots:everyBank.noteBootedLast': ['order'],

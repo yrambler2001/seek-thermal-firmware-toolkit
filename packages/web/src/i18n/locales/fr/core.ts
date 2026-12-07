@@ -652,6 +652,8 @@ export default {
   'fps.plan.empty': '{bank:ins} n’a aucune image déchiffrée à corriger (il est vide)',
   'fps.plan.noImage':
     '{bank:ins} n’a aucune image déchiffrée à corriger (il n’a pas été lu, ou aucune clé ne l’ouvre)',
+  'fps.plan.readPatch':
+    'cet emplacement contient le correctif de lecture temporaire de Preserve (laissé par une exécution arrêtée avant son étape 04)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name:ins} a été écrit, mais sa relecture ne diffère pas de l’emplacement enregistré seulement comme prévu : les emplacements suivants n’ont donc pas été écrits',

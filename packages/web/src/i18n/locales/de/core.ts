@@ -603,6 +603,8 @@ export default {
   'fps.plan.empty': '{bank} hat kein entschlüsseltes Image zum Patchen (er ist leer)',
   'fps.plan.noImage':
     '{bank} hat kein entschlüsseltes Image zum Patchen (er wurde nicht gelesen, oder kein Schlüssel öffnet ihn)',
+  'fps.plan.readPatch':
+    'dieser Slot enthält den temporären Lese-Patch von Preserve (aus einem Durchlauf, der vor seinem Schritt 04 angehalten hat)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name} wurde geschrieben, aber die zurückgelesenen Daten weichen nicht nur wie geplant vom gesicherten Slot ab, daher wurden die Slots danach nicht geschrieben',

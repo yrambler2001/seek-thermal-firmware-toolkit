@@ -206,6 +206,12 @@ export default {
   /* {reason} is core's, or fps.readFirst. */
   'fps.notOffered': 'Kadru ātruma ielāps netiek piedāvāts: {reason}',
   'fps.readFirst': 'vispirms nolasiet slotus — ielāps tiek plānots pēc paša slota attēla',
+  'fps.readPatch':
+    'Kadru ātruma ielāps netiek piedāvāts, jo šajā slotā ir Preserve pagaidu lasīšanas ielāps (no sesijas, kas apstājās pirms sava 04. soļa).',
+  'fps.readPatchFinish':
+    'Pabeidziet Preserve sesiju: cilnē „{tab}“ ar „{load}“ izvēlieties tās sesijas failu (.zip, ko lejupielādēja Preserve lapa), pēc tam izpildiet 04. soli, kas atliek atpakaļ oriģinālo aparātprogrammatūru.',
+  'fps.readPatchCopy':
+    'Vai arī iekopējiet tajā citu slotu. {source} satur rūpnīcas {version} attēlu: tā rindā nospiediet „{button}“.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Visi sloti',

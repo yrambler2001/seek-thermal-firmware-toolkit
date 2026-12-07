@@ -209,6 +209,12 @@ export default {
   'fps.notOffered': 'Kadrų dažnio pataisa nesiūloma: {reason}',
   'fps.readFirst':
     'pirmiausia nuskaitykite lizdus — pataisa planuojama pagal paties lizdo atvaizdą',
+  'fps.readPatch':
+    'Kadrų dažnio pataisa nesiūloma, nes šiame lizde yra laikinas Preserve skaitymo pataisymas (iš seanso, sustojusio prieš savo 04 žingsnį).',
+  'fps.readPatchFinish':
+    'Užbaikite Preserve seansą: kortelėje „{tab}“ mygtuku „{load}“ pasirinkite to seanso failą (.zip, kurį atsisiuntė Preserve puslapis), tada atlikite 04 žingsnį, kuris grąžina originalią mikroprogramą.',
+  'fps.readPatchCopy':
+    'Arba nukopijuokite į jį kitą lizdą. {source} turi gamyklinį {version} atvaizdą: jo eilutėje spustelėkite „{button}“.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Visi lizdai',

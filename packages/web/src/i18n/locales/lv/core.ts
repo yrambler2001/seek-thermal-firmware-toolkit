@@ -645,6 +645,8 @@ export default {
   'fps.plan.empty': '{bank:loc} nav atšifrēta attēla, kam uzlikt ielāpu (slots ir tukšs)',
   'fps.plan.noImage':
     '{bank:loc} nav atšifrēta attēla, kam uzlikt ielāpu (tas netika nolasīts, vai neviena atslēga to neatver)',
+  'fps.plan.readPatch':
+    'šajā slotā ir Preserve pagaidu lasīšanas ielāps (no sesijas, kas apstājās pirms sava 04. soļa)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name} tika ierakstīts, bet tā kontrolnolasīšana atšķiras no saglabātā slota ne tikai plānotajā veidā, tāpēc nākamie sloti netika ierakstīti',

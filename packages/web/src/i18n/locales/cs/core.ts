@@ -641,6 +641,8 @@ export default {
   'fps.plan.empty': 've {bank:loc} není žádný dešifrovaný obraz k záplatování (je prázdný)',
   'fps.plan.noImage':
     've {bank:loc} není žádný dešifrovaný obraz k záplatování (nebyl přečten nebo ho neotevře žádný klíč)',
+  'fps.plan.readPatch':
+    'tento slot obsahuje dočasnou čtecí záplatu Preserve (z běhu, který se zastavil před svým krokem 04)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name} byl zapsán, ale jeho kontrolní čtení se od uloženého slotu neliší jen podle plánu, takže se sloty po něm nezapsaly',

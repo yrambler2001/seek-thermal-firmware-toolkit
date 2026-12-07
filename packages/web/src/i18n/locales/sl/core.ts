@@ -654,6 +654,8 @@ export default {
   'fps.plan.empty': '{bank} nima dešifrirane slike za popravek (prazna je)',
   'fps.plan.noImage':
     '{bank} nima dešifrirane slike za popravek (ni bila prebrana ali je noben ključ ne odpre)',
+  'fps.plan.readPatch':
+    'ta reža vsebuje začasni bralni popravek orodja Preserve (iz izvedbe, ki se je ustavila pred svojim korakom 04)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name} je bila zapisana, vendar se njeno kontrolno branje ne razlikuje od shranjene reže samo tako, kot je bilo načrtovano, zato je bilo zapisovanje ustavljeno pred naslednjimi režami',

@@ -180,6 +180,12 @@ export default {
   /* {reason} is core's, or fps.readFirst. */
   'fps.notOffered': '不提供帧率补丁：{reason}',
   'fps.readFirst': '请先读取槽位——补丁是根据该槽位自身的镜像规划的',
+  'fps.readPatch':
+    '不提供帧率补丁，因为这个槽位存放着 Preserve 的临时读取补丁（来自一次在步骤 04 之前停止的运行）。',
+  'fps.readPatchFinish':
+    '完成那次 Preserve 运行：在“{tab}”标签页用“{load}”选择那次运行的文件（Preserve 页面下载的 .zip），然后运行步骤 04，它会把原始固件放回去。',
+  'fps.readPatchCopy':
+    '或者把另一个槽位复制到这里。{source}存放着原厂 {version} 镜像：在它那一行按“{button}”。',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': '所有槽位',

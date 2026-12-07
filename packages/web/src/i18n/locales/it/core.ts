@@ -650,6 +650,8 @@ export default {
   'fps.plan.empty': '{bank:acc} non ha un’immagine decifrata a cui applicare la patch (è vuoto)',
   'fps.plan.noImage':
     '{bank:acc} non ha un’immagine decifrata a cui applicare la patch (non è stato letto o nessuna chiave lo apre)',
+  'fps.plan.readPatch':
+    'questo slot contiene la patch temporanea di lettura di Preserve (lasciata da un’esecuzione fermata prima del suo passaggio 04)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name:ins} è stato scritto, ma la sua rilettura non differisce dallo slot salvato solo come previsto, quindi gli slot successivi non sono stati scritti',

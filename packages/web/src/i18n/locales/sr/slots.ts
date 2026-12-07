@@ -203,6 +203,12 @@ export default {
   /* {reason} is core's, or fps.readFirst. */
   'fps.notOffered': 'Zakrpa brzine kadrova nije ponuđena: {reason}',
   'fps.readFirst': 'prvo pročitajte slotove — zakrpa se planira iz sopstvene slike slota',
+  'fps.readPatch':
+    'Zakrpa brzine kadrova nije ponuđena jer ovaj slot sadrži privremenu zakrpu za čitanje alata Preserve (iz sesije koja se zaustavila pre svog koraka 04).',
+  'fps.readPatchFinish':
+    'Završite Preserve sesiju: dugmetom „{load}“ na kartici „{tab}“ izaberite fajl te sesije (.zip koji je preuzela Preserve stranica), pa izvršite korak 04, koji vraća originalni firmver.',
+  'fps.readPatchCopy':
+    'Ili kopirajte drugi slot u ovaj. {source} sadrži originalnu sliku {version}: pritisnite „{button}“ u njegovom redu.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Svi slotovi',

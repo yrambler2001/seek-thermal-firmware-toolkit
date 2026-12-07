@@ -92,6 +92,7 @@ import {
   type FpsPatchOptions,
   type FpsPatchResult,
   type FpsPlan,
+  type FpsReadPatchHeld,
   type Reporter,
   type RestoreReadBack,
   type SaveBackup,
@@ -413,6 +414,31 @@ export function bootRisk(report: SlotsReport, view: SlotView): string | null {
     return `the camera's booted bank could not be determined, so ${bank} may be the one it boots`;
   }
   return null;
+}
+
+/**
+ * The ways out for a bank that holds Preserve's temporary read patch (core `readPatchHeldBy`, TESTING.md
+ * 42.115), as the page says them: finish the run that left it (its step 04 puts the original firmware back),
+ * or, only when another bank holds the stock image under the patch, copy that bank into this one. The copy is
+ * the ordinary `slots copy`: it asks first, needs --acknowledge-risk for the booted bank and recovery R, sends
+ * no reset, and the bank runs after a replug.
+ */
+export function readPatchWaysText(
+  report: SlotsReport,
+  key: SlotKey,
+  held: FpsReadPatchHeld,
+): string {
+  const finish =
+    'To put the original firmware back, finish the Preserve run that left it: run its step 04 ' +
+    '(`seek-fw preserve --resume <that run’s directory>`; a run made on the page: load its .zip on ' +
+    'the "Dump & decrypt 0.x/1.x" tab and run step 04).';
+  if (held.copyFrom === null) return finish;
+  const view = findView(report, key);
+  const risk = view !== null && bootRisk(report, view) !== null ? ' --acknowledge-risk' : '';
+  return (
+    `${finish} Or copy another bank into it: ${bankName(held.copyFrom)} holds the stock ` +
+    `${held.stockVersion ?? '(unknown)'} image: \`seek-fw slots copy ${held.copyFrom} ${key}${risk}\`.`
+  );
 }
 
 /** Why `slots flash` will not send this image to this bank, or null when it may proceed. */
@@ -742,6 +768,14 @@ export function listLines(
     if (risk !== null) notes.push(`${bank}: a write needs --acknowledge-risk: ${risk}.`);
     if (view.unreadReason !== null) notes.push(`${bank}: not read — ${view.unreadReason}`);
     if (view.content === 'empty') notes.push(emptyBankNote(report, view));
+    /* A bank that holds Preserve's temporary read patch: what it holds, and the ways out (TESTING.md 42.115). */
+    const fps = fpsPlanOfBank(report, view.entry.key);
+    if (fps.status === 'refused' && fps.readPatch !== undefined) {
+      notes.push(
+        `${bank}: ${fps.reason}, so no frame-rate patch is offered. ` +
+          readPatchWaysText(report, view.entry.key, fps.readPatch),
+      );
+    }
   }
   if (notes.length > 0) {
     lines.push('', heading('Notes', color));
@@ -1428,6 +1462,16 @@ export function fpsPlanJson(plan: FpsPlan): Record<string, unknown> {
     changedBytes: null,
     sumWord: null,
     row: null,
+    /* Only on a bank that holds Preserve's temporary read patch (TESTING.md 42.115): the stock firmware under
+     * it, and the bank that holds that stock image and can be copied into it (null when none does). */
+    ...(plan.status === 'refused' && plan.readPatch !== undefined
+      ? {
+          readPatch: {
+            stockVersion: plan.readPatch.stockVersion,
+            copyFrom: plan.readPatch.copyFrom,
+          },
+        }
+      : {}),
   };
 }
 
@@ -1575,7 +1619,10 @@ async function patchFpsAction(
     if (plan.status !== 'offer') {
       throw new CliError(`${bankName(key)}: ${plan.reason}`, {
         code: 'slots/refused',
-        hint: NOTHING_SENT,
+        hint:
+          plan.status === 'refused' && plan.readPatch !== undefined
+            ? `${NOTHING_SENT} ${readPatchWaysText(report, key, plan.readPatch)}`
+            : NOTHING_SENT,
       });
     }
     refusePatchRisk(report, [key], write, flags.acknowledgeRisk);

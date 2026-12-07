@@ -183,8 +183,10 @@ export {
   everyBankWriteOrder,
   fpsEveryBankPlan,
   fpsPlanOfBank,
+  FPS_READ_PATCH_REASON,
   patchBankFps,
   patchEveryBankFps,
+  readPatchHeldBy,
   writeFpsPatch,
   type FpsBankVerdict,
   type FpsEveryBankPlan,
@@ -194,6 +196,7 @@ export {
   type FpsPatchResult,
   type FpsPlan,
   type FpsReadBackCheck,
+  type FpsReadPatchHeld,
 } from './fps-patch.js';
 export {
   BOOT_UNNAMED_RISK,

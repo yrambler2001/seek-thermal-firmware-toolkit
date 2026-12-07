@@ -206,6 +206,12 @@ export default {
   /* {reason} is core's, or fps.readFirst. */
   'fps.notOffered': 'Popravek hitrosti sličic ni na voljo: {reason}',
   'fps.readFirst': 'najprej preberite reže — popravek se načrtuje iz slike same reže',
+  'fps.readPatch':
+    'Popravek hitrosti sličic ni na voljo, ker ta reža vsebuje začasni bralni popravek orodja Preserve (iz izvedbe, ki se je ustavila pred svojim korakom 04).',
+  'fps.readPatchFinish':
+    'Dokončajte izvedbo Preserve: z gumbom „{load}“ na zavihku „{tab}“ izberite datoteko tiste izvedbe (.zip, ki ga je prenesla stran Preserve), nato izvedite korak 04, ki povrne izvirno vdelano programsko opremo.',
+  'fps.readPatchCopy':
+    'Ali pa vanjo kopirajte drugo režo. {source} vsebuje tovarniško sliko {version}: pritisnite „{button}“ v njeni vrstici.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Vse reže',

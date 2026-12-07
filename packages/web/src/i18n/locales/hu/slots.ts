@@ -202,6 +202,12 @@ export default {
   'fps.notOffered': 'Képkockasebesség-módosítás nem érhető el: {reason}',
   'fps.readFirst':
     'előbb olvassa ki a slotokat – a módosítás a slot saját lemezképe alapján készül',
+  'fps.readPatch':
+    'Képkockasebesség-módosítás nem érhető el, mert ez a slot a Preserve ideiglenes olvasási javítását tartalmazza (egy olyan futtatásból, amely a 04. lépése előtt leállt).',
+  'fps.readPatchFinish':
+    'Fejezze be a Preserve-futtatást: a „{tab}” lapon a „{load}” gombbal válassza ki annak a futtatásnak a fájlját (a .zip-et, amelyet a Preserve oldal letöltött), majd futtassa le a 04. lépést, amely visszateszi az eredeti firmware-t.',
+  'fps.readPatchCopy':
+    'Vagy másoljon ebbe egy másik slotot. A gyári {version} lemezképet {source:nom} tartalmazza: nyomja meg a „{button}” gombot a sorában.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Minden slot',

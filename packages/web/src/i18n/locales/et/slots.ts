@@ -199,6 +199,12 @@ export default {
   /* {reason} is core's, or fps.readFirst. */
   'fps.notOffered': 'Kaadrisageduse paika ei pakuta: {reason}',
   'fps.readFirst': 'lugege esmalt pesad — paik planeeritakse pesa enda kujutise põhjal',
+  'fps.readPatch':
+    'Kaadrisageduse paika ei pakuta, sest selles pesas on Preserve’i ajutine lugemispaik (seansist, mis peatus enne oma sammu 04).',
+  'fps.readPatchFinish':
+    'Lõpetage Preserve’i seanss: valige vahekaardil „{tab}“ nupuga „{load}“ selle seansi fail (.zip, mille Preserve’i leht alla laadis), seejärel tehke samm 04, mis paneb algse püsivara tagasi.',
+  'fps.readPatchCopy':
+    'Või kopeerige sellesse mõni teine pesa. {source} sisaldab tehase kujutist {version}: vajutage selle real nuppu „{button}“.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Kõik pesad',

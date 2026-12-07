@@ -207,6 +207,12 @@ export default {
   'fps.notOffered': 'Patch della frequenza dei fotogrammi non proposta: {reason}',
   'fps.readFirst':
     'prima leggi gli slot: la patch si prepara a partire dall’immagine dello slot stesso',
+  'fps.readPatch':
+    'Patch della frequenza dei fotogrammi non proposta perché questo slot contiene la patch temporanea di lettura di Preserve (lasciata da un’esecuzione fermata prima del suo passaggio 04).',
+  'fps.readPatchFinish':
+    'Finisci l’esecuzione di Preserve: scegli il file di quell’esecuzione (lo .zip scaricato dalla pagina Preserve) con «{load}» nella scheda «{tab}», poi esegui il passaggio 04, che rimette il firmware originale.',
+  'fps.readPatchCopy':
+    'Oppure copia un altro slot in questo. {source:ins} contiene l’immagine originale {version}: premi «{button}» nella sua riga.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Tutti gli slot',

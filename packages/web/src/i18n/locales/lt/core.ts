@@ -644,6 +644,8 @@ export default {
   'fps.plan.empty': '{bank:loc} nėra iššifruoto atvaizdo, kurį būtų galima pataisyti (jis tuščias)',
   'fps.plan.noImage':
     '{bank:loc} nėra iššifruoto atvaizdo, kurį būtų galima pataisyti (jis nenuskaitytas arba jo neatidaro joks raktas)',
+  'fps.plan.readPatch':
+    'šiame lizde yra laikinas Preserve skaitymo pataisymas (iš seanso, sustojusio prieš savo 04 žingsnį)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name} įrašytas, bet jo kontrolinis nuskaitymas nuo išsaugoto lizdo skiriasi ne tik taip, kaip planuota, todėl po jo einantys lizdai neįrašyti',

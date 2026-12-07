@@ -652,6 +652,8 @@ export default {
   'fps.plan.empty': '{bank:acc} não tem nenhuma imagem desencriptada para o patch (está vazia)',
   'fps.plan.noImage':
     '{bank:acc} não tem nenhuma imagem desencriptada para o patch (não foi lida ou nenhuma chave a abre)',
+  'fps.plan.readPatch':
+    'esta ranhura contém o patch temporário de leitura do Preserve (de uma execução que parou antes do seu passo 04)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name:ins} foi escrita, mas a sua releitura não difere da ranhura guardada apenas como planeado, por isso as ranhuras seguintes não foram escritas',

@@ -656,6 +656,8 @@ export default {
     '{bank:acc} no tiene ninguna imagen descifrada a la que aplicar el parche (está vacía)',
   'fps.plan.noImage':
     '{bank:acc} no tiene ninguna imagen descifrada a la que aplicar el parche (no se leyó o ninguna clave la abre)',
+  'fps.plan.readPatch':
+    'esta ranura contiene el parche temporal de lectura de Preserve (de una ejecución que se detuvo antes de su paso 04)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name:ins} se escribió, pero su relectura no difiere de la ranura guardada solo según lo previsto, así que no se escribieron las ranuras siguientes',

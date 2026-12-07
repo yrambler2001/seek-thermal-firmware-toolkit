@@ -205,6 +205,12 @@ export default {
   'fps.notOffered': 'Patch da taxa de fotogramas indisponível: {reason}',
   'fps.readFirst':
     'leia primeiro as ranhuras — o patch é planeado a partir da própria imagem da ranhura',
+  'fps.readPatch':
+    'Patch da taxa de fotogramas indisponível porque esta ranhura contém o patch temporário de leitura do Preserve (de uma execução que parou antes do seu passo 04).',
+  'fps.readPatchFinish':
+    'Termine a execução do Preserve: escolha o ficheiro dessa execução (o .zip que a página do Preserve descarregou) com «{load}» no separador «{tab}» e depois execute o passo 04, que repõe o firmware original.',
+  'fps.readPatchCopy':
+    'Ou copie outra ranhura para esta. {source:ins} contém a imagem original {version}: prima «{button}» na linha dela.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Todas as ranhuras',

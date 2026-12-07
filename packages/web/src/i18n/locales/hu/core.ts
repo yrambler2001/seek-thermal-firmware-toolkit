@@ -757,6 +757,8 @@ export default {
   'fps.plan.empty': '{bank:ine} nincs módosítható visszafejtett lemezkép (üres)',
   'fps.plan.noImage':
     '{bank:ine} nincs módosítható visszafejtett lemezkép (nem lett kiolvasva, vagy egyik kulcs sem nyitja meg)',
+  'fps.plan.readPatch':
+    'ez a slot a Preserve ideiglenes olvasási javítását tartalmazza (egy olyan futtatásból, amely a 04. lépése előtt leállt)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     'Az írás {name:ill} megtörtént, de a visszaolvasott adat nem csak a tervezett módon tér el az elmentett slottól, ezért az utána következő slotok nem íródtak.',

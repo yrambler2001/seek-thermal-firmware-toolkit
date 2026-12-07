@@ -641,6 +641,8 @@ export default {
   'fps.plan.empty': '{bank} nema dešifrovanu sliku za krpljenje (prazan je)',
   'fps.plan.noImage':
     '{bank} nema dešifrovanu sliku za krpljenje (nije pročitan ili ga ne otvara nijedan ključ)',
+  'fps.plan.readPatch':
+    'ovaj slot sadrži privremenu zakrpu za čitanje alata Preserve (iz sesije koja se zaustavila pre svog koraka 04)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name} je upisan, ali se njegovo kontrolno čitanje ne razlikuje od sačuvanog slota samo onako kako je planirano, pa slotovi posle njega nisu upisani',

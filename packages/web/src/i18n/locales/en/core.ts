@@ -583,6 +583,9 @@ export default {
   'fps.plan.noPlain': '{bank} cannot take a decrypted image on this build: {reason}',
   'fps.plan.empty': '{bank} has no decrypted image to patch (it is empty)',
   'fps.plan.noImage': '{bank} has no decrypted image to patch (it was not read or no key opens it)',
+  /** A bank that holds Preserve’s temporary read patch (as in preserve.image.ownPatchRefusal); "step 04" is the Preserve tab's last step, "Put the original firmware back & verify" (preserve:phase.restoreVerify.label). */
+  'fps.plan.readPatch':
+    'this bank holds Preserve’s temporary read patch (from a run that stopped before its step 04)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name} was written, but its read-back does not differ from the saved bank only as planned, so the banks after it were not written',

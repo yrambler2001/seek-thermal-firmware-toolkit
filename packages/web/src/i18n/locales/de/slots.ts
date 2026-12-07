@@ -208,6 +208,12 @@ export default {
   'fps.notOffered': 'Bildraten-Patch nicht angeboten: {reason}',
   'fps.readFirst':
     'lesen Sie zuerst die Slots — der Patch wird aus dem eigenen Image des Slots geplant',
+  'fps.readPatch':
+    'Bildraten-Patch nicht angeboten, weil dieser Slot den temporären Lese-Patch von Preserve enthält (aus einem Durchlauf, der vor seinem Schritt 04 angehalten hat).',
+  'fps.readPatchFinish':
+    'Schließen Sie den Preserve-Durchlauf ab: Wählen Sie mit „{load}“ im Tab „{tab}“ die Datei jenes Durchlaufs (die .zip, die die Preserve-Seite heruntergeladen hat), und führen Sie dann Schritt 04 aus, der die Original-Firmware zurückspielt.',
+  'fps.readPatchCopy':
+    'Oder kopieren Sie einen anderen Slot in diesen. {source} enthält das Original-Image {version}: Klicken Sie in seiner Zeile auf „{button}“.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Alle Slots',

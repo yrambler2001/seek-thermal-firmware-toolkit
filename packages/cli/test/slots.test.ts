@@ -14,6 +14,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   APPLICATION_KEY_PAIRS,
   buildSlotPlan,
+  buildV1Patch,
   buildZip,
   equalBytes,
   FF_VENDOR_STAGED,
@@ -26,8 +27,10 @@ import {
   LENGTH_OFFSET,
   prepareSlotFlash,
   readBackReferenceOf,
+  REBALANCE_WORD_OFFSET,
   safeVersion,
   SeekError,
+  wordSum,
   writeBannerOf,
   type DeviceState,
   type DumpedSlot,
@@ -693,7 +696,76 @@ describe('refusals', () => {
  * list: what a person reads
  * ==================================================================== */
 
+/* ---- a bank that holds Preserve's temporary read patch (TESTING.md 42.115) ---- */
+
+/** A 1.3.0.8 8 Hz stock image Preserve's patch builder takes (core's families.test.ts shapes), word sum 0. */
+function readPatchStock(seed = 0x2468ace1): Uint8Array {
+  const bytes = new Uint8Array(0x4000);
+  let state = seed;
+  for (let i = 0; i < bytes.length; i++) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    bytes[i] = state & 0xff;
+  }
+  bytes.set(hexToBytes('00000614000005140000021400000014'), 0x3000);
+  bytes.set(hexToBytes('4ff480336360e360'), 0x3000 - 0x4a);
+  const dv = new DataView(bytes.buffer);
+  dv.setUint32(0x200, IMAGE_MAGIC, true);
+  dv.setUint32(LENGTH_OFFSET, bytes.length, true);
+  dv.setUint32(0x20c, 0x0800_0301, true);
+  dv.setUint32(REBALANCE_WORD_OFFSET, 0, true);
+  dv.setUint32(0x3ff0, 0, true);
+  dv.setUint32(0x3ff0, (0 - wordSum(bytes)) >>> 0, true);
+  return bytes;
+}
+
+/** The fixture camera with slot A holding Preserve's read patch on `readPatchStock()`, and R holding `r`. */
+function readPatchReport(r: Uint8Array): SlotsReport {
+  const stock = readPatchStock();
+  const patched = buildV1Patch(stock).patched;
+  const report = reportOf({ booted: 'a' });
+  const images: Partial<Record<SlotKey, Uint8Array>> = { a: patched, r };
+  return {
+    ...report,
+    slots: report.slots.map((slot) => {
+      const image = images[slot.entry.key];
+      return slot.state === null || image === undefined
+        ? slot
+        : { ...slot, state: { ...slot.state, plain: image } };
+    }),
+  };
+}
+
+const READ_PATCH_REASON =
+  'this bank holds Preserve’s temporary read patch (from a run that stopped before its step 04)';
+
 describe('slots list', () => {
+  it('names a bank that holds Preserve’s temporary read patch, and copying from the bank that holds its stock image (TESTING.md 42.115)', () => {
+    const report = readPatchReport(readPatchStock());
+    const text = listLines(report, false).join('\n');
+    expect(text).toContain(`Slot A: ${READ_PATCH_REASON}, so no frame-rate patch is offered.`);
+    expect(text).toContain(
+      'finish the Preserve run that left it: run its step 04 (`seek-fw preserve --resume <that run’s directory>`',
+    );
+    expect(text).toContain(
+      'Or copy another bank into it: recovery R holds the stock 1.3.0.8 image: `seek-fw slots copy r a --acknowledge-risk`.',
+    );
+    const document = JSON.parse(JSON.stringify(listResult(report))) as {
+      slots: { bank: string; patch: { reason: string; readPatch?: unknown } }[];
+    };
+    expect(document.slots[0]?.patch).toMatchObject({
+      reason: READ_PATCH_REASON,
+      readPatch: { stockVersion: '1.3.0.8', copyFrom: 'r' },
+    });
+    expect(document.slots[2]?.patch.readPatch).toBeUndefined();
+  });
+
+  it('gives only the run’s step 04 when no bank holds the stock image under the patch', () => {
+    const text = listLines(readPatchReport(readPatchStock(0x1357)), false).join('\n');
+    expect(text).toContain(`Slot A: ${READ_PATCH_REASON}`);
+    expect(text).toContain('seek-fw preserve --resume');
+    expect(text).not.toContain('seek-fw slots copy');
+  });
+
   it('shows the camera, every bank, and what each one can take', () => {
     const text = listLines(reportOf({ booted: 'a' }), false).join('\n');
     expect(text).toContain('Seek Compact PRO');
@@ -2324,6 +2396,36 @@ describe('patch-fps', () => {
     expect((error as CliError).message).toBe(
       'slot A: the frame-rate patch is already applied: this image runs at 18 Hz',
     );
+  });
+
+  it('refuses a bank that holds Preserve’s temporary read patch with that reason, and says the ways out (TESTING.md 42.115)', async () => {
+    const { ops } = fakeOps(reportOf({ booted: 'a' }));
+    const refusedWith = (copyFrom: SlotKey | null): SlotOps => ({
+      ...ops,
+      fpsPlan: () => ({
+        status: 'refused',
+        reason: READ_PATCH_REASON,
+        readPatch: { stockVersion: '1.3.0.0', copyFrom },
+      }),
+    });
+    const withCopy = (await slotsCommandWith(refusedWith('r'))(
+      contextFor(['slots', 'patch-fps', 'a', '--no-probe'], cameraIo()),
+    ).catch((caught: unknown) => caught)) as CliError;
+    expect(withCopy).toBeInstanceOf(CliError);
+    expect(withCopy.code).toBe('slots/refused');
+    expect(withCopy.message).toBe(`slot A: ${READ_PATCH_REASON}`);
+    expect(withCopy.hint).toContain('Nothing was sent to the camera.');
+    expect(withCopy.hint).toContain(
+      '`seek-fw preserve --resume <that run’s directory>`; a run made on the page: load its .zip on the "Dump & decrypt 0.x/1.x" tab and run step 04).',
+    );
+    expect(withCopy.hint).toContain(
+      'recovery R holds the stock 1.3.0.0 image: `seek-fw slots copy r a --acknowledge-risk`.',
+    );
+    const alone = (await slotsCommandWith(refusedWith(null))(
+      contextFor(['slots', 'patch-fps', 'a', '--no-probe'], cameraIo()),
+    ).catch((caught: unknown) => caught)) as CliError;
+    expect(alone.hint).toContain('seek-fw preserve --resume');
+    expect(alone.hint).not.toContain('slots copy');
   });
 
   it('refuses to patch the booted bank without --acknowledge-risk, before the plan, the question and the dump (TESTING.md 42.86)', async () => {

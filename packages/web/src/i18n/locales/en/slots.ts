@@ -198,6 +198,20 @@ export default {
   /* {reason} is core's, or fps.readFirst. */
   'fps.notOffered': 'Frame-rate patch not offered: {reason}',
   'fps.readFirst': 'read the slots first — the patch is planned from the bank’s own image',
+  /*
+   * A bank that holds Preserve’s temporary read patch (core fps.plan.readPatch), then the ways out, one list
+   * item each. Use the words of core preserve.image.ownPatchRefusal for "temporary read patch", "that run’s
+   * file" and "step 04" (the Preserve tab's last step, preserve:phase.restoreVerify.label).
+   */
+  'fps.readPatch':
+    'Frame-rate patch not offered because this bank holds Preserve’s temporary read patch (from a run that stopped before its step 04).',
+  /* {load} is preserve:runFile.load, the button that opens a run file; {tab} is app:tab.preserve, the Preserve tab's label. */
+  'fps.readPatchFinish':
+    'Finish the Preserve run: choose that run’s file (the .zip the Preserve page downloaded) with "{load}" on the "{tab}" tab, then run step 04, which puts the original firmware back.',
+  /* Only when another bank holds the stock image under the patch. {source} is that bank (a name, starting a
+   * sentence), {version} its firmware, {button} the copy button on its row (table.copyTo, "Copy to slot A"). */
+  'fps.readPatchCopy':
+    'Or copy another bank into this one. {source} holds the stock {version} image: press "{button}" on its row.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Every bank',

@@ -533,6 +533,8 @@ export default {
   'fps.plan.noPlain': '在此版本上，{bank} 不能接受解密后的镜像：{reason}',
   'fps.plan.empty': '{bank} 中没有可修补的解密镜像（它是空的）',
   'fps.plan.noImage': '{bank} 中没有可修补的解密镜像（它没有被读取，或者没有密钥能打开它）',
+  'fps.plan.readPatch':
+    '这个槽位存放着 Preserve 的临时读取补丁（来自一次在步骤 04 之前停止的运行）',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name} 已写入，但它的回读结果与保存的槽位相比，差异不只是计划中的那些，因此其后的槽位都没有写入',

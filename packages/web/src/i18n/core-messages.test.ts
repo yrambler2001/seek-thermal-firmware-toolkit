@@ -150,6 +150,7 @@ import {
   staleDescriptorMessage,
   stagedClauseMessage,
   FPS_TABLE_REASON,
+  FPS_READ_PATCH_REASON,
   VERSION_NOTE,
   COPY_WORDS,
   RESTORE_WORDS,
@@ -1320,6 +1321,8 @@ function samples(base: DeviceState): CoreMessage[] {
   ]) {
     add(reason);
   }
+  /* A bank that holds Preserve's temporary read patch (TESTING.md 42.115). */
+  add(FPS_READ_PATCH_REASON);
 
   /* decrypt: a bank file's refusal and notes */
   add(SLOT_FILE_WORDS.wrongSize(100));

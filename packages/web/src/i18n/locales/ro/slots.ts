@@ -206,6 +206,12 @@ export default {
   'fps.notOffered': 'Patch pentru rata de cadre neoferit: {reason}',
   'fps.readFirst':
     'citiți mai întâi sloturile — patch-ul se planifică pornind de la imaginea proprie a slotului',
+  'fps.readPatch':
+    'Patch pentru rata de cadre neoferit, deoarece acest slot conține patch-ul temporar de citire al Preserve (de la o rulare oprită înainte de pasul ei 04).',
+  'fps.readPatchFinish':
+    'Terminați rularea Preserve: alegeți fișierul acelei rulări (.zip-ul descărcat de pagina Preserve) cu „{load}” în fila „{tab}”, apoi rulați pasul 04, care pune la loc firmware-ul original.',
+  'fps.readPatchCopy':
+    'Sau copiați alt slot în acesta. {source:ins} conține imaginea originală {version}: apăsați „{button}” pe rândul lui.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Toate sloturile',

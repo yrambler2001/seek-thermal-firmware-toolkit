@@ -208,6 +208,12 @@ export default {
   'fps.notOffered': 'Łatka liczby klatek niedostępna: {reason}',
   'fps.readFirst':
     'najpierw odczytaj sloty — łatka jest planowana na podstawie obrazu samego slotu',
+  'fps.readPatch':
+    'Łatka liczby klatek niedostępna, bo ten slot zawiera tymczasową łatkę odczytu Preserve (z przebiegu, który zatrzymał się przed swoim krokiem 04).',
+  'fps.readPatchFinish':
+    'Dokończ przebieg Preserve: przyciskiem „{load}” na karcie „{tab}” wybierz plik tamtego przebiegu (.zip pobrany przez stronę Preserve), a potem wykonaj krok 04, który przywraca oryginalny firmware.',
+  'fps.readPatchCopy':
+    'Albo skopiuj do niego inny slot. {source} zawiera oryginalny obraz {version}: naciśnij „{button}” w jego wierszu.',
 
   /* "Make N FPS in every bank", beside the table. */
   'everyBank.toolbar': 'Wszystkie sloty',

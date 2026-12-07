@@ -52,6 +52,7 @@ import { sha256Sync } from '../slots/write-sha.js';
 import { FPS_KNOWN_RATE, FPS_PATCH_TABLE, type FpsPatchSource } from './fps-patch-table.js';
 import { fpsRowName } from './fps-row-words.js';
 import { coreMessage, type CoreMessage } from '../message.js';
+import type { SlotKey } from '../profiles/types.js';
 
 export { FPS_NOT_PATCHED_NOTES } from './fps-patch-table.js';
 
@@ -525,7 +526,25 @@ export type FpsPlan =
       readonly reason: string;
       /** `reason` as a message, for the page, where core gives it a code. */
       readonly reasonMessage?: CoreMessage;
+      /** Set when the bank holds Preserve's temporary read patch (slots/fps-patch.ts `fpsPlanOfBank`). */
+      readonly readPatch?: FpsReadPatchHeld;
     };
+
+/**
+ * A bank that holds Preserve's temporary read patch, left by a run that stopped before its step 04
+ * (`locateOwnReadPatch` finds the stock image under it; TESTING.md 42.115). The bank is not patched for the
+ * frame rate; the ways out are that run's step 04, or a copy of the stock image from another bank.
+ */
+export interface FpsReadPatchHeld {
+  /** The firmware version the stock image under the patch names in its header, or null when it names none. */
+  readonly stockVersion: string | null;
+  /**
+   * Another bank of the camera that holds that stock image byte for byte and can be copied, the one to copy
+   * into this bank; null when no bank does, or when the stock image under the patch is not certain (a patch
+   * this release does not build byte for byte).
+   */
+  readonly copyFrom: SlotKey | null;
+}
 
 /**
  * What can be done to one decrypted image: the table entry for its rate, or why none. The

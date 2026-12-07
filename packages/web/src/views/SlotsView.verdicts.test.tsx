@@ -5,7 +5,9 @@
  *   - a reason every off button of a row shares is said once, under the row's buttons; buttons off for
  *     different reasons keep their own words;
  *   - a bank the read could not read puts no banner on the camera: the other banks keep their controls;
- *   - a bank that is not offered the frame-rate patch says why, an empty bank included.
+ *   - a bank that is not offered the frame-rate patch says why, an empty bank included;
+ *   - a bank that holds Preserve's temporary read patch says so, with the ways out: the run's step 04, and the
+ *     copy from the bank that holds the stock image, only when one does (TESTING.md 42.115).
  * The state is core's real read (`fakeDeviceState`), changed in the one field each test is about.
  */
 
@@ -15,8 +17,21 @@ import type { SlotsPanelApi } from '../hooks/useSlotsPanel';
 import { fakeDeviceState } from '../test-fixtures';
 import { render, renderHook } from '../test-helpers';
 import { slotPlan, slotReport } from '../test-slots';
-import { getProfile, type DeviceState, type FpsPlan, type SlotKey } from '@seek-fw/core';
-import { sharedOffReason } from '../components/SlotTable';
+import {
+  buildV1Patch,
+  fpsPlanOfBank,
+  getProfile,
+  hexToBytes,
+  IMAGE_MAGIC,
+  LENGTH_OFFSET,
+  REBALANCE_WORD_OFFSET,
+  wordSum,
+  type DeviceState,
+  type FpsPlan,
+  type SlotKey,
+  type SlotsReport,
+} from '@seek-fw/core';
+import { fpsOffNote, sharedOffReason } from '../components/SlotTable';
 import { SlotsView } from './SlotsView';
 
 let base: DeviceState;
@@ -249,6 +264,98 @@ describe('SlotsView: a bank not offered the frame-rate patch says why, empty ban
     expect(container.textContent).toContain('This build is not supported here');
     expect(container.textContent).not.toContain('Frame-rate patch not offered');
     unmount();
+  });
+});
+
+/** A 1.3.0.8 8 Hz stock image Preserve's patch builder takes (core's families.test.ts shapes), word sum 0. */
+function readPatchStock(seed = 0x2468ace1): Uint8Array {
+  const bytes = new Uint8Array(0x4000);
+  let state = seed;
+  for (let i = 0; i < bytes.length; i++) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    bytes[i] = state & 0xff;
+  }
+  bytes.set(hexToBytes('00000614000005140000021400000014'), 0x3000);
+  bytes.set(hexToBytes('4ff480336360e360'), 0x3000 - 0x4a);
+  const dv = new DataView(bytes.buffer);
+  dv.setUint32(0x200, IMAGE_MAGIC, true);
+  dv.setUint32(LENGTH_OFFSET, bytes.length, true);
+  dv.setUint32(0x20c, 0x0800_0301, true);
+  dv.setUint32(REBALANCE_WORD_OFFSET, 0, true);
+  dv.setUint32(0x3ff0, 0, true);
+  dv.setUint32(0x3ff0, (0 - wordSum(bytes)) >>> 0, true);
+  return bytes;
+}
+
+/** The writable camera's read with slot A holding Preserve's read patch on `readPatchStock()` and R holding `r`. */
+function readPatchReport(r: Uint8Array): SlotsReport {
+  const report = slotReport(writableCamera());
+  const images: Partial<Record<SlotKey, Uint8Array>> = {
+    a: buildV1Patch(readPatchStock()).patched,
+    r,
+  };
+  return {
+    ...report,
+    slots: report.slots.map((slot) => {
+      const image = images[slot.entry.key];
+      return slot.state === null || image === undefined
+        ? slot
+        : { ...slot, state: { ...slot.state, plain: image } };
+    }),
+  };
+}
+
+describe('SlotsView: a bank that holds Preserve’s temporary read patch says so, and the ways out (TESTING.md 42.115)', () => {
+  const REASON =
+    'Frame-rate patch not offered because this bank holds Preserve’s temporary read patch (from a run that stopped before its step 04).';
+  const FINISH =
+    'Finish the Preserve run: choose that run’s file (the .zip the Preserve page downloaded) with "Load a run file…" on the "Dump & decrypt 0.x/1.x" tab, then run step 04, which puts the original firmware back.';
+
+  /** The page with core's own plan for each bank of `report`. */
+  function readPatchView(report: SlotsReport): ReturnType<typeof render> {
+    return view(
+      panel({
+        plan: slotPlan(true),
+        report,
+        planFps: (key: SlotKey) => fpsPlanOfBank(report, key),
+      }),
+    );
+  }
+
+  it('names the bank that holds the stock image, and the copy button on its row', () => {
+    const { container, unmount } = readPatchView(readPatchReport(readPatchStock()));
+    const [a, , r] = bankRows(container);
+    if (a === undefined || r === undefined) throw new Error('no bank row');
+    expect(a.textContent).toContain(REASON);
+    expect([...a.querySelectorAll('li')].map((item) => item.textContent)).toEqual([
+      FINISH,
+      'Or copy another bank into this one. Recovery R holds the stock 1.3.0.8 image: press "Copy to slot A" on its row.',
+    ]);
+    expect(a.textContent).not.toContain('Frame-rate patch not offered:');
+    expect(buttonsOf(a).some((button) => button.text.startsWith('Make '))).toBe(false);
+    /* The button the row names is there, on R's row, and on. */
+    expect(buttonsOf(r).find((button) => button.text === 'Copy to slot A')?.enabled).toBe(true);
+    unmount();
+  });
+
+  it('gives only the run’s step 04 when no bank holds the stock image (another image in R)', () => {
+    const { container, unmount } = readPatchView(readPatchReport(readPatchStock(0x1357)));
+    const a = bankRows(container)[0];
+    if (a === undefined) throw new Error('no bank row');
+    expect(a.textContent).toContain(REASON);
+    expect([...a.querySelectorAll('li')].map((item) => item.textContent)).toEqual([FINISH]);
+    expect(a.textContent).not.toContain('Or copy another bank');
+    unmount();
+  });
+
+  it('says the same reason in "Make N FPS in every bank", which leaves the bank as it is', () => {
+    const plan: FpsPlan = {
+      status: 'refused',
+      reason:
+        'this bank holds Preserve’s temporary read patch (from a run that stopped before its step 04)',
+      readPatch: { stockVersion: '1.3.0.0', copyFrom: 'r' },
+    };
+    expect(fpsOffNote(plan, true)).toBe(REASON);
   });
 });
 

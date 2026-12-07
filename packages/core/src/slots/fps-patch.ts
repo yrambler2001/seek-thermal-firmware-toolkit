@@ -50,11 +50,16 @@ import type { CipherProfile } from '../profiles/types.js';
 import {
   applyFpsPatch,
   FPS_MEASURED_HZ,
+  fpsImageLength,
   planFpsPatch,
   verifyFpsPatchedImage,
   type FpsPatch,
   type FpsPlan,
+  type FpsReadPatchHeld,
 } from '../preservation/fps-patch.js';
+import { locateOwnReadPatch, type OwnReadPatch } from '../preservation/patch.js';
+import { parseImageHeader } from '../image/header.js';
+import { copySourceRefusalMessage } from './copy.js';
 import type { WorkflowContext } from '../workflows/types.js';
 import {
   bankNameParam,
@@ -75,6 +80,7 @@ import type {
   SlotFlashPlan,
   SlotKey,
   SlotsReport,
+  SlotView,
 } from './types.js';
 
 export interface FpsPatchOptions {
@@ -188,10 +194,69 @@ export function fpsPlanOfBank(report: SlotsReport, key: SlotKey): FpsPlan {
           ),
     );
   }
-  return planFpsPatch(plain, report.state.version);
+  const plan = planFpsPatch(plain, report.state.version);
+  /* An image the table refuses may be Preserve's temporary read patch, left by a run that stopped before
+   * its step 04: then it says so, and the way out, not that the build has no entry (TESTING.md 42.115). */
+  if (plan.status !== 'refused') return plan;
+  const held = readPatchHeldBy(report, key);
+  if (held === null) return plan;
+  const reason = FPS_READ_PATCH_REASON;
+  return { status: 'refused', reason: reason.text, reasonMessage: reason, readPatch: held };
 }
 
-export type { FpsPatch, FpsPlan };
+export type { FpsPatch, FpsPlan, FpsReadPatchHeld };
+
+/** Why a bank that holds Preserve's temporary read patch is not offered the frame-rate patch. */
+export const FPS_READ_PATCH_REASON: CoreMessage = coreMessage(
+  'fps.plan.readPatch',
+  {},
+  'this bank holds Preserve’s temporary read patch (from a run that stopped before its step 04)',
+);
+
+/** `locateOwnReadPatch` once per decrypted image: the page plans each row on every render. */
+const OWN_READ_PATCH = new WeakMap<Uint8Array, OwnReadPatch | null>();
+
+/** Preserve's temporary read patch in a decrypted image (cut to its header's length), or null. */
+function ownReadPatchOf(plain: Uint8Array): OwnReadPatch | null {
+  const cached = OWN_READ_PATCH.get(plain);
+  if (cached !== undefined) return cached;
+  const length = fpsImageLength(plain);
+  const found = length === null ? null : locateOwnReadPatch(plain.subarray(0, length));
+  OWN_READ_PATCH.set(plain, found);
+  return found;
+}
+
+/**
+ * Whether bank `key` holds Preserve's temporary read patch (`locateOwnReadPatch`, the detector Preserve's own
+ * backup step uses), and if so the stock firmware under it and another bank to copy that stock image from.
+ * Null when the bank holds no such patch. A bank is named as the source only when the stock image comes back
+ * with certainty (the patch this release builds on it is the bank's image byte for byte), the bank holds
+ * that image byte for byte, and it can be copied (`copySourceRefusalMessage`); A, then B, then R. Pure.
+ */
+export function readPatchHeldBy(report: SlotsReport, key: SlotKey): FpsReadPatchHeld | null {
+  const plain = report.slots.find((view) => view.entry.key === key)?.state?.plain ?? null;
+  if (plain === null) return null;
+  const found = ownReadPatchOf(plain);
+  if (found === null) return null;
+  const holdsStock = (other: SlotView): boolean => {
+    const image = other.state?.plain ?? null;
+    const length = image === null ? null : fpsImageLength(image);
+    return (
+      image !== null &&
+      length !== null &&
+      equalBytes(image.subarray(0, length), found.stock) &&
+      copySourceRefusalMessage(report, other.entry.key) === null
+    );
+  };
+  const source =
+    found.kind === 'exact'
+      ? report.slots.find((other) => other.entry.key !== key && holdsStock(other))
+      : undefined;
+  return {
+    stockVersion: parseImageHeader(found.stock)?.versionStr ?? null,
+    copyFrom: source?.entry.key ?? null,
+  };
+}
 
 function refusedPlan(reason: CoreMessage): FpsPlan {
   return { status: 'refused', reason: reason.text, reasonMessage: reason };

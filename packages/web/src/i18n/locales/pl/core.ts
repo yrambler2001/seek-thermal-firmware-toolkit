@@ -649,6 +649,8 @@ export default {
   'fps.plan.empty': '{bank} nie ma odszyfrowanego obrazu do załatania (jest pusty)',
   'fps.plan.noImage':
     '{bank} nie ma odszyfrowanego obrazu do załatania (nie został odczytany albo nie otwiera go żaden klucz)',
+  'fps.plan.readPatch':
+    'ten slot zawiera tymczasową łatkę odczytu Preserve (z przebiegu, który zatrzymał się przed swoim krokiem 04)',
   /** `{name}`: the bank (label form). */
   'fpsEvery.stopped.readBack':
     '{name} został zapisany, ale jego odczyt kontrolny nie różni się od zachowanego slotu tylko w zaplanowany sposób, więc kolejne sloty nie zostały zapisane',
