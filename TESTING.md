@@ -15380,3 +15380,87 @@ The second item shows only with a `copyFrom`. The page has no tab called "Preser
 - L5. No camera run: the copy into the booted bank while it runs the read patch is the ordinary booted-bank write and step 04 writes that bank under the same patch, but this exact sequence was not run on hardware.
 
 **9. Commits** (branch `fix/slots-preserve-patch-note`, on `b6412ba`; not merged, not pushed): `218c116` (the change, its tests and the 20 dictionaries), and this section.
+
+### 42.116 A dialog at the end of a live step 03: the whole flash is saved in the run file just downloaded, the camera still runs the temporary patch, and step 04 is required; "Go on to step 04" opens step 04's own write dialog, "Not now" leaves the amber box (no hardware, 2026-12-07)
+
+**Summary.** Agent 42.116 (Opus 5.5), on `fix/preserve-step3-modal`, from `fix/slots-preserve-patch-note` `28a2559` (42.115). No camera, J-Link or switch. The owner's report: after 42.114 people still take step 03 for the last step. The owner's decisions: a dialog when step 03's whole-flash read finishes, live, on the page, and only then (not after a failed or interrupted read, not for a run file loaded in that state); once per run; its main button is step 03's own "Go on to step 04: put the original firmware back", with the same action; "Not now", Escape and a click outside close it and leave the amber box, the badge and the leave-page prompt; the restore is not automated (the planned stop and the replug stay); the app's own dialog, never `window.alert`/`confirm`.
+
+**1. The check of 42.115** [source; test]. Its diff (`b6412ba..28a2559`) was read: core `readPatchHeldBy` (the WeakMap cache per decrypted image, the copy source only for an exact stock image held byte for byte and copyable, A then B then R), `fpsPlanOfBank`'s refusal with `readPatch`, the CLI's `readPatchWaysText` (`slots copy <from> <to>` matches the command's argument order, `--acknowledge-risk` from `bootRisk`), the page's `readPatchWays` (`copyLabel(key)` is "Copy to {bank}" with this bank as the target, the button on the source's row), the Info line and the 20 dictionaries. No fault was found; eslint and prettier are clean on its files. One tidy-up: `device-info.ts` imported from `../preservation/patch.js` twice; the two lines are one now.
+
+**2. When the dialog shows** [source; test]. `usePreservePanel` records a `drainNotice` (`{ runId, fileName }`) when the drain step ran in this phase run and completed, with the name of the run file saved right after it (`saveRunFile` now returns it). A drain that fails, stops as planned (42.101: nothing was read) or is cancelled records none. Loading a run file clears it, as does any phase start. It is the hook's state, so leaving the tab and coming back does not bring a closed dialog back, and an open one is still there. `PreserveView` opens it when the notice is this run's, no phase runs (so not during the replug wait of a patch made before the reader fix, whose "Your turn" ask needs the page), and the camera still runs the patch (`preservePatchOnCamera`: not on the 1.3.0.8 FF build, where no step 04 runs). `closeDrainNotice` ends it for good.
+
+**3. The dialog** [source; test]. `DrainDoneNotice` in `PreserveView.tsx`, built on the app's `AlertDialog` (Radix), as the write confirmation: `role="alertdialog"`, the title as its accessible name, the body as its description, focus kept inside, Escape closes it. English:
+
+| Part | Text |
+| --- | --- |
+| Title (`drainDone.title`) | The whole flash is saved — step 04 is still required |
+| Body (`drainDone.saved`) | Step 03 read the whole 4 MiB flash and saved it in the run file your browser just downloaded: {file}. |
+| Body (`patchHeld.warning`, 42.114's amber box) | **Your camera is still running a temporary patch.** Step 04 is required: it puts the original firmware back. Until it has run, keep the newest run file: loaded here, it lets you run step 04 later. |
+| With the replug still owed (`yourTurn.replugBeforeRestore.title`) | Before step 04: unplug the camera, plug it back in, then press Connect device. |
+| With no camera (`drainDone.connectFirst`) | The camera is not connected: press "Connect device" (step 01) first, then go on to step 04. |
+| Main button (`phase.goRestore`), focused | Go on to step 04: put the original firmware back |
+| Other button (`drainDone.notNow`) | Not now |
+
+- **Go on.** Closes the dialog and opens step 04's write dialog ("Put the original firmware back & verify — write to slot A?"), exactly what step 03's button of that name does (`onArmRestore`). Nothing runs before that dialog's "Yes — write to the camera", whose focus starts on Cancel, so a held Enter cannot write. It is off while a run is busy or no camera is connected, as step 03's button and step 04's start are; the dialog then says what to do first. The replug ask stays on the page behind it, with its Connect button.
+- **Not now**, Escape, a click on the dimmed page: close it for good. The focus goes to the amber box (`tabIndex={-1}`). The box, the "Done" badge, step 04's "Up next" and the leave-page prompt stay. The click outside is new to the app's `AlertDialogContent`: an optional `onOverlayClick` on the overlay (`data-slot="alert-dialog-overlay"`). The write confirmations pass none, so a stray click still does nothing there.
+- The CLI's "NOT FINISHED …" line (42.114) says the same as the dialog and is unchanged.
+
+**4. The e2e helpers and suites** [source; typecheck only]. A Radix dialog covers the page and makes it inert, so a suite that clicked step 04's button after step 03 would hit the dialog's overlay.
+
+- `e2e/lib/wizard.ts`: `runPhase('patch-dump')` waits up to 5 s after its run file for the dialog (`#preserve-drain-done`), keeps its text in `PhaseRun.notice`, and by default presses "Not now" and waits for it to go, so the page is as before and the next `runPhase('restore-verify')` presses step 04's own button. With `afterDrain: 'go-on'` it leaves the dialog open, and `runPhase('restore-verify')` starts from the dialog's "Go on to step 04" button, waits for it to close and confirms step 04's write dialog as before. Every Wizard (Chrome, Electron, the camera and bench targets) goes through this. The click guards allow both labels for the write runs (`PRESERVE_WRITE`, the bench's); the read-only guards never start step 03.
+- `emulator.e2e.ts`: step 03 with `afterDrain: 'go-on'`; it checks the title, the run file's name and the amber words in the dialog, and step 04 runs from the dialog's button.
+- `camera-write.e2e.ts`: soft checks that step 03 showed the dialog with the run file's name, and that the amber box is there after "Not now"; step 04 unchanged.
+- `preserve-bench.e2e.ts`: keeps the dialog's text in `03-notice.txt`; with `EXPECT=run` it checks the title (a planned stop shows none). Its own step-04 dialog handling is unchanged: the dialog is closed before it starts.
+- Read and left alone: `resume.e2e.ts` (03 then 04 through `runPhase`, default "Not now"), `pages-emu.e2e.ts` and `lib/camera-flow.ts` (they only read whether step 03's button is on), `readme-screenshots.ts` (step 02 only), `lib/bench/spec-page.ts` (the slots page), `e2e/electron/main.mjs` (no clicks; its Wizard is the shared one).
+- Not run here: the emulator, camera and bench suites (no camera; the emulator page suites take 9+ minutes). Typechecked with `-p e2e/tsconfig.json`.
+
+**5. Phone width** [measured]. The dialog opens only after a live whole-flash read, so `phone-layout-i18n.e2e.ts` draws it on its own: a module script loads `DrainDoneNotice`, React and ReactDOM from the dev server at the addresses `main.tsx` uses (the page's own module instances, so its language) and renders it over the Preserve tab, with a camera and without (states `preserve-drain-done`, `preserve-drain-done-offline`). It checks the file name is shown and that "Go on" is off only without a camera. With a dialog open the layout checks look only inside it: the page behind is covered and inert, and its own states are checked elsewhere (before this, the page's tab strip under the overlay counted as "under" the dialog's title).
+
+**6. Translations** [source]. `drainDone.title`, `.saved`, `.connectFirst` and `.notNow` in the 19 other languages, written by this agent and unreviewed. They keep each file's words from 42.113 to 42.115 (temporary patch, step 04, run file, put the original firmware back), the local size unit (4 MB, 4 Mo, 4 МБ), each file's quotation marks around "{connect}" (the Connect button's own label, `app:connect.connect`), and French's narrow no-break space before its colons.
+
+| Language | Title | Not now |
+| --- | --- | --- |
+| bg | Цялата флаш памет е запазена — стъпка 04 все още е задължителна | Не сега |
+| cs | Celá paměť flash je uložena — krok 04 je stále povinný | Teď ne |
+| de | Der gesamte Flash-Speicher ist gespeichert — Schritt 04 ist noch Pflicht | Nicht jetzt |
+| es | Toda la flash está guardada: el paso 04 sigue siendo obligatorio | Ahora no |
+| et | Kogu välkmälu on salvestatud — samm 04 on endiselt kohustuslik | Mitte praegu |
+| fr | Toute la mémoire flash est enregistrée — l’étape 04 reste obligatoire | Pas maintenant |
+| hu | A teljes flash memória mentve – a 04. lépés továbbra is kötelező | Most nem |
+| it | Tutta la memoria flash è salvata: il passaggio 04 resta obbligatorio | Non ora |
+| lt | Visa flash atmintis išsaugota — 04 žingsnis vis tiek privalomas | Ne dabar |
+| lv | Visa zibatmiņa ir saglabāta — 04. solis joprojām ir obligāts | Ne tagad |
+| pl | Cała pamięć flash jest zapisana — krok 04 nadal jest obowiązkowy | Nie teraz |
+| pt | Toda a memória flash está guardada — o passo 04 continua obrigatório | Agora não |
+| ro | Toată memoria flash este salvată — pasul 04 rămâne obligatoriu | Nu acum |
+| ru | Вся флеш-память сохранена — шаг 04 всё ещё обязателен | Не сейчас |
+| sk | Celá pamäť flash je uložená — krok 04 je stále povinný | Teraz nie |
+| sl | Celoten bliskovni pomnilnik je shranjen — korak 04 je še vedno obvezen | Ne zdaj |
+| sr | Ceo fleš je sačuvan — korak 04 je i dalje obavezan | Ne sada |
+| uk | Усю флеш-пам’ять збережено — крок 04 усе ще обов’язковий | Не зараз |
+| zh-Hans | 整个闪存已保存——仍必须执行步骤 04 | 暂不 |
+
+**7. Tests** [measured].
+
+- `PreserveView.test.tsx` (web, 6 new in a `describe`): the dialog's role, name, description, buttons and focus; "Go on" closes it and opens step 04's write dialog, and `restore-verify` runs only after its Yes; "Not now", Escape and the overlay click each close it, with the box, the badge and step 04's button left; once closed it stays closed through step 04's dialog opened and cancelled, and the focus is on the amber box; none during the replug wait, for another run, on the FF build, without a run or without the notice; with no camera ("Go on" off, the line, the focus on "Not now") and with the replug owed (the line, the ask still on the page).
+- `usePreservePanel.adoption.test.tsx` (web): a live 03 sets the notice with the downloaded `-full-dump.zip` name; closed, it stays closed through a re-render and "Save the run file again"; the same run file loaded on a fresh page sets none; the planned stop sets none; the cancelled replug wait still sets it (the drain had finished).
+
+**Runs** [measured]:
+
+| Run | Result |
+| --- | --- |
+| `npm run typecheck` (once after the core tidy-up, for the `dist` the web tests import) | core built; only the expected missing keys in the 19 dictionaries |
+| `tsc --noEmit` on `packages/core`, `packages/cli`, `packages/web/tsconfig.app.json` and `e2e`, after the translations | clean |
+| `npx vitest run --project web` | 590 passed (47 files, with `locales`, `key-usage`, `core-messages`, `pseudo-locale`) |
+| `npx vitest run packages/core/test/slots/fps-read-patch.test.ts` (the 42.115 file, after the import tidy-up) | 7 passed, 1 skipped (its corpus case: no corpus in this worktree) |
+| `npm run e2e:phone:i18n` (no hardware) | 1 passed (308 s): 20 languages, 13 states each (the two dialog states new), all fit at 360 px |
+| `npm run e2e:phone` (no hardware) | 1 passed |
+| eslint and prettier on the changed files | clean |
+
+**8. Leftovers.**
+
+- L1. No camera, emulator or bench run of the e2e changes (section 4); they are typechecked only.
+- L2. The phone state draws the dialog on its own React root; the live path (the phase ending, the notice in the hook) is covered by the web tests, not by a browser run.
+- L3. The translations are this agent's and unreviewed (section 6).
+
+**9. Commits** (branch `fix/preserve-step3-modal`, on `28a2559`; not merged, not pushed): `b7663ca` (the change, its tests, the e2e helpers and suites, the 20 dictionaries), and this section with the README and PRESERVATION lines.
