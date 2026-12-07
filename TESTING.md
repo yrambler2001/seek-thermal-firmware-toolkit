@@ -15320,3 +15320,63 @@ Banks A, B and R are handled the same way.
 - L5. No camera run.
 
 **8. Commits** (branch `fix/preserve-step-names`, on `acea4fc`; not merged, not pushed): `052e8ad` (the change, its tests, the 20 dictionaries, README and PRESERVATION.md), and this section.
+
+### 42.115 A bank that holds Preserve's temporary read patch says so on the slots page and in `seek-fw slots`, with the ways out: the run's step 04, or a copy from the bank that holds the stock image; "Make N FPS in every bank" leaves it with the same reason (no hardware, 2026-12-07)
+
+**Summary.** Agent 42.115 (Opus 5.5), on `fix/slots-preserve-patch-note`, from `fix/preserve-step-names` `b6412ba` (42.114). No camera, J-Link or switch. The owner's camera, a Compact 1.3.0.0 on the 2014 plain chain, was left by a Preserve run that stopped before its step 04: slot A holds Preserve's read patch (`8473b5e4…`) over the stock image `862717a8…`, recovery R is stock (`862717a8…`, byte for byte the run's `preserve_bank_a_plain.bin` and `preserve_bank_r_plain.bin`, and the corpus image `compact/2014.10.21-14.58.29-1.3.0.0`), slot B is erased. The slots row of slot A said "Frame-rate patch not offered: this image is not in the frame-rate patch table, so no frame-rate patch is made for this build. The table names the Compact 0.7.0.8 to 1.3.0.8 (8 Hz; …) …", which reads as if 1.3.0.0 had no entry (it has: R is offered 8 Hz to 32 Hz).
+
+**1. The check of 42.113 and 42.114** [source; test]. Their diffs (`14b7176..b6412ba`) were read: `locateOwnReadPatch` and its use in the derivation, the backup's held-bank rows, the choice, `preservePatchOnCamera`, the CLI's NOT FINISHED line, the step names and the three core sentences in 20 languages. No fault was found. `families.test.ts`, `steps.test.ts` and `patch.test.ts` (core, with the corpus) pass: 183 passed, 1 skipped (345 s). Nothing was changed in that work.
+
+**2. The detection, in core** [source; test]. `fpsPlanOfBank` (`slots/fps-patch.ts`) asks Preserve's own detector when the table refuses a bank's image: `readPatchHeldBy(report, key)` runs `locateOwnReadPatch` on the bank's decrypted image (cut to its header's length; once per image, a `WeakMap`, because the page plans each row on every render; 4 to 13 ms on the owner's image). When it finds the patch, the plan is refused with the new reason `fps.plan.readPatch` ("this bank holds Preserve’s temporary read patch (from a run that stopped before its step 04)", `FPS_READ_PATCH_REASON`) and carries `readPatch: { stockVersion, copyFrom }`:
+
+- `stockVersion`: the version the stock image under the patch names in its header;
+- `copyFrom`: the first bank, A, B then R, other than this one, whose decrypted image is that stock image byte for byte and that core's `copySourceRefusalMessage` lets be copied; null when no bank holds it, and always null when the detector's result is `shape` (a patch this release does not build byte for byte: the stock image under it is not certain). A bank that holds another image, or an erased one, is never named.
+
+No second detector: `locateOwnReadPatch` is the 42.113 function. `patchBankFps` refuses such a bank with the same words before the camera is asked anything, and `fpsEveryBankPlan` puts it in `others` with that plan, so "Make N FPS in every bank" leaves it as it is and says why (`patchEveryBankFps`'s refusal when no bank offers names it too). On the owner's camera the every-bank plan is R alone; A and B are left.
+
+The Info tab's bank line (core `frameRateNote`, the line `seek-fw info` prints too, English on both) already said "frame-rate patch 32 Hz" for a patched bank; it now says ", Preserve’s temporary read patch (from a run that stopped before its step 04)" for such a bank: "Slot A: firmware 1.3.0.0, 47768 B, Preserve’s temporary read patch (from a run that stopped before its step 04), plaintext chain, stored word sum 0 — valid". The slots table's firmware column shows the version and image id only, as before; nothing else on the slots page names what a bank holds.
+
+**3. The slots page** [source; test]. `fpsOffNote` returns the new sentence for such a plan, and the row lists the ways out under it (`readPatchWays`, a bulleted list). English (`locales/en/slots.ts`), the owner's case:
+
+- Frame-rate patch not offered because this bank holds Preserve’s temporary read patch (from a run that stopped before its step 04).
+  - Finish the Preserve run: choose that run’s file (the .zip the Preserve page downloaded) with "Load a run file…" on the "Dump & decrypt 0.x/1.x" tab, then run step 04, which puts the original firmware back.
+  - Or copy another bank into this one. Recovery R holds the stock 1.3.0.0 image: press "Copy to slot A" on its row.
+
+The second item shows only with a `copyFrom`. The page has no tab called "Preserve" (its label is "Dump & decrypt 0.x/1.x"), so the first item names the tab and the run-file button by their own keys (`app:tab.preserve`, `preserve:runFile.load`). The every-bank confirmation's "Left as they are" line says the first sentence.
+
+**4. The copy into the booted bank** [source]. In the owner's case the copy target, slot A, is the bank the camera boots and runs now. "Copy to slot A" on R's row is the page's ordinary write (`copyBank` → `prepareFrom` → `SlotWriteConfirm`): the row already says "Booted now: writing it asks for an extra confirmation"; the dialog says "Slot A is the bank the camera boots now. Writing it replaces the firmware the camera is running now. …", asks for the booted-bank tick box, saves slot A first in a zip, and says "No reset is sent. Unplug and replug the camera afterwards for the bank to take effect." The camera keeps running the patch until that replug. The suggestion says only which button to press; it promises no restart and no check beyond the write's own read-back (step 04 also re-reads the whole flash against the run's backup; the copy does not). The CLI's `slots copy` is the same write: it asks first, needs `--acknowledge-risk` for the booted bank and recovery R, and ends with the replug line.
+
+**5. The CLI** [source; test]. `seek-fw slots patch-fps a` on such a bank fails with "slot A: this bank holds Preserve’s temporary read patch (from a run that stopped before its step 04)" and the hint "Nothing was sent to the camera. To put the original firmware back, finish the Preserve run that left it: run its step 04 (`seek-fw preserve --resume <that run’s directory>`; a run made on the page: load its .zip on the "Dump & decrypt 0.x/1.x" tab and run step 04). Or copy another bank into it: recovery R holds the stock 1.3.0.0 image: `seek-fw slots copy r a --acknowledge-risk`." (`--acknowledge-risk` only where the target needs it; the copy sentence only with a `copyFrom`). `seek-fw slots list` adds the same as a Notes line, "Slot A: this bank holds … step 04), so no frame-rate patch is offered. To put …", and its `--json` gives `patch.readPatch: { stockVersion, copyFrom }` on such a bank (absent on every other). `patch-fps all` lists the bank as "left as it is: this bank holds …".
+
+**6. Translations** [source]. The new core sentence and the three page sentences are in all 20 languages, written by this agent and unreviewed. Each keeps its file's words: the bank word of its `slots.ts` (slot, Slot, ranura, pesa, emplacement, lizdas, reža, 槽位 …), the temporary read patch, "that run's file" and step 04 of its 42.113/42.114 `core.ts` sentences, its `fps.notOffered` opening, its quotation marks, and the copy button's own label through `{button}`. `{source}` (the bank to copy from, starting a sentence) is listed in `names.ts` and takes `:ins` in bg, es, fr, it, pt and ro, `:nom` after a verb in hu, and the plain form elsewhere. French uses U+00A0 before its colons and inside « », as its `slots.ts` does.
+
+**7. Tests** [measured].
+
+- `fps-read-patch.test.ts` (core, new): a synthetic 1.3.0.8 stock image (the 8 Hz shapes of `families.test.ts`) and Preserve's patch on it: the reason, its code and `readPatch` with R stock; no `copyFrom` with R holding another image, another stock image, or nothing; A before B before R, and the patch in R with the stock in A; a decrypted bank longer than its image; `patchBankFps` and `patchEveryBankFps` refuse before the device is touched; the every-bank plan leaves the bank with the reason; `frameRateNote`. Corpus-gated: the owner's case, the corpus `862717a8` and `buildV1Patch` on it to `8473b5e4`, A refused with `{ stockVersion: '1.3.0.0', copyFrom: 'r' }`, R offered `compact_32k-1.3.0.0-to32` 8 to 32, the every-bank order `['r']`.
+- `SlotsView.verdicts.test.tsx` (web): the row with core's own plan (`fpsPlanOfBank` on a report holding the patch in A): the sentence and both items, R's "Copy to slot A" button on; with R holding another image, only the step-04 item; `fpsOffNote` gives the sentence for the every-bank confirmation.
+- `slots.test.ts` (CLI): `slots list`'s note with the copy command and `--acknowledge-risk`, and without it when R holds another image, and the JSON's `readPatch`; `patch-fps a`'s refusal message and hint, with and without a bank to copy from.
+- `core-messages.test.ts` (web): a sample for `fps.plan.readPatch`.
+
+**Runs** [measured]:
+
+| Run | Result |
+| --- | --- |
+| `npm run typecheck` (once after the core change, for the `dist` the web tests import) | core built; only the expected missing keys in the 19 dictionaries |
+| `tsc --noEmit` on `packages/core`, `packages/cli`, `packages/web/tsconfig.app.json` and `e2e`, after the translations | clean |
+| `npx vitest run packages/core/test/preservation/families.test.ts packages/core/test/preservation/steps.test.ts packages/core/test/preservation/patch.test.ts` (corpus; the 42.113/42.114 check) | 183 passed, 1 skipped (345 s) |
+| `npx vitest run packages/core/test/slots/fps-read-patch.test.ts packages/core/test/slots/fps-patch.test.ts packages/core/test/preservation/fps-plan-words.test.ts packages/core/test/preservation/fps-patch.test.ts` (corpus) | 46 passed (4 files; the new file 8, the corpus case included) |
+| `npx vitest run packages/cli/test/slots.test.ts` | 151 passed |
+| `npx vitest run --project web` | 583 passed (47 files, with `core-messages`, `locales`, `key-usage`, `pseudo-locale`) |
+| `npm run e2e:phone:i18n` (no hardware) | 1 passed (275 s). It does not reach the slot table (L1) |
+| The owner’s run files (`02-read-build/preserve_bank_a_patched.bin`, `preserve_bank_r_plain.bin`; read only, not committed) through the built core and CLI: slot A booted, B erased | A refused with the new reason and `{ stockVersion: 1.3.0.0, copyFrom: r }`; R offered 8 to 32; every-bank order R alone; the CLI hint and the Info line as in sections 2 and 5 |
+| eslint and prettier on the changed files | clean |
+
+**8. Leftovers.**
+
+- L1. `npm run e2e:phone:i18n` does not reach the slot table (its header: the camera's own states are not reachable without hardware), so the new row text is not checked for fit at 360 px. The row is the same muted text as the other frame-rate notes, now with a bulleted list under it.
+- L2. The translations are this agent's and unreviewed (section 6).
+- L3. A copy of R into A leaves the stopped run's record as it was: loading that run file on the Preserve tab still shows 42.114's "still running a temporary patch" box, and its step 04 would write the same stock image again.
+- L4. The CLI's step-04 way names `--resume <that run’s directory>`, a run the CLI made; whether a page-made .zip, unzipped, resumes in the CLI was not checked, so the sentence sends a page run back to the page.
+- L5. No camera run: the copy into the booted bank while it runs the read patch is the ordinary booted-bank write and step 04 writes that bank under the same patch, but this exact sequence was not run on hardware.
+
+**9. Commits** (branch `fix/slots-preserve-patch-note`, on `b6412ba`; not merged, not pushed): `218c116` (the change, its tests and the 20 dictionaries), and this section.
