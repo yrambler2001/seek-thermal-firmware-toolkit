@@ -4,6 +4,23 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-07
+
+### Added
+
+- Preserve: when the whole-flash read of step 03 finishes, a dialog says the whole flash is saved in the run file the browser just downloaded, and that step 04 is still required because the camera still runs the temporary patch. **Go on to step 04** opens step 04's usual confirmation; **Not now** closes the dialog.
+- Preserve: while the camera still runs the temporary patch (the write of step 03 is done and step 04 is not), step 03 shows an amber warning that step 04 is required, and the page asks before it is left. The run file's README then starts with "Not finished: the camera still runs Preserve's temporary patch", and the CLI ends such a run with a "NOT FINISHED" line.
+- The slots tab and `seek-fw slots`: a bank that holds Preserve's temporary read patch says so where it said "this image is not in the frame-rate patch table". It also gives the ways out: finish the Preserve run (load its `.zip` on the Dump & decrypt 0.x/1.x tab and run step 04), or copy another bank that holds the stock image into it. **Make N FPS in every bank** leaves such a bank out, and the Info tab's bank line names the patch too.
+
+### Changed
+
+- Preserve's steps say where the run ends: step 03 is "Temporary patch & whole-flash read", step 04 is "Put the original firmware back & verify", and each step shows "Step N of 4". A whole-flash read that stopped as planned shows an amber "Stopped as planned — step 04 is required".
+- The README's camera table splits the Mosaic rows. Mosaic / Seek Scan with the CPU PCB glued to the sensor PCB is AES-encrypted: it does not decrypt, a bank write and a frame-rate patch are possible in theory, and there is no patch yet. A Mosaic with a flex cable to the sensor PCB decrypts, but gets no frame-rate patch, because a crystal under epoxy on the sensor side sets its frame rate.
+
+### Fixed
+
+- Preserve: a run started again from step 02, on a camera that a run stopped before step 04 had left with the temporary patch, no longer refuses the patched bank as "an unknown image". The run takes the stock image back out of the patch, and accepts it only if patching it again gives the bank byte for byte. It writes nothing to that bank in step 03, because the bank already holds the patch, and step 04 puts the original firmware back. When the patch cannot be taken out exactly, the run stops before anything is written and says to load the unfinished run's file and run its step 04.
+
 ## [2.1.1] - 2026-11-13
 
 ### Changed
@@ -118,7 +135,8 @@ The original single-file page: `index.html`, run in the browser over WebUSB.
 - Offline mode: decrypt a flash image you already have, in any browser and with no camera.
 - **Firmware and flashing** view (`#flash`): read what the camera runs, then write a new plaintext firmware image to it through the camera's own upgrade path. This works on the 2018-and-later cameras (Compact, Compact PRO, Compact PRO FF, Compact XR, Nano 300).
 
-[Unreleased]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.1.1...HEAD
+[Unreleased]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v1.0.0...v2.0.0
