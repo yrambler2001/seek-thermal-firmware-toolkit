@@ -38,6 +38,8 @@ export default {
     'La caméra **redémarre** pendant chaque étape. Après un redémarrage, Chrome ne la reconnaît plus (elle n’a pas de numéro de série USB) : la page vous demande donc d’appuyer sur **Connecter l’appareil** et de la choisir à nouveau. C’est le déroulement normal — l’étape reprend d’elle-même dès que vous l’avez fait.',
   'how.noFile':
     'Il n’y a aucun fichier de firmware à choisir : tout est lu dans la caméra elle-même.',
+  'how.fourSteps':
+    '**L’exécution se termine avec l’étape 04.** Après l’étape 03, la caméra tourne avec un correctif temporaire ; l’étape 04 remet le firmware d’origine et le vérifie.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'La caméra garde son firmware dans trois **emplacements** ({a}, {b} et {r}). L’étape 02 lit les trois et détermine celui depuis lequel la caméra démarrera la prochaine fois ; le correctif ne fonctionne que si cet emplacement le contient. Vous choisissez les emplacements que corrige l’étape 03 — par défaut celui du prochain démarrage —, et l’étape 04 les remet tous en état.',
@@ -61,14 +63,14 @@ export default {
   'phase.readBuild.inSentence': 'la lecture et la préparation',
   'phase.readBuild.description':
     'Lit tout ce qu’une caméra d’origine laisse sortir — 31 blocs de 64 Ko — et le garde comme sauvegarde, lit une seconde fois chaque emplacement de firmware, détermine depuis quel emplacement la caméra démarrera la prochaine fois et prépare le petit correctif qu’écrit l’étape suivante. Rien n’est écrit dans la caméra. En général moins d’une minute. Si la caméra doit redémarrer en cours de route, la page vous demande d’appuyer sur « Connecter l’appareil » et de la choisir à nouveau — c’est normal.',
-  'phase.patchDump.label': 'Écriture et lecture complète',
-  'phase.patchDump.inSentence': 'l’écriture et la lecture complète',
+  'phase.patchDump.label': 'Correctif temporaire et lecture complète',
+  'phase.patchDump.inSentence': 'le correctif temporaire et la lecture complète',
   'phase.patchDump.description':
-    'Écrit un petit correctif temporaire dans les emplacements de firmware choisis à l’étape 02 (par défaut celui du prochain démarrage), pour que la caméra puisse lire toute sa mémoire flash. Puis la caméra redémarre — appuyez sur « Connecter l’appareil » et choisissez-la à nouveau quand la page le demande — et toute la mémoire flash de 4 Mo est lue. L’étape 04 remet le firmware d’origine en place.',
-  'phase.restoreVerify.label': 'Restauration et vérification',
-  'phase.restoreVerify.inSentence': 'la restauration et la vérification',
+    'Écrit un petit correctif temporaire dans les emplacements de firmware choisis à l’étape 02 (par défaut celui du prochain démarrage), pour que la caméra puisse lire toute sa mémoire flash. Puis la caméra redémarre — appuyez sur « Connecter l’appareil » et choisissez-la à nouveau quand la page le demande — et toute la mémoire flash de 4 Mo est lue. Ce n’est pas la dernière étape : la caméra tourne avec le correctif jusqu’à ce que l’étape 04 remette le firmware d’origine en place.',
+  'phase.restoreVerify.label': 'Remise du firmware d’origine et vérification',
+  'phase.restoreVerify.inSentence': 'la remise du firmware d’origine',
   'phase.restoreVerify.description':
-    'Réécrit votre firmware d’origine, redémarre la caméra (appuyez sur « Connecter l’appareil » et choisissez-la à nouveau quand c’est demandé), puis relit tout pour vérifier que le résultat correspond à la sauvegarde octet pour octet.',
+    'La dernière étape, obligatoire dès que l’étape 03 a tourné. Réécrit votre firmware d’origine, redémarre la caméra (appuyez sur « Connecter l’appareil » et choisissez-la à nouveau quand c’est demandé), puis relit tout pour vérifier que le résultat correspond à la sauvegarde octet pour octet.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -84,12 +86,13 @@ export default {
   'step.verify.description':
     'Après un démarrage à neuf, relit les 31 blocs, dont chaque emplacement : 0 octet différent prouve que la mémoire flash de la caméra est identique octet pour octet à la sauvegarde. Lecture seule.',
 
+  'phase.stepOf': 'Étape {step} sur {total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Lancer {phase}',
   'phase.retry': 'Réessayer {phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Passer à l’étape 04 : restaurer les emplacements',
+  'phase.goRestore': 'Passer à l’étape 04 : remettre le firmware d’origine',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Passer outre l’écriture non enregistrée',
   'phase.skipWrite': 'Sauter l’écriture — commencer à la lecture complète',
@@ -99,7 +102,7 @@ export default {
   'badge.writes': 'écrit dans la caméra',
   'badge.running': 'En cours',
   'badge.done': 'Terminé',
-  'badge.plannedStop': 'Arrêt prévu — la restauration suit',
+  'badge.plannedStop': 'Arrêt prévu — l’étape 04 est obligatoire',
   'badge.failed': 'Arrêté — voir le journal',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Étape suivante',
@@ -121,6 +124,8 @@ export default {
   'phase.showDetails': 'Afficher les détails dans le journal',
   'phase.inDetail': 'Ce que fait cette étape, en détail',
 
+  'patchHeld.warning':
+    '**Votre caméra tourne encore avec un correctif temporaire.** L’étape 04 est obligatoire : elle remet le firmware d’origine. D’ici là, gardez le fichier d’exécution le plus récent : chargé ici, il vous permet de lancer l’étape 04 plus tard.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'À vous',
   'yourTurn.reconnect.title': 'À vous : appuyez sur Connecter l’appareil et choisissez la caméra.',

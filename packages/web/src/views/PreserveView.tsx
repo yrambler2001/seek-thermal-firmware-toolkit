@@ -56,6 +56,7 @@ import {
   preserveBuildParam,
   preserveStepResultMessage,
   preserveStoppedForRestore,
+  preservePatchOnCamera,
   PRESERVE_UNPATCHED_START_NEXT_MESSAGE,
   patchSiteMessage,
   stagedFormMessage,
@@ -109,6 +110,7 @@ import {
   PRESERVE_DUMP_ORIGINAL_FILE,
   PRESERVE_DUMP_PATCHED_FILE,
   PRESERVE_PHASES,
+  PRESERVE_STEP_COUNT,
   PRESERVE_VERIFY_FILE,
   RUN_STATE_FILE,
   WRITES_FLASH,
@@ -227,6 +229,7 @@ export function PreserveView({
           <ul>
             <li>{rich('preserve:how.restarts')}</li>
             <li>{t('preserve:how.noFile')}</li>
+            <li>{rich('preserve:how.fourSteps')}</li>
             <li>
               {rich('preserve:how.banks', {
                 params: { a: bankWordsRef('a'), b: bankWordsRef('b'), r: bankWordsRef('r') },
@@ -464,6 +467,13 @@ function PhaseSection({
   const phaseFailed =
     !plannedStop && pending.some((step) => state?.steps[step]?.status === 'failed');
   const upNext = state !== null && state.nextStep !== 'done' && startStep === state.nextStep;
+  /* The camera still runs the temporary patch (the write is on record, the restore is not done):
+   * step 03's section says loudly that step 04 is required (TESTING.md 42.114). */
+  const patchHeld =
+    phase === 'patch-dump' &&
+    state !== null &&
+    preserve.activePhase === null &&
+    preservePatchOnCamera(state);
 
   const ask: PreservePrompt['kind'] | 'power-cycle-assert' | null =
     preserve.prompt?.phase === phase
@@ -498,7 +508,7 @@ function PhaseSection({
       {t('preserve:badge.done')}
     </Badge>
   ) : plannedStop ? (
-    <Badge tone="accent">{t('preserve:badge.plannedStop')}</Badge>
+    <Badge tone="warn">{t('preserve:badge.plannedStop')}</Badge>
   ) : phaseFailed ? (
     <Badge tone="warn">{t('preserve:badge.failed')}</Badge>
   ) : upNext ? (
@@ -509,6 +519,10 @@ function PhaseSection({
     <Section
       id={`preserve-${phase}`}
       step={String(index + FIRST_PHASE_STEP)}
+      eyebrow={t('preserve:phase.stepOf', {
+        step: index + FIRST_PHASE_STEP,
+        total: PRESERVE_STEP_COUNT,
+      })}
       title={meta.label}
       icon={PHASE_ICON[phase]}
       aside={
@@ -575,6 +589,14 @@ function PhaseSection({
             void preserve.runPhase(phase, { powerCycled: true });
           }}
         />
+      )}
+
+      {/* After the ask: the person's next action comes first, and this box says why the run is
+       * not over. Not while a phase runs: the running step speaks then. */}
+      {patchHeld && (
+        <Alert tone="warn" id="preserve-patch-held">
+          <p>{rich('preserve:patchHeld.warning')}</p>
+        </Alert>
       )}
 
       {notReady !== null && <p className="text-[0.8rem] text-muted-foreground">{notReady}</p>}

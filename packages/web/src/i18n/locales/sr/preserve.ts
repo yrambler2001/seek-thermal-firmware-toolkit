@@ -37,6 +37,8 @@ export default {
   'how.restarts':
     'Kamera se **ponovo pokreće** tokom svakog koraka. Posle ponovnog pokretanja Chrome je više ne prepoznaje (nema USB serijski broj), pa stranica traži da pritisnete **Poveži uređaj** i ponovo izaberete kameru. To je uobičajen tok — korak se sam nastavlja čim to uradite.',
   'how.noFile': 'Nema datoteke firmvera koju treba izabrati: sve se čita iz same kamere.',
+  'how.fourSteps':
+    '**Sesija se završava korakom 04.** Posle koraka 03 kamera radi sa privremenom zakrpom; korak 04 vraća originalni firmver i proverava ga.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'Kamera čuva firmver u tri **slota** ({a}, {b} i {r}). Korak 02 čita sva tri i utvrđuje iz kog će se kamera sledeći put pokrenuti; zakrpa radi samo ako je u tom slotu. Vi birate slotove koje korak 03 krpi — podrazumevano onaj u koji ulazi sledeće pokretanje — a korak 04 vraća svaki od njih.',
@@ -60,14 +62,14 @@ export default {
   'phase.readBuild.inSentence': 'čitanje i pripremu',
   'phase.readBuild.description':
     'Čita sve što obična kamera daje — 31 blok od 64 KB — i čuva to kao vašu rezervnu kopiju, još jednom čita svaki slot firmvera, utvrđuje iz kog slota će se kamera sledeći put pokrenuti i priprema malu zakrpu koju upisuje sledeći korak. Ništa se ne upisuje u kameru. Obično traje manje od minuta. Ako kamera usput treba da se ponovo pokrene, stranica traži da pritisnete „Poveži uređaj“ i ponovo je izaberete — to je očekivano.',
-  'phase.patchDump.label': 'Upis i čitanje celog fleša',
-  'phase.patchDump.inSentence': 'upis i čitanje celog fleša',
+  'phase.patchDump.label': 'Privremena zakrpa i čitanje celog fleša',
+  'phase.patchDump.inSentence': 'privremenu zakrpu i čitanje celog fleša',
   'phase.patchDump.description':
-    'Upisuje malu, privremenu zakrpu u slotove firmvera izabrane u koraku 02 (podrazumevano u slot iz kog se kamera sledeći put pokreće), da bi kamera mogla da iščita ceo svoj fleš. Zatim se kamera ponovo pokreće — pritisnite „Poveži uređaj“ i ponovo je izaberite kada stranica zatraži — i čita se ceo fleš od 4 MB. Korak 04 vraća originalni firmver.',
-  'phase.restoreVerify.label': 'Vraćanje i provera',
-  'phase.restoreVerify.inSentence': 'vraćanje i proveru',
+    'Upisuje malu, privremenu zakrpu u slotove firmvera izabrane u koraku 02 (podrazumevano u slot iz kog se kamera sledeći put pokreće), da bi kamera mogla da iščita ceo svoj fleš. Zatim se kamera ponovo pokreće — pritisnite „Poveži uređaj“ i ponovo je izaberite kada stranica zatraži — i čita se ceo fleš od 4 MB. Ovo nije poslednji korak: kamera radi sa zakrpom dok korak 04 ne vrati originalni firmver.',
+  'phase.restoreVerify.label': 'Vraćanje originalnog firmvera i provera',
+  'phase.restoreVerify.inSentence': 'vraćanje originalnog firmvera',
   'phase.restoreVerify.description':
-    'Vraća vaš originalni firmver, ponovo pokreće kameru (pritisnite „Poveži uređaj“ i ponovo je izaberite kada se zatraži), a zatim još jednom čita sve da proveri da li se bajt po bajt poklapa sa rezervnom kopijom.',
+    'Poslednji korak, obavezan posle koraka 03. Vraća vaš originalni firmver, ponovo pokreće kameru (pritisnite „Poveži uređaj“ i ponovo je izaberite kada se zatraži), a zatim još jednom čita sve da proveri da li se bajt po bajt poklapa sa rezervnom kopijom.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -83,12 +85,13 @@ export default {
   'step.verify.description':
     'Posle novog pokretanja ponovo čita 31 blok, među njima i svaki slot: 0 različitih bajtova dokazuje da je fleš kamere bajt po bajt identičan rezervnoj kopiji. Samo čitanje.',
 
+  'phase.stepOf': 'Korak {step} od {total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Pokreni {phase}',
   'phase.retry': 'Ponovo pokušaj {phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Nastavi na korak 04: vraćanje slotova',
+  'phase.goRestore': 'Nastavi na korak 04: vraćanje originalnog firmvera',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Preskoči nezabeleženi upis',
   'phase.skipWrite': 'Preskoči upis — počni od čitanja celog fleša',
@@ -98,7 +101,7 @@ export default {
   'badge.writes': 'upisuje u kameru',
   'badge.running': 'U toku',
   'badge.done': 'Gotovo',
-  'badge.plannedStop': 'Zaustavljeno po planu — sledi vraćanje',
+  'badge.plannedStop': 'Zaustavljeno po planu — korak 04 je obavezan',
   'badge.failed': 'Zaustavljeno — pogledajte dnevnik',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Sledeće',
@@ -119,6 +122,8 @@ export default {
   'phase.showDetails': 'Prikaži detalje u dnevniku',
   'phase.inDetail': 'Šta ovaj korak radi, detaljno',
 
+  'patchHeld.warning':
+    '**Vaša kamera i dalje radi sa privremenom zakrpom.** Korak 04 je obavezan: on vraća originalni firmver. Dok se ne izvrši, sačuvajte najnoviju datoteku sesije: kada je učitate ovde, korak 04 možete da izvršite kasnije.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Vaš red',
   'yourTurn.reconnect.title': 'Vaš red: pritisnite „Poveži uređaj“ i izaberite kameru.',

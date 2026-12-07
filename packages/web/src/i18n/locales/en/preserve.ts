@@ -10,7 +10,9 @@
  * - run = one pass of the wizard on one camera, from the backup to the check. Run file = the zip the
  *   browser downloads after every step; it is the run's only record and lets a run continue later.
  * - Step 01 is Connect (shared with the other tabs); the phases are steps 02, 03 and 04. "Step 02"…
- *   keep the two-digit numbers.
+ *   keep the two-digit numbers. Step 04 is the LAST step and a required one: step 03 leaves the camera
+ *   running a temporary patch, and only step 04 puts the original firmware back. The names say so:
+ *   03 "Temporary patch & whole-flash read", 04 "Put the original firmware back & verify".
  * - bank = one of the camera's three firmware slots, A, B and R (R = recovery). {bank}, {a}, {b}, {r}
  *   and {banks} are names from common:bank.*: "Slot A" / "Recovery R" on their own, "slot A" /
  *   "recovery R" inside a sentence. {banks} is a list of those names ("slot A, slot B and recovery R").
@@ -37,6 +39,9 @@ export default {
   'how.restarts':
     'The camera **restarts** during each step. After a restart Chrome no longer recognises it (it has no USB serial number), so the page asks you to press **Connect device** and pick the camera again. That is the normal flow — the step carries on by itself once you do.',
   'how.noFile': 'There is no firmware file to pick: everything is read from the camera itself.',
+  /* A bullet of "What to expect": the run is not over after step 03. */
+  'how.fourSteps':
+    '**The run ends with step 04.** Step 03 leaves the camera running a temporary patch; step 04 puts the original firmware back and checks it.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'The camera keeps its firmware in three **banks** ({a}, {b} and {r}). Step 02 reads all three and works out which one the camera starts from next; the patch only works if that bank holds it. You choose the banks step 03 patches — by default the one the next start enters — and step 04 puts every one of them back.',
@@ -60,14 +65,15 @@ export default {
   'phase.readBuild.inSentence': 'read & build',
   'phase.readBuild.description':
     'Reads everything a stock camera lets out — 31 blocks of 64 KiB — and keeps it as your backup, reads each firmware bank a second time, works out which bank the camera starts from next time, and prepares the small patch the next step writes. Nothing is written to the camera. Usually under a minute. If the camera needs a restart along the way, the page asks you to press "Connect device" and pick it again — that is expected.',
-  'phase.patchDump.label': 'Write & whole-flash read',
-  'phase.patchDump.inSentence': 'write & whole-flash read',
+  'phase.patchDump.label': 'Temporary patch & whole-flash read',
+  'phase.patchDump.inSentence': 'temporary patch & whole-flash read',
   'phase.patchDump.description':
-    'Writes a small, temporary patch into the firmware banks chosen in step 02 (by default the bank the camera starts from next), so it can read out all of its flash. Then the camera restarts — press "Connect device" and pick it again when the page asks — and the whole 4 MiB flash is read. Step 04 puts the original firmware back.',
-  'phase.restoreVerify.label': 'Restore & verify',
-  'phase.restoreVerify.inSentence': 'restore & verify',
+    'Writes a small, temporary patch into the firmware banks chosen in step 02 (by default the bank the camera starts from next), so it can read out all of its flash. Then the camera restarts — press "Connect device" and pick it again when the page asks — and the whole 4 MiB flash is read. This is not the last step: the camera runs the patch until step 04 puts the original firmware back.',
+  'phase.restoreVerify.label': 'Put the original firmware back & verify',
+  /* In "Start {phase}", "Try {phase} again" and "continue {phase}": a noun phrase in most languages. */
+  'phase.restoreVerify.inSentence': 'putting the original firmware back',
   'phase.restoreVerify.description':
-    'Writes your original firmware back, restarts the camera (press "Connect device" and pick it again when asked), then reads everything once more to check it matches the backup byte for byte.',
+    'The last step, and a required one once step 03 has run. Writes your original firmware back, restarts the camera (press "Connect device" and pick it again when asked), then reads everything once more to check it matches the backup byte for byte.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -84,11 +90,13 @@ export default {
     'After a fresh start, reads the 31 blocks again, every bank among them: 0 differing bytes proves the camera’s flash is byte-identical to the backup. Read-only.',
 
   /* ---- one phase's section ---- */
+  /* Over each step's title, Connect's too: {step} is its number (1–4), {total} the number of steps (4). */
+  'phase.stepOf': 'Step {step} of {total}',
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Start {phase}',
   'phase.retry': 'Try {phase} again',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Go on to step 04: restore the banks',
+  'phase.goRestore': 'Go on to step 04: put the original firmware back',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Run past the unrecorded write',
   'phase.skipWrite': 'Skip the write — start at the whole-flash read',
@@ -98,7 +106,8 @@ export default {
   'badge.writes': 'writes to the camera',
   'badge.running': 'Running',
   'badge.done': 'Done',
-  'badge.plannedStop': 'Stopped as planned — the restore is next',
+  /* An amber badge: the whole-flash read stopped as planned, and the camera still runs the patch. */
+  'badge.plannedStop': 'Stopped as planned — step 04 is required',
   'badge.failed': 'Stopped — see the log',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Up next',
@@ -119,6 +128,14 @@ export default {
   'phase.stepsLabel': 'Progress',
   'phase.showDetails': 'Show details in the log',
   'phase.inDetail': 'What this step does, in detail',
+
+  /*
+   * The amber box in step 03 while the camera still runs the patch: the write is on record and step 04
+   * has not put the original firmware back (also after a failed or stopped whole-flash read, and in a
+   * run file loaded in that state). Leaving the page asks first then.
+   */
+  'patchHeld.warning':
+    '**Your camera is still running a temporary patch.** Step 04 is required: it puts the original firmware back. Until it has run, keep the newest run file: loaded here, it lets you run step 04 later.',
 
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Your turn',

@@ -121,10 +121,10 @@ https://github.com/user-attachments/assets/008b7710-6bd9-4ebc-be95-d6ddce9901f4
 
 - 00:27 Go to the **Dump & decrypt 0.x/1.x** tab
 - 00:29 Press **Start read & build**
-- 01:20 Press **Start write & whole-flash read**
+- 01:20 Press **Start temporary patch & whole-flash read**
 - 01:26 Press **Connect device**
 - 02:57 The dump is downloaded
-- 03:09 Press **Start restore & verify**
+- 03:09 Press **Start putting the original firmware back**
 - 03:15 Press **Connect device**
 
 **Patching**
@@ -324,10 +324,10 @@ https://github.com/user-attachments/assets/cb1c8de5-d379-4a1c-b958-438e3fefb245
 
 - 00:24 Go to the **Dump & decrypt 0.x/1.x** tab
 - 00:28 Press **Start read & build**
-- 01:00 Press **Start write & whole-flash read**
+- 01:00 Press **Start temporary patch & whole-flash read**
 - 01:07 Press **Connect device**
 - 02:12 The dump is downloaded
-- 02:18 Press **Start restore & verify**
+- 02:18 Press **Start putting the original firmware back**
 - 02:19 Press **Connect device**
 
 **Patching**
@@ -364,8 +364,8 @@ The commands are those of the Compact 1.3.0.0. This build measured 17.68 fps on 
 On **Dump & decrypt 0.x/1.x**, press **Connect device** and pick the camera. Then:
 
 1. **02 Read & build** — press **Start read & build**. It reads the 31 blocks the camera lets out and keeps them as your backup, reads each bank twice, works out which bank the camera starts from next and prepares the patch. Nothing is written; it usually takes under a minute. Leave **Banks to patch** as it is.
-2. **03 Write & whole-flash read** — press **Start write & whole-flash read**, then **Yes — write to the camera**. It writes a small temporary patch into that bank, restarts the camera and reads the whole 4 MiB flash. When the blue "Your turn" box asks, press **Connect device** and pick the camera again: that is expected, because the camera has no USB serial number and Chrome forgets it at every restart.
-3. **04 Restore & verify** — press **Start restore & verify**, then **Yes — write to the camera**. It writes your original firmware back, restarts the camera (pick it again), and reads it once more to check it matches the backup byte for byte.
+2. **03 Temporary patch & whole-flash read** — press **Start temporary patch & whole-flash read**, then **Yes — write to the camera**. It writes a small temporary patch into that bank, restarts the camera and reads the whole 4 MiB flash. When the blue "Your turn" box asks, press **Connect device** and pick the camera again: that is expected, because the camera has no USB serial number and Chrome forgets it at every restart. This is not the last step: the camera now runs the temporary patch, and an amber box says so until step 04 has run.
+3. **04 Put the original firmware back & verify** — this step is required. Press **Start putting the original firmware back**, then **Yes — write to the camera**. It writes your original firmware back, restarts the camera (pick it again), and reads it once more to check it matches the backup byte for byte.
 
 So the camera is written to twice, and ends exactly as it was. The page ends with **Done — your firmware is preserved** and "matches the backup on all 31 blocks". After every step the browser downloads a run file; keep the newest (`preserve-…-verified.zip`, or press **Download the full archive (run file)**). Its `03-patch-dump/preserve_dump_original.bin` is the camera's complete original flash. A run can be continued from its run file with **Load a run file…**. On a phone, turn on airplane mode and keep the screen on before step 03. [PRESERVATION.md](PRESERVATION.md) has how the run works.
 

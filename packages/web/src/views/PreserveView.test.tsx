@@ -213,8 +213,12 @@ describe('PreserveView', () => {
   it('before a run: phase ① creates it, the later phases are dark, the resume picker is there', () => {
     const { container, unmount } = renderPreserve({ state: null, connected: true });
     expect(runButton(phaseRow(container, 'Read & build')).disabled).toBe(false);
-    expect(runButton(phaseRow(container, 'Write & whole-flash read')).disabled).toBe(true);
-    expect(runButton(phaseRow(container, 'Restore & verify')).disabled).toBe(true);
+    expect(runButton(phaseRow(container, 'Temporary patch & whole-flash read')).disabled).toBe(
+      true,
+    );
+    expect(runButton(phaseRow(container, 'Put the original firmware back & verify')).disabled).toBe(
+      true,
+    );
     expect(buttonByText(container, 'Load a run file…')).toBeTruthy();
     expect(buttonByText(container, 'Save the run file again').disabled).toBe(true);
     unmount();
@@ -233,13 +237,13 @@ describe('PreserveView', () => {
     const view = renderPreserve({ state, connected: true }, ran);
 
     expect(document.body.querySelector('[role="alertdialog"]')).toBeNull();
-    const row = phaseRow(view.container, 'Write & whole-flash read');
+    const row = phaseRow(view.container, 'Temporary patch & whole-flash read');
     expect(row.textContent).toContain('Up next');
     act(() => {
       runButton(row).click();
     });
     const dialog = document.body.querySelector('[role="alertdialog"]');
-    expect(dialog?.textContent).toContain('Write & whole-flash read — write to slot A?');
+    expect(dialog?.textContent).toContain('Temporary patch & whole-flash read — write to slot A?');
     expect(dialog?.textContent).toContain('This writes a small patch into slot A');
     act(() => {
       dialogButton('Cancel')?.click();
@@ -259,10 +263,12 @@ describe('PreserveView', () => {
     const state = runState({ backup: 'done', patch: 'done' }, { nextStep: 'commit' });
     const { container, unmount } = renderPreserve({ state, connected: true });
     expect(container.textContent).not.toContain('The write is not on record');
-    const row = phaseRow(container, 'Restore & verify');
-    expect(row.textContent).toContain('Available after step 03 (Write & whole-flash read)');
+    const row = phaseRow(container, 'Put the original firmware back & verify');
+    expect(row.textContent).toContain(
+      'Available after step 03 (Temporary patch & whole-flash read)',
+    );
     expect(row.textContent).not.toContain('already be patched');
-    expect(runButton(row).textContent.trim()).toBe('Start restore & verify');
+    expect(runButton(row).textContent.trim()).toBe('Start putting the original firmware back');
     expect(runButton(row).disabled).toBe(true);
     unmount();
   });
@@ -278,7 +284,7 @@ describe('PreserveView', () => {
     expect(view.container.textContent).toContain(
       'The write is not on record for this run, so the steps after it are shut',
     );
-    const row = phaseRow(view.container, 'Restore & verify');
+    const row = phaseRow(view.container, 'Put the original firmware back & verify');
     expect(row.textContent).toContain('the camera may already be patched');
     const button = runButton(row);
     expect(button.textContent.trim()).toBe('Run past the unrecorded write');
@@ -304,7 +310,7 @@ describe('PreserveView', () => {
     );
     const view = renderPreserve({ state, connected: true }, ran);
 
-    const row = phaseRow(view.container, 'Write & whole-flash read');
+    const row = phaseRow(view.container, 'Temporary patch & whole-flash read');
     const skip = [...row.querySelectorAll('button')].find((button) =>
       button.textContent.includes('Skip the write'),
     );
@@ -351,22 +357,80 @@ describe('PreserveView', () => {
       { nextStep: 'restore', drainEntered: 'a' },
     );
     const view = renderPreserve({ state, connected: true }, ran);
-    const row = phaseRow(view.container, 'Write & whole-flash read');
-    expect(row.textContent).toContain('Stopped as planned — the restore is next');
+    const row = phaseRow(view.container, 'Temporary patch & whole-flash read');
+    expect(row.textContent).toContain('Stopped as planned — step 04 is required');
     expect(row.textContent).toContain('Next: the restore puts every written bank back.');
-    expect(row.textContent).not.toContain('Try write & whole-flash read again');
+    expect(row.textContent).not.toContain('Try temporary patch & whole-flash read again');
     expect(row.textContent).not.toContain('Stopped — see the log');
     const go = [...row.querySelectorAll('button')].find(
-      (button) => button.textContent.trim() === 'Go on to step 04: restore the banks',
+      (button) => button.textContent.trim() === 'Go on to step 04: put the original firmware back',
     );
     expect(go?.disabled).toBe(false);
     act(() => {
       go?.click();
     });
     expect(document.body.querySelector('[role="alertdialog"]')?.textContent).toContain(
-      'Restore & verify',
+      'Put the original firmware back & verify',
+    );
+    /* The camera still runs the patch: the amber box says step 04 is required (42.114). */
+    expect(row.querySelector('#preserve-patch-held')?.textContent).toContain(
+      'Your camera is still running a temporary patch.',
     );
     view.unmount();
+  });
+
+  it('while the camera still runs the patch, step 03 says in amber that step 04 is required (42.114)', () => {
+    const warningIn = (state: PreserveRunState): Element | null => {
+      const view = renderPreserve({ state, connected: true });
+      const row = phaseRow(view.container, 'Temporary patch & whole-flash read');
+      const box = row.querySelector('#preserve-patch-held');
+      const copy = box === null ? null : (box.cloneNode(true) as Element);
+      view.unmount();
+      return copy;
+    };
+    const written = { backup: 'done', patch: 'done', commit: 'done' } as const;
+    /* The whole-flash read done: the step reads as done, and the box is there all the same. */
+    const read = warningIn(runState({ ...written, drain: 'done' }, { nextStep: 'restore' }));
+    expect(read?.textContent).toBe(
+      'Your camera is still running a temporary patch. Step 04 is required: it puts the ' +
+        'original firmware back. Until it has run, keep the newest run file: loaded here, it lets ' +
+        'you run step 04 later.',
+    );
+    expect(read?.className).toContain('border-l-warn');
+    /* A whole-flash read that failed after the write, and a restore that failed. */
+    expect(
+      warningIn(runState({ ...written, drain: 'failed' }, { nextStep: 'drain' })),
+    ).not.toBeNull();
+    expect(
+      warningIn(
+        runState({ ...written, drain: 'done', restore: 'failed' }, { nextStep: 'restore' }),
+      ),
+    ).not.toBeNull();
+    /* Not before the write, not once the restore is done, and not on a build no restore can run on. */
+    expect(
+      warningIn(runState({ backup: 'done', patch: 'done' }, { nextStep: 'commit' })),
+    ).toBeNull();
+    expect(
+      warningIn(runState({ ...written, drain: 'done', restore: 'done' }, { nextStep: 'verify' })),
+    ).toBeNull();
+    expect(
+      warningIn(
+        runState({ ...written, drain: 'done' }, { nextStep: 'restore', restoreForm: 'none' }),
+      ),
+    ).toBeNull();
+  });
+
+  it('every step says where it stands among the four: Step 2 of 4 … Step 4 of 4 (42.114)', () => {
+    const { container, unmount } = renderPreserve({ state: null, connected: true });
+    const heads = [
+      'Read & build',
+      'Temporary patch & whole-flash read',
+      'Put the original firmware back & verify',
+    ].map((label) => phaseRow(container, label).textContent);
+    expect(heads[0]).toContain('Step 2 of 4');
+    expect(heads[1]).toContain('Step 3 of 4');
+    expect(heads[2]).toContain('Step 4 of 4');
+    unmount();
   });
 
   it('after step 02: the next start and why, every bank, the choice, and what step 03 writes', () => {
@@ -421,10 +485,12 @@ describe('PreserveView', () => {
     expect(row.textContent).toContain('The next start enters slot A');
     expect(row.textContent).toContain('this choice does not patch it');
     act(() => {
-      runButton(phaseRow(container, 'Write & whole-flash read')).click();
+      runButton(phaseRow(container, 'Temporary patch & whole-flash read')).click();
     });
     const dialog = document.body.querySelector('[role="alertdialog"]');
-    expect(dialog?.textContent).toContain('Write & whole-flash read — write to recovery R?');
+    expect(dialog?.textContent).toContain(
+      'Temporary patch & whole-flash read — write to recovery R?',
+    );
     expect(dialog?.textContent).toContain('this choice does not patch it');
     unmount();
   });
@@ -442,7 +508,7 @@ describe('PreserveView', () => {
     );
     const { container, unmount } = renderPreserve({ state, connected: true });
     act(() => {
-      runButton(phaseRow(container, 'Write & whole-flash read')).click();
+      runButton(phaseRow(container, 'Temporary patch & whole-flash read')).click();
     });
     const dialog = document.body.querySelector('[role="alertdialog"]');
     /* Word 2 tries R first, so R is written last. */
@@ -517,9 +583,9 @@ describe('PreserveView', () => {
       },
     );
     const okView = renderPreserve({ state: matched, connected: true });
-    expect(phaseRow(okView.container, 'Restore & verify').textContent).toContain(
-      'Verified — a perfect match',
-    );
+    expect(
+      phaseRow(okView.container, 'Put the original firmware back & verify').textContent,
+    ).toContain('Verified — a perfect match');
     okView.unmount();
 
     const mismatched = runState(
@@ -553,7 +619,7 @@ describe('PreserveView', () => {
       },
     } as unknown as PreserveRunState;
     const badView = renderPreserve({ state, connected: true });
-    const row = phaseRow(badView.container, 'Restore & verify');
+    const row = phaseRow(badView.container, 'Put the original firmware back & verify');
     expect(row.textContent).toContain('The check found differences');
     expect(row.textContent).toContain('4096 differing byte(s)');
     badView.unmount();
@@ -608,7 +674,7 @@ describe('PreserveView', () => {
         connects += 1;
       },
     });
-    const row = phaseRow(container, 'Write & whole-flash read');
+    const row = phaseRow(container, 'Temporary patch & whole-flash read');
     expect(row.textContent).toContain('Your turn: press Connect device and pick the camera');
     expect(row.textContent).toContain('restarted, as planned');
     const ask = row.querySelector('[data-slot="alert"]');
@@ -637,7 +703,7 @@ describe('PreserveView', () => {
       prompt: { phase: 'patch-dump', kind: 'replug-before-restore' },
       onConnect: () => undefined,
     });
-    const row = phaseRow(container, 'Write & whole-flash read');
+    const row = phaseRow(container, 'Temporary patch & whole-flash read');
     expect(row.textContent).toContain('Before step 04: unplug the camera, plug it back in');
     expect(row.querySelector('[data-slot="alert"]')?.className).toContain('border-l-primary');
     unmount();
@@ -664,7 +730,11 @@ describe('PreserveView', () => {
 
   it('no step reads as alarming before anything has gone wrong — no red buttons, borders or badges', () => {
     const { container, unmount } = renderPreserve({ state: runState(), connected: true });
-    for (const label of ['Read & build', 'Write & whole-flash read', 'Restore & verify']) {
+    for (const label of [
+      'Read & build',
+      'Temporary patch & whole-flash read',
+      'Put the original firmware back & verify',
+    ]) {
       const row = phaseRow(container, label);
       expect(row.innerHTML).not.toContain('destructive');
     }

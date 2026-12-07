@@ -550,8 +550,8 @@ export function ownReadPatchWordsMessage(cameraVersion: string): CoreMessage {
     { version: cameraVersion },
     `it holds Preserve’s temporary read patch from an unfinished run, on the stock ${cameraVersion} ` +
       'firmware, and this run cannot put the stock image back to it. To include this bank, load ' +
-      'that run’s file on the Preserve page and finish its restore step, which writes the stock ' +
-      'image back, then start a new run',
+      'that run’s file on the Preserve page and run its step 04, which puts the original firmware ' +
+      'back, then start a new run',
   );
 }
 
@@ -566,8 +566,8 @@ export function ownReadPatchRefusalMessage(bank: BankKey, cameraVersion: string)
     `${words.charAt(0).toUpperCase()}${words.slice(1)} holds Preserve’s temporary read patch from ` +
       `an unfinished run, on the stock ${cameraVersion} firmware, and this run cannot put the ` +
       'stock image back to it, so it stops here, before anything is written. Load that run’s ' +
-      'file on the Preserve page and finish its restore step, which writes the stock image back ' +
-      `to ${words}, then start a new run.`,
+      'file on the Preserve page and run its step 04, which puts the original firmware back ' +
+      `into ${words}, then start a new run.`,
   );
 }
 
@@ -578,9 +578,9 @@ export function heldReadPatchMessage(bank: BankKey, cameraVersion: string): Core
     'preserve.bank.heldReadPatch',
     { name: bankParam(bank, 'name'), version: cameraVersion },
     `${words.charAt(0).toUpperCase()}${words.slice(1)} holds Preserve’s temporary read patch, ` +
-      `left by a run that stopped before its restore step, on the stock ${cameraVersion} firmware. ` +
+      `left by a run that stopped before its step 04, on the stock ${cameraVersion} firmware. ` +
       'This run reads the stock image under it, writes nothing there before the whole-flash read ' +
-      '(the bank already holds the patch), and its restore step writes the stock image back to it.',
+      '(the bank already holds the patch), and its step 04 puts the original firmware back there.',
   );
 }
 

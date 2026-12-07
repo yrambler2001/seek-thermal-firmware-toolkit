@@ -344,6 +344,13 @@ function mountPanel(authorized: USBDevice[] = []): Mounted {
   });
 }
 
+/** Whether leaving the page asks first now: a cancelable beforeunload, as the browser sends it. */
+function leaveAsks(): boolean {
+  const event = new Event('beforeunload', { cancelable: true });
+  window.dispatchEvent(event);
+  return event.defaultPrevented;
+}
+
 async function runTo(mounted: Mounted, phase: 'read-build' | 'patch-dump', until: () => boolean) {
   act(() => {
     void current(mounted).panel.runPhase(phase);
@@ -573,6 +580,33 @@ describe('the reset is not a swap — the guard and the opener ladder cooperate'
     const log = linesOf(current(mounted).panel, 'patch-dump');
     expect(log).toContain('Stopped: after the restart the camera reports it entered slot A');
     expect(log).not.toContain('ERROR:');
+    /* The patch is still on the camera: leaving the page asks first (TESTING.md 42.114). */
+    expect(leaveAsks()).toBe(true);
+    mounted.unmount();
+    expect(leaveAsks()).toBe(false);
+  });
+
+  it('leaving the page asks first while the camera still runs the patch, and not before the write or after the restore (TESTING.md 42.114)', async () => {
+    fakePatchSites = [
+      { name: 'arm cursor reset', offset: 0x3dc6, before: [0xa5, 0x81], after: [0xe5, 0x60] },
+    ];
+    const unitA = fakeCameraUnit(0x0010);
+    const mounted = mountPanel([unitA]);
+    await waitFor(() => current(mounted).device.device !== null);
+    await runTo(mounted, 'read-build', () => current(mounted).panel.state?.nextStep === 'commit');
+    expect(leaveAsks()).toBe(false);
+    act(() => {
+      void current(mounted).panel.runPhase('patch-dump');
+    });
+    await waitFor(() => current(mounted).panel.activePhase === null);
+    expect(current(mounted).panel.state?.steps.drain?.status).toBe('done');
+    expect(leaveAsks()).toBe(true);
+    act(() => {
+      void current(mounted).panel.runPhase('restore-verify');
+    });
+    await waitFor(() => current(mounted).panel.activePhase === null);
+    expect(current(mounted).panel.state?.steps.restore?.status).toBe('done');
+    expect(leaveAsks()).toBe(false);
     mounted.unmount();
   });
 

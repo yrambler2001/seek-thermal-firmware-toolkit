@@ -38,6 +38,8 @@ export default {
     'Katrā solī kamera **restartējas**. Pēc restartēšanas Chrome to vairs neatpazīst (tai nav USB sērijas numura), tāpēc lapa lūdz jūs nospiest **Pievienot ierīci** un vēlreiz izvēlēties kameru. Tā tam jābūt — kad to izdarāt, solis turpinās pats.',
   'how.noFile':
     'Nav jāizvēlas neviens aparātprogrammatūras fails: viss tiek nolasīts no pašas kameras.',
+  'how.fourSteps':
+    '**Sesija beidzas ar 04. soli.** Pēc 03. soļa kamera darbojas ar pagaidu ielāpu; 04. solis atliek atpakaļ oriģinālo aparātprogrammatūru un to pārbauda.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'Kamera glabā savu aparātprogrammatūru trīs **slotos** ({a}, {b} un {r}). 02. solis nolasa visus trīs un nosaka, no kura kamera sāknēsies nākamreiz; ielāps darbojas tikai tad, ja tas ir šajā slotā. Jūs izvēlaties slotus, kuriem 03. solis uzliek ielāpu, — pēc noklusējuma to, no kura notiks nākamā sāknēšana, — un 04. solis atjauno tos visus.',
@@ -61,14 +63,14 @@ export default {
   'phase.readBuild.inSentence': 'nolasīšanu un sagatavošanu',
   'phase.readBuild.description':
     'Nolasa visu, ko izdod rūpnīcas stāvoklī esoša kamera — 31 bloku pa 64 KB —, un patur to kā jūsu rezerves kopiju, otrreiz nolasa katru aparātprogrammatūras slotu, nosaka, no kura slota kamera sāknēsies nākamreiz, un sagatavo nelielo ielāpu, ko ieraksta nākamais solis. Kamerā nekas netiek ierakstīts. Parasti tas aizņem mazāk par minūti. Ja pa ceļam kamera jārestartē, lapa lūdz jūs nospiest „Pievienot ierīci“ un izvēlēties to vēlreiz — tā tam jābūt.',
-  'phase.patchDump.label': 'Ierakstīšana un visas zibatmiņas nolasīšana',
-  'phase.patchDump.inSentence': 'ierakstīšanu un visas zibatmiņas nolasīšanu',
+  'phase.patchDump.label': 'Pagaidu ielāps un visas zibatmiņas nolasīšana',
+  'phase.patchDump.inSentence': 'pagaidu ielāpu un visas zibatmiņas nolasīšanu',
   'phase.patchDump.description':
-    'Ieraksta nelielu pagaidu ielāpu 02. solī izvēlētajos aparātprogrammatūras slotos (pēc noklusējuma tajā, no kura kamera sāknēsies nākamreiz), lai kamera varētu nolasīt visu savu zibatmiņu. Pēc tam kamera restartējas — kad lapa lūdz, nospiediet „Pievienot ierīci“ un izvēlieties to vēlreiz —, un tiek nolasīta visa 4 MB zibatmiņa. 04. solis atliek atpakaļ oriģinālo aparātprogrammatūru.',
-  'phase.restoreVerify.label': 'Atjaunošana un pārbaude',
-  'phase.restoreVerify.inSentence': 'atjaunošanu un pārbaudi',
+    'Ieraksta nelielu pagaidu ielāpu 02. solī izvēlētajos aparātprogrammatūras slotos (pēc noklusējuma tajā, no kura kamera sāknēsies nākamreiz), lai kamera varētu nolasīt visu savu zibatmiņu. Pēc tam kamera restartējas — kad lapa lūdz, nospiediet „Pievienot ierīci“ un izvēlieties to vēlreiz —, un tiek nolasīta visa 4 MB zibatmiņa. Tas nav pēdējais solis: kamera darbojas ar ielāpu, līdz 04. solis atliek atpakaļ oriģinālo aparātprogrammatūru.',
+  'phase.restoreVerify.label': 'Oriģinālās aparātprogrammatūras atlikšana atpakaļ un pārbaude',
+  'phase.restoreVerify.inSentence': 'oriģinālās aparātprogrammatūras atlikšanu atpakaļ',
   'phase.restoreVerify.description':
-    'Ieraksta atpakaļ jūsu oriģinālo aparātprogrammatūru, restartē kameru (kad lūgts, nospiediet „Pievienot ierīci“ un izvēlieties to vēlreiz), pēc tam vēlreiz nolasa visu, lai pārbaudītu, vai tas baitu pa baitam sakrīt ar rezerves kopiju.',
+    'Pēdējais solis, obligāts pēc 03. soļa. Ieraksta atpakaļ jūsu oriģinālo aparātprogrammatūru, restartē kameru (kad lūgts, nospiediet „Pievienot ierīci“ un izvēlieties to vēlreiz), pēc tam vēlreiz nolasa visu, lai pārbaudītu, vai tas baitu pa baitam sakrīt ar rezerves kopiju.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -84,12 +86,13 @@ export default {
   'step.verify.description':
     'Pēc jaunas palaišanas vēlreiz nolasa 31 bloku, starp tiem katru slotu: 0 atšķirīgu baitu pierāda, ka kameras zibatmiņa baitu pa baitam sakrīt ar rezerves kopiju. Tikai lasīšana.',
 
+  'phase.stepOf': '{step}. solis no {total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Sākt {phase}',
   'phase.retry': 'Atkārtot {phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Turpināt ar 04. soli: atjaunot slotus',
+  'phase.goRestore': 'Turpināt ar 04. soli: atlikt atpakaļ oriģinālo aparātprogrammatūru',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Pārlēkt pāri nereģistrētajai ierakstīšanai',
   'phase.skipWrite': 'Izlaist ierakstīšanu — sākt ar visas zibatmiņas nolasīšanu',
@@ -99,7 +102,7 @@ export default {
   'badge.writes': 'raksta kamerā',
   'badge.running': 'Darbojas',
   'badge.done': 'Gatavs',
-  'badge.plannedStop': 'Apturēts, kā plānots — nākamā ir atjaunošana',
+  'badge.plannedStop': 'Apturēts, kā plānots — 04. solis ir obligāts',
   'badge.failed': 'Apturēts — skatiet žurnālu',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Nākamais',
@@ -120,6 +123,8 @@ export default {
   'phase.showDetails': 'Rādīt sīkāku informāciju žurnālā',
   'phase.inDetail': 'Ko šis solis dara, sīkāk',
 
+  'patchHeld.warning':
+    '**Jūsu kamera joprojām darbojas ar pagaidu ielāpu.** 04. solis ir obligāts: tas atliek atpakaļ oriģinālo aparātprogrammatūru. Kamēr tas nav izpildīts, saglabājiet jaunāko sesijas failu: ielādējot to šeit, 04. soli varēsiet izpildīt vēlāk.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Jūsu kārta',
   'yourTurn.reconnect.title': 'Jūsu kārta: nospiediet „Pievienot ierīci“ un izvēlieties kameru.',

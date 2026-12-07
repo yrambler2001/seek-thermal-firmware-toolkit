@@ -58,6 +58,7 @@ import {
   PRESERVE_UNPATCHED_START_STOP_MESSAGE,
   SeekError,
   unpatchedStartOf,
+  preservePatchOnCamera,
 } from '@seek-fw/core';
 import { coreText } from '@/lib/core-text';
 import { errorCoreMessage, errorMessage } from '@seek-fw/core';
@@ -337,6 +338,23 @@ export function usePreservePanel(params: PreservePanelParams): PreservePanelApi 
   const hasCheckpoint = useCallback((name: CheckpointName): boolean => {
     return checkpoints.current.has(name);
   }, []);
+
+  /* THE PATCH IS STILL ON THE CAMERA (the write is on record, the restore is not done): leaving
+   * the page asks first, as a run in flight does (`useRunner`), so the person does not walk away
+   * after the whole-flash read with the camera on the temporary patch. Off once the restore is
+   * done or another run takes this one's place (TESTING.md 42.114). The e2e harness answers the
+   * browser's "Leave site?" itself (`e2e/lib/browser.ts`, `e2e/electron/main.mjs`). */
+  const patchHeld = state !== null && preservePatchOnCamera(state);
+  useEffect(() => {
+    if (!patchHeld) return;
+    const onBeforeUnload = (event: BeforeUnloadEvent): void => {
+      event.preventDefault();
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => {
+      window.removeEventListener('beforeunload', onBeforeUnload);
+    };
+  }, [patchHeld]);
 
   /* ---- the run file ---------------------------------------------------- */
 

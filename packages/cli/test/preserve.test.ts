@@ -1166,7 +1166,7 @@ describe('preserve — --bank: the bank the next start enters, one bank, every b
           'not patch, so nothing was read.',
       );
       expect(first.stdout.text.trimEnd().split('\n').at(-1)).toMatch(
-        /^Next: the restore puts every written bank back\. The whole-flash read is not tried again: the camera would start the same bank\. Continue with the restore: seek-fw preserve --resume \S+$/,
+        /^Next: the restore puts every written bank back\. The whole-flash read is not tried again: the camera would start the same bank\. NOT FINISHED: the camera still runs Preserve’s temporary patch\. The restore is required: it puts the original firmware back\. Continue with the restore: seek-fw preserve --resume \S+$/,
       );
       expect(said).not.toMatch(/--from-step|Fix the cause|drain stopped|Stopped before/);
       const torn = await loadState();

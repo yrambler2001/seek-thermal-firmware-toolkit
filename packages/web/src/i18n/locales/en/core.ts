@@ -912,15 +912,15 @@ export default {
     '{name} holds firmware {image}, not the {camera} the camera runs, so this run has no image it can patch there and refuses rather than write over it.',
   /** `{error}`: the patch builder's refusal, in English (it has no code). */
   'preserve.image.noImage': 'no image the run can patch derives from it ({error})',
-  /** A bank that holds Preserve's own temporary read patch, left by a run stopped before its restore step, which this run cannot put back: a bank's row ("it" is the bank). "The Preserve page" is the Dump & decrypt 0.x/1.x tab. */
+  /** A bank that holds Preserve's own temporary read patch, left by a run stopped before its restore step, which this run cannot put back: a bank's row ("it" is the bank). "The Preserve page" is the Dump & decrypt 0.x/1.x tab; "step 04" is its last step, "Put the original firmware back & verify" (preserve:phase.restoreVerify.label). */
   'preserve.image.ownPatchWords':
-    'it holds Preserve’s temporary read patch from an unfinished run, on the stock {version} firmware, and this run cannot put the stock image back to it. To include this bank, load that run’s file on the Preserve page and finish its restore step, which writes the stock image back, then start a new run',
+    'it holds Preserve’s temporary read patch from an unfinished run, on the stock {version} firmware, and this run cannot put the stock image back to it. To include this bank, load that run’s file on the Preserve page and run its step 04, which puts the original firmware back, then start a new run',
   /** The run stops: `{name}` is the bank as a label ("Slot A"), `{bank}` in a sentence ("slot A"). */
   'preserve.image.ownPatchRefusal':
-    '{name} holds Preserve’s temporary read patch from an unfinished run, on the stock {version} firmware, and this run cannot put the stock image back to it, so it stops here, before anything is written. Load that run’s file on the Preserve page and finish its restore step, which writes the stock image back to {bank}, then start a new run.',
-  /** A note under the run's choice of banks: the bank holds the patch an unfinished run left, and this run puts the stock image back. `{name}` is the bank as a label ("Slot A"). */
+    '{name} holds Preserve’s temporary read patch from an unfinished run, on the stock {version} firmware, and this run cannot put the stock image back to it, so it stops here, before anything is written. Load that run’s file on the Preserve page and run its step 04, which puts the original firmware back into {bank}, then start a new run.',
+  /** A note under the run's choice of banks: the bank holds the patch an unfinished run left, and this run's step 04 puts the original firmware back. `{name}` is the bank as a label ("Slot A"). */
   'preserve.bank.heldReadPatch':
-    '{name} holds Preserve’s temporary read patch, left by a run that stopped before its restore step, on the stock {version} firmware. This run reads the stock image under it, writes nothing there before the whole-flash read (the bank already holds the patch), and its restore step writes the stock image back to it.',
+    '{name} holds Preserve’s temporary read patch, left by a run that stopped before its step 04, on the stock {version} firmware. This run reads the stock image under it, writes nothing there before the whole-flash read (the bank already holds the patch), and its step 04 puts the original firmware back there.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'this run is done — every step completed (run {run})',

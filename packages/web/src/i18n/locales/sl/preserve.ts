@@ -38,6 +38,8 @@ export default {
     'Kamera se med vsakim korakom **znova zažene**. Po ponovnem zagonu je Chrome ne prepozna več (nima serijske številke USB), zato vas stran prosi, da pritisnete **Poveži napravo** in znova izberete kamero. To je običajen potek — korak se nato nadaljuje sam.',
   'how.noFile':
     'Ni datoteke z vdelano programsko opremo, ki bi jo morali izbrati: vse se prebere iz same kamere.',
+  'how.fourSteps':
+    '**Izvedba se konča s korakom 04.** Po koraku 03 kamera teče z začasnim popravkom; korak 04 povrne izvirno vdelano programsko opremo in jo preveri.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'Kamera hrani vdelano programsko opremo v treh **režah** ({a}, {b} in {r}). Korak 02 prebere vse tri in ugotovi, iz katere se bo kamera zagnala naslednjič; popravek deluje le, če je v tej reži. Izberete, katere reže popravi korak 03 — privzeto tisto, iz katere se kamera zažene naslednjič — korak 04 pa povrne vse.',
@@ -61,14 +63,14 @@ export default {
   'phase.readBuild.inSentence': 'branje in pripravo',
   'phase.readBuild.description':
     'Prebere vse, kar tovarniška kamera izda — 31 blokov po 64 KB — in to shrani kot vašo varnostno kopijo, vsako režo vdelane programske opreme prebere še drugič, ugotovi, iz katere reže se bo kamera zagnala naslednjič, in pripravi majhen popravek, ki ga zapiše naslednji korak. V kamero se ne zapiše nič. Običajno traja manj kot minuto. Če se mora kamera vmes znova zagnati, vas stran prosi, da pritisnete „Poveži napravo“ in jo znova izberete — to je pričakovano.',
-  'phase.patchDump.label': 'Zapis in branje celotnega pomnilnika',
-  'phase.patchDump.inSentence': 'zapis in branje celotnega pomnilnika',
+  'phase.patchDump.label': 'Začasni popravek in branje celotnega pomnilnika',
+  'phase.patchDump.inSentence': 'začasni popravek in branje celotnega pomnilnika',
   'phase.patchDump.description':
-    'V reže vdelane programske opreme, izbrane v koraku 02 (privzeto v režo, iz katere se kamera zažene naslednjič), zapiše majhen začasen popravek, da kamera lahko izda ves svoj bliskovni pomnilnik. Nato se kamera znova zažene — ko vas stran prosi, pritisnite „Poveži napravo“ in jo znova izberite — in prebere se celoten 4 MB bliskovni pomnilnik. Korak 04 povrne izvirno vdelano programsko opremo.',
-  'phase.restoreVerify.label': 'Obnovitev in preverjanje',
-  'phase.restoreVerify.inSentence': 'obnovitev in preverjanje',
+    'V reže vdelane programske opreme, izbrane v koraku 02 (privzeto v režo, iz katere se kamera zažene naslednjič), zapiše majhen začasen popravek, da kamera lahko izda ves svoj bliskovni pomnilnik. Nato se kamera znova zažene — ko vas stran prosi, pritisnite „Poveži napravo“ in jo znova izberite — in prebere se celoten 4 MB bliskovni pomnilnik. To ni zadnji korak: kamera teče s popravkom, dokler korak 04 ne povrne izvirne vdelane programske opreme.',
+  'phase.restoreVerify.label': 'Vrnitev izvirne vdelane programske opreme in preverjanje',
+  'phase.restoreVerify.inSentence': 'vrnitev izvirne vdelane programske opreme',
   'phase.restoreVerify.description':
-    'Zapiše nazaj vašo izvirno vdelano programsko opremo, znova zažene kamero (ko vas stran prosi, pritisnite „Poveži napravo“ in jo znova izberite), nato še enkrat prebere vse in preveri, ali se bajt za bajtom ujema z varnostno kopijo.',
+    'Zadnji korak, po koraku 03 obvezen. Zapiše nazaj vašo izvirno vdelano programsko opremo, znova zažene kamero (ko vas stran prosi, pritisnite „Poveži napravo“ in jo znova izberite), nato še enkrat prebere vse in preveri, ali se bajt za bajtom ujema z varnostno kopijo.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -84,12 +86,13 @@ export default {
   'step.verify.description':
     'Po svežem zagonu znova prebere 31 blokov, med njimi vse reže: 0 različnih bajtov dokazuje, da je bliskovni pomnilnik kamere bajt za bajtom enak varnostni kopiji. Samo branje.',
 
+  'phase.stepOf': 'Korak {step} od {total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Začni {phase}',
   'phase.retry': 'Znova poskusi {phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Nadaljuj s korakom 04: obnovi reže',
+  'phase.goRestore': 'Nadaljuj s korakom 04: vrni izvirno vdelano programsko opremo',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Preskoči nezabeleženi zapis',
   'phase.skipWrite': 'Preskoči zapis — začni z branjem celotnega pomnilnika',
@@ -99,7 +102,7 @@ export default {
   'badge.writes': 'piše v kamero',
   'badge.running': 'Teče',
   'badge.done': 'Končano',
-  'badge.plannedStop': 'Ustavljeno po načrtu — sledi obnovitev',
+  'badge.plannedStop': 'Ustavljeno po načrtu — korak 04 je obvezen',
   'badge.failed': 'Ustavljeno — glejte dnevnik',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Naslednji',
@@ -121,6 +124,8 @@ export default {
   'phase.showDetails': 'Pokaži podrobnosti v dnevniku',
   'phase.inDetail': 'Kaj ta korak naredi, podrobno',
 
+  'patchHeld.warning':
+    '**Vaša kamera še vedno teče z začasnim popravkom.** Korak 04 je obvezen: povrne izvirno vdelano programsko opremo. Dokler se ne izvede, shranite najnovejšo datoteko izvedbe: ko jo naložite tukaj, lahko korak 04 izvedete pozneje.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Na vrsti ste',
   'yourTurn.reconnect.title': 'Na vrsti ste: pritisnite „Poveži napravo“ in izberite kamero.',

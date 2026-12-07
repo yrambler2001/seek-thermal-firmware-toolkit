@@ -248,7 +248,10 @@ describe.skipIf(!RUNNABLE)(
           'To preserve this camera, write the stock image back to slot A first',
         );
         expect(
-          await wizard.isEnabled(phaseSection('patch-dump'), 'Start write & whole-flash read'),
+          await wizard.isEnabled(
+            phaseSection('patch-dump'),
+            'Start temporary patch & whole-flash read',
+          ),
         ).toBe(false);
         expect(await refusalsOf(live()), 'nothing refused by the guards').toEqual([]);
         return;
@@ -316,9 +319,9 @@ describe.skipIf(!RUNNABLE)(
         expect(await phaseLog('patch-dump')).toContain('so nothing was read');
         /* The planned stop's action is the restore, not another try (TESTING.md 42.101). */
         const stopped = await sectionText('patch-dump');
-        expect(stopped).toContain('Go on to step 04: restore the banks');
-        expect(stopped).toContain('Stopped as planned — the restore is next');
-        expect(stopped).not.toContain('Try write & whole-flash read again');
+        expect(stopped).toContain('Go on to step 04: put the original firmware back');
+        expect(stopped).toContain('Stopped as planned — step 04 is required');
+        expect(stopped).not.toContain('Try temporary patch & whole-flash read again');
       } else {
         expect(error, 'step 03 finishes').toBeNull();
       }

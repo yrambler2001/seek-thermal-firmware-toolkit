@@ -37,6 +37,8 @@ export default {
   'how.restarts':
     'Kamera **uruchamia się ponownie** w trakcie każdego kroku. Po ponownym uruchomieniu Chrome już jej nie rozpoznaje (nie ma ona numeru seryjnego USB), więc strona prosi o naciśnięcie **Połącz urządzenie** i ponowne wybranie kamery. To normalny przebieg — potem krok sam działa dalej.',
   'how.noFile': 'Nie trzeba wybierać pliku firmware: wszystko jest odczytywane z samej kamery.',
+  'how.fourSteps':
+    '**Przebieg kończy się na kroku 04.** Po kroku 03 kamera działa z tymczasową łatką; krok 04 przywraca oryginalny firmware i go sprawdza.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'Kamera przechowuje firmware w trzech **slotach** ({a}, {b} i {r}). Krok 02 odczytuje wszystkie trzy i ustala, z którego kamera uruchomi się następnym razem; łatka działa tylko wtedy, gdy zawiera ją ten slot. Sloty, które łata krok 03, wybierasz samodzielnie — domyślnie ten, z którego nastąpi następne uruchomienie — a krok 04 przywraca każdy z nich.',
@@ -60,14 +62,14 @@ export default {
   'phase.readBuild.inSentence': 'odczyt i przygotowanie',
   'phase.readBuild.description':
     'Odczytuje wszystko, co udostępnia kamera w oryginalnym stanie — 31 bloków po 64 KB — i zachowuje to jako kopię zapasową, odczytuje każdy slot firmware drugi raz, ustala, z którego slotu kamera uruchomi się następnym razem, i przygotowuje małą łatkę, którą zapisuje następny krok. Do kamery nic nie jest zapisywane. Zwykle trwa to krócej niż minutę. Jeśli po drodze kamera musi się ponownie uruchomić, strona prosi o naciśnięcie „Połącz urządzenie” i ponowne jej wybranie — tak ma być.',
-  'phase.patchDump.label': 'Zapis i pełny odczyt',
-  'phase.patchDump.inSentence': 'zapis i pełny odczyt',
+  'phase.patchDump.label': 'Tymczasowa łatka i pełny odczyt',
+  'phase.patchDump.inSentence': 'wgranie tymczasowej łatki i pełny odczyt',
   'phase.patchDump.description':
-    'Zapisuje małą, tymczasową łatkę w slotach firmware wybranych w kroku 02 (domyślnie w slocie, z którego kamera uruchomi się następnym razem), aby można było odczytać całą jej pamięć flash. Potem kamera uruchamia się ponownie — gdy strona poprosi, naciśnij „Połącz urządzenie” i wybierz ją jeszcze raz — i odczytywane są całe 4 MB pamięci flash. Krok 04 przywraca oryginalny firmware.',
-  'phase.restoreVerify.label': 'Przywrócenie i sprawdzenie',
-  'phase.restoreVerify.inSentence': 'przywrócenie i sprawdzenie',
+    'Zapisuje małą, tymczasową łatkę w slotach firmware wybranych w kroku 02 (domyślnie w slocie, z którego kamera uruchomi się następnym razem), aby można było odczytać całą jej pamięć flash. Potem kamera uruchamia się ponownie — gdy strona poprosi, naciśnij „Połącz urządzenie” i wybierz ją jeszcze raz — i odczytywane są całe 4 MB pamięci flash. To nie jest ostatni krok: kamera działa z łatką, dopóki krok 04 nie przywróci oryginalnego firmware.',
+  'phase.restoreVerify.label': 'Przywrócenie oryginalnego firmware i sprawdzenie',
+  'phase.restoreVerify.inSentence': 'przywracanie oryginalnego firmware',
   'phase.restoreVerify.description':
-    'Zapisuje z powrotem oryginalny firmware, uruchamia kamerę ponownie (gdy pojawi się prośba, naciśnij „Połącz urządzenie” i wybierz ją jeszcze raz), a potem odczytuje wszystko jeszcze raz, aby sprawdzić, czy zgadza się z kopią zapasową bajt w bajt.',
+    'Ostatni krok, obowiązkowy po kroku 03. Zapisuje z powrotem oryginalny firmware, uruchamia kamerę ponownie (gdy pojawi się prośba, naciśnij „Połącz urządzenie” i wybierz ją jeszcze raz), a potem odczytuje wszystko jeszcze raz, aby sprawdzić, czy zgadza się z kopią zapasową bajt w bajt.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -83,12 +85,13 @@ export default {
   'step.verify.description':
     'Po świeżym uruchomieniu odczytuje ponownie 31 bloków, a wśród nich każdy slot: 0 różniących się bajtów dowodzi, że pamięć flash kamery jest identyczna co do bajtu z kopią zapasową. Tylko odczyt.',
 
+  'phase.stepOf': 'Krok {step} z {total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Rozpocznij {phase}',
   'phase.retry': 'Ponów {phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Przejdź do kroku 04: przywróć sloty',
+  'phase.goRestore': 'Przejdź do kroku 04: przywróć oryginalny firmware',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Pomiń niezarejestrowany zapis',
   'phase.skipWrite': 'Pomiń zapis — zacznij od pełnego odczytu',
@@ -98,7 +101,7 @@ export default {
   'badge.writes': 'zapisuje do kamery',
   'badge.running': 'W toku',
   'badge.done': 'Gotowe',
-  'badge.plannedStop': 'Zatrzymano zgodnie z planem — teraz przywrócenie',
+  'badge.plannedStop': 'Zatrzymano zgodnie z planem — krok 04 jest obowiązkowy',
   'badge.failed': 'Zatrzymano — zobacz dziennik',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Następny',
@@ -120,6 +123,8 @@ export default {
   'phase.showDetails': 'Pokaż szczegóły w dzienniku',
   'phase.inDetail': 'Co dokładnie robi ten krok',
 
+  'patchHeld.warning':
+    '**Twoja kamera nadal działa z tymczasową łatką.** Krok 04 jest obowiązkowy: przywraca oryginalny firmware. Do tego czasu zachowaj najnowszy plik przebiegu: wczytany tutaj pozwoli ci wykonać krok 04 później.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Twoja kolej',
   'yourTurn.reconnect.title': 'Twoja kolej: naciśnij „Połącz urządzenie” i wybierz kamerę.',

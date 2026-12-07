@@ -37,6 +37,8 @@ export default {
   'how.restarts':
     '相机在每个步骤中都会**重启**。重启后 Chrome 不再认得它（它没有 USB 序列号），所以本页会请你按**连接设备**并再次选择相机。这是正常流程——你完成后，该步骤会自动继续。',
   'how.noFile': '不需要选择任何固件文件：所有内容都从相机本身读取。',
+  'how.fourSteps':
+    '**运行到步骤 04 才结束。**步骤 03 之后相机运行着临时补丁；步骤 04 会放回原始固件并检查。',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     '相机把固件保存在三个**槽位**中（{a}、{b} 和{r}）。步骤 02 会读取全部三个槽位，并判断相机下次从哪个槽位启动；只有那个槽位中有补丁时，补丁才会起作用。由你选择步骤 03 修补哪些槽位——默认是下次启动进入的那个——步骤 04 会把它们全部还原。',
@@ -60,14 +62,14 @@ export default {
   'phase.readBuild.inSentence': '读取并生成',
   'phase.readBuild.description':
     '读取原厂相机允许读出的全部内容——31 个 64 KB 块——作为你的备份保存，再把每个固件槽位读取第二遍，判断相机下次从哪个槽位启动，并准备下一步要写入的小补丁。不会向相机写入任何内容。通常不到一分钟。如果相机中途需要重启，本页会请你按“连接设备”并再次选择它——这是预料之中的。',
-  'phase.patchDump.label': '写入并读取全闪存',
-  'phase.patchDump.inSentence': '写入并读取全闪存',
+  'phase.patchDump.label': '临时补丁并读取全闪存',
+  'phase.patchDump.inSentence': '临时补丁并读取全闪存',
   'phase.patchDump.description':
-    '把一个小的临时补丁写入步骤 02 中选定的固件槽位（默认是相机下次启动的那个槽位），使相机能读出它的全部闪存。然后相机会重启——本页提示时，请按“连接设备”并再次选择它——接着读取整个 4 MB 闪存。步骤 04 会把原始固件放回去。',
-  'phase.restoreVerify.label': '还原并验证',
-  'phase.restoreVerify.inSentence': '还原并验证',
+    '把一个小的临时补丁写入步骤 02 中选定的固件槽位（默认是相机下次启动的那个槽位），使相机能读出它的全部闪存。然后相机会重启——本页提示时，请按“连接设备”并再次选择它——接着读取整个 4 MB 闪存。这不是最后一步：在步骤 04 把原始固件放回去之前，相机一直运行着补丁。',
+  'phase.restoreVerify.label': '放回原始固件并验证',
+  'phase.restoreVerify.inSentence': '放回原始固件',
   'phase.restoreVerify.description':
-    '把你的原始固件写回去，重启相机（提示时请按“连接设备”并再次选择它），然后把所有内容再读一遍，检查它与备份是否逐字节一致。',
+    '最后一步；步骤 03 运行后必须执行。把你的原始固件写回去，重启相机（提示时请按“连接设备”并再次选择它），然后把所有内容再读一遍，检查它与备份是否逐字节一致。',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -83,12 +85,13 @@ export default {
   'step.verify.description':
     '在重新启动之后，再次读取这 31 个块，其中包括每个槽位：0 个不同字节即证明相机的闪存与备份逐字节相同。只读。',
 
+  'phase.stepOf': '第 {step} 步，共 {total} 步',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': '开始{phase}',
   'phase.retry': '重试{phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': '继续步骤 04：还原槽位',
+  'phase.goRestore': '继续步骤 04：放回原始固件',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': '跳过未记录的写入继续运行',
   'phase.skipWrite': '跳过写入——从全闪存读取开始',
@@ -98,7 +101,7 @@ export default {
   'badge.writes': '会写入相机',
   'badge.running': '正在运行',
   'badge.done': '完成',
-  'badge.plannedStop': '按计划停止——接下来是还原',
+  'badge.plannedStop': '按计划停止——必须执行步骤 04',
   'badge.failed': '已停止——请查看日志',
   /** A badge on the step that runs next. */
   'badge.upNext': '下一步',
@@ -118,6 +121,8 @@ export default {
   'phase.showDetails': '在日志中显示详细信息',
   'phase.inDetail': '此步骤的详细内容',
 
+  'patchHeld.warning':
+    '**你的相机仍在运行临时补丁。**必须执行步骤 04：它会把原始固件放回去。在此之前，请保留最新的运行文件：在这里加载它，就能稍后执行步骤 04。',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': '轮到你了',
   'yourTurn.reconnect.title': '轮到你了：请按“连接设备”并选择相机。',

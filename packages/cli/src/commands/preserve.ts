@@ -84,6 +84,7 @@ import {
   preserveStepResultWords,
   preserveStepLabel,
   preserveStoppedForRestore,
+  preservePatchOnCamera,
   patchSiteWords,
   stagedFormWords,
   restoreFormWords,
@@ -602,6 +603,15 @@ async function stateExists(runDir: string): Promise<boolean> {
   }
 }
 
+/** The run stopped with Preserve's temporary patch still on the camera (`preservePatchOnCamera`): the
+ *  restore is not optional. The page says the same in its warning box (TESTING.md 42.114). */
+function patchOnCameraWords(runDir: string): string {
+  return (
+    'NOT FINISHED: the camera still runs Preserve’s temporary patch. The restore is required: it ' +
+    `puts the original firmware back. Continue with the restore: seek-fw preserve --resume ${runDir}`
+  );
+}
+
 async function runSteps(
   ctx: CommandContext,
   runDir: string,
@@ -696,7 +706,10 @@ async function runSteps(
         ...(powerCycled ? { powerCycled: true } : {}),
       });
     } catch (error) {
-      if (isCancellation(error)) throw error;
+      if (isCancellation(error)) {
+        if (preservePatchOnCamera(state)) ctx.reporter.log(patchOnCameraWords(runDir), 'warn');
+        throw error;
+      }
       /* The failure is checkpointed; --print-state reports it, and the step
        * can be re-run (a `failed` record never blocks). */
       state = recordStepFailure(state, step, error);
@@ -743,6 +756,9 @@ async function runSteps(
               'the previous checkpoint stands. Fix the cause and resume.',
         'error',
       );
+      /* A failure after the write leaves the patch on the camera: say that the restore is still
+       * required (TESTING.md 42.114). */
+      if (preservePatchOnCamera(state)) ctx.reporter.log(patchOnCameraWords(runDir), 'warn');
       /* A refusal or a failure is said once, in the line above, in the words the CLI's own `error:` line
        * would print (describeError); the run still fails with its exit status (1) and the JSON's error. The
        * hint, if any, is still printed after it (TESTING.md 42.108 O2, 42.110). */
@@ -844,7 +860,11 @@ function runResult(
       );
     }
     if (extra.zip !== null) ctx.out(`wrote ${extra.zip.zip ?? ''} (${String(extra.zip.bytes)} B)`);
-    if (stopped) {
+    /* A run that ends with the patch still on the camera says so in its last line, and that the
+     * restore is required (TESTING.md 42.114); the planned stop says why the read did not run. */
+    if (preservePatchOnCamera(state)) {
+      ctx.out(`${stopped ? `${PRESERVE_UNPATCHED_START_NEXT} ` : ''}${patchOnCameraWords(runDir)}`);
+    } else if (stopped) {
       ctx.out(
         `${PRESERVE_UNPATCHED_START_NEXT} Continue with the restore: ` +
           `seek-fw preserve --resume ${runDir}`,

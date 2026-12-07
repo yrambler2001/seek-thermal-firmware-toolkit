@@ -37,6 +37,8 @@ export default {
   'how.restarts':
     'Kamera se během každého kroku **restartuje**. Po restartu ji Chrome už nepozná (nemá sériové číslo USB), takže vás stránka požádá, abyste stiskli **Připojit zařízení** a kameru znovu vybrali. To je běžný postup — jakmile to uděláte, krok pokračuje sám.',
   'how.noFile': 'Nevybíráte žádný soubor s firmwarem: vše se čte přímo z kamery.',
+  'how.fourSteps':
+    '**Běh končí krokem 04.** Po kroku 03 kamera běží s dočasnou záplatou; krok 04 vrátí původní firmware a zkontroluje ho.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'Kamera uchovává firmware ve třech **slotech** ({a}, {b} a {r}). Krok 02 přečte všechny tři a zjistí, ze kterého kamera nastartuje příště; záplata funguje, jen pokud ji obsahuje právě tento slot. Sloty, které krok 03 záplatuje, volíte vy — ve výchozím stavu ten, do kterého vstoupí příští start — a krok 04 vrátí každý z nich do původního stavu.',
@@ -60,14 +62,14 @@ export default {
   'phase.readBuild.inSentence': 'čtení a přípravu',
   'phase.readBuild.description':
     'Přečte vše, co běžná kamera vydá — 31 bloků po 64 KB — a uchová to jako vaši zálohu, přečte každý slot firmwaru podruhé, zjistí, ze kterého slotu kamera nastartuje příště, a připraví malou záplatu, kterou zapíše další krok. Do kamery se nic nezapisuje. Obvykle to trvá méně než minutu. Pokud kamera cestou potřebuje restart, stránka vás požádá, abyste stiskli „Připojit zařízení“ a znovu ji vybrali — to se očekává.',
-  'phase.patchDump.label': 'Zápis a čtení celé paměti flash',
-  'phase.patchDump.inSentence': 'zápis a čtení celé paměti flash',
+  'phase.patchDump.label': 'Dočasná záplata a čtení celé paměti flash',
+  'phase.patchDump.inSentence': 'dočasnou záplatu a čtení celé paměti flash',
   'phase.patchDump.description':
-    'Zapíše malou dočasnou záplatu do slotů firmwaru zvolených v kroku 02 (ve výchozím stavu do slotu, ze kterého kamera nastartuje příště), aby kamera mohla vydat celou svou paměť flash. Potom se kamera restartuje — až o to stránka požádá, stiskněte „Připojit zařízení“ a znovu ji vyberte — a přečte se celá paměť flash (4 MB). Krok 04 vrátí původní firmware.',
-  'phase.restoreVerify.label': 'Obnovení a kontrola',
-  'phase.restoreVerify.inSentence': 'obnovení a kontrolu',
+    'Zapíše malou dočasnou záplatu do slotů firmwaru zvolených v kroku 02 (ve výchozím stavu do slotu, ze kterého kamera nastartuje příště), aby kamera mohla vydat celou svou paměť flash. Potom se kamera restartuje — až o to stránka požádá, stiskněte „Připojit zařízení“ a znovu ji vyberte — a přečte se celá paměť flash (4 MB). Tohle není poslední krok: kamera běží se záplatou, dokud krok 04 nevrátí původní firmware.',
+  'phase.restoreVerify.label': 'Vrácení původního firmwaru a kontrola',
+  'phase.restoreVerify.inSentence': 'vrácení původního firmwaru',
   'phase.restoreVerify.description':
-    'Zapíše zpět váš původní firmware, restartuje kameru (až o to budete požádáni, stiskněte „Připojit zařízení“ a znovu ji vyberte) a potom vše ještě jednou přečte, aby ověřil, že bajt po bajtu odpovídá záloze.',
+    'Poslední krok, a po kroku 03 povinný. Zapíše zpět váš původní firmware, restartuje kameru (až o to budete požádáni, stiskněte „Připojit zařízení“ a znovu ji vyberte) a potom vše ještě jednou přečte, aby ověřil, že bajt po bajtu odpovídá záloze.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -83,12 +85,13 @@ export default {
   'step.verify.description':
     'Po novém startu znovu přečte 31 bloků, mezi nimi každý slot: 0 rozdílných bajtů dokazuje, že paměť flash kamery je bajtově shodná se zálohou. Jen pro čtení.',
 
+  'phase.stepOf': 'Krok {step} ze {total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Spustit {phase}',
   'phase.retry': 'Zkusit znovu {phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Pokračovat krokem 04: obnovit sloty',
+  'phase.goRestore': 'Pokračovat krokem 04: vrátit původní firmware',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Přeskočit nezaznamenaný zápis',
   'phase.skipWrite': 'Vynechat zápis — začít čtením celé paměti flash',
@@ -98,7 +101,7 @@ export default {
   'badge.writes': 'zapisuje do kamery',
   'badge.running': 'Běží',
   'badge.done': 'Hotovo',
-  'badge.plannedStop': 'Zastaveno podle plánu — následuje obnovení',
+  'badge.plannedStop': 'Zastaveno podle plánu — krok 04 je povinný',
   'badge.failed': 'Zastaveno — viz protokol',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Na řadě',
@@ -119,6 +122,8 @@ export default {
   'phase.showDetails': 'Zobrazit podrobnosti v protokolu',
   'phase.inDetail': 'Co tento krok podrobně dělá',
 
+  'patchHeld.warning':
+    '**Vaše kamera stále běží s dočasnou záplatou.** Krok 04 je povinný: vrátí původní firmware. Dokud neproběhne, uschovejte si nejnovější soubor běhu: když ho tady načtete, můžete krok 04 spustit později.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Jste na řadě',
   'yourTurn.reconnect.title': 'Jste na řadě: stiskněte „Připojit zařízení“ a vyberte kameru.',

@@ -191,6 +191,7 @@ export {
   PRESERVE_UNPATCHED_START_STOP_MESSAGE,
   PRESERVE_FAIL,
   preserveStoppedForRestore,
+  preservePatchOnCamera,
   preserveDoneWords,
   preserveDoneMessages,
   PRESERVE_BANK_REFUSAL,

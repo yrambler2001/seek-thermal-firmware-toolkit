@@ -992,11 +992,11 @@ export default {
   'preserve.image.noImage':
     'no tā neatvasinās neviens attēls, kam sesija var uzlikt ielāpu ({error})',
   'preserve.image.ownPatchWords':
-    'tas satur nepabeigtas sesijas pagaidu lasīšanas ielāpu uz rūpnīcas {version} aparātprogrammatūras, un šī sesija nevar tajā atjaunot rūpnīcas attēlu. Lai iekļautu šo slotu, ielādējiet tās sesijas failu cilnē 0.x/1.x un pabeidziet tās atjaunošanas soli, kas ieraksta atpakaļ rūpnīcas attēlu, pēc tam sāciet jaunu sesiju',
+    'tas satur nepabeigtas sesijas pagaidu lasīšanas ielāpu uz rūpnīcas {version} aparātprogrammatūras, un šī sesija nevar tajā atjaunot rūpnīcas attēlu. Lai iekļautu šo slotu, ielādējiet tās sesijas failu cilnē 0.x/1.x un izpildiet tās 04. soli, kas atliek atpakaļ oriģinālo aparātprogrammatūru, pēc tam sāciet jaunu sesiju',
   'preserve.image.ownPatchRefusal':
-    '{name} satur nepabeigtas sesijas pagaidu lasīšanas ielāpu uz rūpnīcas {version} aparātprogrammatūras, un šī sesija nevar tajā atjaunot rūpnīcas attēlu, tāpēc tā apstājas šeit, pirms kaut kas tiek ierakstīts. Ielādējiet tās sesijas failu cilnē 0.x/1.x un pabeidziet tās atjaunošanas soli, kas ieraksta {bank:loc} atpakaļ rūpnīcas attēlu, pēc tam sāciet jaunu sesiju.',
+    '{name} satur nepabeigtas sesijas pagaidu lasīšanas ielāpu uz rūpnīcas {version} aparātprogrammatūras, un šī sesija nevar tajā atjaunot rūpnīcas attēlu, tāpēc tā apstājas šeit, pirms kaut kas tiek ierakstīts. Ielādējiet tās sesijas failu cilnē 0.x/1.x un izpildiet tās 04. soli, kas atliek {bank:loc} atpakaļ oriģinālo aparātprogrammatūru, pēc tam sāciet jaunu sesiju.',
   'preserve.bank.heldReadPatch':
-    '{name} satur pagaidu lasīšanas ielāpu, ko atstāja pirms atjaunošanas soļa apturēta sesija, uz rūpnīcas {version} aparātprogrammatūras. Šī sesija nolasa zem tā esošo rūpnīcas attēlu, pirms visas zibatmiņas nolasīšanas tur neko neieraksta (slotā ielāps jau ir), un tās atjaunošanas solis ieraksta tur atpakaļ rūpnīcas attēlu.',
+    '{name} satur pagaidu lasīšanas ielāpu, ko atstāja pirms sava 04. soļa apturēta sesija, uz rūpnīcas {version} aparātprogrammatūras. Šī sesija nolasa zem tā esošo rūpnīcas attēlu, pirms visas zibatmiņas nolasīšanas tur neko neieraksta (slotā ielāps jau ir), un tās 04. solis atliek tur atpakaļ oriģinālo aparātprogrammatūru.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'šī sesija ir pabeigta — visi soļi izpildīti (sesija {run})',

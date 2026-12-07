@@ -22,6 +22,8 @@ export interface ConnectSectionProps {
   readonly onConnect: () => void;
   readonly onTest: () => void;
   readonly onForget: () => void;
+  /** A line over the title: the Preserve tab's "Step 1 of 4". The other tabs give none. */
+  readonly eyebrow?: string | undefined;
 }
 
 export function ConnectSection({
@@ -35,10 +37,17 @@ export function ConnectSection({
   onConnect,
   onTest,
   onForget,
+  eyebrow,
 }: ConnectSectionProps): ReactElement {
   const { t, rich } = useT();
   return (
-    <Section id="connect" step="1" title={t('app:connect.title')} icon={<PlugZap />}>
+    <Section
+      id="connect"
+      step="1"
+      eyebrow={eyebrow}
+      title={t('app:connect.title')}
+      icon={<PlugZap />}
+    >
       <Toolbar label={t('app:connect.actions')}>
         {/* CONNECT STAYS LIVE DURING A RUN: the preserve pipeline reboots the
          * camera by command, and this camera has no USB serial number, so

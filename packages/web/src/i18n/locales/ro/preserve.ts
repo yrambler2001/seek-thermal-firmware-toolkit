@@ -38,6 +38,8 @@ export default {
     'Camera **repornește** în timpul fiecărui pas. După o repornire, Chrome nu o mai recunoaște (nu are număr de serie USB), așa că pagina vă cere să apăsați **Conectare dispozitiv** și să alegeți din nou camera. Acesta este cursul normal — pasul continuă singur după ce faceți asta.',
   'how.noFile':
     'Nu trebuie să alegeți niciun fișier de firmware: totul este citit chiar din cameră.',
+  'how.fourSteps':
+    '**Rularea se încheie cu pasul 04.** După pasul 03, camera rulează cu un patch temporar; pasul 04 pune la loc firmware-ul original și îl verifică.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'Camera își păstrează firmware-ul în trei **sloturi** ({a:acc}, {b:acc} și {r:acc}). Pasul 02 le citește pe toate trei și află din care va porni camera data viitoare; patch-ul funcționează doar dacă acel slot îl conține. Alegeți sloturile pe care pasul 03 aplică patch-ul — implicit cel în care intră următoarea pornire —, iar pasul 04 le pune pe toate la loc.',
@@ -61,14 +63,14 @@ export default {
   'phase.readBuild.inSentence': 'citire și pregătire',
   'phase.readBuild.description':
     'Citește tot ce lasă să iasă o cameră nemodificată — 31 de blocuri de 64 KB — și le păstrează drept copie de rezervă, citește a doua oară fiecare slot de firmware, află din ce slot va porni camera data viitoare și pregătește micul patch pe care îl scrie pasul următor. Nu se scrie nimic în cameră. De obicei durează sub un minut. Dacă pe parcurs camera are nevoie de o repornire, pagina vă cere să apăsați „Conectare dispozitiv” și să o alegeți din nou — este normal.',
-  'phase.patchDump.label': 'Scriere și citire completă',
-  'phase.patchDump.inSentence': 'scriere și citire completă',
+  'phase.patchDump.label': 'Patch temporar și citire completă',
+  'phase.patchDump.inSentence': 'patch temporar și citire completă',
   'phase.patchDump.description':
-    'Scrie un patch mic și temporar în sloturile de firmware alese la pasul 02 (implicit slotul din care camera pornește data viitoare), ca să poată fi citită toată memoria flash. Apoi camera repornește — apăsați „Conectare dispozitiv” și alegeți-o din nou când vă cere pagina — și se citește întreaga memorie flash de 4 MB. Pasul 04 pune la loc firmware-ul original.',
-  'phase.restoreVerify.label': 'Restaurare și verificare',
-  'phase.restoreVerify.inSentence': 'restaurare și verificare',
+    'Scrie un patch mic și temporar în sloturile de firmware alese la pasul 02 (implicit slotul din care camera pornește data viitoare), ca să poată fi citită toată memoria flash. Apoi camera repornește — apăsați „Conectare dispozitiv” și alegeți-o din nou când vă cere pagina — și se citește întreaga memorie flash de 4 MB. Nu este ultimul pas: camera rulează cu patch-ul până când pasul 04 pune la loc firmware-ul original.',
+  'phase.restoreVerify.label': 'Punerea la loc a firmware-ului original și verificare',
+  'phase.restoreVerify.inSentence': 'punerea la loc a firmware-ului original',
   'phase.restoreVerify.description':
-    'Scrie la loc firmware-ul original, repornește camera (apăsați „Conectare dispozitiv” și alegeți-o din nou când vi se cere), apoi citește totul încă o dată, ca să verifice că se potrivește octet cu octet cu copia de rezervă.',
+    'Ultimul pas, obligatoriu după pasul 03. Scrie la loc firmware-ul original, repornește camera (apăsați „Conectare dispozitiv” și alegeți-o din nou când vi se cere), apoi citește totul încă o dată, ca să verifice că se potrivește octet cu octet cu copia de rezervă.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -84,12 +86,13 @@ export default {
   'step.verify.description':
     'După o pornire nouă, citește din nou cele 31 de blocuri, printre care și fiecare slot: 0 octeți diferiți dovedesc că memoria flash a camerei este identică octet cu octet cu copia de rezervă. Doar citire.',
 
+  'phase.stepOf': 'Pasul {step} din {total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Pornire: {phase}',
   'phase.retry': 'Încercați din nou: {phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Mergeți la pasul 04: restaurarea sloturilor',
+  'phase.goRestore': 'Mergeți la pasul 04: punerea la loc a firmware-ului original',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Treceți peste scrierea neconsemnată',
   'phase.skipWrite': 'Săriți scrierea — începeți cu citirea completă',
@@ -99,7 +102,7 @@ export default {
   'badge.writes': 'scrie în cameră',
   'badge.running': 'Rulează',
   'badge.done': 'Gata',
-  'badge.plannedStop': 'Oprit conform planului — urmează restaurarea',
+  'badge.plannedStop': 'Oprit conform planului — pasul 04 este obligatoriu',
   'badge.failed': 'Oprit — vedeți jurnalul',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Urmează',
@@ -120,6 +123,8 @@ export default {
   'phase.showDetails': 'Afișare detalii în jurnal',
   'phase.inDetail': 'Ce face acest pas, în detaliu',
 
+  'patchHeld.warning':
+    '**Camera dvs. rulează încă un patch temporar.** Pasul 04 este obligatoriu: pune la loc firmware-ul original. Până atunci, păstrați cel mai nou fișier de rulare: încărcat aici, vă permite să rulați pasul 04 mai târziu.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Rândul dumneavoastră',
   'yourTurn.reconnect.title':

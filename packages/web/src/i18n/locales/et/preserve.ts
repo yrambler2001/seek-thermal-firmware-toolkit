@@ -37,6 +37,8 @@ export default {
   'how.restarts':
     'Kaamera **taaskäivitub** iga sammu ajal. Pärast taaskäivitust ei tunne Chrome seda enam ära (sellel pole USB-seerianumbrit), nii et leht palub teil vajutada **Ühenda seade** ja kaamera uuesti valida. See on tavaline käik — samm jätkub pärast seda iseenesest.',
   'how.noFile': 'Püsivarafaili pole vaja valida: kõik loetakse kaamerast endast.',
+  'how.fourSteps':
+    '**Seanss lõpeb sammuga 04.** Pärast sammu 03 töötab kaamera ajutise paigaga; samm 04 paneb algse püsivara tagasi ja kontrollib seda.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'Kaamera hoiab oma püsivara kolmes **pesas** ({a}, {b} ja {r}). Samm 02 loeb kõik kolm ja selgitab välja, millisest neist kaamera järgmisel korral käivitub; paik töötab ainult siis, kui see on selles pesas. Teie valite pesad, mida samm 03 paikab — vaikimisi selle, kuhu järgmine käivitus siseneb —, ja samm 04 paneb need kõik tagasi.',
@@ -60,14 +62,14 @@ export default {
   'phase.readBuild.inSentence': 'lugemist ja ettevalmistust',
   'phase.readBuild.description':
     'Loeb kõik, mida tehaseseisus kaamera välja annab — 31 plokki, igaüks 64 KB — ja hoiab selle teie varukoopiana, loeb iga püsivarapesa teist korda, selgitab välja, millisest pesast kaamera järgmisel korral käivitub, ja valmistab ette väikese paiga, mille järgmine samm kirjutab. Kaamerasse ei kirjutata midagi. Tavaliselt alla minuti. Kui kaamera vahepeal taaskäivitust vajab, palub leht teil vajutada „Ühenda seade“ ja kaamera uuesti valida — see on oodatud.',
-  'phase.patchDump.label': 'Kirjutamine ja kogu välkmälu lugemine',
-  'phase.patchDump.inSentence': 'kirjutamist ja kogu välkmälu lugemist',
+  'phase.patchDump.label': 'Ajutine paik ja kogu välkmälu lugemine',
+  'phase.patchDump.inSentence': 'ajutist paika ja kogu välkmälu lugemist',
   'phase.patchDump.description':
-    'Kirjutab väikese ajutise paiga sammus 02 valitud püsivarapesadesse (vaikimisi pesasse, millest kaamera järgmisel korral käivitub), et kaamera saaks kogu oma välkmälu välja lugeda. Seejärel kaamera taaskäivitub — vajutage „Ühenda seade“ ja valige kaamera uuesti, kui leht palub — ning loetakse kogu 4 MB välkmälu. Samm 04 paneb algse püsivara tagasi.',
-  'phase.restoreVerify.label': 'Taastamine ja kontroll',
-  'phase.restoreVerify.inSentence': 'taastamist ja kontrolli',
+    'Kirjutab väikese ajutise paiga sammus 02 valitud püsivarapesadesse (vaikimisi pesasse, millest kaamera järgmisel korral käivitub), et kaamera saaks kogu oma välkmälu välja lugeda. Seejärel kaamera taaskäivitub — vajutage „Ühenda seade“ ja valige kaamera uuesti, kui leht palub — ning loetakse kogu 4 MB välkmälu. See pole viimane samm: kaamera töötab paigaga, kuni samm 04 paneb algse püsivara tagasi.',
+  'phase.restoreVerify.label': 'Algse püsivara tagasipanek ja kontroll',
+  'phase.restoreVerify.inSentence': 'algse püsivara tagasipanekut',
   'phase.restoreVerify.description':
-    'Kirjutab teie algse püsivara tagasi, taaskäivitab kaamera (vajutage „Ühenda seade“ ja valige kaamera uuesti, kui palutakse), seejärel loeb kõik veel kord, et kontrollida, kas see vastab varukoopiale bait-baidilt.',
+    'Viimane samm ja pärast sammu 03 kohustuslik. Kirjutab teie algse püsivara tagasi, taaskäivitab kaamera (vajutage „Ühenda seade“ ja valige kaamera uuesti, kui palutakse), seejärel loeb kõik veel kord, et kontrollida, kas see vastab varukoopiale bait-baidilt.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -83,12 +85,13 @@ export default {
   'step.verify.description':
     'Pärast uut käivitust loeb uuesti 31 plokki, nende hulgas iga pesa: 0 erinevat baiti tõestab, et kaamera välkmälu on varukoopiaga bait-baidilt identne. Ainult lugemine.',
 
+  'phase.stepOf': 'Samm {step}/{total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Alusta {phase}',
   'phase.retry': 'Proovi {phase} uuesti',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Mine edasi sammu 04 juurde: taasta pesad',
+  'phase.goRestore': 'Mine edasi sammu 04 juurde: pane algne püsivara tagasi',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Mine salvestamata kirjutamisest mööda',
   'phase.skipWrite': 'Jäta kirjutamine vahele — alusta kogu välkmälu lugemisest',
@@ -98,7 +101,7 @@ export default {
   'badge.writes': 'kirjutab kaamerasse',
   'badge.running': 'Töötab',
   'badge.done': 'Valmis',
-  'badge.plannedStop': 'Peatati plaanipäraselt — järgmisena taastamine',
+  'badge.plannedStop': 'Peatati plaanipäraselt — samm 04 on kohustuslik',
   'badge.failed': 'Peatus — vaadake logi',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Järgmisena',
@@ -119,6 +122,8 @@ export default {
   'phase.showDetails': 'Näita üksikasju logis',
   'phase.inDetail': 'Mida see samm täpsemalt teeb',
 
+  'patchHeld.warning':
+    '**Teie kaamera töötab endiselt ajutise paigaga.** Samm 04 on kohustuslik: see paneb algse püsivara tagasi. Kuni see pole tehtud, hoidke alles uusim seansifail: siin laaditult saate sellega sammu 04 hiljem teha.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Teie kord',
   'yourTurn.reconnect.title': 'Teie kord: vajutage „Ühenda seade“ ja valige kaamera.',

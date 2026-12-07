@@ -27,7 +27,7 @@ import {
 } from 'node:fs';
 import path from 'node:path';
 
-import puppeteer, { type Browser } from 'puppeteer-core';
+import puppeteer, { TargetType, type Browser, type Page, type Target } from 'puppeteer-core';
 import { createServer as createViteServer } from 'vite';
 
 export const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
@@ -284,6 +284,22 @@ export async function launchChrome(options: {
     args: ['--no-first-run', '--no-default-browser-check'],
   });
   say(`chrome: ${await browser.version()} (${options.headless ? 'headless' : 'headed'})`);
+  /* A page asks before it unloads while a run is in flight (`useRunner`) and while the camera
+   * still runs Preserve's temporary patch (`usePreservePanel`, TESTING.md 42.114). An unanswered
+   * "Leave site?" holds a reload or a goto until its timeout, and the page's next evaluate with
+   * it, so every page this Chrome opens answers it as the person who leaves would. A test that
+   * wants to see the ask (`reloadAnswering`) listens too; the second answer is a no-op. Electron
+   * lets the unload through in its main process (`e2e/electron/main.mjs`). */
+  const answerLeave = (page: Page | null): void => {
+    page?.on('dialog', (dialog) => {
+      if (dialog.type() === 'beforeunload') dialog.accept().catch(() => undefined);
+    });
+  };
+  for (const page of await browser.pages()) answerLeave(page);
+  browser.on('targetcreated', (target: Target) => {
+    if (target.type() !== TargetType.PAGE) return;
+    void target.page().then(answerLeave, () => undefined);
+  });
   const downloads = await Downloads.capture(browser, path.join(options.scratchDir, 'downloads'));
   return {
     browser,

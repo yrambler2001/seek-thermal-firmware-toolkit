@@ -116,6 +116,7 @@ import {
   bankImageRefusal,
   PRESERVE_UNPATCHED_START_NEXT,
   preserveStoppedForRestore,
+  preservePatchOnCamera,
   RESTART_ASKS,
   RESTART_ASK_SPACING_MS,
 } from '../../src/preservation/steps.js';
@@ -3093,6 +3094,38 @@ describe('people’s words — one line per sweep, no code names (TESTING.md 42.
     },
   );
 
+  it('the patch is on the camera from the write on record until the restore is done (42.114)', () => {
+    const base = handRunState();
+    const done = { status: 'done' } as const;
+    const at = (steps: PreserveRunState['steps'], extra: Partial<PreserveRunState> = {}) =>
+      preservePatchOnCamera({ ...base, steps: { ...base.steps, ...steps }, ...extra });
+    const noCommit = { ...base, steps: { backup: done, patch: done } };
+    expect(preservePatchOnCamera(noCommit)).toBe(false);
+    expect(at({ commit: done })).toBe(true);
+    expect(at({ commit: done, drain: done })).toBe(true);
+    expect(at({ commit: done, drain: { status: 'failed' } })).toBe(true);
+    expect(at({ commit: done, drain: done, restore: { status: 'failed' } })).toBe(true);
+    expect(at({ commit: done, drain: done, restore: done })).toBe(false);
+    /* A failed write is not on record: the page's past-commit alarm speaks for it. */
+    expect(
+      preservePatchOnCamera({
+        ...noCommit,
+        steps: { ...noCommit.steps, commit: { status: 'failed' } },
+      }),
+    ).toBe(false);
+    /* No restore can run on the 1.3.0.8 FF build, so no step of the run takes the patch out. */
+    expect(at({ commit: done, drain: done }, { restoreForm: 'none' })).toBe(false);
+    /* A bank the backup found holding Preserve's own read patch (42.113) counts before the write. */
+    const banks = base.banks;
+    if (banks === undefined) throw new Error('the hand state has banks');
+    expect(
+      preservePatchOnCamera({
+        ...noCommit,
+        banks: { ...banks, a: { ...banks.a, heldReadPatch: { patchedSha256: 'f'.repeat(64) } } },
+      }),
+    ).toBe(true);
+  });
+
   it('the planned stop: the next step is the restore, in words a front end shows', () => {
     const base = handRunState();
     const stopped: PreserveRunState = {
@@ -3303,7 +3336,7 @@ describe('a bank that holds Preserve’s own read patch — a new run takes it b
         ownReadPatchRefusalMessage('a', EXPECTED_VERSION).text,
       );
       expect((error as SeekError).message).toMatch(
-        /^Slot A holds Preserve’s temporary read patch from an unfinished run, on the stock 1\.3\.0\.0 firmware, .* Load that run’s file on the Preserve page and finish its restore step, which writes the stock image back to slot A, then start a new run\.$/,
+        /^Slot A holds Preserve’s temporary read patch from an unfinished run, on the stock 1\.3\.0\.0 firmware, .* Load that run’s file on the Preserve page and run its step 04, which puts the original firmware back into slot A, then start a new run\.$/,
       );
       expect((error as SeekError).detail?.ownReadPatch).toBe(true);
       expect(camera.flash).toEqual(asFound);

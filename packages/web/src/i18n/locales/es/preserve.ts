@@ -37,6 +37,8 @@ export default {
   'how.restarts':
     'La cámara **se reinicia** durante cada paso. Tras un reinicio, Chrome ya no la reconoce (no tiene número de serie USB), así que la página te pide que pulses **Conectar dispositivo** y vuelvas a elegir la cámara. Es el funcionamiento normal: el paso continúa solo en cuanto lo haces.',
   'how.noFile': 'No hay que elegir ningún archivo de firmware: todo se lee de la propia cámara.',
+  'how.fourSteps':
+    '**La ejecución termina con el paso 04.** El paso 03 deja la cámara funcionando con un parche temporal; el paso 04 vuelve a poner el firmware original y lo comprueba.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'La cámara guarda su firmware en tres **ranuras** ({a}, {b} y {r}). El paso 02 lee las tres y averigua desde cuál arrancará la cámara la próxima vez; el parche solo funciona si esa ranura lo contiene. Tú eliges las ranuras a las que el paso 03 aplica el parche (por defecto, la del próximo arranque), y el paso 04 las vuelve a poner todas como estaban.',
@@ -60,14 +62,14 @@ export default {
   'phase.readBuild.inSentence': 'la lectura y preparación',
   'phase.readBuild.description':
     'Lee todo lo que deja leer una cámara de serie (31 bloques de 64 KB) y lo guarda como tu copia de seguridad, lee cada ranura de firmware una segunda vez, averigua desde qué ranura arrancará la cámara la próxima vez y prepara el pequeño parche que escribe el paso siguiente. No se escribe nada en la cámara. Normalmente tarda menos de un minuto. Si la cámara necesita reiniciarse por el camino, la página te pide que pulses «Conectar dispositivo» y vuelvas a elegirla: es lo esperado.',
-  'phase.patchDump.label': 'Escritura y lectura completa',
-  'phase.patchDump.inSentence': 'la escritura y lectura completa',
+  'phase.patchDump.label': 'Parche temporal y lectura completa',
+  'phase.patchDump.inSentence': 'el parche temporal y la lectura completa',
   'phase.patchDump.description':
-    'Escribe un parche pequeño y temporal en las ranuras de firmware elegidas en el paso 02 (por defecto, la ranura desde la que arrancará la cámara la próxima vez), para que pueda leer toda su flash. Luego la cámara se reinicia (pulsa «Conectar dispositivo» y vuelve a elegirla cuando la página lo pida) y se lee toda la flash de 4 MB. El paso 04 vuelve a poner el firmware original.',
-  'phase.restoreVerify.label': 'Restauración y verificación',
-  'phase.restoreVerify.inSentence': 'la restauración y verificación',
+    'Escribe un parche pequeño y temporal en las ranuras de firmware elegidas en el paso 02 (por defecto, la ranura desde la que arrancará la cámara la próxima vez), para que pueda leer toda su flash. Luego la cámara se reinicia (pulsa «Conectar dispositivo» y vuelve a elegirla cuando la página lo pida) y se lee toda la flash de 4 MB. No es el último paso: la cámara funciona con el parche hasta que el paso 04 vuelve a poner el firmware original.',
+  'phase.restoreVerify.label': 'Volver a poner el firmware original y verificar',
+  'phase.restoreVerify.inSentence': 'la vuelta al firmware original',
   'phase.restoreVerify.description':
-    'Vuelve a escribir tu firmware original, reinicia la cámara (pulsa «Conectar dispositivo» y vuelve a elegirla cuando se te pida) y luego lo vuelve a leer todo para comprobar que coincide byte a byte con la copia de seguridad.',
+    'El último paso, y obligatorio una vez hecho el paso 03. Vuelve a escribir tu firmware original, reinicia la cámara (pulsa «Conectar dispositivo» y vuelve a elegirla cuando se te pida) y luego lo vuelve a leer todo para comprobar que coincide byte a byte con la copia de seguridad.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -83,12 +85,13 @@ export default {
   'step.verify.description':
     'Después de un arranque nuevo, vuelve a leer los 31 bloques, con todas las ranuras entre ellos: 0 bytes distintos demuestra que la flash de la cámara es idéntica byte a byte a la copia de seguridad. Solo lectura.',
 
+  'phase.stepOf': 'Paso {step} de {total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Iniciar {phase}',
   'phase.retry': 'Reintentar {phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Seguir con el paso 04: restaurar las ranuras',
+  'phase.goRestore': 'Seguir con el paso 04: volver a poner el firmware original',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Saltar la escritura no registrada',
   'phase.skipWrite': 'Saltar la escritura: empezar por la lectura completa',
@@ -98,7 +101,7 @@ export default {
   'badge.writes': 'escribe en la cámara',
   'badge.running': 'En curso',
   'badge.done': 'Hecho',
-  'badge.plannedStop': 'Detenido según lo previsto: ahora toca la restauración',
+  'badge.plannedStop': 'Detenido según lo previsto: el paso 04 es obligatorio',
   'badge.failed': 'Detenido: consulta el registro',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Siguiente',
@@ -120,6 +123,8 @@ export default {
   'phase.showDetails': 'Mostrar detalles en el registro',
   'phase.inDetail': 'Qué hace este paso, en detalle',
 
+  'patchHeld.warning':
+    '**Tu cámara sigue funcionando con un parche temporal.** El paso 04 es obligatorio: vuelve a poner el firmware original. Hasta que se haga, guarda el archivo de ejecución más reciente: si lo cargas aquí, podrás hacer el paso 04 más tarde.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Te toca',
   'yourTurn.reconnect.title': 'Te toca: pulsa «Conectar dispositivo» y elige la cámara.',

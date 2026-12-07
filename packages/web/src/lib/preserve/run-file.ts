@@ -24,6 +24,7 @@ import {
   bankWordsOf,
   crc32,
   isPreserveBankChoice,
+  preservePatchOnCamera,
   readZipEntries,
   utf8,
 } from '@seek-fw/core';
@@ -103,6 +104,15 @@ export function runReadme(
       (state.expectedVersion === undefined ? '' : ` Firmware ${state.expectedVersion}.`),
     '',
   ];
+  /* The patch is still on the camera: the file says first that the run is not finished
+   * (TESTING.md 42.114). */
+  if (preservePatchOnCamera(state)) {
+    lines.push(
+      "**Not finished: the camera still runs Preserve's temporary patch.** Load this file on the " +
+        'Preserve page and run step 04, which puts the original firmware back.',
+      '',
+    );
+  }
   if (checkpoints.has(PRESERVE_DUMP_ORIGINAL_FILE)) {
     lines.push(
       `**The complete flash image:** \`${checkpointPath(PRESERVE_DUMP_ORIGINAL_FILE)}\`` +

@@ -84,7 +84,7 @@ export function verifiedRunState(): PreserveRunState {
 
 /**
  * A run whose whole-flash read stopped as planned (the camera started a bank the
- * run did not patch): the "Stopped as planned — the restore is next" badge and
+ * run did not patch): the "Stopped as planned — step 04 is required" badge and
  * the restore as the next action.
  */
 export function plannedStopRunState(): PreserveRunState {

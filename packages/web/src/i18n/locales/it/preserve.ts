@@ -38,6 +38,8 @@ export default {
     'La termocamera si **riavvia** durante ogni passaggio. Dopo un riavvio Chrome non la riconosce più (non ha un numero di serie USB), quindi la pagina ti chiede di premere **Collega dispositivo** e di selezionare di nuovo la termocamera. È il flusso normale: poi il passaggio continua da solo.',
   'how.noFile':
     'Non c’è nessun file del firmware da scegliere: tutto viene letto dalla termocamera stessa.',
+  'how.fourSteps':
+    '**L’esecuzione finisce con il passaggio 04.** Dopo il passaggio 03 la termocamera funziona con una patch temporanea; il passaggio 04 rimette il firmware originale e lo verifica.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'La termocamera conserva il firmware in tre **slot** ({a}, {b} e {r}). Il passaggio 02 li legge tutti e tre e capisce da quale si avvierà la prossima volta; la patch funziona solo se si trova in quello slot. Scegli tu gli slot a cui il passaggio 03 applica la patch (per impostazione predefinita quello in cui entra il prossimo avvio), e il passaggio 04 li rimette tutti com’erano.',
@@ -61,14 +63,14 @@ export default {
   'phase.readBuild.inSentence': 'lettura e preparazione',
   'phase.readBuild.description':
     'Legge tutto ciò che una termocamera originale lascia uscire (31 blocchi da 64 KB) e lo conserva come backup, legge una seconda volta ogni slot del firmware, capisce da quale slot si avvierà la termocamera la prossima volta e prepara la piccola patch che scrive il passaggio successivo. Nella termocamera non viene scritto nulla. Di solito dura meno di un minuto. Se nel frattempo la termocamera deve riavviarsi, la pagina ti chiede di premere «Collega dispositivo» e di selezionarla di nuovo: è previsto.',
-  'phase.patchDump.label': 'Scrittura e lettura completa',
-  'phase.patchDump.inSentence': 'scrittura e lettura completa',
+  'phase.patchDump.label': 'Patch temporanea e lettura completa',
+  'phase.patchDump.inSentence': 'patch temporanea e lettura completa',
   'phase.patchDump.description':
-    'Scrive una piccola patch temporanea negli slot del firmware scelti nel passaggio 02 (per impostazione predefinita lo slot da cui la termocamera si avvierà la prossima volta), perché possa leggere tutta la sua memoria flash. Poi la termocamera si riavvia (premi «Collega dispositivo» e selezionala di nuovo quando la pagina te lo chiede) e viene letta l’intera flash da 4 MB. Il passaggio 04 rimette il firmware originale.',
-  'phase.restoreVerify.label': 'Ripristino e verifica',
-  'phase.restoreVerify.inSentence': 'ripristino e verifica',
+    'Scrive una piccola patch temporanea negli slot del firmware scelti nel passaggio 02 (per impostazione predefinita lo slot da cui la termocamera si avvierà la prossima volta), perché possa leggere tutta la sua memoria flash. Poi la termocamera si riavvia (premi «Collega dispositivo» e selezionala di nuovo quando la pagina te lo chiede) e viene letta l’intera flash da 4 MB. Non è l’ultimo passaggio: la termocamera funziona con la patch finché il passaggio 04 non rimette il firmware originale.',
+  'phase.restoreVerify.label': 'Ritorno al firmware originale e verifica',
+  'phase.restoreVerify.inSentence': 'ritorno al firmware originale',
   'phase.restoreVerify.description':
-    'Riscrive il firmware originale, riavvia la termocamera (premi «Collega dispositivo» e selezionala di nuovo quando ti viene chiesto), poi rilegge tutto ancora una volta per controllare che corrisponda al backup byte per byte.',
+    'L’ultimo passaggio, obbligatorio dopo il passaggio 03. Riscrive il firmware originale, riavvia la termocamera (premi «Collega dispositivo» e selezionala di nuovo quando ti viene chiesto), poi rilegge tutto ancora una volta per controllare che corrisponda al backup byte per byte.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -84,12 +86,13 @@ export default {
   'step.verify.description':
     'Dopo un nuovo avvio, rilegge i 31 blocchi, tra cui ogni slot: 0 byte diversi dimostra che la flash della termocamera è identica byte per byte al backup. Sola lettura.',
 
+  'phase.stepOf': 'Passaggio {step} di {total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Avvia {phase}',
   'phase.retry': 'Riprova {phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Vai al passaggio 04: ripristina gli slot',
+  'phase.goRestore': 'Vai al passaggio 04: rimetti il firmware originale',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Prosegui oltre la scrittura non registrata',
   'phase.skipWrite': 'Salta la scrittura: inizia dalla lettura completa',
@@ -99,7 +102,7 @@ export default {
   'badge.writes': 'scrive nella termocamera',
   'badge.running': 'In corso',
   'badge.done': 'Fatto',
-  'badge.plannedStop': 'Fermato come previsto: ora il ripristino',
+  'badge.plannedStop': 'Fermato come previsto: il passaggio 04 è obbligatorio',
   'badge.failed': 'Fermato: vedi il registro',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Prossimo',
@@ -121,6 +124,8 @@ export default {
   'phase.showDetails': 'Mostra i dettagli nel registro',
   'phase.inDetail': 'Cosa fa questo passaggio, nel dettaglio',
 
+  'patchHeld.warning':
+    '**La termocamera funziona ancora con una patch temporanea.** Il passaggio 04 è obbligatorio: rimette il firmware originale. Finché non l’hai eseguito, conserva il file di esecuzione più recente: caricato qui, ti permette di eseguire il passaggio 04 più tardi.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Tocca a te',
   'yourTurn.reconnect.title': 'Tocca a te: premi Collega dispositivo e seleziona la termocamera.',

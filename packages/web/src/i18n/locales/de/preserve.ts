@@ -38,6 +38,8 @@ export default {
     'Die Kamera wird in jedem Schritt **neu gestartet**. Nach einem Neustart erkennt Chrome sie nicht mehr (sie hat keine USB-Seriennummer), daher bittet die Seite Sie, auf **Gerät verbinden** zu klicken und die Kamera erneut auszuwählen. Das ist der normale Ablauf — der Schritt läuft von selbst weiter, sobald Sie das getan haben.',
   'how.noFile':
     'Es gibt keine Firmware-Datei auszuwählen: Alles wird aus der Kamera selbst gelesen.',
+  'how.fourSteps':
+    '**Der Durchlauf endet mit Schritt 04.** Nach Schritt 03 läuft die Kamera mit einem vorübergehenden Patch; Schritt 04 spielt die Original-Firmware zurück und prüft sie.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'Die Kamera hält ihre Firmware in drei **Slots** ({a}, {b} und {r}). Schritt 02 liest alle drei und ermittelt, aus welchem Slot die Kamera beim nächsten Mal startet; der Patch wirkt nur, wenn dieser Slot ihn enthält. Sie wählen die Slots, die Schritt 03 patcht — standardmäßig den, aus dem der nächste Start erfolgt —, und Schritt 04 stellt jeden davon wieder her.',
@@ -61,14 +63,14 @@ export default {
   'phase.readBuild.inSentence': 'Lesen & vorbereiten',
   'phase.readBuild.description':
     'Liest alles, was eine Kamera im Originalzustand herausgibt — 31 Blöcke zu 64 KB — und bewahrt es als Ihre Sicherung auf, liest jeden Firmware-Slot ein zweites Mal, ermittelt, aus welchem Slot die Kamera beim nächsten Mal startet, und bereitet den kleinen Patch vor, den der nächste Schritt schreibt. Es wird nichts in die Kamera geschrieben. Dauert meist weniger als eine Minute. Wenn die Kamera zwischendurch neu starten muss, bittet die Seite Sie, auf „Gerät verbinden“ zu klicken und sie erneut auszuwählen — das ist so vorgesehen.',
-  'phase.patchDump.label': 'Schreiben & volles Auslesen',
-  'phase.patchDump.inSentence': 'Schreiben & volles Auslesen',
+  'phase.patchDump.label': 'Vorübergehender Patch & volles Auslesen',
+  'phase.patchDump.inSentence': 'Vorübergehender Patch & volles Auslesen',
   'phase.patchDump.description':
-    'Schreibt einen kleinen, vorübergehenden Patch in die in Schritt 02 gewählten Firmware-Slots (standardmäßig in den Slot, aus dem die Kamera beim nächsten Mal startet), damit die Kamera ihren gesamten Flash-Speicher herausgibt. Dann startet die Kamera neu — klicken Sie auf „Gerät verbinden“ und wählen Sie sie erneut aus, wenn die Seite darum bittet —, und der gesamte 4-MB-Flash-Speicher wird gelesen. Schritt 04 bringt die Original-Firmware zurück.',
-  'phase.restoreVerify.label': 'Wiederherstellen & prüfen',
-  'phase.restoreVerify.inSentence': 'Wiederherstellen & prüfen',
+    'Schreibt einen kleinen, vorübergehenden Patch in die in Schritt 02 gewählten Firmware-Slots (standardmäßig in den Slot, aus dem die Kamera beim nächsten Mal startet), damit die Kamera ihren gesamten Flash-Speicher herausgibt. Dann startet die Kamera neu — klicken Sie auf „Gerät verbinden“ und wählen Sie sie erneut aus, wenn die Seite darum bittet —, und der gesamte 4-MB-Flash-Speicher wird gelesen. Das ist nicht der letzte Schritt: Die Kamera läuft mit dem Patch, bis Schritt 04 die Original-Firmware zurückbringt.',
+  'phase.restoreVerify.label': 'Original-Firmware zurückspielen & prüfen',
+  'phase.restoreVerify.inSentence': 'Zurückspielen der Original-Firmware',
   'phase.restoreVerify.description':
-    'Schreibt Ihre Original-Firmware zurück, startet die Kamera neu (klicken Sie auf „Gerät verbinden“ und wählen Sie sie erneut aus, wenn Sie darum gebeten werden) und liest dann alles noch einmal, um zu prüfen, dass es Byte für Byte mit der Sicherung übereinstimmt.',
+    'Der letzte Schritt, und nach Schritt 03 ein Pflichtschritt. Schreibt Ihre Original-Firmware zurück, startet die Kamera neu (klicken Sie auf „Gerät verbinden“ und wählen Sie sie erneut aus, wenn Sie darum gebeten werden) und liest dann alles noch einmal, um zu prüfen, dass es Byte für Byte mit der Sicherung übereinstimmt.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -84,12 +86,13 @@ export default {
   'step.verify.description':
     'Liest nach einem frischen Start die 31 Blöcke erneut, darunter jeden Slot: 0 abweichende Bytes belegen, dass der Flash-Speicher der Kamera byteidentisch mit der Sicherung ist. Nur Lesen.',
 
+  'phase.stepOf': 'Schritt {step} von {total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': '{phase} starten',
   'phase.retry': '{phase} erneut versuchen',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Weiter zu Schritt 04: Slots wiederherstellen',
+  'phase.goRestore': 'Weiter zu Schritt 04: Original-Firmware zurückspielen',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Nicht verzeichnetes Schreiben überspringen',
   'phase.skipWrite': 'Schreiben überspringen — mit dem vollen Auslesen beginnen',
@@ -99,7 +102,7 @@ export default {
   'badge.writes': 'schreibt in die Kamera',
   'badge.running': 'Läuft',
   'badge.done': 'Fertig',
-  'badge.plannedStop': 'Wie geplant angehalten — Wiederherstellung folgt',
+  'badge.plannedStop': 'Wie geplant angehalten — Schritt 04 ist Pflicht',
   'badge.failed': 'Angehalten — siehe Protokoll',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Als Nächstes',
@@ -121,6 +124,8 @@ export default {
   'phase.showDetails': 'Details im Protokoll anzeigen',
   'phase.inDetail': 'Was dieser Schritt im Einzelnen tut',
 
+  'patchHeld.warning':
+    '**Ihre Kamera läuft noch mit einem vorübergehenden Patch.** Schritt 04 ist Pflicht: Er spielt die Original-Firmware zurück. Bis dahin bewahren Sie die neueste Durchlaufdatei auf: Hier geladen, lässt sie Sie Schritt 04 später ausführen.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Sie sind dran',
   'yourTurn.reconnect.title':

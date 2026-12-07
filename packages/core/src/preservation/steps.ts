@@ -1080,6 +1080,22 @@ export function preserveStoppedForRestore(state: PreserveRunState): boolean {
   return state.steps.drain?.status === 'failed' && state.nextStep === 'restore';
 }
 
+/**
+ * Whether the camera still runs Preserve's temporary patch, by the run's record: the write is on
+ * record (or the backup found a bank holding Preserve's own read patch, TESTING.md 42.113) and the
+ * restore has not completed. A build whose restore cannot run (`restoreForm` 'none', the 1.3.0.8 FF
+ * build) is not counted: no step of this run puts its patch back. A front end warns, and asks
+ * before the page is left, until the restore is done (TESTING.md 42.114).
+ */
+export function preservePatchOnCamera(state: PreserveRunState): boolean {
+  if (state.restoreForm === 'none') return false;
+  if (state.steps.restore?.status === 'done') return false;
+  return (
+    state.steps.commit?.status === 'done' ||
+    BANK_KEYS.some((key) => state.banks?.[key].heldReadPatch !== undefined)
+  );
+}
+
 /** The action after that stop, in words: the restore, not the read again. */
 export const PRESERVE_UNPATCHED_START_NEXT_MESSAGE: CoreMessage = coreMessage(
   'preserve.unpatchedStart.next',

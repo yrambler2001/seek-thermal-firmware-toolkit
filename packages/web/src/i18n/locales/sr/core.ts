@@ -984,11 +984,11 @@ export default {
   'preserve.image.noImage':
     'iz njega se ne izvodi nijedna slika koju sesija može da zakrpi ({error})',
   'preserve.image.ownPatchWords':
-    'sadrži privremenu zakrpu za čitanje iz nezavršene sesije, na originalnom firmveru {version}, a ova sesija ne može da vrati originalnu sliku u njega. Da biste uključili ovaj slot, učitajte fajl te sesije na kartici 0.x/1.x i završite njen korak vraćanja, koji vraća originalnu sliku, pa pokrenite novu sesiju',
+    'sadrži privremenu zakrpu za čitanje iz nezavršene sesije, na originalnom firmveru {version}, a ova sesija ne može da vrati originalnu sliku u njega. Da biste uključili ovaj slot, učitajte fajl te sesije na kartici 0.x/1.x i izvršite njen korak 04, koji vraća originalni firmver, pa pokrenite novu sesiju',
   'preserve.image.ownPatchRefusal':
-    '{name} sadrži privremenu zakrpu za čitanje iz nezavršene sesije, na originalnom firmveru {version}, a ova sesija ne može da vrati originalnu sliku u njega, pa se ovde zaustavlja, pre nego što se bilo šta upiše. Učitajte fajl te sesije na kartici 0.x/1.x i završite njen korak vraćanja, koji vraća originalnu sliku u {bank}, pa pokrenite novu sesiju.',
+    '{name} sadrži privremenu zakrpu za čitanje iz nezavršene sesije, na originalnom firmveru {version}, a ova sesija ne može da vrati originalnu sliku u njega, pa se ovde zaustavlja, pre nego što se bilo šta upiše. Učitajte fajl te sesije na kartici 0.x/1.x i izvršite njen korak 04, koji vraća originalni firmver u {bank}, pa pokrenite novu sesiju.',
   'preserve.bank.heldReadPatch':
-    '{name} sadrži privremenu zakrpu za čitanje koju je ostavila sesija zaustavljena pre koraka vraćanja, na originalnom firmveru {version}. Ova sesija čita originalnu sliku ispod nje, ne upisuje ništa tamo pre čitanja celog fleša (slot već sadrži zakrpu), a njen korak vraćanja tamo vraća originalnu sliku.',
+    '{name} sadrži privremenu zakrpu za čitanje koju je ostavila sesija zaustavljena pre svog koraka 04, na originalnom firmveru {version}. Ova sesija čita originalnu sliku ispod nje, ne upisuje ništa tamo pre čitanja celog fleša (slot već sadrži zakrpu), a njen korak 04 tamo vraća originalni firmver.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'ova sesija je završena — svi koraci su obavljeni (sesija {run})',

@@ -1016,11 +1016,11 @@ export default {
   'preserve.image.noImage':
     'iz nje ni mogoče izpeljati nobene slike, ki bi jo izvedba lahko popravila ({error})',
   'preserve.image.ownPatchWords':
-    'vsebuje začasni bralni popravek nedokončane izvedbe na tovarniški vdelani programski opremi {version}, ta izvedba pa vanjo ne more vrniti tovarniške slike. Če želite vključiti to režo, naložite datoteko tiste izvedbe na zavihku 0.x/1.x in dokončajte njen korak obnove, ki zapiše tovarniško sliko nazaj, nato začnite novo izvedbo',
+    'vsebuje začasni bralni popravek nedokončane izvedbe na tovarniški vdelani programski opremi {version}, ta izvedba pa vanjo ne more vrniti tovarniške slike. Če želite vključiti to režo, naložite datoteko tiste izvedbe na zavihku 0.x/1.x in izvedite njen korak 04, ki povrne izvirno vdelano programsko opremo, nato začnite novo izvedbo',
   'preserve.image.ownPatchRefusal':
-    '{name} vsebuje začasni bralni popravek nedokončane izvedbe na tovarniški vdelani programski opremi {version}, ta izvedba pa vanjo ne more vrniti tovarniške slike, zato se ustavi tukaj, preden se karkoli zapiše. Naložite datoteko tiste izvedbe na zavihku 0.x/1.x in dokončajte njen korak obnove, ki zapiše tovarniško sliko nazaj v {bank:acc}, nato začnite novo izvedbo.',
+    '{name} vsebuje začasni bralni popravek nedokončane izvedbe na tovarniški vdelani programski opremi {version}, ta izvedba pa vanjo ne more vrniti tovarniške slike, zato se ustavi tukaj, preden se karkoli zapiše. Naložite datoteko tiste izvedbe na zavihku 0.x/1.x in izvedite njen korak 04, ki povrne izvirno vdelano programsko opremo v {bank:acc}, nato začnite novo izvedbo.',
   'preserve.bank.heldReadPatch':
-    '{name} vsebuje začasni bralni popravek, ki ga je pustila izvedba, ustavljena pred korakom obnove, na tovarniški vdelani programski opremi {version}. Ta izvedba prebere tovarniško sliko pod njim, pred branjem celotnega pomnilnika flash tja ne zapiše ničesar (reža popravek že vsebuje), njen korak obnove pa tja zapiše tovarniško sliko nazaj.',
+    '{name} vsebuje začasni bralni popravek, ki ga je pustila izvedba, ustavljena pred svojim korakom 04, na tovarniški vdelani programski opremi {version}. Ta izvedba prebere tovarniško sliko pod njim, pred branjem celotnega pomnilnika flash tja ne zapiše ničesar (reža popravek že vsebuje), njen korak 04 pa tja povrne izvirno vdelano programsko opremo.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'ta izvedba je končana — vsi koraki so opravljeni (izvedba {run})',

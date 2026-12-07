@@ -268,3 +268,50 @@ describe('parseRunFile refusals', () => {
     expect(() => parseRunFile(utf8('definitely not a zip'))).toThrow(/not a ZIP archive/);
   });
 });
+
+describe('the README of a run that left the patch on the camera (TESTING.md 42.114)', () => {
+  const readmeOf = (state: PreserveRunState): string => {
+    const entries = readZipEntries(buildRunFile(state, new Map(), new Map(), new Date(0)));
+    const readme = entries.find((entry) => entry.name === RUN_README_FILE);
+    return new TextDecoder().decode(readme?.data ?? new Uint8Array());
+  };
+  const NOT_FINISHED =
+    "**Not finished: the camera still runs Preserve's temporary patch.** Load this file on the " +
+    'Preserve page and run step 04, which puts the original firmware back.';
+
+  it('says first that the run is not finished, while the write is on record and the restore is not', () => {
+    const written = preserveRunStateOf({
+      nextStep: 'restore',
+      steps: {
+        backup: { status: 'done' },
+        patch: { status: 'done' },
+        commit: { status: 'done' },
+        drain: { status: 'done' },
+      },
+    });
+    const text = readmeOf(written);
+    expect(text).toContain(NOT_FINISHED);
+    const lines = text.split('\n').filter((line) => line !== '');
+    /* The title and the save line, then the warning. */
+    expect(lines[2]).toBe(NOT_FINISHED);
+  });
+
+  it('says nothing of it before the write or once the restore is done', () => {
+    const before = preserveRunStateOf({
+      nextStep: 'commit',
+      steps: { backup: { status: 'done' }, patch: { status: 'done' } },
+    });
+    const restored = preserveRunStateOf({
+      nextStep: 'verify',
+      steps: {
+        backup: { status: 'done' },
+        patch: { status: 'done' },
+        commit: { status: 'done' },
+        drain: { status: 'done' },
+        restore: { status: 'done' },
+      },
+    });
+    expect(readmeOf(before)).not.toContain('Not finished');
+    expect(readmeOf(restored)).not.toContain('Not finished');
+  });
+});

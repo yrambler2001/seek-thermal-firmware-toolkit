@@ -1048,11 +1048,11 @@ export default {
   'preserve.image.noImage':
     'sellest ei tulene ühtegi kujutist, mida seanss saaks paigata ({error})',
   'preserve.image.ownPatchWords':
-    'see sisaldab lõpetamata seansi ajutist lugemispaika tehase püsivaral {version} ja see seanss ei saa tehase kujutist sinna tagasi panna. Selle pesa kaasamiseks laadige too seansi fail vahekaardil 0.x/1.x ja lõpetage selle taastamise samm, mis kirjutab tehase kujutise tagasi, seejärel alustage uut seanssi',
+    'see sisaldab lõpetamata seansi ajutist lugemispaika tehase püsivaral {version} ja see seanss ei saa tehase kujutist sinna tagasi panna. Selle pesa kaasamiseks laadige too seansi fail vahekaardil 0.x/1.x ja tehke selle samm 04, mis paneb algse püsivara tagasi, seejärel alustage uut seanssi',
   'preserve.image.ownPatchRefusal':
-    '{name} sisaldab lõpetamata seansi ajutist lugemispaika tehase püsivaral {version} ja see seanss ei saa tehase kujutist sinna tagasi panna, nii et see peatub siin, enne kui midagi kirjutatakse. Laadige too seansi fail vahekaardil 0.x/1.x ja lõpetage selle taastamise samm, mis kirjutab tehase kujutise tagasi {bank:ill}, seejärel alustage uut seanssi.',
+    '{name} sisaldab lõpetamata seansi ajutist lugemispaika tehase püsivaral {version} ja see seanss ei saa tehase kujutist sinna tagasi panna, nii et see peatub siin, enne kui midagi kirjutatakse. Laadige too seansi fail vahekaardil 0.x/1.x ja tehke selle samm 04, mis paneb algse püsivara tagasi {bank:ill}, seejärel alustage uut seanssi.',
   'preserve.bank.heldReadPatch':
-    '{name} sisaldab ajutist lugemispaika, mille jättis enne taastamise sammu peatunud seanss, tehase püsivaral {version}. See seanss loeb selle all olevat tehase kujutist, ei kirjuta sinna enne kogu välkmälu lugemist midagi (pesas on paik juba olemas) ja selle taastamise samm kirjutab tehase kujutise sinna tagasi.',
+    '{name} sisaldab ajutist lugemispaika, mille jättis enne oma sammu 04 peatunud seanss, tehase püsivaral {version}. See seanss loeb selle all olevat tehase kujutist, ei kirjuta sinna enne kogu välkmälu lugemist midagi (pesas on paik juba olemas) ja selle samm 04 paneb algse püsivara sinna tagasi.',
   /* ---- preserve: why a step cannot run now (preservation/steps describeStepGate) ---- */
   /** In preserve.gate.stepDone, stepDoneUnknownTime and backupRerun, `{step}`, `{next}` and `{steps}` are the run's step ids as the CLI names them (backup, patch, commit, drain, restore, verify): keep them. In the other gate sentences, `{step}` is a step's name (preserve.stepId.*), already translated. `--resume` and `allowJump` are option names: keep them. */
   'preserve.gate.runDone': 'see seanss on lõpetatud — kõik sammud on tehtud (seanss {run})',

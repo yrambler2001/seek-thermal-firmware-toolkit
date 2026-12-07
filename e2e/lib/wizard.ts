@@ -19,8 +19,16 @@ export type PhaseId = 'read-build' | 'patch-dump' | 'restore-verify';
 
 export const PHASE_LABEL: Readonly<Record<PhaseId, string>> = {
   'read-build': 'Read & build',
-  'patch-dump': 'Write & whole-flash read',
-  'restore-verify': 'Restore & verify',
+  'patch-dump': 'Temporary patch & whole-flash read',
+  'restore-verify': 'Put the original firmware back & verify',
+};
+
+/** Each phase's name inside a sentence (preserve:phase.*.inSentence): its start button says
+ *  "Start <this>". */
+export const PHASE_IN_SENTENCE: Readonly<Record<PhaseId, string>> = {
+  'read-build': 'read & build',
+  'patch-dump': 'temporary patch & whole-flash read',
+  'restore-verify': 'putting the original firmware back',
 };
 
 /** The run file's name suffix after each phase (the last step it completed). */
@@ -464,7 +472,7 @@ export class Wizard {
 
   /** The Start button's label for a phase that has not run yet. */
   static startLabel(phase: PhaseId): string {
-    return `Start ${PHASE_LABEL[phase].toLowerCase()}`;
+    return `Start ${PHASE_IN_SENTENCE[phase]}`;
   }
 
   /**

@@ -561,6 +561,7 @@ export {
   restoreFormWords,
   stagedFormWords,
   preserveStoppedForRestore,
+  preservePatchOnCamera,
   preserveDoneWords,
   preserveDoneMessages,
   PRESERVE_BANK_REFUSAL,

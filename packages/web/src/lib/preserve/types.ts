@@ -216,6 +216,9 @@ export interface PreservePhaseMeta {
   readonly replugAfter: boolean;
 }
 
+/** The Preserve tab's steps: Connect (step 01, shared with the other tabs) and the three phases. */
+export const PRESERVE_STEP_COUNT = 4;
+
 export const PRESERVE_PHASES: readonly PreservePhaseMeta[] = [
   {
     id: 'read-build',

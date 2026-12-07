@@ -37,6 +37,8 @@ export default {
   'how.restarts':
     'Kiekvieno žingsnio metu kamera **pasileidžia iš naujo**. Po to Chrome jos nebeatpažįsta (ji neturi USB serijos numerio), todėl puslapis paprašo spustelėti **Prijungti įrenginį** ir vėl pasirinkti kamerą. Taip ir turi būti — tai padarius, žingsnis tęsiasi savaime.',
   'how.noFile': 'Nereikia rinktis jokio mikroprogramos failo: viskas nuskaitoma iš pačios kameros.',
+  'how.fourSteps':
+    '**Seansas baigiasi 04 žingsniu.** Po 03 žingsnio kamera veikia su laikina pataisa; 04 žingsnis grąžina originalią mikroprogramą ir ją patikrina.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'Kamera savo mikroprogramą laiko trijuose **lizduose** ({a}, {b} ir {r}). 02 žingsnis nuskaito visus tris ir nustato, iš kurio kamera pasileis kitą kartą; pataisa veikia tik tada, jei ji yra tame lizde. Jūs pasirenkate, kuriuos lizdus pataiso 03 žingsnis, — pagal numatymą tą, kurį paleis kitas paleidimas, — o 04 žingsnis kiekvieną iš jų grąžina.',
@@ -60,14 +62,14 @@ export default {
   'phase.readBuild.inSentence': 'nuskaitymą ir paruošimą',
   'phase.readBuild.description':
     'Nuskaito viską, ką atiduoda gamyklinė kamera — 31 bloką po 64 KB — ir išsaugo kaip jūsų atsarginę kopiją, antrą kartą nuskaito kiekvieną mikroprogramos lizdą, nustato, iš kurio lizdo kamera pasileis kitą kartą, ir paruošia nedidelę pataisą, kurią įrašys kitas žingsnis. Į kamerą nieko nerašoma. Paprastai trunka mažiau nei minutę. Jei pakeliui kamerą reikės paleisti iš naujo, puslapis paprašys spustelėti „Prijungti įrenginį“ ir ją vėl pasirinkti — taip ir turi būti.',
-  'phase.patchDump.label': 'Įrašymas ir visos flash atminties nuskaitymas',
-  'phase.patchDump.inSentence': 'įrašymą ir visos flash atminties nuskaitymą',
+  'phase.patchDump.label': 'Laikina pataisa ir visos flash atminties nuskaitymas',
+  'phase.patchDump.inSentence': 'laikiną pataisą ir visos flash atminties nuskaitymą',
   'phase.patchDump.description':
-    'Įrašo nedidelę laikiną pataisą į 02 žingsnyje pasirinktus mikroprogramos lizdus (pagal numatymą — į lizdą, iš kurio kamera pasileis kitą kartą), kad būtų galima perskaityti visą jos flash atmintį. Tada kamera pasileidžia iš naujo — kai puslapis paprašys, spustelėkite „Prijungti įrenginį“ ir ją vėl pasirinkite, — ir nuskaitoma visa 4 MB flash atmintis. 04 žingsnis grąžina originalią mikroprogramą.',
-  'phase.restoreVerify.label': 'Atkūrimas ir patikra',
-  'phase.restoreVerify.inSentence': 'atkūrimą ir patikrą',
+    'Įrašo nedidelę laikiną pataisą į 02 žingsnyje pasirinktus mikroprogramos lizdus (pagal numatymą — į lizdą, iš kurio kamera pasileis kitą kartą), kad būtų galima perskaityti visą jos flash atmintį. Tada kamera pasileidžia iš naujo — kai puslapis paprašys, spustelėkite „Prijungti įrenginį“ ir ją vėl pasirinkite, — ir nuskaitoma visa 4 MB flash atmintis. Tai ne paskutinis žingsnis: kamera veikia su pataisa, kol 04 žingsnis grąžins originalią mikroprogramą.',
+  'phase.restoreVerify.label': 'Originalios mikroprogramos grąžinimas ir patikra',
+  'phase.restoreVerify.inSentence': 'originalios mikroprogramos grąžinimą',
   'phase.restoreVerify.description':
-    'Įrašo atgal jūsų originalią mikroprogramą, paleidžia kamerą iš naujo (paprašyti spustelėkite „Prijungti įrenginį“ ir ją vėl pasirinkite), tada dar kartą viską nuskaito ir patikrina, ar baitas į baitą sutampa su atsargine kopija.',
+    'Paskutinis žingsnis, privalomas po 03 žingsnio. Įrašo atgal jūsų originalią mikroprogramą, paleidžia kamerą iš naujo (paprašyti spustelėkite „Prijungti įrenginį“ ir ją vėl pasirinkite), tada dar kartą viską nuskaito ir patikrina, ar baitas į baitą sutampa su atsargine kopija.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -83,12 +85,13 @@ export default {
   'step.verify.description':
     'Po naujo paleidimo dar kartą nuskaito 31 bloką, tarp jų ir kiekvieną lizdą: 0 besiskiriančių baitų įrodo, kad kameros flash atmintis baitas į baitą sutampa su atsargine kopija. Tik skaitymas.',
 
+  'phase.stepOf': '{step} žingsnis iš {total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Pradėti {phase}',
   'phase.retry': 'Kartoti {phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Pereiti prie 04 žingsnio: atkurti lizdus',
+  'phase.goRestore': 'Pereiti prie 04 žingsnio: grąžinti originalią mikroprogramą',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'Peršokti neužfiksuotą įrašymą',
   'phase.skipWrite': 'Praleisti įrašymą — pradėti nuo visos flash atminties nuskaitymo',
@@ -98,7 +101,7 @@ export default {
   'badge.writes': 'rašo į kamerą',
   'badge.running': 'Vykdoma',
   'badge.done': 'Atlikta',
-  'badge.plannedStop': 'Sustabdyta, kaip planuota — toliau atkūrimas',
+  'badge.plannedStop': 'Sustabdyta, kaip planuota — 04 žingsnis privalomas',
   'badge.failed': 'Sustabdyta — žr. žurnalą',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Toliau',
@@ -120,6 +123,8 @@ export default {
   'phase.showDetails': 'Rodyti išsamią informaciją žurnale',
   'phase.inDetail': 'Ką šis žingsnis daro, išsamiai',
 
+  'patchHeld.warning':
+    '**Jūsų kamera vis dar veikia su laikina pataisa.** 04 žingsnis privalomas: jis grąžina originalią mikroprogramą. Kol jis neatliktas, pasilikite naujausią seanso failą: įkėlę jį čia, 04 žingsnį galėsite atlikti vėliau.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Jūsų eilė',
   'yourTurn.reconnect.title': 'Jūsų eilė: spustelėkite „Prijungti įrenginį“ ir pasirinkite kamerą.',

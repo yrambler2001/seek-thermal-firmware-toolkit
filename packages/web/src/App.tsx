@@ -27,6 +27,7 @@ import { useT } from './i18n';
 import { reportInUseElsewhere, withCameraLock } from './lib/camera-lock';
 import { DEFAULT_OPTIONS_FORM, type OptionsFailure, type OptionsForm } from './lib/options';
 import { useRoute } from './lib/routing';
+import { PRESERVE_STEP_COUNT } from './lib/preserve/types';
 import { detectSupport, readBrowserEnvironment, type SupportStatus } from './lib/support';
 import { DecryptView } from './views/DecryptView';
 import { InfoView } from './views/InfoView';
@@ -43,7 +44,7 @@ export function App({ support }: AppProps = {}): ReactElement {
   const route = useRoute();
   /* App re-renders when the language changes, and with it the whole page:
    * everything below reads its text in the language in use. */
-  const { rich, lang } = useT();
+  const { t, rich, lang } = useT();
   /* The environment is read once; the banner's paragraphs are read again in a
    * new language (`lang` is in the deps for that). */
   const environment = useMemo(() => readBrowserEnvironment(), []);
@@ -156,6 +157,11 @@ export function App({ support }: AppProps = {}): ReactElement {
               void test();
             }}
             onForget={onForget}
+            eyebrow={
+              route === 'preserve'
+                ? t('preserve:phase.stepOf', { step: 1, total: PRESERVE_STEP_COUNT })
+                : undefined
+            }
           />
         )}
 

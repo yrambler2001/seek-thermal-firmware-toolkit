@@ -38,6 +38,8 @@ export default {
     'A kamera minden lépés közben **újraindul**. Újraindulás után a Chrome már nem ismeri fel (nincs USB-sorozatszáma), ezért az oldal megkéri, hogy nyomja meg az **Eszköz csatlakoztatása** gombot, és válassza ki újra a kamerát. Ez a szokásos menet – ha megteszi, a lépés magától folytatódik.',
   'how.noFile':
     'Nem kell firmware-fájlt választania: minden magából a kamerából kerül kiolvasásra.',
+  'how.fourSteps':
+    '**A futtatás a 04. lépéssel ér véget.** A 03. lépés után a kamera ideiglenes módosítással fut; a 04. lépés visszateszi az eredeti firmware-t, és ellenőrzi.',
   /* {a}, {b}, {r}: the three banks inside a sentence ("slot A, slot B and recovery R"). */
   'how.banks':
     'A kamera három **slotban** tárolja a firmware-t ({a:nom}, {b:nom} és {r:nom}). A 02. lépés mindhármat kiolvassa, és megállapítja, melyikről indul legközelebb a kamera; a módosítás csak akkor működik, ha az a slot tartalmazza. Ön választja ki, mely slotokat módosítsa a 03. lépés – alapértelmezés szerint azt, amelyről a következő indítás történik –, és a 04. lépés mindegyiket visszateszi.',
@@ -61,14 +63,14 @@ export default {
   'phase.readBuild.inSentence': 'kiolvasás és összeállítás',
   'phase.readBuild.description':
     'Kiolvas mindent, amit egy gyári kamera kiad – 31 darab 64 KB-os blokkot –, és megőrzi biztonsági mentésként, minden firmware-slotot másodszor is kiolvas, megállapítja, melyik slotról indul legközelebb a kamera, és elkészíti a kis módosítást, amelyet a következő lépés ír. A kamerára semmi sem íródik. Általában egy percnél rövidebb. Ha közben a kamerának újra kell indulnia, az oldal megkéri, hogy nyomja meg az „Eszköz csatlakoztatása” gombot, és válassza ki újra – ez várható.',
-  'phase.patchDump.label': 'Írás és teljes flash kiolvasása',
-  'phase.patchDump.inSentence': 'írás és teljes flash kiolvasása',
+  'phase.patchDump.label': 'Ideiglenes módosítás és teljes flash kiolvasása',
+  'phase.patchDump.inSentence': 'ideiglenes módosítás és teljes flash kiolvasása',
   'phase.patchDump.description':
-    'Egy kis, ideiglenes módosítást ír a 02. lépésben kiválasztott firmware-slotokba (alapértelmezés szerint abba, amelyről a kamera legközelebb indul), hogy a kamera a teljes flash memóriáját kiolvashassa. Ezután a kamera újraindul – amikor az oldal kéri, nyomja meg az „Eszköz csatlakoztatása” gombot, és válassza ki újra –, és a teljes 4 MB-os flash memória kiolvasásra kerül. A 04. lépés visszateszi az eredeti firmware-t.',
-  'phase.restoreVerify.label': 'Visszaállítás és ellenőrzés',
-  'phase.restoreVerify.inSentence': 'visszaállítás és ellenőrzés',
+    'Egy kis, ideiglenes módosítást ír a 02. lépésben kiválasztott firmware-slotokba (alapértelmezés szerint abba, amelyről a kamera legközelebb indul), hogy a kamera a teljes flash memóriáját kiolvashassa. Ezután a kamera újraindul – amikor az oldal kéri, nyomja meg az „Eszköz csatlakoztatása” gombot, és válassza ki újra –, és a teljes 4 MB-os flash memória kiolvasásra kerül. Ez nem az utolsó lépés: a kamera a módosítással fut, amíg a 04. lépés vissza nem teszi az eredeti firmware-t.',
+  'phase.restoreVerify.label': 'Az eredeti firmware visszatétele és ellenőrzés',
+  'phase.restoreVerify.inSentence': 'az eredeti firmware visszatétele',
   'phase.restoreVerify.description':
-    'Visszaírja az eredeti firmware-t, újraindítja a kamerát (amikor kéri, nyomja meg az „Eszköz csatlakoztatása” gombot, és válassza ki újra), majd még egyszer mindent kiolvas, hogy ellenőrizze: bájtra egyezik-e a biztonsági mentéssel.',
+    'Az utolsó lépés, és a 03. lépés után kötelező. Visszaírja az eredeti firmware-t, újraindítja a kamerát (amikor kéri, nyomja meg az „Eszköz csatlakoztatása” gombot, és válassza ki újra), majd még egyszer mindent kiolvas, hogy ellenőrizze: bájtra egyezik-e a biztonsági mentéssel.',
 
   /* What each step does, under "What this step does, in detail". The step's name before it is core's. */
   'step.backup.description':
@@ -84,12 +86,13 @@ export default {
   'step.verify.description':
     'Friss indítás után újra kiolvassa a 31 blokkot, köztük minden slotot: 0 eltérő bájt bizonyítja, hogy a kamera flash memóriája bájtra azonos a biztonsági mentéssel. Csak olvas.',
 
+  'phase.stepOf': 'Lépés: {step}/{total}',
   /* ---- one phase's section ---- */
   /* The start button. {phase} is phase.*.inSentence. */
   'phase.start': 'Indítás: {phase}',
   'phase.retry': 'Újrapróbálás: {phase}',
   /* The start button once the whole-flash read stopped as planned: the restore comes next. */
-  'phase.goRestore': 'Tovább a 04. lépésre: a slotok visszaállítása',
+  'phase.goRestore': 'Tovább a 04. lépésre: az eredeti firmware visszatétele',
   /* The start button when only the jump past a write that is not on record can run. */
   'phase.jumpOnly': 'A nem rögzített írás átugrása',
   'phase.skipWrite': 'Az írás kihagyása – kezdés a teljes flash kiolvasásával',
@@ -99,7 +102,7 @@ export default {
   'badge.writes': 'ír a kamerára',
   'badge.running': 'Fut',
   'badge.done': 'Kész',
-  'badge.plannedStop': 'Tervezetten leállt – a visszaállítás következik',
+  'badge.plannedStop': 'Tervezetten leállt – a 04. lépés kötelező',
   'badge.failed': 'Leállt – lásd a naplót',
   /** A badge on the step that runs next. */
   'badge.upNext': 'Következik',
@@ -121,6 +124,8 @@ export default {
   'phase.showDetails': 'Részletek a naplóban',
   'phase.inDetail': 'Mit csinál ez a lépés, részletesen',
 
+  'patchHeld.warning':
+    '**A kamera még mindig ideiglenes módosítással fut.** A 04. lépés kötelező: visszateszi az eredeti firmware-t. Amíg nem futott le, őrizze meg a legújabb futtatási fájlt: ha itt betölti, később lefuttathatja vele a 04. lépést.',
   /* ---- "your turn": the hand-offs a run expects, in a calm blue box ---- */
   'yourTurn.toolbar': 'Önön a sor',
   'yourTurn.reconnect.title':
