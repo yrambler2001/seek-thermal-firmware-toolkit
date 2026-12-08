@@ -25,7 +25,6 @@
 
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
-import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
@@ -46,7 +45,7 @@ import {
 } from '../../src/workflows/capability.js';
 import { readDeviceInfo } from '../../src/workflows/device-info.js';
 import type { DeviceState, WorkflowContext } from '../../src/workflows/types.js';
-import { RowEmulators } from '../emulator/harness.js';
+import { pythonFor, RowEmulators } from '../emulator/harness.js';
 import {
   announceSkip,
   BOOT_TIMEOUT_MS,
@@ -348,7 +347,7 @@ async function bootRead(
 
 /** The direct read of one flash and word, in FW-V1's Python machine. */
 function directRead(build: Build, flashPath: string, word: number): Direct {
-  const python = path.join(String(EMU_DIR), '.venv', 'bin', 'python');
+  const python = pythonFor(String(EMU_DIR));
   const out = execFileSync(
     python,
     [

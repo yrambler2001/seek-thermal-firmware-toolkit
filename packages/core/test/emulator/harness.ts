@@ -138,7 +138,8 @@ function usable(dir: string): boolean {
   return existsSync(path.join(dir, 'seek_emu.py')) && existsSync(pythonFor(dir));
 }
 
-function pythonFor(dir: string): string {
+/** The emulator's Python: `<dir>/.venv/bin/python` when it exists, else SEEK_EMU_PYTHON, else `python3`. */
+export function pythonFor(dir: string): string {
   const venv = path.join(dir, '.venv', 'bin', 'python');
   return existsSync(venv) ? venv : (process.env.SEEK_EMU_PYTHON ?? 'python3');
 }
@@ -158,7 +159,10 @@ export interface ManifestEntry {
 /**
  * The corpus families the website does not offer yet, by the manifest's `family`
  * field (the directory the entry sits under in FW-V1's `data/corpus`), each with
- * why. The emulator-side mirror of scripts/gen-fps-table.py's NOT_OFFERED_FAMILIES.
+ * why. The emulator-side counterpart of scripts/gen-fps-table.py's NOT_OFFERED_FAMILIES,
+ * not a copy of it: that set holds the two FW-V1 fps_patch families with a table entry
+ * (seek_scan, custom_sensor); this one also holds hti_ht-a1, a corpus family with no
+ * fps entry, so the generator has nothing of it to leave out.
  *
  * FW-V1 imported these (2026-12-06, the LPC43S30 Scan line and the custom firmware
  * on it), but the toolkit has no family decision for them: capability.test.ts
