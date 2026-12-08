@@ -37,6 +37,7 @@ hashes named are the 32 fps images without the fix; the images the table writes 
 | 4.8.1.9                  | `compact_32k-4.8.1.9-to32`     | 0x304A `40 b3` -> `28 e0` | `30f65476179393d9`                     | 0xE7413B36 | `14e25960`                                              |
 | 4.16.1.7-FF              | `compact_32k-4.16.1.7-FF-to32` | 0x305A `40 b3` -> `28 e0` | `44f3245a1c7b6d35`                     | 0xDA410FFD | `aec53641`                                              |
 | 4.8.2.1 (XR and Compact) | `compact_32k-4.8.2.1-to32`     | 0x2286 `c0 b1` -> `18 e0` | `526124fc64ca2abe`                     | 0xF2110300 | `d64d91b0`                                              |
+| 4.8.1.20                 | `compact_32k-4.8.1.20-to32`    | 0x1DD2 `c0 b1` -> `18 e0` | `bda2d0f9b074ea9b`                     | 0xE5D13A36 | none: written with the branch                           |
 
 ## 0. Processing modes (what "mode" means here)
 
@@ -92,7 +93,7 @@ stock average is made of.
 | 2014 chain, 14-byte blocks, style b           | 0.8.0.0, 0.9.0.2, 0.9.0.6, 0.9.0.7, 0.9.1.0, 0.10.0.0, 1.0.0.0 (blocks 6 or 7)                                            | block 6 or 7, mode 8              | op 3 (a plain row copy; the identity operator table), sel 1, publish: `39 27`                                               |
 | 2014 chain, 34-byte blocks, 2-byte steps      | 1.2.0.0, 1.3.0.0 (block 8)                                                                                                | block 8 (`+0xB898`), mode 8       | op 3, sel 1, publish: `39 27`, then zeros                                                                                   |
 | 52-byte blocks, 3-byte steps (`sel, op, hdr`) | 1.3.0.8 (block 13, `+0xB750`), 1.3.0.8-FF (block 13, `+0xB804`)                                                           | block 13, modes 8 and 9           | op 3, seeds' sel 3 (`13`), publish, hdr `23`: `13 23 23`                                                                    |
-| 52-byte pages, 3-byte steps                   | 4.8.1.7 (`+0x976E`), 4.8.1.9 (`+0x95A6`), 4.16.1.7-FF (`+0x9776`)                                                         | page 13, modes 8 and 9            | op 1 (`frame_chunk_copy`), seeds' sel 1 (`11`), publish: `11 21 23`                                                         |
+| 52-byte pages, 3-byte steps                   | 4.8.1.7 (`+0x976E`), 4.8.1.9 (`+0x95A6`), 4.8.1.20 (`+0x9ACA`), 4.16.1.7-FF (`+0x9776`)                                   | page 13, modes 8 and 9            | op 1 (`frame_chunk_copy`), seeds' sel 1 (`11`), publish: `11 21 23`                                                         |
 | 68-byte command pages, 4-byte substeps        | 4.8.2.1 and the XR (`+0x90F2`)                                                                                            | page 13, modes 8 and 9            | slot 1 (`frame_chunk_copy`), param `0x23`, LAST: `23 81 03 01`                                                              |
 | Compact PRO rows (not a copy)                 | 1.0.3.0 (row 14, `+0xC2BC`), 1.0.3.2 (record 20, `+0xC258`), 4.9.1.15 (record 20, `+0x19B0`), 4.9.2.0 (row 20, `+0xA634`) | the steady self-loop row, mode 8  | the row's two substeps become one armed substep: count `02 -> 01`, the armed substep moves to slot 0, slot 1 zeroed (18 Hz) |
 
@@ -157,6 +158,13 @@ patched  81 08 | 39 27 | 00 00 | 00 00 | 00 00     op 3 copy + publish (hdr 3, g
 - **4.8.1.7, 4.8.1.9** (52-byte pages, 18 pages in the program): page 13 (`+0x976E` and `+0x95A6`). The stock page is `04 0d 0d 00 | 11 05 20 11
 06 20 11 07 20 10 28 23`; the patched page is `01 0d 0d 00 | 11 21 23 | 00 x9`. Emulator only: Normal 8.065 to 32.258 Hz, IP 3 refused
   by the build. The 4.8.x copy is op 1 on selection 0x11; the terminator selection 0x10 (`10 21 23`, op 1 on selection 0) froze the picture on the emulator.
+- **4.8.1.20** (the owner's Compact, 42.117; 52-byte blocks, 18 in the program): block 13 (`+0x9ACA`, modes 8 and 9). Its strings
+  match the XR 4.8.2.1, but its frame program is the 4.8.1.x one: the stock block is `04 0d 0d 00 | 11 05 20 11 06 20 11 06 20 10 28 23`
+  (seed, accumulate twice, mean4 with the delivery bit), the patched block `01 0d 0d 00 | 11 21 23 | 00 x9`, and the no-skip edit is the
+  XR's form at `+0x1DD2` (`c0 b1` -> `18 e0`: the 4.8.1.9 skip block without its log call). Stock `6f541dc1`, patched `bda2d0f9`, the
+  sum word `0xE5D13A36`. Emulator only (FW-V1 `fps_patch_tests.py`, its dump): Normal 8.065 to 32.258 Hz median, IP 9 the same, level
+  6,799 to 6,797, 0 frozen pairs. Not measured on a camera. The entry was written with the no-skip branch, so no earlier 32 Hz-only
+  image of it exists.
 - **4.16.1.7 FF** (16 Hz stock, `+0x9776`): `01 0d 0d 00 | 11 21 23 | 00 x3`. Emulator only.
 - **Compact XR 4.8.2.1** (68-byte command pages, 4-byte substeps): steady page 13 (`+0x90F2`, next = alt = 13). Stock page 13 is
   `04 0d 0d 00 | 23 07 00 01 | 23 08 00 01 | 23 08 00 01 | 20 8a 03 01`, that is seed, accumulate, accumulate, mean4 with LAST (bit 7 of
@@ -193,9 +201,9 @@ node packages/cli/dist/bin.js slots patch-fps a --write --yes --acknowledge-risk
 `--write` first saves bank A as stored and decrypted into `--dump-dir`, then writes the patched image and reads it back; the read-back
 must differ from the saved dump only at the planned bytes. Or press **Make 32 FPS** on the Firmware slots page (**Make 18 FPS** on a
 Compact PRO). The page and the CLI offer the entries in stage one (the plain 2014 chain: 0.8.0.0, 0.9.0.2, 0.9.0.6, 0.9.0.7, 0.9.1.0,
-0.10.0.0, 1.0.0.0, 1.2.0.0, 1.3.0.0, 1.3.0.8), stage two (the Key A 4.x line: 4.8.1.7, 4.8.1.9, 4.8.2.1 at 32 Hz, and the Compact PRO
-4.9.1.15 and 4.9.2.0 at 18 Hz) and stage three (the Compact PRO 2016 keystream line: 1.0.3.0 and 1.0.3.2 at 18 Hz). A build outside those
-sets is refused with the reason.
+0.10.0.0, 1.0.0.0, 1.2.0.0, 1.3.0.0, 1.3.0.8), stage two (the Key A 4.x line: 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 at 32 Hz, and the
+Compact PRO 4.9.1.15 and 4.9.2.0 at 18 Hz) and stage three (the Compact PRO 2016 keystream line: 1.0.3.0 and 1.0.3.2 at 18 Hz). A build
+outside those sets is refused with the reason.
 
 On a Compact the 32 fps image includes the USB no-skip fix (42.97). A bank already patched to 32 fps before 42.97 is not patched
 again (a patch never takes a patched image): restore its saved stock image (or the build's stock image) first, then patch it.
@@ -312,7 +320,7 @@ so a flip to R would not drop the rate there (not tested by flipping the word). 
 ## 10. Not established
 
 - Hi FPS on the emulator for 4.8.1.7 and 4.8.1.9 (the build refuses mode 3), and for the XR as its own corpus entry.
-- The 4.8.1.7, 4.8.1.9, 4.16.1.7 FF, 1.3.0.8 FF, the Compact 4.8.2.1 and the Compact PRO 4.9.2.0 and 1.0.3.2 builds on a camera (4.9.1.15 is measured, 17.7 fps: 42.32; 1.0.3.0 is measured, 17.68 fps: 42.85). The 4.8.2.1 is measured
+- The 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.16.1.7 FF, 1.3.0.8 FF, the Compact 4.8.2.1 and the Compact PRO 4.9.2.0 and 1.0.3.2 builds on a camera (4.9.1.15 is measured, 17.7 fps: 42.32; 1.0.3.0 is measured, 17.68 fps: 42.85). The 4.8.2.1 is measured
   on the XR only (42.24).
 - The write to banks B and R of the Key A builds: the stage-two emulator tests write bank A only, and the page offers the same patch on
   every bank that holds the image (42.28). The 2016 keystream builds (stage three) are the same: the emulator test writes bank A only (42.29).
