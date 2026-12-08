@@ -392,7 +392,8 @@ CLI: `seek-fw preserve --out ./preserve-run` runs the same steps and asks before
 | Compact 1.2.0.0 | 32 fps | yes, 32.2 fps (42.27) |
 | Compact 1.3.0.0 | 32 fps | yes, 32.17 to 32.22 fps (42.27) |
 | Compact 1.3.0.8 | 32 fps | yes, 32.16 to 32.20 fps (FPS_32HZ.md, section 5) |
-| Compact 4.8.1.7, 4.8.1.9, 4.8.1.20 | 32 fps | no, the emulator only (32.258 Hz) |
+| Compact 4.8.1.7, 4.8.1.9 | 32 fps | no, the emulator only (32.258 Hz) |
+| Compact 4.8.1.20 | 32 fps | yes, 32.2 fps (42.118) |
 | Compact 4.8.2.1 | 32 fps | yes, 32.0 to 32.2 fps (42.24) |
 | Compact PRO 1.0.3.0 | 18 fps | yes, 17.68 fps (42.85) |
 | Compact PRO 1.0.3.2 | 18 fps | not yet (the emulator: 17.68 Hz) |

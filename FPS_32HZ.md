@@ -163,7 +163,9 @@ patched  81 08 | 39 27 | 00 00 | 00 00 | 00 00     op 3 copy + publish (hdr 3, g
   (seed, accumulate twice, mean4 with the delivery bit), the patched block `01 0d 0d 00 | 11 21 23 | 00 x9`, and the no-skip edit is the
   XR's form at `+0x1DD2` (`c0 b1` -> `18 e0`: the 4.8.1.9 skip block without its log call). Stock `6f541dc1`, patched `bda2d0f9`, the
   sum word `0xE5D13A36`. Emulator only (FW-V1 `fps_patch_tests.py`, its dump): Normal 8.065 to 32.258 Hz median, IP 9 the same, level
-  6,799 to 6,797, 0 frozen pairs. Not measured on a camera. The entry was written with the no-skip branch, so no earlier 32 Hz-only
+  6,799 to 6,797, 0 frozen pairs. On a camera (42.118: a bench Compact given the owner's dump over J-Link, bank A patched
+  through `seek-fw slots patch-fps a --write`, booted from A, word 0): Normal median 32.2 fps (four reads, per-second medians
+  32.10 to 32.27 but one second at 30.82) against stock 8.0, 0 frozen pairs, level near stock's. The entry was written with the no-skip branch, so no earlier 32 Hz-only
   image of it exists.
 - **4.16.1.7 FF** (16 Hz stock, `+0x9776`): `01 0d 0d 00 | 11 21 23 | 00 x3`. Emulator only.
 - **Compact XR 4.8.2.1** (68-byte command pages, 4-byte substeps): steady page 13 (`+0x90F2`, next = alt = 13). Stock page 13 is
@@ -320,12 +322,15 @@ so a flip to R would not drop the rate there (not tested by flipping the word). 
 ## 10. Not established
 
 - Hi FPS on the emulator for 4.8.1.7 and 4.8.1.9 (the build refuses mode 3), and for the XR as its own corpus entry.
-- The 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.16.1.7 FF, 1.3.0.8 FF, the Compact 4.8.2.1 and the Compact PRO 4.9.2.0 and 1.0.3.2 builds on a camera (4.9.1.15 is measured, 17.7 fps: 42.32; 1.0.3.0 is measured, 17.68 fps: 42.85). The 4.8.2.1 is measured
+- The 4.8.1.7, 4.8.1.9, 4.16.1.7 FF, 1.3.0.8 FF, the Compact 4.8.2.1 and the Compact PRO 4.9.2.0 and 1.0.3.2 builds on a camera (4.9.1.15 is measured, 17.7 fps: 42.32; 1.0.3.0 is measured, 17.68 fps: 42.85; 4.8.1.20 is measured, 32.2 fps: 42.118). The 4.8.2.1 is measured
   on the XR only (42.24).
 - The write to banks B and R of the Key A builds: the stage-two emulator tests write bank A only, and the page offers the same patch on
   every bank that holds the image (42.28). The 2016 keystream builds (stage three) are the same: the emulator test writes bank A only (42.29).
 - Long streams. The frame-sequence limit moves the program on and returns it after a number of captures, so a 32 Hz
-  stream may leave 32 Hz on a long run (`docs/FPS_PATCH_LONG_STREAM.md`). Not measured for any 32 Hz entry.
+  stream may leave 32 Hz on a long run (`docs/FPS_PATCH_LONG_STREAM.md`). On a camera, for the 4.8.1.20 entry (42.118):
+  180 s of Normal with the camera's frame counter at 32.18 per second, 26.2 pictures per second over the run (per-second counts
+  median 28; 24.9, 25.7 and 28.5 per second in its three minutes), 81 % of the counter; its stock stream gave 6.6 pictures per second over
+  60 s, 82 % of a quarter of the counter. No drop over the run; why a fifth of the frames do not arrive as pictures is not established.
 - Over-ceiling behaviour of the copy on a 32K camera. No 32K emulator scene has samples at or above 15,000, and the camera's scene in the
   1.3.0.8 run had no warm pixel. The bright-scene result is the emulator's.
 - The 0.7.0.8 stock picture differs between two sessions on the same unit (level 5,649 and std 38 in one, 5,716 and 34.3 in the other), so

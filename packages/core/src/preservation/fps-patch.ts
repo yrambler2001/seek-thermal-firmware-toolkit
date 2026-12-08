@@ -26,7 +26,7 @@
  *   - stage two: the 4.x line (the Compact 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 and the Compact PRO 4.9.1.15,
  *     4.9.2.0), whose banks are staged under the camera's Key A and stored under the bank's own key. The write is
  *     checked on the read-back DECRYPTED, against the patched image (slots/fps-patch.ts). 4.8.1.20 is measured on
- *     the emulator only (its dump, TESTING.md 42.117), not on a camera.
+ *     the emulator (its dump, TESTING.md 42.117) and on a camera (bank A, TESTING.md 42.118).
  *   - stage three: the Compact PRO 2016 keystream line (1.0.3.0 and 1.0.3.2, 9 Hz), whose banks are
  *     staged under the image's own stage key (key block 0, not Key A) and stored under block 1. The
  *     write is checked on the read-back DECRYPTED, the same way (slots/fps-patch.ts).
