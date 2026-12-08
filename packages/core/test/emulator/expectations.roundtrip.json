@@ -63,7 +63,7 @@
         "5e1f3f24c8bc1e85bcb67e73e0ee23f301864ee7839a48135598fca961373e26",
         "5e1f3f24c8bc1e85bcb67e73e0ee23f301864ee7839a48135598fca961373e26"
       ],
-      "profile": "legacy-auth",
+      "profile": "compact-2016",
       "gap": null
     },
     "compact_pro/2016.07.06-17.05.32-1.0.3.0-FF/0B14A1JULD54/dump": {
@@ -83,7 +83,7 @@
         "6f06b3334c0c7243ca09753fda471f660d766db183963cb0ce8d5516bfe89682",
         "6f06b3334c0c7243ca09753fda471f660d766db183963cb0ce8d5516bfe89682"
       ],
-      "profile": "legacy-auth",
+      "profile": "compact-2016",
       "gap": null
     },
     "compact_pro/2016.07.06-17.05.32-1.0.3.0-FF/1C1AB1CBC8A3/dump": {
@@ -99,7 +99,7 @@
       "bytesUnreachable": 2162688,
       "bytesStillErased": 495963,
       "decryptedSha256": ["6f06b3334c0c7243ca09753fda471f660d766db183963cb0ce8d5516bfe89682"],
-      "profile": "legacy-auth",
+      "profile": "compact-2016",
       "gap": null
     },
     "compact_pro/2019.03.14-09.18.41-4.9.1.15/1C0EZ0KTAMA5/dump": {

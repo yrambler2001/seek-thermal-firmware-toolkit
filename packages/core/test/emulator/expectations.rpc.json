@@ -2043,7 +2043,7 @@
       },
       "plan": {
         "firmwareVersion": "1.0.3.0",
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "dumps": true,
         "table": "legacy 1.0.3.0: this build's own BeginFirmwareUpgrade table",
         "windows": 31,
@@ -2059,7 +2059,7 @@
       "gate": {
         "firmwareVersion": "1.0.3.0",
         "identified": true,
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "refusal": null,
         "sentBeforeIdentity": ["IN 0x4E"]
       },
@@ -2117,7 +2117,7 @@
       },
       "plan": {
         "firmwareVersion": "1.0.3.0",
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "dumps": true,
         "table": "legacy 1.0.3.0: this build's own BeginFirmwareUpgrade table",
         "windows": 31,
@@ -2133,7 +2133,7 @@
       "gate": {
         "firmwareVersion": "1.0.3.0",
         "identified": true,
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "refusal": null,
         "sentBeforeIdentity": ["IN 0x4E"]
       },
@@ -2191,7 +2191,7 @@
       },
       "plan": {
         "firmwareVersion": "1.0.3.0",
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "dumps": true,
         "table": "legacy 1.0.3.0: this build's own BeginFirmwareUpgrade table",
         "windows": 31,
@@ -2207,7 +2207,7 @@
       "gate": {
         "firmwareVersion": "1.0.3.0",
         "identified": true,
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "refusal": null,
         "sentBeforeIdentity": ["IN 0x4E"]
       },
@@ -2265,7 +2265,7 @@
       },
       "plan": {
         "firmwareVersion": "1.0.3.0",
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "dumps": true,
         "table": "legacy 1.0.3.0: this build's own BeginFirmwareUpgrade table",
         "windows": 31,
@@ -2281,7 +2281,7 @@
       "gate": {
         "firmwareVersion": "1.0.3.0",
         "identified": true,
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "refusal": null,
         "sentBeforeIdentity": ["IN 0x4E"]
       },
@@ -2339,7 +2339,7 @@
       },
       "plan": {
         "firmwareVersion": "1.0.3.0",
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "dumps": true,
         "table": "legacy 1.0.3.0: this build's own BeginFirmwareUpgrade table",
         "windows": 31,
@@ -2355,7 +2355,7 @@
       "gate": {
         "firmwareVersion": "1.0.3.0",
         "identified": true,
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "refusal": null,
         "sentBeforeIdentity": ["IN 0x4E"]
       },
@@ -2413,7 +2413,7 @@
       },
       "plan": {
         "firmwareVersion": "1.0.3.2",
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "dumps": true,
         "table": "legacy 1.0.3.2: this build's own BeginFirmwareUpgrade table",
         "windows": 31,
@@ -2429,7 +2429,7 @@
       "gate": {
         "firmwareVersion": "1.0.3.2",
         "identified": true,
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "refusal": null,
         "sentBeforeIdentity": ["IN 0x4E"]
       },
@@ -2487,7 +2487,7 @@
       },
       "plan": {
         "firmwareVersion": "1.0.3.2",
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "dumps": true,
         "table": "legacy 1.0.3.2: this build's own BeginFirmwareUpgrade table",
         "windows": 31,
@@ -2503,7 +2503,7 @@
       "gate": {
         "firmwareVersion": "1.0.3.2",
         "identified": true,
-        "profile": "legacy-auth",
+        "profile": "compact-2016",
         "refusal": null,
         "sentBeforeIdentity": ["IN 0x4E"]
       },
