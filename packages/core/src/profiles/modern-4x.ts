@@ -2,15 +2,18 @@
  * `modern-4x` — the 2018-and-later selector map.
  *
  * Every camera whose `BeginFirmwareUpgrade` exposes the whole 4 MiB part on the
- * plain 2-byte channel. Measured on eleven distinct builds across six product
- * lines, and the name is now the only thing about it that says "4.x".
+ * plain 2-byte channel. Measured on twelve distinct builds across six product
+ * lines (the sweep below), and the name is now the only thing about it that
+ * says "4.x".
  *
  * WHAT IT REALLY COVERS, AND HOW THAT IS KNOWN. The emulator sweep arms all 63
  * selectors of this map against each firmware and compares the 256 bytes served
  * with the 4 MiB image the emulated part actually holds, at the address this
- * table CLAIMS. 26 of the 51 corpus firmwares confirm all 63:
+ * table CLAIMS. 28 of the 54 corpus firmwares confirm all 63 (counted in
+ * test/emulator/expectations.rpc.json, a firmware being one of its entries: a
+ * decrypted image or a full dump, so one build can count more than once):
  *
- *   Compact       4.8.1.7, 4.8.1.9, 4.8.2.1, 4.16.1.7
+ *   Compact       4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1, 4.16.1.7
  *   Compact Pro   4.9.1.15, 4.9.2.0, 4.18.2.0
  *   Compact XR    4.8.2.1
  *   Mosaic        10.9.1.31, 2.27.1.33
