@@ -15673,3 +15673,62 @@ The corpus names are `slugify()` (`emu/seekemu/corpus.py`) of the collection nam
 - L4. The website's `docs/` is not rebuilt.
 
 **7. Commits** (branch `fps-4.8.1.20`, not merged, not pushed): `be31d62` (the image's key in `expectations.rpc.json`), `58b3bcb` (the table's comment, `FPS_32HZ.md`, the `capability.test.ts` comment), and this section with the 42.117 and 42.118 wording. FW-V1 (`fps-4.8.1.20`, not pushed): `0a5625730`, `267a60d9f`, `e2a5346c8`.
+
+### 42.121 The 4.8.1.20 work made release-ready: the differential test inside vitest's default timeout, the leftovers of 42.117 to 42.120, the docs, the facts and corpus pins, and the site rebuilt (no hardware, 2026-12-08)
+
+**Summary.** Agent 42.121 (Opus 5.5), on `fps-4.8.1.20` (worktree `.claude/worktrees/fps-48120`) after `c7300ed` (42.120); FW-V1 `fps-4.8.1.20` (`e2a5346c8`) read only. No camera, J-Link or switch. No version bump, tag, push or merge. The differential test hashes each corpus file once and passes in 1.7 s over the generator's five roots; four leftovers are fixed (a harness comment, the `modern-4x.ts` counts, a wrong claim about vitest's file filter, the Python of the active-slot test); the docs say what the camera and the emulator measured for 4.8.1.20; `facts.json` and the corpus pins gain the 4.8.1.20 image and dump, and nothing else moves; `docs/` is rebuilt in its own commit.
+
+**1. The check of 42.120** [source]. `be31d62` (the image's key in `expectations.rpc.json` is the corpus id FW-V1 `0a5625730` gives it, the one its `MANIFEST.json` and `SHA256SUMS` name), `58b3bcb` (the table's comment, `FPS_32HZ.md`, the `capability.test.ts` comment), `c7300ed`; FW-V1 `0a5625730`, `267a60d9f`, `e2a5346c8`. `git grep -i` on both branches: the person token only in paths and ids (and in FW-V1 `STATE.MD` and the hop log, 42.120 L1); "owner's" only on lines about other units or the owner's decisions. Nothing to fix. The emulator runs below boot the renamed files.
+
+**2. The differential test** [measured]. 42.120 L2: "applies every plain-stored bank" read and hashed every 4 MiB file under the roots, for each of its 42 banks (22 dumps), until one matched. `findByHash` now takes each file's hash from `hashOf` (by prefix and path: each file is read and hashed once) and reads only the file that matches. The cases, the search order (the first file of the size whose hash matches) and the assertions are unchanged. With `SEEK_FPS_CORPUS` set to the five `DEFAULT_CORPUS` roots of `scripts/gen-fps-table.py`, before: the case timed out at 5 s (9,580 ms; 1 failed, 8 passed, 1 skipped; 10.4 s for the file). After: 9 passed, 1 skipped (the withheld-offer case: `FPS_OFFER_WITHHELD` is false), 1.7 s for the file, 0.75 s for the bank case. Without `SEEK_FPS_CORPUS`: 4 passed, 6 skipped, as before.
+
+**3. Leftovers of 42.117 to 42.120** [source; measured].
+
+- `test/emulator/harness.ts`: `NOT_OFFERED_FAMILIES` called itself the mirror of `gen-fps-table.py`'s set. That set has two families (`seek_scan`, `custom_sensor`: the fps_patch families with a table entry); the harness's has three (`hti_ht-a1` has no fps entry, so the generator has nothing of it to leave out). The comment says counterpart, and why.
+- `profiles/modern-4x.ts` header, counted in `test/emulator/expectations.rpc.json`, a firmware being one of its `firmwares` entries (a decrypted image or a full dump, so a build can count more than once): 54 entries, 28 with all 63 windows confirmed (`windowsConfirmed` of length 63; the others have 0, 23, 24 or 25). It said "26 of the 51" (`main` has 52 entries, 26 of them at 63). The 28 are twelve distinct versions on six product lines; the Compact line gains 4.8.1.20 (its dump and its image), and "eleven distinct builds" becomes twelve. No `PRODUCT_NOTES` entry in `slots/capability-notes.ts` (the orchestrator's decision: 4.8.1.7 and 4.8.1.9 have none either).
+- `scripts/update-emulator-expectations.mjs`: its comment said that under the `projects` layout a positional path filter "matches nothing and vitest falls back to running every file". `npx vitest list --filesOnly --project core` with `preservation/fps-patch.differential.test.ts`: the path alone, 1 file; the path then `--disable-console-intercept`, 1; `--disable-console-intercept=true` then the path, 1; `--disable-console-intercept` then the path, 67, all of `core`, as with no path. The filter works; the option takes the path after it as its value (the trap seen on 2026-12-08). The comment says so and that a filter goes before the option. The script passes no path (`vitest run --project core --disable-console-intercept`), so it has no such trap and its arguments are unchanged; its usage line "round-trip all 51" says "every one".
+- `slots/active-slot-cells.emulator.test.ts` ran `<SEEK_EMU_DIR>/.venv/bin/python` for its direct read. The harness's `pythonFor` (the `.venv` Python when it exists, else `SEEK_EMU_PYTHON`, else `python3`) is exported and used there; the file's `node:path` import goes with it. Against FW-V1 `fps-4.8.1.20` (no `.venv`) with `SEEK_EMU_PYTHON`: 4 passed, 189 s.
+
+**4. Docs** [source]. Every hit of `git grep -E '4\.8\.1\.(7|9)'` outside `docs/` and `node_modules` read:
+
+- Already naming 4.8.1.20 (42.117, 42.118): the README's support table and "Every build the patch supports", `HOW_IT_WORKS.md`'s "Raise the frame rate", `FPS_32HZ.md`'s table and sections, the CLI's `slots patch-fps` usage, the "not in the frame-rate patch table" reason in all 20 locales (`locales/*/core.ts`, one string each, the version added as written), `slots/application-pairs.ts`.
+- Changed: the README's note under that table (the 32 fps rates were measured before the USB fix for phones joined the patch, except the 4.8.1.20's, whose patch has carried it from its first version); `HOW_IT_WORKS.md`'s "What has been run" (the bench Compact holding the 4.8.1.20 dump, bank A patched through `seek-fw slots patch-fps`, §42.118); `FPS_32HZ.md` section 10 (Hi FPS for 4.8.1.20 is not established; the bullet on writing B and R names the 4.8.1.20 case, which writes, reads back and boots A, B and R); the `CHANGELOG.md` [Unreleased] entry (measured on a camera on bank A, 8.0 → 32.2 fps median, 180 s without a drop; on the emulator written, read back and booted on A, B and R, 8.06 → 32.26 fps median). The branch has no other user-visible change, so no other line.
+- Left as they are: the CHANGELOG's 2.2.0 and older entries (released); `plan.md` (its list of builds never run on a camera, which 4.8.1.20 has left); `PROMPT_FPS_ALL_FIRMWARES.md` and `BRIEF_FOR_CLAUDE_ORCHESTRATOR.md` (briefs of earlier runs); `e2e/lib/bench/seek-fps/README.md` (a record of two checker runs); the tests and fixtures that use 4.8.1.7 or 4.8.1.9 as a subject or an example (`write.test.ts`, `identity-gate.test.ts`, `core-messages.test.ts`, `e2e/lib/bench/verdict.ts`, the bench and slots-expectation files, 42.117 L3); `workflows/capability.ts` line 349 (one read measured on 4.8.1.7); `scripts/recipient-fidelity/README.md`.
+
+**5. Generated data** [measured].
+
+- `test/firmware/facts.json`: `node scripts/update-firmware-facts.mjs <FW-V1 fps-4.8.1.20>/emu/data/corpus`, then `npx prettier --write` (the committed file is in prettier's form): 37 images, 37 RPC tables recovered, 0 not found. The diff is one image added (the 4.8.1.20 image, 524 lines) and nothing else. The counts pinned at 36 follow: `firmware-facts.test.ts` (37 images; 30 it would dump; 15 post-2018 images with a computed mode 0; 15 without the token) and `identity-gate.test.ts` (37 images, the same ten reads). The comments that said "all 36 images" say 37 (`emulator/probe.ts`, `workflows/capability.ts` twice, `protocol/ops.ts` twice, `profiles/compact-2014.ts`, `HOW_IT_WORKS.md` twice).
+- `slots/capability.test.ts`: `EMULATOR_CORPUS_ONLY` (42.117's list of the versions only the emulator corpus held) is removed with its guard test. `facts.json` now holds 4.8.1.20, so the guard would fail and the list has nothing left to carry.
+- `test/corpus/expectations.json`: `corpus.test.ts` skips a dump it has no pin for, so it saw the 4.8.1.20 dump and tested nothing of it. A full run of `update-corpus-expectations.mjs` over `SEEK_DUMPS` gives 52 dumps: the 13 pinned (unchanged), the 4.8.1.20 dump and 38 others the collection has gained since the pins were last written (bench reads under `unsorted/` among them), none of them this branch's. That run is not committed. The script ran instead over a scratch directory holding copies of the 13 pinned dumps (found by sha256) and the 4.8.1.20 dump: "new" for the 4.8.1.20 dump only, no "CHANGED". The diff: `dumpCount` 13 → 14 and one entry added (`modern-4x`; A, B and R at `0x14030000`, `0x14050000` and `0x14070000`, each decrypting to `6f541dc1…`, the stock image).
+
+**6. Runs** [measured]:
+
+| Run | Result |
+| --- | --- |
+| `vitest list --filesOnly --project core`, the five argument orders of item 3 | 1, 1, 1, 67, and 67 with no path |
+| `preservation/fps-patch.differential.test.ts`, `SEEK_FPS_CORPUS` = the five roots, before | 1 failed (timeout, 9,580 ms), 8 passed, 1 skipped |
+| the same, after | 9 passed, 1 skipped, 1.7 s; the bank case 0.75 s |
+| the same, no `SEEK_FPS_CORPUS` | 4 passed, 6 skipped |
+| `slots/active-slot-cells.emulator.test.ts`, `SEEK_EMU_DIR` at FW-V1 `fps-4.8.1.20` + `SEEK_EMU_PYTHON` | 4 passed, 189 s |
+| `firmware-facts`, `identity-gate`, `preservation/families`, `slots/capability`, after the regeneration | 464 passed, 25 skipped |
+| `corpus.test.ts`, `SEEK_DUMPS_DIR` = `SEEK_DUMPS` | 73 passed (the 4.8.1.20 dump's five cases among them) |
+| `npm run typecheck` | clean |
+| `npx vitest run --project web` | 47 files, 590 passed |
+| core by path, `--project core`, 16 files (`preservation/fps-patch`, `fps-patch.differential`, `fps-plan-words`, `fps-row-words`, `families`; `slots/fps-patch`, `fps-patch-sites`, `fps-read-patch`, `capability`, `write-keys`, `decrypt-file`; `capability`, `firmware-facts`, `identity-gate`, `corpus`, `profiles`), `SEEK_FPS_CORPUS` and `SEEK_DUMPS_DIR` set | 761 passed, 27 skipped (24 in `families`, 1 each in the differential, `slots/capability` and `fps-read-patch`), 8.6 s; the bank case 745 ms |
+| `slots/fps-patch.stage-two.emulator.test.ts -t "Compact 4.8.1.20"`, `SEEK_EMU_DIR` at FW-V1 `fps-4.8.1.20` + `SEEK_EMU_PYTHON` | 1 passed, 6 skipped (the filter), 80 s |
+| `slots/capability.test.ts`, the same `SEEK_EMU_DIR` | 384 passed, 1 skipped; 3 of 57 manifest entries left out (`NOT_OFFERED_FAMILIES`) |
+| the CLI's offline tests by path (`args`, `camera`, `decrypt`, `errors`, `interrupt`, `output`, `preserve`, `reporter`, `slots`, `surface`) | 10 files, 336 passed, 1 skipped, 179 s |
+| eslint on the 40 changed `.ts`/`.mjs` files of `git diff --name-only main...HEAD` and the work tree | clean |
+| `prettier --check --ignore-unknown` on the 51 changed files | clean (`gen-fps-table.py` has no parser) |
+| `npm run format:check` (the work tree has no untracked file) | clean |
+| `npm run build:docs` | built, see 7 |
+
+**7. The site** [measured]. `npm run build:docs` (`vite build` of `@seek-fw/web` into `docs/`, as `cef4733` did for 2.2.0): `docs/index.html` changes only in the main script's hashed name; 20 bundles get new hashed names (the main one and the 19 locale chunks, each with its source map: 40 files removed, 40 added); the CSS and every other file stay. `compact_32k-4.8.1.20-to32` is in the new main bundle, and each of the 20 bundles names 4.8.1.20. It is the last commit, on its own, so the owner can drop it and rebuild at release.
+
+**8. Leftovers.**
+
+- L1. The 38 unpinned dumps of `SEEK_DUMPS` (item 5): pinning them is a change of its own, each diff read.
+- L2. Hi FPS for 4.8.1.20, on the emulator or a camera (`FPS_32HZ.md` section 10).
+- L3. 42.120 L1 and L3 stand (FW-V1 `STATE.MD` and the hop log; FW-V1's `data/SHA256SUMS` line for `data/bench/README.md`).
+
+**9. Commits** (branch `fps-4.8.1.20`, not merged, not pushed): `f708e5e` (the differential test), `7c88d51` (`pythonFor` for the active-slot test, the `NOT_OFFERED_FAMILIES` comment), `5c01767` (`modern-4x.ts`), `b92a2a4` (the expectations script's comment), `1e30c67` (README, `HOW_IT_WORKS.md`, `FPS_32HZ.md`, CHANGELOG), `3b72b00` (`facts.json`, the counts, `EMULATOR_CORPUS_ONLY` removed), `840e6a3` (the corpus pins), this section, and last the `docs/` rebuild.
