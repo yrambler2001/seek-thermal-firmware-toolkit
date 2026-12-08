@@ -432,6 +432,41 @@
    "earlierPatch": false
   },
   {
+   "inputSha256": "6f541dc13643a38c98a4e57de4ae891b792008dd5af54632ea5bc026469ca0c7",
+   "length": 44256,
+   "pythonState": "stock",
+   "outputs": [
+    {
+     "patch": "compact_32k-4.8.1.20-to32",
+     "target": 32,
+     "version": "4.8.1.20",
+     "outputSha256": "bda2d0f9b074ea9b4aae67f6f3ba9b344206fb64d090b78e0bb8dda86ac61ee1",
+     "changed": [
+      568,
+      569,
+      570,
+      571,
+      7634,
+      7635,
+      39626,
+      39631,
+      39632,
+      39633,
+      39634,
+      39635,
+      39636,
+      39637,
+      39638,
+      39639,
+      39640,
+      39641
+     ]
+    }
+   ],
+   "known": null,
+   "earlierPatch": false
+  },
+  {
    "inputSha256": "862717a8a605021def7858ac0c04ad4aa1abe23d357d6c2417699939137f481c",
    "length": 47768,
    "pythonState": "stock",

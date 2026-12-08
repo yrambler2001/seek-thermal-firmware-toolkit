@@ -956,6 +956,68 @@ export const FPS_PATCH_TABLE: readonly FpsPatchSource[] = [
     },
     sibling: null,
   },
+  {
+    // compact_32k-4.8.1.20-to32. 32 Hz, one capture per published frame, Normal stream (mode 8; mode 9 runs
+    // the same program: g_mode_framecfg at +0x9C04 gives both 0x10009826, 18 blocks). The image of the
+    // owner's Compact (its banks A, B and R hold it). Its strings match the XR 4.8.2.1 and it has no
+    // debug-log strings, but its frame program is the 4.8.1.x one (52-byte blocks, 3-byte steps), not the
+    // 68-byte page, so the rule is the 4.8.1.7 / 4.8.1.9 one. Stock block 13 is seed (op 5), accumulate (op
+    // 6) twice, all on selection 0x11, then mean4 (op 8, selection 0x10, delivery): slots of
+    // g_frame_dispatch_block (+0x9240: four rate pairs, then 17 handler words; the ISR masks the op to 5
+    // bits, dma_irq_handler.c:451). The one step is op 1 with the delivery bit, frame_chunk_copy (slot 1,
+    // +0xABC: mov.w r2,#0x680; b.w mem_copy_flashaware), a plain copy of the chunk on the seeds' selection
+    // 0x11; op 5 (frame_chunk_seed) writes 0xFFFF over every sample above 15000. Emulator (its dump, under
+    // the Compact 4.8.2.1 dump's WHAT-IF straps), IP 8 Normal: 8.065 -> 32.258 Hz median (mean 8.047 ->
+    // 32.227), level 6,799 -> 6,797, 0 of 58 frozen pairs, no 0xFFFF; IP 9 the same. A 400-frame stream:
+    // median 32.258 Hz, long-run 26.429 Hz (stock 7.973): the 4.8.x trigger moves block 13 to 14
+    // (docs/FPS_PATCH_LONG_STREAM.md). Not run on a camera. NO-SKIP (TESTING.md 42.97): the entry carries
+    // the no-skip branch from its first version (the last edit, image +0x1DD2: the 4.8.1.9 skip block
+    // without its log call, so the cbz is the XR's c0 b1 -> 18 e0), image bda2d0f9. No 32 Hz-only image of
+    // this build was ever written, so no earlier patch is registered for it (EARLIER_32HZ). Emulator
+    // (emu/noskip_tests.py, IP 8, 60 frames, the last chunk of each frame read late): the same edits
+    // without the branch skip 55 of 147 field starts and deliver 12.62 fps at 0.5, 2 and 5 ms late (19.48
+    // with a prompt host); this image delivers 19.48 fps at every delay, 0 skips, 0 torn. The branch has
+    // not been run on a camera of this build.
+    id: 'compact_32k-4.8.1.20-to32',
+    family: 'compact_32k',
+    version: '4.8.1.20',
+    fromHz: 8,
+    targetHz: 32,
+    stockSha256: '6f541dc13643a38c98a4e57de4ae891b792008dd5af54632ea5bc026469ca0c7',
+    patchedSha256: 'bda2d0f9b074ea9b4aae67f6f3ba9b344206fb64d090b78e0bb8dda86ac61ee1',
+    length: 44256,
+    edits: [
+      // block 13 @ image +0x9ACA (the 52-byte blocks of g_telemetry_rows, 18 blocks at +0x9826; modes 8 and
+      // 9 both point there, g_mode_framecfg at +0x9C04;
+      // targets/compact_8hz_4_8_1_20/src/data_unattributed.c:412) header count 04 -> 01: the self-loop
+      // block (next = alt = 13) runs one step instead of four, so every capture is published
+      { offset: 0x9aca, before: '04', after: '01' },
+      // its steps (3 bytes each: source selection, op, header): the four stock steps 11 05 20 | 11 06 20 |
+      // 11 06 20 | 10 28 23 (seed, accumulate, accumulate, mean4 with the delivery bit: handler slots 5, 6,
+      // 6, 8 of this build's g_frame_dispatch_block at +0x9240) become one step 11 21 23 and zeros. 11 is
+      // the stock seeds' selection, 21 is op 1 with the delivery bit 0x20: slot 1 is frame_chunk_copy
+      // (+0xABC: mov.w r2,#0x680; b.w mem_copy_flashaware; frame_chunk_ops_target.c:650), the plain copy of
+      // the chunk, no read of the destination, no rescale. Header 23 is stock.
+      { offset: 0x9ace, before: '110520110620110620102823', after: '112123000000000000000000' },
+      // the no-skip branch (docs/NOSKIP_PATCH_ALL_FIRMWARES.md; toolkit TESTING.md 42.93, 42.97): at the
+      // first DMA group of each field the capture loop skips the field while the USB IN queue still holds
+      // the previous frame's last chunk (dma_irq_handler.c:249-261, the 4.8.1.9 block without its log call:
+      // no log string in this image; when the current step's selection has the source bit 0x10 it sets
+      // frame_stall, clears FLAG_D and sets frame_tx_flag). On a slow host (an Android phone reads that
+      // chunk about 1 ms late) every other field is lost. The `cbz r0` over that block (c0 b1) becomes
+      // `b.n` (18 e0) to the same target, image +0x1e06, the path an idle endpoint always takes, so no
+      // field is skipped. A frame still starts only with the IN queue empty (stream_push_chunk,
+      // capture_run_target.c:539), so the queue cannot overflow.
+      { offset: 0x1dd2, before: 'c0b1', after: '18e0' },
+    ],
+    row: {
+      label:
+        'steady self-loop block (header 04 0d 0d 00), reduced to one step: a plain copy with the delivery bit (op 1)',
+      offset: 0x9aca,
+      length: 52,
+    },
+    sibling: null,
+  },
 ];
 
 /** The corpus builds that already run at a target rate: recognised, reported, never patched (KNOWN_RATE). */
