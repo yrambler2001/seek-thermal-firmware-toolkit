@@ -15507,8 +15507,8 @@ The second item shows only with a `copyFrom`. The page has no tab called "Preser
 **6. Leftovers.**
 
 - L1. Not run on a camera (the owner's Compact's dump holds the stock image in A, B and R). Since run on a camera: 42.118.
-- L2. `capability.test.ts` with `SEEK_EMU_DIR` set fails on the manifest's 3.8.1.24 and 3.10.1.25, which have no row. That is so with the default FW-V1 checkout too, before this change; the rows for them are a separate step the owner is deciding.
-- L3. No verdict-table row (`e2e/lib/slots-expectations.ts`) and no `MODERN_SUBJECTS` entry for 4.8.1.20: adding a row changes the bench matrix (28 rows, the bench runs every one), so it is the owner's call. The emulator expectations files (`expectations.rpc.json`, `expectations.roundtrip.json`) are not regenerated here.
+- L2. `capability.test.ts` with `SEEK_EMU_DIR` set fails on the manifest's 3.8.1.24 and 3.10.1.25, which have no row. That is so with the default FW-V1 checkout too, before this change; the rows for them are a separate step the owner is deciding. Since: the three are left out of the emulator population, and this test passes with `SEEK_EMU_DIR` set (42.119).
+- L3. No verdict-table row (`e2e/lib/slots-expectations.ts`) and no `MODERN_SUBJECTS` entry for 4.8.1.20: adding a row changes the bench matrix (28 rows, the bench runs every one), so it is the owner's call. The emulator expectations files (`expectations.rpc.json`, `expectations.roundtrip.json`) are not regenerated here. Since regenerated with the 4.8.1.20 rows: 42.119.
 - L4. The website's `docs/` is not rebuilt.
 
 **7. Commits** (branch `fps-4.8.1.20`, on `e3b80c9`; not merged, not pushed): `503efce` (the generator's not-offered families, the corpus's newer bench banks), `4839151` (the table entry and its fixture case), `21f822e` (the stage-two offer, row 13, the reason in 20 languages, `BORN_WITH_BRANCH`), `3330ccd` (the Key A pair, the capability row, the usage), `f2907b1` (the stage-two emulator case), and this section with the README, HOW_IT_WORKS, FPS_32HZ and CHANGELOG lines.
@@ -15547,7 +15547,71 @@ The second item shows only with a `copyFrom`. The page has no tab called "Preser
 
 - L1. Banks B and R were not patched on the camera (the job was the bank that boots); the emulator wrote all three (42.117).
 - L2. IP mode 9 and Hi FPS (`--mode fast`) not measured on the camera.
-- L3. FW-V1 (branch `fps-4.8.1.20`) still says the entry is measured on the emulator only; not changed here. The website's `docs/` is not rebuilt.
+- L3. FW-V1 (branch `fps-4.8.1.20`) still says the entry is measured on the emulator only; not changed here. The website's `docs/` is not rebuilt. Since changed: FW-V1 `a097ed74f` (42.119).
 - L4. The FW-V1 `codegen/harness` J-Link runner does not load on `additional` or `fps-4.8.1.20` (`BANK_MAPS` used before it is defined, line 250); the target copies do.
 
 **9. Commit** (branch `fps-4.8.1.20`, not merged, not pushed): this section, README (the frame-rate table: Compact 4.8.1.20 "yes, 32.2 fps (42.118)"), FPS_32HZ (section 5's 4.8.1.20 bullet, section 10), CHANGELOG, the stage-two comment in `fps-patch.ts`, and 42.117's L1 pointing here.
+
+### 42.119 The Compact 4.8.1.20 entry after its camera run: FW-V1's text and the table's evidence say what the camera measured; the emulator suites pin the 4.8.1.20 dump and image and leave out the three corpus families the website does not offer yet (no hardware, 2026-12-08)
+
+**Summary.** Agent 42.119 (Opus 5.5), on `fps-4.8.1.20` (worktree `.claude/worktrees/fps-48120`) after `8d08bc4` (42.118). No camera, J-Link or switch. The owner's choice for the emulator pins (2026-12-08, option (b)): add the Compact 4.8.1.20 only, and leave the Seek Scan 3.8.1.24, the custom sensor firmware 3.10.1.25 and the HT-A1 out until the website decides their family. FW-V1's 4.8.1.20 text now gives the camera numbers; the table's evidence comment follows; the two emulator suites gain the 4.8.1.20 rows and nothing else moves, but for a profile name that a committed change of 2026-10-26 had already moved (its own commit).
+
+**1. The check of `8d08bc4`** [source]. The numbers agree across TESTING.md 42.118, README, FPS_32HZ, CHANGELOG and the `fps-patch.ts` comment: 8.0 → 32.2 fps by the median; per-second medians 32.10 to 32.27 with one second at 30.82; the 180 s run 4,717 pictures = 26.21 per second, its minutes 24.85, 25.68 and 28.49 (FPS_32HZ: 24.9, 25.7, 28.5); 81 % = 26.21 / 32.18 and 82 % = 6.60 / (32.22 / 4). No camera serial (the backup file name says `<serial>`) and no chip id value in any line added on the branch (`e3b80c9..8d08bc4`, searched for the serial and for 10 to 14 character upper-case tokens). Nothing to fix.
+
+**2. FW-V1** [source; measured]. Commit `a097ed74f` on FW-V1 `fps-4.8.1.20` (after `d7b63cea3`; not pushed; `STATE.MD`, the `4.8.1.20` branch and `../worktree-additional` untouched):
+
+- `emu/fps_patch.py`, the entry's evidence: "Not run on a camera" becomes the camera run (this repo's 42.118: bank A through `slots patch-fps`, 8.0 → 32.2 fps median, 0 frozen pairs, 180 s with no drop, 26.2 pictures per second against a frame counter of 32.18, the stock image losing a similar share on that host; IP 9 and Hi FPS not measured on the camera). Its no-skip part: the branch was in the image but was not stressed on its own (no late host, no phone, no 32 Hz-only control).
+- `docs/FPS_PATCH_ALL_FIRMWARES.md`: the table row ("yes (measured 32.2 fps median on a camera, TESTING.md 42.118; emulator 32.258 Hz; section 5.6a)"), the 5.6a heading, item 7 ("Measured on the emulator"), a new item 8 (the camera run, and what it did not measure: IP 9, Hi FPS, banks B and R, the no-skip branch on its own). Item 1 names the corpus directory without the camera serial.
+- `docs/FPS_PATCH_LONG_STREAM.md`: the intro and the hardware caveat name the one camera stream; the 4.8.1.20 section gives it (counter 32.18 per second, 26.2 pictures per second, 81 % of the counter against stock's 82 % of a quarter of it), so the run neither shows nor rules out the block 13 → 14 excursion.
+- `docs/NOSKIP_PATCH_ALL_FIRMWARES.md`: the 4.8.1.20 bullet, the "not flashed" note and the table cell: the entry ran on a camera with the branch in it, the branch not stressed there.
+- The emulator numbers are kept everywhere. `fps_patch.py --to 32 --check` on the 4.8.1.20 dump: "patch applies" at `0x14030000`, `0x14050000`, `0x14070000` (and on the image); `-m unittest fps_patch_unit_tests`: 105 tests OK, 5.3 s.
+
+**3. The table** [measured]. `scripts/gen-fps-table.py --fw-v1 <FW-V1 fps-4.8.1.20>` (21 entries, 28 known builds, 9 notes; the two not-offered entries left out), then `npx prettier --write` on the table: the only change is the evidence comment of `compact_32k-4.8.1.20-to32` (14 lines); the fixture `fps-patch-python.json` is byte for byte the same. Commit `13c2261`.
+
+**4. The exclusion** [source]. FW-V1 `additional` (55 entries) and `fps-4.8.1.20` (57) hold three corpus entries the website has no family decision for: `seek_scan` 3.8.1.24, `custom_sensor` 3.10.1.25 and `hti_ht-a1` 3.10.1.25 (each a full dump). `capability.test.ts` refused them ("decide its family first", 42.117 L2), and the two emulator suites, which run every manifest entry and expect each to be pinned, have no row for them. `packages/core/test/emulator/harness.ts` gains `NOT_OFFERED_FAMILIES`, the emulator-side mirror of `gen-fps-table.py`'s, matched on the manifest's `family` field (the corpus directory), each with why; `loadManifest`, the one reader of the population (tier 1, tier 2 and the slots emulator tests through `corpusEntries()`), leaves those entries out and says so on stderr once per process:
+
+```
+[emulator corpus] left out 3 of 57 manifest entries, families the website does not offer yet (NOT_OFFERED_FAMILIES, test/emulator/harness.ts):
+  - custom_sensor 3.10.1.25 (full-dump): the custom sensor firmware 3.10.1.25 (the Scan part): no capability row
+  - hti_ht-a1 3.10.1.25 (full-dump): the HT-A1 (Mosaic core, 3.10.1.25): no capability row; its gap named a port (2026-12-06)
+  - seek_scan 3.8.1.24 (full-dump): the Seek Scan 3.8.1.24: no capability row, AES slots the toolkit has no key for
+```
+
+`capability.test.ts` now reads the manifest through `loadManifest`, so it leaves out the same entries. Matching by family keeps a re-imported entry (new serial directory or build stamp) out too; offering a family means removing it there, giving it a capability row and regenerating. Commit `bcc35d3`.
+
+**5. The regeneration** [measured]. `SEEK_EMU_REGEN=1 SEEK_EMU_DIR=<FW-V1 fps-4.8.1.20>/emu SEEK_EMU_PYTHON=<FW-V1>/emu/.venv/bin/python SEEK_EMU_TIER2=dumps SEEK_EMU_WORKERS=6`, the environment `scripts/update-emulator-expectations.mjs` sets (the worktree has no `.venv`, so the harness needs `SEEK_EMU_PYTHON`), then `npx prettier --write` on the two files as the script does. How it ran, plainly:
+
+- Tier 2: `npx vitest run --project core --disable-console-intercept <emulator-rpc.test.ts> <emulator-roundtrip.test.ts>`. In vitest 5.0.1 `--disable-console-intercept` takes the next argument as its value, so the first path was swallowed and only the round-trip file ran: 18 passed, 272 s, 17 rows supported (slowest 96.7 s), 0 replies dropped. Its file is that run's output.
+- Tier 1: the same command with the RPC file alone after the flag. The flag swallowed it, no filter was left, and the whole core project ran, which is exactly the script's own command (`vitest run --project core --disable-console-intercept`, no filter) with the same environment. The tier-1 suite finished and wrote its file: 54 rows, 47 supported, 7 known gaps, 0 failed, slowest 318.7 s (the 0.6.0.4), 0 replies dropped. I stopped the run about 17 minutes in, while other emulator files were still going; at that point `slots/active-slot-cells.emulator.test.ts` had failed its 4 cases (see L3). Nothing else in the tree changed (only the two expectation files were written; only the two suites read `SEEK_EMU_REGEN`). No camera, switch or J-Link was used.
+- With the flag after the paths (or left out) vitest selects exactly the files named (`vitest list --filesOnly` shows both); the verification runs below are written that way.
+
+**6. The diff, by firmware key** [measured] (a script comparing each row of `HEAD` with the regenerated file, deep-equal):
+
+| File | Before | After | Added | Moved | Unchanged |
+| --- | --- | --- | --- | --- | --- |
+| `expectations.rpc.json` | 52 | 54 | 2: the 4.8.1.20 dump and image (modern-4x, 63 windows confirmed, 0 misplaced, 0 refused, no gap) | 7, the profile name only | 45 |
+| `expectations.roundtrip.json` | 16 | 17 | 1: the 4.8.1.20 dump (63/63 windows, 0 differing bytes, its three banks decrypt to `6f541dc1…`) | 3, the profile name only | 13 |
+
+The moved rows are the Compact PRO 1.0.3.x: tier 1 the 1.0.3.0 dumps (3), the 1.0.3.0 and 1.0.3.0-FF images and the 1.0.3.2 and 1.0.3.2-FF images (`plan.profile` and `gate.profile`), tier 2 the three 1.0.3.0 dumps (`profile`), each `legacy-auth` → `compact-2016` and nothing else (checked by putting the old name back and comparing whole rows). Why: those rows were pinned on 2026-09-28 (`9dca902`); `294712f` (2026-10-26, 42.84) made probe detection pick `compact-2016` on 1.0.3.x, and the files were never regenerated after it (`3014782`, `33cf70a`, `c5c4d55` edited other rows by hand). Tier 2 asserts the profile, so it was red on those three rows whenever it ran with an emulator since then. Committed on its own (`67b66a4`), then the additions (`9e83733`): with the profile commit in place, the 4.8.1.20 commit is 166 added lines and no removed one (tier 1 +2 keys, tier 2 +1, 52 and 16 rows unchanged).
+
+**7. Runs** [measured]:
+
+| Run | Result |
+| --- | --- |
+| both suites, no `SEEK_EMU_REGEN`, `SEEK_EMU_DIR=<FW-V1 fps-4.8.1.20>/emu` (+ `SEEK_EMU_PYTHON`, `SEEK_EMU_TIER2=dumps`, `SEEK_EMU_WORKERS=6`): `npx vitest run <emulator-rpc.test.ts> <emulator-roundtrip.test.ts> --project core` | 2 files, 73 passed, 280 s; tier 1 47 supported + 7 known gaps, tier 2 17 supported; "left out 3 of 57" |
+| the same with `SEEK_EMU_DIR=<FW-V1>/emu` (`additional` `fe05645b3`, 55 entries, no 4.8.1.20: what the main checkout's default `../FW-V1` resolves to) | 2 files, 70 passed, 258 s; tier 1 45 + 7 known gaps, tier 2 16; "left out 3 of 55". The suites run what the corpus holds and look each row up in the pins; a pinned key the corpus lacks (the 4.8.1.20 three) is not run and not an error |
+| the same with no `SEEK_EMU_DIR` (in this worktree the default `../FW-V1` resolves to nothing) | 2 skipped, the two `[skip] … no emulator found` lines |
+| `capability.test.ts` with `SEEK_EMU_DIR` at FW-V1 `fps-4.8.1.20`, at FW-V1 `additional`, and unset | 384 passed, 1 skipped, each (before: failed on 3.8.1.24 and 3.10.1.25 with `SEEK_EMU_DIR` set) |
+| the fps tests by path (`preservation/fps-patch.differential`, `fps-patch`, `fps-plan-words`, `fps-row-words`, `slots/fps-patch-sites`, `fps-patch`, `fps-read-patch`), `--project core` | 55 passed, 7 skipped (no corpus); with `SEEK_FPS_CORPUS` = the generator's five default roots: 60 passed, 2 skipped, 11 s |
+| FW-V1: `fps_patch.py --to 32 --check` (the 4.8.1.20 dump and image); `-m unittest fps_patch_unit_tests` | patch applies (A, B, R); 105 OK |
+| `npm run typecheck`; eslint and prettier `--check` on the changed files | clean (32 s); clean |
+
+**8. Leftovers.**
+
+- L1. The expectation keys carry the corpus id, so the 4.8.1.20 rows name the camera's serial directory, and their `chipIdHex` is the dump's per-device id, as every other pinned dump's is (test data, like the corpus ids).
+- L2. `modern-4x.ts`'s header and `capability-notes.ts` list the builds the 63-window emulator sweep confirmed; 4.8.1.20 is now in that sweep (tier 1: 63 of 63) but is not added there (user-facing notes, the owner's call).
+- L3. `slots/active-slot-cells.emulator.test.ts` failed its 4 cases inside the accidental whole-project run (FW-V1 `fps-4.8.1.20`, under the load of every emulator file at once); the run was stopped before vitest printed why. Its subjects (1.3.0.0, PRO 1.0.3.0, 4.8.2.1, PRO 4.9.1.15) are not in the excluded families. Run alone: with `SEEK_EMU_DIR=<FW-V1>/emu` (`additional`) 4 passed, 196 s; with the FW-V1 `fps-4.8.1.20` worktree 4 failed, 150 s, each on `spawnSync <worktree>/emu/.venv/bin/python ENOENT`: this file runs `<SEEK_EMU_DIR>/.venv/bin/python` itself and does not take `SEEK_EMU_PYTHON` as the harness does, and that worktree has no `.venv`. An environment gap of the worktree, not a change of this section's; not changed here.
+- L4. `scripts/update-emulator-expectations.mjs` says a positional path filter "matches nothing and vitest falls back to running every file"; in vitest 5.0.1 a filter works, and what falls back to every file is a filter placed right after `--disable-console-intercept`. Not changed here.
+- L5. The website's `docs/` is not rebuilt. The Scan-era families stay out until their family is decided (remove them from `NOT_OFFERED_FAMILIES`, give `capability.test.ts` their rows, regenerate).
+
+**9. Commits** (branch `fps-4.8.1.20`, not merged, not pushed): `13c2261` (the table's evidence), `bcc35d3` (the exclusion), `67b66a4` (the PRO 1.0.3.x profile name), `9e83733` (the 4.8.1.20 pins), and this section with 42.117's L2/L3 and 42.118's L3 pointing here. FW-V1: `a097ed74f`.
