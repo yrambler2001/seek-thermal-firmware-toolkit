@@ -21,6 +21,10 @@ The images the 32 Hz entries wrote before the no-skip branch joined them (fps_pa
 KNOWN_RATE rows that no corpus holds. Their cases are rebuilt by the Python (fps_patch.earlier_image) from the entry's stock
 image and carry `derivedFrom` (that stock image's sha256, length and the entry), so the differential test rebuilds them the
 same way. Every known row carries `earlierPatch` (fps_patch.EARLIER_PATCHES: a patch wrote it), in the table and the fixture.
+
+The FW-V1 table also holds entries the website does not offer (NOT_OFFERED_FAMILIES below). They are left out of the
+table, the known builds and the fixture, and the notes that name them are cut to the offered entries (NOTE_CUTS), so the
+TypeScript table is the Python table restricted to what the toolkit can write.
 """
 import argparse
 import hashlib
@@ -43,6 +47,43 @@ DEFAULT_CORPUS = (
 )
 DUMP_SIZE = 4 * 1024 * 1024
 WIDTH = 108
+
+# FW-V1 families the website does not offer (the owner, 2026-12-08: website support for them is not wanted now). Their
+# PATCHES entries, the KNOWN_RATE rows they wrote (EARLIER_32HZ) or name, and their images and banks are left out, so the
+# generator runs clean on a FW-V1 tree that has them and every offered row stays as it was. seek_scan: the Seek Scan
+# 3.8.1.24 32 Hz entry (an LPC43S30 part: its slots are AES ciphertext the toolkit has no key for, and its stock image is
+# not in the corpus manifest). custom_sensor: the custom sensor's 18 Hz entry (the same AES part). Remove a family here
+# only together with the website code that offers it.
+NOT_OFFERED_FAMILIES = frozenset({'seek_scan', 'custom_sensor'})
+
+# The phrases of fps_patch.NOT_PATCHED that name a not-offered entry, cut from the website's notes. Each must occur
+# exactly once in the notes: a FW-V1 rewording stops the generator here instead of leaking into the website.
+NOTE_CUTS = (
+    (' is in the 32 Hz Compact entries and the Seek Scan 32 Hz entry only.', ' is in the 32 Hz Compact entries only.'),
+    (' The custom sensor 18 Hz entry has the same PRO-type arm gate and none either (docs/FPS_SCAN_CUSTOM_SENSOR.md'
+     ' sec. 14).', ''),
+)
+
+
+def offered(F):
+    """(the PATCHES entries, the KNOWN_RATE rows, the EARLIER_32HZ rows, the NOT_PATCHED notes) the website carries."""
+    patches = [p for p in F.PATCHES if p.family not in NOT_OFFERED_FAMILIES]
+    keys = {p.key for p in patches}
+    earlier_32 = getattr(F, 'EARLIER_32HZ', {})
+    dropped = {sha for key, sha in earlier_32.items() if key not in keys}
+    known = {sha: row for sha, row in F.KNOWN_RATE.items()
+             if sha not in dropped and row[0].split('-', 1)[0] not in NOT_OFFERED_FAMILIES}
+    notes = list(F.NOT_PATCHED)
+    for old, new in NOTE_CUTS:
+        hits = [i for i, n in enumerate(notes) if old in n]
+        if len(hits) != 1 or notes[hits[0]].count(old) != 1:
+            raise SystemExit(f'NOTE_CUTS: {old!r} is not in exactly one NOT_PATCHED note; update NOTE_CUTS')
+        notes[hits[0]] = notes[hits[0]].replace(old, new)
+    for n in notes:
+        for family in ('Seek Scan', 'custom sensor', 'seek_scan', 'custom_sensor'):
+            if family in n:
+                raise SystemExit(f'a NOT_PATCHED note still names {family!r}; add a NOTE_CUTS row: {n[:80]}...')
+    return patches, known, {k: v for k, v in earlier_32.items() if k in keys}, tuple(notes)
 
 
 def q(text):
@@ -143,13 +184,14 @@ def image_cases(F, C, roots):
     """One case per distinct decrypted image: each table stock image (it must be in the corpus manifest), and each
     corpus build that already runs at a target rate (KNOWN_RATE; skipped when the manifest has no image of it)."""
     by_sha = {e['sha256']: e for e in C.load()['entries']}
+    patches, known_rate, earlier_32, _ = offered(F)
     stock = []
-    for p in F.PATCHES:
+    for p in patches:
         if p.stock_sha256 not in stock:
             stock.append(p.stock_sha256)
-    earlier_of = {sha: next(p for p in F.PATCHES if p.key == key) for key, sha in getattr(F, 'EARLIER_32HZ', {}).items()}
+    earlier_of = {sha: next(p for p in patches if p.key == key) for key, sha in earlier_32.items()}
     cases = []
-    for sha in sorted(set(stock) | set(F.KNOWN_RATE)):
+    for sha in sorted(set(stock) | set(known_rate)):
         entry = by_sha.get(sha)
         derived = None
         if entry is None and sha in earlier_of:
@@ -173,7 +215,7 @@ def image_cases(F, C, roots):
                 raise SystemExit(f'corpus file for stock image {sha[:12]} is not that image')
             continue
         outputs = []
-        for p in F.PATCHES:
+        for p in patches:
             if p.stock_sha256 != sha:
                 continue
             new = F.apply_patch(data[:n], p)
@@ -192,7 +234,7 @@ def image_cases(F, C, roots):
             'outputs': outputs,
             # the build's name only where the Python says it already runs at a rate (a stock image that is also a
             # KNOWN_RATE build, the 16 Hz FF images, is 'stock' to the Python: identify checks stock first)
-            'known': F.KNOWN_RATE[sha][0] if state is not None and state.startswith('known-') else None,
+            'known': known_rate[sha][0] if state is not None and state.startswith('known-') else None,
             # a known row a patch wrote (fps_patch.EARLIER_PATCHES): the reason is "restore the stock image, then patch"
             'earlierPatch': sha in getattr(F, 'EARLIER_PATCHES', ()),
         }
@@ -224,7 +266,7 @@ def bank_cases(F, C, roots):
             length = s['length']
             stored = bytes(data[off:off + length])
             ident = F.identify(stored)
-            if ident.state != 'stock' or ident.patch is None:
+            if ident.state != 'stock' or ident.patch is None or ident.patch.family in NOT_OFFERED_FAMILIES:
                 continue
             new = F.apply_patch(stored, ident.patch)
             cases.append({
@@ -272,6 +314,7 @@ def main():
     from seekemu import corpus as C  # noqa: E402
     source = open(os.path.join(emu, 'fps_patch.py')).read()
     comments = edit_comments(source)
+    patches, known_rate, _, notes_kept = offered(F)
 
     ts = open(TABLE).read()
     # header
@@ -289,7 +332,7 @@ def main():
     a = ts.index('export const FPS_PATCH_TABLE: readonly FpsPatchSource[] = [')
     b = ts.index('\n];\n', a) + len('\n];\n')
     table = 'export const FPS_PATCH_TABLE: readonly FpsPatchSource[] = [\n'
-    table += '\n'.join(render_patch(p, comments.get(p.key, [])) for p in F.PATCHES) + '\n];\n'
+    table += '\n'.join(render_patch(p, comments.get(p.key, [])) for p in patches) + '\n];\n'
     ts = ts[:a] + table + ts[b:]
     # known builds
     a = ts.index('export const FPS_KNOWN_RATE')
@@ -298,19 +341,21 @@ def main():
     known = ('export const FPS_KNOWN_RATE: Readonly<\n  Record<string, { readonly name: string; readonly hz: number; '
              'readonly earlierPatch: boolean }>\n> = {\n'
              + ''.join(f"  {q(sha)}: {{ name: {q(name)}, hz: {hz}, earlierPatch: {'true' if sha in earlier else 'false'} }},\n"
-                       for sha, (name, hz) in F.KNOWN_RATE.items())
+                       for sha, (name, hz) in known_rate.items())
              + '};\n')
     ts = ts[:a] + known + ts[b:]
     # notes
     a = ts.index('export const FPS_NOT_PATCHED_NOTES')
     b = ts.index('\n];', a) + len('\n];')
     notes = ('export const FPS_NOT_PATCHED_NOTES: readonly string[] = [\n'
-             + ''.join(f'  {q(n)},\n' for n in F.NOT_PATCHED) + '];')
+             + ''.join(f'  {q(n)},\n' for n in notes_kept) + '];')
     ts = ts[:a] + notes + ts[b:]
     open(TABLE, 'w').write(ts)
-    missing = [(p.key, k) for p in F.PATCHES for k, c in enumerate(comments.get(p.key, [])) if not c]
-    short = [p.key for p in F.PATCHES if len(comments.get(p.key, [])) != len(p.edits)]
-    print(f'wrote {TABLE}: {len(F.PATCHES)} entries, {len(F.KNOWN_RATE)} known builds, {len(F.NOT_PATCHED)} notes')
+    missing = [(p.key, k) for p in patches for k, c in enumerate(comments.get(p.key, [])) if not c]
+    short = [p.key for p in patches if len(comments.get(p.key, [])) != len(p.edits)]
+    print(f'wrote {TABLE}: {len(patches)} entries, {len(known_rate)} known builds, {len(notes_kept)} notes')
+    left = [p.key for p in F.PATCHES if p.family in NOT_OFFERED_FAMILIES]
+    print(f'left out (NOT_OFFERED_FAMILIES): {left or "none"}, {len(F.KNOWN_RATE) - len(known_rate)} known build(s)')
     print('edits without a Python comment:', missing or 'none')
     print('entries whose Edit count differs from the comments found:', short or 'none')
     if not args.no_fixture:
