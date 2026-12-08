@@ -4,6 +4,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-08
+
 ### Added
 
 - **Make 32 FPS** and `seek-fw slots patch-fps` offer the Compact 4.8.1.20 (8 fps → 32 fps), under Key A like the 4.8.1.7, 4.8.1.9 and 4.8.2.1. The patch makes block 13 of its frame program publish every capture and carries the USB fix for phones from its first version, so no earlier 32 fps image of this build exists. Measured on a camera on bank A (8.0 → 32.2 fps median, 180 s without a drop, TESTING.md 42.118), and on the emulator, where the patch is written, read back and booted on banks A, B and R (8.06 → 32.26 fps median, 42.117).
@@ -139,7 +141,8 @@ The original single-file page: `index.html`, run in the browser over WebUSB.
 - Offline mode: decrypt a flash image you already have, in any browser and with no camera.
 - **Firmware and flashing** view (`#flash`): read what the camera runs, then write a new plaintext firmware image to it through the camera's own upgrade path. This works on the 2018-and-later cameras (Compact, Compact PRO, Compact PRO FF, Compact XR, Nano 300).
 
-[Unreleased]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.0.0...v2.1.0
