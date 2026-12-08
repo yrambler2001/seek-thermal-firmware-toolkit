@@ -1922,6 +1922,152 @@
       },
       "gap": null
     },
+    "compact/2019.03.20-13.21.11-4.8.1.20/291B62D4AEC5/compact_mar_20_2019_13-21-11_4.8.1.20_291b62d4aec5_yrambler2001_firmware": {
+      "kind": "image-only",
+      "family": "compact",
+      "product": "Compact",
+      "version": "4.8.1.20",
+      "identity": {
+        "vendorId": "0x289D",
+        "productId": "0x0010",
+        "manufacturerName": "Seek Thermal, Inc.",
+        "productName": "PIR206 Thermal Camera",
+        "serialNumber": null
+      },
+      "chipIdHex": "29001b00ce00ca002d00d700",
+      "commands": {
+        "GetErrorCode": "ok",
+        "GetOperationMode": "ok",
+        "GetFeaturedFirmwareData(unarmed)": "ok",
+        "GetFirmwareInfo": "ok",
+        "GetChipID": "ok",
+        "BeginFirmwareUpgrade": "ok",
+        "SetFirmwareInfoFeatures": "ok",
+        "EnsureMode0": "ok"
+      },
+      "controlInBytes": {
+        "32": 32,
+        "64": 64,
+        "128": 128,
+        "256": 256,
+        "512": 512
+      },
+      "windowsConfirmed": [
+        1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+        28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+        51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
+      ],
+      "windowsMisplaced": [],
+      "windowsMisplacedTo": {},
+      "windowsRefused": [],
+      "auth": {
+        "subcmd": 5,
+        "plainAccepted": true,
+        "authAccepted": true,
+        "wrongTokenAccepted": true
+      },
+      "plan": {
+        "firmwareVersion": "4.8.1.20",
+        "profile": "modern-4x",
+        "dumps": true,
+        "table": "modern-4x: the post-2018 BeginFirmwareUpgrade table (one table, every build)",
+        "windows": 63,
+        "confirmed": [
+          2, 3, 1, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+          27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
+          49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
+        ],
+        "misplaced": {},
+        "unread": [],
+        "armedHere": [],
+        "gaps": ["0x14060000"]
+      },
+      "gate": {
+        "firmwareVersion": "4.8.1.20",
+        "identified": true,
+        "profile": "modern-4x",
+        "refusal": null,
+        "sentBeforeIdentity": ["IN 0x4E"]
+      },
+      "staleSelector": {
+        "answers": ["2.0.2.3", "4.8.1.20"],
+        "version": "4.8.1.20"
+      },
+      "gap": null
+    },
+    "compact/2019.03.20-13.21.11-4.8.1.20/291B62D4AEC5/dump": {
+      "kind": "full-dump",
+      "family": "compact",
+      "product": "Compact",
+      "version": "4.8.1.20",
+      "identity": {
+        "vendorId": "0x289D",
+        "productId": "0x0010",
+        "manufacturerName": "Seek Thermal, Inc.",
+        "productName": "PIR206 Thermal Camera",
+        "serialNumber": null
+      },
+      "chipIdHex": "29001b00ce00ca002d00d700",
+      "commands": {
+        "GetErrorCode": "ok",
+        "GetOperationMode": "ok",
+        "GetFeaturedFirmwareData(unarmed)": "ok",
+        "GetFirmwareInfo": "ok",
+        "GetChipID": "ok",
+        "BeginFirmwareUpgrade": "ok",
+        "SetFirmwareInfoFeatures": "ok",
+        "EnsureMode0": "ok"
+      },
+      "controlInBytes": {
+        "32": 32,
+        "64": 64,
+        "128": 128,
+        "256": 256,
+        "512": 512
+      },
+      "windowsConfirmed": [
+        1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+        28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+        51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
+      ],
+      "windowsMisplaced": [],
+      "windowsMisplacedTo": {},
+      "windowsRefused": [],
+      "auth": {
+        "subcmd": 5,
+        "plainAccepted": true,
+        "authAccepted": true,
+        "wrongTokenAccepted": true
+      },
+      "plan": {
+        "firmwareVersion": "4.8.1.20",
+        "profile": "modern-4x",
+        "dumps": true,
+        "table": "modern-4x: the post-2018 BeginFirmwareUpgrade table (one table, every build)",
+        "windows": 63,
+        "confirmed": [
+          2, 3, 1, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+          27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
+          49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
+        ],
+        "misplaced": {},
+        "unread": [],
+        "armedHere": [],
+        "gaps": ["0x14060000"]
+      },
+      "gate": {
+        "firmwareVersion": "4.8.1.20",
+        "identified": true,
+        "profile": "modern-4x",
+        "refusal": null,
+        "sentBeforeIdentity": ["IN 0x4E"]
+      },
+      "staleSelector": {
+        "answers": ["2.0.2.3", "4.8.1.20"],
+        "version": "4.8.1.20"
+      },
+      "gap": null
+    },
     "compact/2020.02.26-11.23.26-4.8.2.1/2229A0YZ7E28/dump": {
       "kind": "full-dump",
       "family": "compact",

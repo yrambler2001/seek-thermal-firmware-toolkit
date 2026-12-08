@@ -26,6 +26,26 @@
       "profile": "legacy-auth",
       "gap": null
     },
+    "compact/2019.03.20-13.21.11-4.8.1.20/291B62D4AEC5/dump": {
+      "kind": "full-dump",
+      "family": "compact",
+      "product": "Compact",
+      "version": "4.8.1.20",
+      "windowsRead": 63,
+      "windowsExpected": 63,
+      "bytesComparable": 4128768,
+      "diffBytesComparable": 0,
+      "diffRangesComparable": [],
+      "bytesUnreachable": 65536,
+      "bytesStillErased": 424785,
+      "decryptedSha256": [
+        "6f541dc13643a38c98a4e57de4ae891b792008dd5af54632ea5bc026469ca0c7",
+        "6f541dc13643a38c98a4e57de4ae891b792008dd5af54632ea5bc026469ca0c7",
+        "6f541dc13643a38c98a4e57de4ae891b792008dd5af54632ea5bc026469ca0c7"
+      ],
+      "profile": "modern-4x",
+      "gap": null
+    },
     "compact/2020.02.26-11.23.26-4.8.2.1/2229A0YZ7E28/dump": {
       "kind": "full-dump",
       "family": "compact",
