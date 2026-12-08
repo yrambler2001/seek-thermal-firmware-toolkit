@@ -26,8 +26,9 @@ export interface ApplicationKeyPair {
 
 export const APPLICATION_KEY_PAIRS: readonly ApplicationKeyPair[] = [
   {
-    builds: 'Compact 4.8.1.7, Compact 4.8.1.9, Compact XR 4.8.2.1',
-    targets: 'compact_8hz_4_8_1_7, compact_8hz_4_8_1_9, compact_xr_8hz_4_8_2_1',
+    builds: 'Compact 4.8.1.7, Compact 4.8.1.9, Compact 4.8.1.20, Compact XR 4.8.2.1',
+    targets:
+      'compact_8hz_4_8_1_7, compact_8hz_4_8_1_9, compact_8hz_4_8_1_20, compact_xr_8hz_4_8_2_1',
     keyA: '4631c41e94d0185e83cb72ab0eb772bd',
     keyB: 'e5eeacc992d3c438fe0413b8253c297c',
   },
