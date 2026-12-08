@@ -11,7 +11,9 @@
  * WHERE THE VERSIONS COME FROM. `test/firmware/facts.json` always, the
  * versions only the emulator corpus holds (EMULATOR_CORPUS_ONLY) always, and the
  * FW-V1 emulator corpus MANIFEST.json when SEEK_EMU_DIR points at the `emu`
- * directory. Without it the manifest half is SKIPPED, and says so.
+ * directory, less the families the website does not offer yet (harness.ts
+ * NOT_OFFERED_FAMILIES, named on stderr). Without it the manifest half is
+ * SKIPPED, and says so.
  *
  * WHAT IT DOES NOT CHECK. That a camera holds a usable Key A, keystream or
  * token; the writer checks those on the device. Nor that a written bank boots:
@@ -21,11 +23,12 @@
  * flashRaw, staging) to stdout. It is off by default so the run stays quiet.
  * ==================================================================== */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { loadManifest } from '../emulator/harness.js';
 import facts from '../firmware/facts.json' with { type: 'json' };
 import { buildSlotPlan } from '../../src/slots/capability.js';
 import type { SlotEntry, SlotPlan, StagingForm } from '../../src/slots/types.js';
@@ -105,15 +108,12 @@ const EXPECT: Readonly<Record<string, Expectation>> = {
   '44.27.3.10': { line: 'modern', staging: 'key-a-ciphertext', readable: true, writable: true },
 };
 
-const manifestPath =
-  process.env.SEEK_EMU_DIR === undefined
-    ? null
-    : join(process.env.SEEK_EMU_DIR, 'data', 'corpus', 'MANIFEST.json');
-const manifest: { readonly entries: readonly { readonly version: string }[] } | null =
-  manifestPath !== null && existsSync(manifestPath)
-    ? (JSON.parse(readFileSync(manifestPath, 'utf8')) as {
-        readonly entries: readonly { readonly version: string }[];
-      })
+/* The manifest's entries through the emulator suites' own reader, so this half and every emulator suite
+ * leave out the same families (NOT_OFFERED_FAMILIES, test/emulator/harness.ts: the Scan line, not offered yet). */
+const emuDir = process.env.SEEK_EMU_DIR;
+const manifest: readonly { readonly version: string }[] | null =
+  emuDir !== undefined && existsSync(join(emuDir, 'data', 'corpus', 'MANIFEST.json'))
+    ? loadManifest(emuDir)
     : null;
 
 if (manifest === null) {
@@ -131,7 +131,7 @@ if (manifest === null) {
 const EMULATOR_CORPUS_ONLY: readonly string[] = ['4.8.1.20'];
 
 const factsVersions = Object.values(facts.images).map((image) => image.version);
-const manifestVersions = manifest === null ? [] : manifest.entries.map((entry) => entry.version);
+const manifestVersions = manifest === null ? [] : manifest.map((entry) => entry.version);
 const corpusVersions = [
   ...new Set([...factsVersions, ...EMULATOR_CORPUS_ONLY, ...manifestVersions]),
 ].sort();

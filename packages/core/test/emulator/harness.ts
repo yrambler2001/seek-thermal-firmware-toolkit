@@ -155,10 +155,60 @@ export interface ManifestEntry {
   readonly donor?: { readonly id: string } | null;
 }
 
+/**
+ * The corpus families the website does not offer yet, by the manifest's `family`
+ * field (the directory the entry sits under in FW-V1's `data/corpus`), each with
+ * why. The emulator-side mirror of scripts/gen-fps-table.py's NOT_OFFERED_FAMILIES.
+ *
+ * FW-V1 imported these (2026-12-06, the LPC43S30 Scan line and the custom firmware
+ * on it), but the toolkit has no family decision for them: capability.test.ts
+ * refuses 3.8.1.24 and 3.10.1.25 ("decide its family first"), and neither
+ * emulator suite has an expectation pinned for them. The owner (2026-12-08) chose
+ * to pin the Compact 4.8.1.20 now and leave these out until they are decided.
+ *
+ * `loadManifest` is the one place the population is read, so every emulator suite
+ * (tier 1, tier 2, the slots emulator tests through `corpusEntries()`) and
+ * capability.test.ts's manifest half leave out the same entries. Matching by
+ * family rather than by id keeps a re-imported entry (a new serial directory or
+ * build stamp) out too. Each run says on stderr what it left out. To offer a
+ * family, remove it here, give capability.test.ts its row, and regenerate the
+ * expectations (scripts/update-emulator-expectations.mjs).
+ */
+export const NOT_OFFERED_FAMILIES: ReadonlyMap<string, string> = new Map([
+  ['seek_scan', 'the Seek Scan 3.8.1.24: no capability row, AES slots the toolkit has no key for'],
+  ['custom_sensor', 'the custom sensor firmware 3.10.1.25 (the Scan part): no capability row'],
+  [
+    'hti_ht-a1',
+    'the HT-A1 (Mosaic core, 3.10.1.25): no capability row; its gap named a port (2026-12-06)',
+  ],
+]);
+
+const announcedLeftOut = new Set<string>();
+
+/**
+ * The manifest's entries the website offers: every entry but those of
+ * NOT_OFFERED_FAMILIES, which are named on stderr once per directory and process.
+ */
 export function loadManifest(dir: string): readonly ManifestEntry[] {
   const file = path.join(dir, 'data', 'corpus', 'MANIFEST.json');
   const doc = JSON.parse(readFileSync(file, 'utf8')) as { entries: ManifestEntry[] };
-  return doc.entries;
+  const leftOut = doc.entries.filter((entry) => NOT_OFFERED_FAMILIES.has(entry.family));
+  if (leftOut.length > 0 && !announcedLeftOut.has(file)) {
+    announcedLeftOut.add(file);
+    process.stderr.write(
+      `\n[emulator corpus] left out ${String(leftOut.length)} of ${String(doc.entries.length)} ` +
+        'manifest entries, families the website does not offer yet (NOT_OFFERED_FAMILIES, ' +
+        'test/emulator/harness.ts):\n' +
+        leftOut
+          .map(
+            (entry) =>
+              `  - ${entry.family} ${entry.version} (${entry.kind}): ` +
+              `${NOT_OFFERED_FAMILIES.get(entry.family) ?? ''}\n`,
+          )
+          .join(''),
+    );
+  }
+  return doc.entries.filter((entry) => !NOT_OFFERED_FAMILIES.has(entry.family));
 }
 
 /* ---- port allocation ------------------------------------------------ */
