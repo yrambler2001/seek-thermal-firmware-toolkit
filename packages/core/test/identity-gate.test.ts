@@ -108,8 +108,8 @@ const PINNED_AGREED_READS: readonly (readonly [number, string])[] = [
 ];
 
 describe('the commands safe before identity, from facts.json', () => {
-  it('walks all 36 images and finds exactly ten reads every one of them agrees on', () => {
-    expect(IMAGES).toHaveLength(36);
+  it('walks all 37 images and finds exactly ten reads every one of them agrees on', () => {
+    expect(IMAGES).toHaveLength(37);
     expect([...agreedReads()]).toEqual(PINNED_AGREED_READS);
   });
 

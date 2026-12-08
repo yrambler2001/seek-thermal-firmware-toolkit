@@ -8,7 +8,7 @@
  * command. They are consistency tests, and this file is the correctness one
  * beside them.
  *
- * WHAT IT READS. `test/firmware/facts.json` — facts recovered from the 36
+ * WHAT IT READS. `test/firmware/facts.json` — facts recovered from the 37
  * decrypted Seek images in the FW-V1 corpus by
  * `scripts/update-firmware-facts.mjs`: each build's own RPC method table (an
  * array of 16-byte records whose first word points at the command's name, wire
@@ -116,7 +116,7 @@ const SETTER_ONLY_READ_VERSIONS: readonly string[] = ['0.7.0.7', '0.7.0.8'];
 
 describe('firmware facts — the corpus is present and plausible', () => {
   it('covers every decrypted image and recovered every RPC table', () => {
-    expect(IMAGES.length).toBe(36);
+    expect(IMAGES.length).toBe(37);
     const missing = IMAGES.filter(([, f]) => f.rpcMethods === null).map(([id]) => id);
     expect(missing, 'images whose RPC method table could not be recovered').toEqual([]);
   });
@@ -177,7 +177,7 @@ describe('the opcodes this toolkit sends are the commands the firmware has', () 
     OP.BEGIN_FIRMWARE_UPGRADE,
   ];
 
-  it('agrees on GetErrorCode, SetOperationMode and GetOperationMode in all 36', () => {
+  it('agrees on GetErrorCode, SetOperationMode and GetOperationMode in all 37', () => {
     /* These three never moved. Every build from 0.3.0.1 (May 2014) to 4.16.1.7
      * (Sep 2018) puts them at 0x35, 0x3C and 0x3D, which is why the liveness
      * check in the emulator probe and the mode handshake in `SeekDevice` are
@@ -305,7 +305,7 @@ describe('the dump uses only commands each firmware registers in the column it s
       dumpable++;
       expect(missingColumns(f), `${id} (${f.version})`).toEqual([]);
     }
-    expect(dumpable).toBe(29);
+    expect(dumpable).toBe(30);
   });
 
   it('refuses every build on which some dump opcode has no handler in its column', () => {
@@ -459,8 +459,8 @@ describe("the selector tables, against each image's own BeginFirmwareUpgrade swi
       const mode0 = f.windowTable?.rows.find((r) => r.mode === 0);
       expect(mode0?.kind, id).toBe('computed');
     }
-    /* the 14 post-2018 images of the corpus (sec.12.2 counts the same 14) */
-    expect(images).toBe(14);
+    /* the 15 post-2018 images of the corpus (sec.12.2 counted 14, before the Compact 4.8.1.20 joined it) */
+    expect(images).toBe(15);
   });
 });
 
@@ -487,7 +487,7 @@ describe('the legacy unlock token', () => {
      * — it accepts the 18-byte form and compares nothing — so there is no
      * constant for it to hold, and there is none. */
     const without = IMAGES.filter(([, f]) => f.unlockTokenAt === null);
-    expect(without.length).toBe(14);
+    expect(without.length).toBe(15);
     for (const [id, f] of without) {
       const version = parseVersion(f.version);
       expect(version?.major, `${id} has no token`).toBeGreaterThan(1);

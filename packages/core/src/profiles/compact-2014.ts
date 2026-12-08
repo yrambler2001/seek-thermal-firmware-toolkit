@@ -14,7 +14,7 @@
  * 16-byte records {name, getter, setter, flags}, with wire id = index + 53.
  * FW-V1's byte-exact reconstruction names that structure (`g_rpc_method_table`,
  * `targets/compact_pro_ff/src/rpc_cmds.c`), and
- * `scripts/update-firmware-facts.mjs` recovers it from all 36 decrypted images
+ * `scripts/update-firmware-facts.mjs` recovers it from all 37 decrypted images
  * in the corpus into `test/firmware/facts.json` — both handler columns, since
  * 2026-09-23. The dispatcher routes a control IN to the GETTER column and a
  * control OUT to the setter; an empty column is a stall. Seven builds cannot

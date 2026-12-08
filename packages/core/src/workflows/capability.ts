@@ -87,7 +87,7 @@ const PROBE_READ_BYTES = DEFAULT_READ_CHUNK;
  * NOT A GUESS, AND IT IS A SAFETY GATE AS WELL AS A CAPABILITY ONE. Each
  * decrypted image carries its own RPC method table — an array whose entries name
  * the command at wire id index + 53, with a getter column (control IN) and a
- * setter column (control OUT) — and it was recovered from all 36 images of the
+ * setter column (control OUT) — and it was recovered from all 37 images of the
  * corpus into `test/firmware/facts.json`. Seven of them have no GETTER for wire
  * id 0x4F, which is the one read a dump sends, and on the oldest wire id 0x52
  * is something else too:
@@ -326,7 +326,7 @@ function sameBytes(a: Uint8Array, b: Uint8Array): boolean {
  * `GetFirmwareInfo` unarmed, NOT `readFwInfo(0, ...)`. The latter sends
  * `SetFirmwareInfoFeatures` first, which lives in `FLASH_OPS`; this stays
  * inside `READ_ONLY_OPS`, and inside `SAFE_BEFORE_IDENTITY`: `GetFirmwareInfo`
- * has a getter at 0x4E in all 36 corpus images.
+ * has a getter at 0x4E in all 37 corpus images.
  *
  * READ TWICE, AND TRUST ONLY THE READ THAT FOLLOWS AN ANSWERED ONE. The
  * getter answers whichever record the firmware-info selector names, and

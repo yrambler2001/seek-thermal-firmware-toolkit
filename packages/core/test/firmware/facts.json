@@ -12281,6 +12281,530 @@
       },
       "unlockTokenAt": null
     },
+    "compact/2019.03.20-13.21.11-4.8.1.20/291B62D4AEC5/compact_mar_20_2019_13-21-11_4.8.1.20_291b62d4aec5_vadim000009_firmware": {
+      "family": "compact",
+      "product": "Compact",
+      "version": "4.8.1.20",
+      "length": 44256,
+      "sha256": "6f541dc13643a38c98a4e57de4ae891b792008dd5af54632ea5bc026469ca0c7",
+      "rpcMethods": [
+        "GetErrorCode",
+        "GetChipID",
+        "SendPeripheralCommand",
+        "SetShutterPolarity",
+        "GetShutterPolarity",
+        "SetBITDataFeatures",
+        "GetBITData",
+        "SetOperationMode",
+        "GetOperationMode",
+        "SetIPMode",
+        "GetIPMode",
+        "SetDataPage",
+        "GetDataPage",
+        "SetCurrentCmdFeatures",
+        "SetCurrentCmd",
+        "GetCurrentCmd",
+        "SetDefaultCmdFeatures",
+        "SetFeaturedFlashData",
+        "GetDefaultCmd",
+        "SetVDACFeatures",
+        "SetFeaturedFlashData",
+        "GetVDAC",
+        "SetRDACFeatures",
+        "SetRDAC",
+        "GetRDAC",
+        "GetFirmwareInfo",
+        "GetFeaturedFirmwareData",
+        "SetFeaturedFirmwareData",
+        "CompleteMemoryUpgrade",
+        "BeginFirmwareUpgrade",
+        "ImageData",
+        "TargetPlatform",
+        "SetFirmwareInfoFeatures",
+        "SetFactorySettingsFeatures",
+        "SetFeaturedFlashData",
+        "GetFeaturedData",
+        "ResetDevice",
+        "SetRamDataFeatures"
+      ],
+      "rpcHandlers": [
+        {
+          "name": "GetErrorCode",
+          "getter": "0x10003175",
+          "setter": null,
+          "flags": 3
+        },
+        {
+          "name": "GetChipID",
+          "getter": "0x10003069",
+          "setter": null,
+          "flags": 3
+        },
+        {
+          "name": "SendPeripheralCommand",
+          "getter": null,
+          "setter": "0x10003899",
+          "flags": 3
+        },
+        {
+          "name": "SetShutterPolarity",
+          "getter": null,
+          "setter": "0x10003745",
+          "flags": 1
+        },
+        {
+          "name": "GetShutterPolarity",
+          "getter": "0x10003059",
+          "setter": null,
+          "flags": 3
+        },
+        {
+          "name": "SetBITDataFeatures",
+          "getter": null,
+          "setter": null,
+          "flags": 0
+        },
+        {
+          "name": "GetBITData",
+          "getter": null,
+          "setter": null,
+          "flags": 0
+        },
+        {
+          "name": "SetOperationMode",
+          "getter": null,
+          "setter": "0x100041E9",
+          "flags": 3
+        },
+        {
+          "name": "GetOperationMode",
+          "getter": "0x10003E01",
+          "setter": null,
+          "flags": 3
+        },
+        {
+          "name": "SetIPMode",
+          "getter": null,
+          "setter": "0x10004185",
+          "flags": 1
+        },
+        {
+          "name": "GetIPMode",
+          "getter": "0x10003DF1",
+          "setter": null,
+          "flags": 3
+        },
+        {
+          "name": "SetDataPage",
+          "getter": null,
+          "setter": "0x100035C9",
+          "flags": 1
+        },
+        {
+          "name": "GetDataPage",
+          "getter": "0x10003049",
+          "setter": null,
+          "flags": 3
+        },
+        {
+          "name": "SetCurrentCmdFeatures",
+          "getter": null,
+          "setter": "0x10003115",
+          "flags": 3
+        },
+        {
+          "name": "SetCurrentCmd",
+          "getter": null,
+          "setter": "0x100030A5",
+          "flags": 3
+        },
+        {
+          "name": "GetCurrentCmd",
+          "getter": "0x100037D9",
+          "setter": null,
+          "flags": 3
+        },
+        {
+          "name": "SetDefaultCmdFeatures",
+          "getter": null,
+          "setter": "0x100036C5",
+          "flags": 1
+        },
+        {
+          "name": "SetFeaturedFlashData",
+          "getter": null,
+          "setter": "0x100031F9",
+          "flags": 1
+        },
+        {
+          "name": "GetDefaultCmd",
+          "getter": "0x100037D9",
+          "setter": null,
+          "flags": 1
+        },
+        {
+          "name": "SetVDACFeatures",
+          "getter": null,
+          "setter": "0x10003F55",
+          "flags": 1
+        },
+        {
+          "name": "SetFeaturedFlashData",
+          "getter": null,
+          "setter": "0x100031F9",
+          "flags": 1
+        },
+        {
+          "name": "GetVDAC",
+          "getter": "0x100037D9",
+          "setter": null,
+          "flags": 1
+        },
+        {
+          "name": "SetRDACFeatures",
+          "getter": null,
+          "setter": "0x10003ED1",
+          "flags": 1
+        },
+        {
+          "name": "SetRDAC",
+          "getter": null,
+          "setter": "0x100033C1",
+          "flags": 1
+        },
+        {
+          "name": "GetRDAC",
+          "getter": "0x100037D9",
+          "setter": null,
+          "flags": 1
+        },
+        {
+          "name": "GetFirmwareInfo",
+          "getter": "0x1000458B",
+          "setter": null,
+          "flags": 3
+        },
+        {
+          "name": "GetFeaturedFirmwareData",
+          "getter": "0x100037D9",
+          "setter": null,
+          "flags": 1
+        },
+        {
+          "name": "SetFeaturedFirmwareData",
+          "getter": null,
+          "setter": "0x10003191",
+          "flags": 1
+        },
+        {
+          "name": "CompleteMemoryUpgrade",
+          "getter": null,
+          "setter": "0x10004481",
+          "flags": 1
+        },
+        {
+          "name": "BeginFirmwareUpgrade",
+          "getter": null,
+          "setter": "0x10003FB1",
+          "flags": 1
+        },
+        {
+          "name": "ImageData",
+          "getter": null,
+          "setter": "0x10003E11",
+          "flags": 2
+        },
+        {
+          "name": "TargetPlatform",
+          "getter": null,
+          "setter": "0x100039BD",
+          "flags": 3
+        },
+        {
+          "name": "SetFirmwareInfoFeatures",
+          "getter": null,
+          "setter": "0x10003079",
+          "flags": 3
+        },
+        {
+          "name": "SetFactorySettingsFeatures",
+          "getter": null,
+          "setter": "0x10003619",
+          "flags": 1
+        },
+        {
+          "name": "SetFeaturedFlashData",
+          "getter": null,
+          "setter": "0x100031F9",
+          "flags": 1
+        },
+        {
+          "name": "GetFeaturedData",
+          "getter": "0x100037D9",
+          "setter": null,
+          "flags": 3
+        },
+        {
+          "name": "ResetDevice",
+          "getter": null,
+          "setter": "0x1000398D",
+          "flags": 3
+        },
+        {
+          "name": "SetRamDataFeatures",
+          "getter": null,
+          "setter": "0x10004275",
+          "flags": 3
+        }
+      ],
+      "rpcTableAt": "0x92B8",
+      "rpcNameBase": "0x10000000",
+      "opcodes": {
+        "0x35": {
+          "toolkitCalls": "GetErrorCode",
+          "firmwareCalls": "GetErrorCode",
+          "getter": "0x10003175",
+          "setter": null
+        },
+        "0x3C": {
+          "toolkitCalls": "SetOperationMode",
+          "firmwareCalls": "SetOperationMode",
+          "getter": null,
+          "setter": "0x100041E9"
+        },
+        "0x3D": {
+          "toolkitCalls": "GetOperationMode",
+          "firmwareCalls": "GetOperationMode",
+          "getter": "0x10003E01",
+          "setter": null
+        },
+        "0x4E": {
+          "toolkitCalls": "GetFirmwareInfo",
+          "firmwareCalls": "GetFirmwareInfo",
+          "getter": "0x1000458B",
+          "setter": null
+        },
+        "0x4F": {
+          "toolkitCalls": "GetFeaturedFirmwareData",
+          "firmwareCalls": "GetFeaturedFirmwareData",
+          "getter": "0x100037D9",
+          "setter": null
+        },
+        "0x50": {
+          "toolkitCalls": "SetFeaturedFirmwareData",
+          "firmwareCalls": "SetFeaturedFirmwareData",
+          "getter": null,
+          "setter": "0x10003191"
+        },
+        "0x51": {
+          "toolkitCalls": "CompleteMemoryUpgrade",
+          "firmwareCalls": "CompleteMemoryUpgrade",
+          "getter": null,
+          "setter": "0x10004481"
+        },
+        "0x52": {
+          "toolkitCalls": "BeginFirmwareUpgrade",
+          "firmwareCalls": "BeginFirmwareUpgrade",
+          "getter": null,
+          "setter": "0x10003FB1"
+        },
+        "0x55": {
+          "toolkitCalls": "SetFirmwareInfoFeatures",
+          "firmwareCalls": "SetFirmwareInfoFeatures",
+          "getter": null,
+          "setter": "0x10003079"
+        },
+        "0x5A": {
+          "toolkitCalls": "SetRamDataFeatures",
+          "firmwareCalls": "SetRamDataFeatures",
+          "getter": null,
+          "setter": "0x10004275"
+        }
+      },
+      "windowTable": {
+        "handler": "BeginFirmwareUpgrade",
+        "setter": "0x10003FB1",
+        "located": "inside the setter the method table registers at wire 0x52",
+        "handlerRaw": "0x3FB0",
+        "tbbAt": "0x3FE4",
+        "modes": 34,
+        "modeTwoRefusedOutright": false,
+        "plainChannelLockedModes": null,
+        "rows": [
+          {
+            "mode": 0,
+            "kind": "computed",
+            "loads": ["0x1000ACA0", "0x14050000", "0x14030000"]
+          },
+          {
+            "mode": 1,
+            "kind": "literal",
+            "address": "0x14020000"
+          },
+          {
+            "mode": 2,
+            "kind": "literal",
+            "address": "0x14000000"
+          },
+          {
+            "mode": 3,
+            "kind": "literal",
+            "address": "0x14010000"
+          },
+          {
+            "mode": 4,
+            "kind": "literal",
+            "address": "0x14020000"
+          },
+          {
+            "mode": 5,
+            "kind": "literal",
+            "address": "0x14030000"
+          },
+          {
+            "mode": 6,
+            "kind": "literal",
+            "address": "0x14040000"
+          },
+          {
+            "mode": 7,
+            "kind": "literal",
+            "address": "0x14030000"
+          },
+          {
+            "mode": 8,
+            "kind": "literal",
+            "address": "0x14050000"
+          },
+          {
+            "mode": 9,
+            "kind": "literal",
+            "address": "0x14070000"
+          },
+          {
+            "mode": 10,
+            "kind": "literal",
+            "address": "0x14080000"
+          },
+          {
+            "mode": 11,
+            "kind": "literal",
+            "address": "0x14090000"
+          },
+          {
+            "mode": 12,
+            "kind": "literal",
+            "address": "0x140A0000"
+          },
+          {
+            "mode": 13,
+            "kind": "literal",
+            "address": "0x140B0000"
+          },
+          {
+            "mode": 14,
+            "kind": "literal",
+            "address": "0x140C0000"
+          },
+          {
+            "mode": 15,
+            "kind": "literal",
+            "address": "0x140D0000"
+          },
+          {
+            "mode": 16,
+            "kind": "literal",
+            "address": "0x140E0000"
+          },
+          {
+            "mode": 17,
+            "kind": "literal",
+            "address": "0x140F0000"
+          },
+          {
+            "mode": 18,
+            "kind": "literal",
+            "address": "0x14100000"
+          },
+          {
+            "mode": 19,
+            "kind": "literal",
+            "address": "0x14110000"
+          },
+          {
+            "mode": 20,
+            "kind": "literal",
+            "address": "0x14120000"
+          },
+          {
+            "mode": 21,
+            "kind": "literal",
+            "address": "0x14130000"
+          },
+          {
+            "mode": 22,
+            "kind": "literal",
+            "address": "0x14140000"
+          },
+          {
+            "mode": 23,
+            "kind": "literal",
+            "address": "0x14150000"
+          },
+          {
+            "mode": 24,
+            "kind": "literal",
+            "address": "0x14160000"
+          },
+          {
+            "mode": 25,
+            "kind": "literal",
+            "address": "0x14170000"
+          },
+          {
+            "mode": 26,
+            "kind": "literal",
+            "address": "0x14180000"
+          },
+          {
+            "mode": 27,
+            "kind": "literal",
+            "address": "0x14190000"
+          },
+          {
+            "mode": 28,
+            "kind": "literal",
+            "address": "0x141A0000"
+          },
+          {
+            "mode": 29,
+            "kind": "literal",
+            "address": "0x141B0000"
+          },
+          {
+            "mode": 30,
+            "kind": "literal",
+            "address": "0x141C0000"
+          },
+          {
+            "mode": 31,
+            "kind": "literal",
+            "address": "0x141D0000"
+          },
+          {
+            "mode": 32,
+            "kind": "literal",
+            "address": "0x141E0000"
+          },
+          {
+            "mode": 33,
+            "kind": "literal",
+            "address": "0x141F0000"
+          }
+        ]
+      },
+      "unlockTokenAt": null
+    },
     "compact_pro/2016.07.06-17.04.49-1.0.3.0/no-serial/80k_4330_1.0.3.0-9hz_public_-_compact_pro_jul_6_2016_17-04-49_84.00_gabiz_ro_firmware": {
       "family": "compact_pro",
       "product": "Compact Pro",

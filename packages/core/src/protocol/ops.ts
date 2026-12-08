@@ -37,7 +37,7 @@ export const OP = {
   /**
    * The one command every corpus build answers the same way, which is what
    * makes it the version probe. Recovering each image's own RPC method table
-   * puts `GetFirmwareInfo` at 0x4E on all 36 decrypted images, from 0.3.0.1
+   * puts `GetFirmwareInfo` at 0x4E on all 37 decrypted images, from 0.3.0.1
    * (May 2014) to 4.16.1.7 (Sep 2018) — see `test/firmware/facts.json`.
    */
   GET_FIRMWARE_INFO: 0x4e,
@@ -121,7 +121,7 @@ export const READ_ONLY_OPS: ReadonlySet<Opcode> = new Set<Opcode>([
  * are not the same: on Compact 0.3.0.1 wire id 0x52, the selector arm, is
  * `EnterBootloaderMode`. So until `GetFirmwareInfo` has come back with a
  * version, a request is safe only if it means the same READ on every image
- * there is. Built from `test/firmware/facts.json` (all 36 decrypted corpus
+ * there is. Built from `test/firmware/facts.json` (all 37 decrypted corpus
  * images, 0.3.0.1 to 44.27.3.10): the wire ids whose method-table row has the
  * same name on every image, a getter, and nothing in the setter column. There
  * are ten —

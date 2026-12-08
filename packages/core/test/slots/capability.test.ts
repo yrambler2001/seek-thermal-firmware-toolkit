@@ -8,8 +8,7 @@
  * the corpus holds must appear in that table, so a new build cannot slip in
  * without a decision about it.
  *
- * WHERE THE VERSIONS COME FROM. `test/firmware/facts.json` always, the
- * versions only the emulator corpus holds (EMULATOR_CORPUS_ONLY) always, and the
+ * WHERE THE VERSIONS COME FROM. `test/firmware/facts.json` always, and the
  * FW-V1 emulator corpus MANIFEST.json when SEEK_EMU_DIR points at the `emu`
  * directory, less the families the website does not offer yet (harness.ts
  * NOT_OFFERED_FAMILIES, named on stderr). Without it the manifest half is
@@ -123,18 +122,9 @@ if (manifest === null) {
   );
 }
 
-/**
- * The versions only the FW-V1 emulator corpus holds: facts.json (scripts/update-firmware-facts.mjs) was generated
- * before they joined it (4.8.1.20: FW-V1 emu/data/corpus/compact/2019.03.20-13.21.11-4.8.1.20, on FW-V1's
- * fps-4.8.1.20 branch). They are checked like every corpus version.
- */
-const EMULATOR_CORPUS_ONLY: readonly string[] = ['4.8.1.20'];
-
 const factsVersions = Object.values(facts.images).map((image) => image.version);
 const manifestVersions = manifest === null ? [] : manifest.map((entry) => entry.version);
-const corpusVersions = [
-  ...new Set([...factsVersions, ...EMULATOR_CORPUS_ONLY, ...manifestVersions]),
-].sort();
+const corpusVersions = [...new Set([...factsVersions, ...manifestVersions])].sort();
 
 const PROFILES: Readonly<Record<string, FirmwareProfile>> = {
   [compact2014.id]: compact2014,
@@ -215,10 +205,6 @@ describe('buildSlotPlan: every corpus version has a decision', () => {
   it.skipIf(manifest === null)('decides every emulator MANIFEST.json version', () => {
     const undecided = manifestVersions.filter((version) => EXPECT[version] === undefined);
     expect(undecided).toEqual([]);
-  });
-
-  it('holds no emulator-only version that facts.json has (then it is not emulator-only)', () => {
-    expect(EMULATOR_CORPUS_ONLY.filter((version) => factsVersions.includes(version))).toEqual([]);
   });
 
   it.skipIf(manifest !== null)(

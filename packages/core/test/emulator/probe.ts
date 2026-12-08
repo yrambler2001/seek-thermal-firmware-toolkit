@@ -152,7 +152,7 @@ export class ProbeUnmeasurable extends Error {
  * The two opcodes used to ask "is this camera still there?".
  *
  * BOTH ARE READ-ONLY AND BOTH EXIST IN EVERY BUILD. `GetErrorCode` (0x35) and
- * `GetFirmwareInfo` (0x4E) sit at those wire ids in all 36 decrypted images of
+ * `GetFirmwareInfo` (0x4E) sit at those wire ids in all 37 decrypted images of
  * the corpus — recovered from each image's own RPC method table, see
  * `test/firmware/facts.json` — so a liveness check built on them is not making
  * a family assumption. Either answering is enough: 0.6.0.4 answers
