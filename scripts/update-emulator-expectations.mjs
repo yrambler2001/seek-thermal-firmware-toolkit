@@ -3,7 +3,7 @@
  *
  *   node scripts/update-emulator-expectations.mjs              # both tiers
  *   node scripts/update-emulator-expectations.mjs --tier 1     # RPC surface only
- *   node scripts/update-emulator-expectations.mjs --tier2 all  # round-trip all 51
+ *   node scripts/update-emulator-expectations.mjs --tier2 all  # round-trip every one
  *   node scripts/update-emulator-expectations.mjs --workers 4  # fewer emulators
  *
  * `--tier 1` leaves the round-trip expectations alone; the tier-2 suite skips
@@ -56,11 +56,16 @@ if (!existsSync(path.join(emuDir, 'seek_emu.py'))) {
 /* ONE vitest run, not one per tier.
  *
  * Both emulator suites write their own expectation file from their own
- * `afterAll`, so a single pass regenerates both — and a file filter would not
- * help anyway: under this repo's `projects` layout a positional path filter
- * matches nothing and vitest falls back to running every file. `--tier 1` is
- * therefore expressed as "run tier 2 over an empty population", which the tier-2
- * suite understands as a loud skip. */
+ * `afterAll`, so a single pass regenerates both. The run has no file filter: it
+ * is the whole `core` project, and `--tier 1` is expressed as "run tier 2 over
+ * an empty population", which the tier-2 suite understands as a loud skip.
+ *
+ * A positional path filter does work under this repo's `projects` layout
+ * (`vitest run --project core <file>` runs that one file). What runs every file
+ * instead is a path placed AFTER `--disable-console-intercept`: vitest takes the
+ * path as that option's value, so no filter is left (TESTING.md 42.121, checked
+ * with `vitest list`: 1 file with the path first, all 67 with it after the
+ * option). A filter added here goes before that option. */
 const tier2Selection = tier === '1' ? 'none' : tier2;
 
 console.log(`emulator : ${emuDir}`);
