@@ -23,9 +23,10 @@
  *   - stage one: the 2014 plain chain, whose banks are stored as plain bytes (the Compact 0.8.0.0
  *     to 1.3.0.8, 8 Hz). The write is byte-exact on the read-back. Entries of 0.8.0.0 and later that the
  *     slots code writes plain are offered on the same terms as the measured ones (the owner's decision).
- *   - stage two: the 4.x line (the Compact 4.8.1.7, 4.8.1.9, 4.8.2.1 and the Compact PRO 4.9.1.15, 4.9.2.0),
- *     whose banks are staged under the camera's Key A and stored under the bank's own key. The write is
- *     checked on the read-back DECRYPTED, against the patched image (slots/fps-patch.ts).
+ *   - stage two: the 4.x line (the Compact 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 and the Compact PRO 4.9.1.15,
+ *     4.9.2.0), whose banks are staged under the camera's Key A and stored under the bank's own key. The write is
+ *     checked on the read-back DECRYPTED, against the patched image (slots/fps-patch.ts). 4.8.1.20 is measured on
+ *     the emulator only (its dump, TESTING.md 42.117), not on a camera.
  *   - stage three: the Compact PRO 2016 keystream line (1.0.3.0 and 1.0.3.2, 9 Hz), whose banks are
  *     staged under the image's own stage key (key block 0, not Key A) and stored under block 1. The
  *     write is checked on the read-back DECRYPTED, the same way (slots/fps-patch.ts).
@@ -37,7 +38,8 @@
  * No patch takes a patched image as input (the owner). The images those entries wrote before the branch joined
  * them are known 32 Hz builds marked `earlierPatch` (FPS_KNOWN_BUILDS, with the 1.3.0.0 bench image d91284c6 and
  * the op-5 forms), so a bank that holds one still reads as 32 Hz, and its plan says to restore the stock image
- * first (fpsEarlierPatchReason). The Compact PRO entries carry no branch.
+ * first (fpsEarlierPatchReason). The 4.8.1.20 entry was written with the branch, so it has no earlier image.
+ * The Compact PRO entries carry no branch.
  *
  * REFUSES, FAIL CLOSED: an image that is not a stock image of a table entry; an edit
  * site whose old bytes are not there; a patched image whose changed bytes are not the
@@ -195,7 +197,7 @@ export const FPS_TABLE_REASON = {
     {},
     'this image is not in the frame-rate patch table, so no frame-rate patch is made for this build. ' +
       'The table names the Compact 0.7.0.8 to 1.3.0.8 (8 Hz; 0.7.0.8 is refused by the slots code), 1.3.0.8 (16 Hz FF), ' +
-      '4.8.1.7, 4.8.1.9, 4.8.2.1 and 4.16.1.7 FF builds and the Compact PRO 1.0.3.x and 4.9.x builds; no other build has an entry',
+      '4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 and 4.16.1.7 FF builds and the Compact PRO 1.0.3.x and 4.9.x builds; no other build has an entry',
   ),
 } as const;
 
@@ -230,6 +232,7 @@ export const FPS_STAGE_ONE_IDS: ReadonlySet<string> = new Set([
 export const FPS_STAGE_TWO_IDS: ReadonlySet<string> = new Set([
   'compact_32k-4.8.1.7-to32',
   'compact_32k-4.8.1.9-to32',
+  'compact_32k-4.8.1.20-to32',
   'compact_32k-4.8.2.1-to32',
   'compact_pro-4.9.1.15',
   'compact_pro-4.9.2.0',

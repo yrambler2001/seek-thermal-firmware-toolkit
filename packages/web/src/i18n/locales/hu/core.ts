@@ -748,7 +748,7 @@ export default {
   'fps.table.not4821':
     'ez a lemezkép a Compact 4.8.2.1 változatot jelenti (vagy a Compact XR 4.8.2.1-et, ugyanazt a változatot), de nem az a gyári lemezkép, amelyhez a képkockasebesség-módosítás készült (f96ac57eda75: 68 bájtos parancsoldalak, 13. állandó oldal), így nem készül hozzá képkockasebesség-módosítás',
   'fps.table.notInTable':
-    'ez a lemezkép nincs benne a képkockasebesség-módosítási táblában, így ehhez a változathoz nem készül képkockasebesség-módosítás. A tábla a Compact 0.7.0.8–1.3.0.8 (8 Hz; a 0.7.0.8-at a slotkód elutasítja), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.2.1 és 4.16.1.7 FF változatokat, valamint a Compact PRO 1.0.3.x és 4.9.x változatokat nevezi meg; más változatnak nincs bejegyzése',
+    'ez a lemezkép nincs benne a képkockasebesség-módosítási táblában, így ehhez a változathoz nem készül képkockasebesség-módosítás. A tábla a Compact 0.7.0.8–1.3.0.8 (8 Hz; a 0.7.0.8-at a slotkód elutasítja), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 és 4.16.1.7 FF változatokat, valamint a Compact PRO 1.0.3.x és 4.9.x változatokat nevezi meg; más változatnak nincs bejegyzése',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'ennek a változatnak a tervében nem szerepel {bank:nom}',

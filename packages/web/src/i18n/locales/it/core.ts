@@ -641,7 +641,7 @@ export default {
   'fps.table.not4821':
     'questa immagine indica la build Compact 4.8.2.1 (o la Compact XR 4.8.2.1, la stessa build) ma non è l’immagine originale per cui è stata scritta la patch della frequenza dei fotogrammi (f96ac57eda75: le sue pagine di comando da 68 byte, pagina stabile 13), quindi non viene creata alcuna patch della frequenza dei fotogrammi',
   'fps.table.notInTable':
-    'questa immagine non è nella tabella delle patch della frequenza dei fotogrammi, quindi per questa build non viene creata alcuna patch della frequenza dei fotogrammi. La tabella indica le build Compact da 0.7.0.8 a 1.3.0.8 (8 Hz; 0.7.0.8 è rifiutata dal codice degli slot), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.2.1 e 4.16.1.7 FF e le build Compact PRO 1.0.3.x e 4.9.x; nessun’altra build ha una voce',
+    'questa immagine non è nella tabella delle patch della frequenza dei fotogrammi, quindi per questa build non viene creata alcuna patch della frequenza dei fotogrammi. La tabella indica le build Compact da 0.7.0.8 a 1.3.0.8 (8 Hz; 0.7.0.8 è rifiutata dal codice degli slot), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 e 4.16.1.7 FF e le build Compact PRO 1.0.3.x e 4.9.x; nessun’altra build ha una voce',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'il piano di questa build non ha {bank:acc}',

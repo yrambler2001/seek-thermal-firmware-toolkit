@@ -645,7 +645,7 @@ export default {
   'fps.table.not4821':
     'esta imagen indica la compilación 4.8.2.1 de la Compact (o la de la Compact XR 4.8.2.1, la misma compilación), pero no es la imagen de serie para la que se escribió el parche de velocidad de fotogramas (f96ac57eda75: sus páginas de comandos de 68 bytes, página estable 13), así que no se crea ningún parche de velocidad de fotogramas para ella',
   'fps.table.notInTable':
-    'esta imagen no está en la tabla de parches de velocidad de fotogramas, así que no se crea ningún parche de velocidad de fotogramas para esta compilación. La tabla incluye las compilaciones de la Compact de 0.7.0.8 a 1.3.0.8 (8 Hz; el código de ranuras rechaza 0.7.0.8), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.2.1 y 4.16.1.7 FF, y las compilaciones 1.0.3.x y 4.9.x de la Compact PRO; ninguna otra compilación tiene entrada',
+    'esta imagen no está en la tabla de parches de velocidad de fotogramas, así que no se crea ningún parche de velocidad de fotogramas para esta compilación. La tabla incluye las compilaciones de la Compact de 0.7.0.8 a 1.3.0.8 (8 Hz; el código de ranuras rechaza 0.7.0.8), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 y 4.16.1.7 FF, y las compilaciones 1.0.3.x y 4.9.x de la Compact PRO; ninguna otra compilación tiene entrada',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'el plan de esta compilación no tiene {bank:acc}',

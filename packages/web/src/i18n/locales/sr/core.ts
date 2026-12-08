@@ -632,7 +632,7 @@ export default {
   'fps.table.not4821':
     'ova slika prijavljuje izdanje Compact 4.8.2.1 (ili Compact XR 4.8.2.1, isto izdanje), ali nije originalna slika za koju je zakrpa brzine kadrova napisana (f96ac57eda75: njene komandne stranice od 68 bajtova, stabilna stranica 13), pa se za nju ne pravi zakrpa brzine kadrova',
   'fps.table.notInTable':
-    'ova slika nije u tabeli zakrpa brzine kadrova, pa se za ovo izdanje ne pravi zakrpa brzine kadrova. Tabela navodi izdanja Compact od 0.7.0.8 do 1.3.0.8 (8 Hz; 0.7.0.8 odbija kôd za slotove), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.2.1 i 4.16.1.7 FF i izdanja Compact PRO 1.0.3.x i 4.9.x; nijedno drugo izdanje nema stavku',
+    'ova slika nije u tabeli zakrpa brzine kadrova, pa se za ovo izdanje ne pravi zakrpa brzine kadrova. Tabela navodi izdanja Compact od 0.7.0.8 do 1.3.0.8 (8 Hz; 0.7.0.8 odbija kôd za slotove), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 i 4.16.1.7 FF i izdanja Compact PRO 1.0.3.x i 4.9.x; nijedno drugo izdanje nema stavku',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'plan ovog izdanja nema {bank}',

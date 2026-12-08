@@ -630,7 +630,7 @@ export default {
   'fps.table.not4821':
     'tento obraz hlási zostavu Compact 4.8.2.1 (alebo Compact XR 4.8.2.1, tú istú zostavu), ale nie je to pôvodný obraz, pre ktorý bola záplata snímkovej frekvencie napísaná (f96ac57eda75: jeho stránky príkazov s 68 bajtmi, stála stránka 13), takže sa preň žiadna záplata snímkovej frekvencie nevytvorí',
   'fps.table.notInTable':
-    'tento obraz nie je v tabuľke záplat snímkovej frekvencie, takže sa pre túto zostavu žiadna záplata nevytvorí. Tabuľka uvádza zostavy Compact 0.7.0.8 až 1.3.0.8 (8 Hz; 0.7.0.8 kód slotov odmieta), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.2.1 a 4.16.1.7 FF a zostavy Compact PRO 1.0.3.x a 4.9.x; žiadna iná zostava položku nemá',
+    'tento obraz nie je v tabuľke záplat snímkovej frekvencie, takže sa pre túto zostavu žiadna záplata nevytvorí. Tabuľka uvádza zostavy Compact 0.7.0.8 až 1.3.0.8 (8 Hz; 0.7.0.8 kód slotov odmieta), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 a 4.16.1.7 FF a zostavy Compact PRO 1.0.3.x a 4.9.x; žiadna iná zostava položku nemá',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'plán tejto zostavy nemá {bank:acc}',

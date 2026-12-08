@@ -20,6 +20,8 @@
  * image: the entry applied, its last edit (the branch) put back, the adjust word moved so the sum is the
  * stock sum. The Python rebuilds them the other way round (fps_patch.earlier_image: the entry's other
  * edits only), and the hashes must agree. No patch takes them; the plan gives the earlier-patch reason.
+ * An entry written with the branch from its first version (BORN_WITH_BRANCH, as FW-V1 fps_patch_unit_tests:
+ * 4.8.1.20) has no earlier image and no such case.
  * ==================================================================== */
 
 import { createHash } from 'node:crypto';
@@ -100,6 +102,10 @@ const PYTHON_IDS = new Set(
   FIXTURE.images.flatMap((image) => image.outputs.map((output) => output.patch)),
 );
 
+/** The 32 Hz entries written with the no-skip branch from their first version (FW-V1 fps_patch_unit_tests
+ *  BORN_WITH_BRANCH): no 32 Hz-only image of them was ever made, so the fixture has no `derivedFrom` case of them. */
+const BORN_WITH_BRANCH: ReadonlySet<string> = new Set(['compact_32k-4.8.1.20-to32']);
+
 function entryNamed(id: string): FpsPatch {
   const entry = FPS_PATCHES.find((candidate) => candidate.id === id);
   if (entry === undefined) throw new Error(`no table entry ${id}`);
@@ -109,7 +115,7 @@ function entryNamed(id: string): FpsPatch {
 describe('the table against the Python table (no corpus needed)', () => {
   it('has the same entries as fps_patch.py, and the same stock and patched hashes', () => {
     expect(new Set(FPS_PATCHES.map((patch) => patch.id))).toEqual(PYTHON_IDS);
-    expect(FPS_PATCHES).toHaveLength(20);
+    expect(FPS_PATCHES).toHaveLength(21);
     for (const image of FIXTURE.images) {
       for (const output of image.outputs) {
         if (output.outputSha256 === undefined) continue;
@@ -135,6 +141,7 @@ describe('the table against the Python table (no corpus needed)', () => {
       'compact_32k-1.3.0.8-to32',
     ]);
     expect([...FPS_STAGE_TWO_IDS].sort()).toEqual([
+      'compact_32k-4.8.1.20-to32',
       'compact_32k-4.8.1.7-to32',
       'compact_32k-4.8.1.9-to32',
       'compact_32k-4.8.2.1-to32',
@@ -158,6 +165,18 @@ describe('the table against the Python table (no corpus needed)', () => {
         );
       }
     }
+  });
+
+  it('has one earlier 32 Hz image for every 32 Hz Compact entry but the ones written with the branch', () => {
+    const derived = FIXTURE.images.flatMap((image) =>
+      image.derivedFrom === undefined ? [] : [image.derivedFrom.patch],
+    );
+    expect(new Set(derived).size).toBe(derived.length);
+    const compact = FPS_PATCHES.filter((entry) => entry.family === 'compact_32k').map(
+      (entry) => entry.id,
+    );
+    for (const id of BORN_WITH_BRANCH) expect(compact, id).toContain(id);
+    expect(new Set(derived)).toEqual(new Set(compact.filter((id) => !BORN_WITH_BRANCH.has(id))));
   });
 
   it('carries the Python known-rate builds', () => {
@@ -268,7 +287,7 @@ corpusDescribe('the table against the Python tool, over the corpus (SEEK_FPS_COR
         compared++;
       }
     }
-    expect(compared).toBe(20);
+    expect(compared).toBe(21);
     expect(FIXTURE.images.filter((image) => image.derivedFrom !== undefined)).toHaveLength(16);
   });
 

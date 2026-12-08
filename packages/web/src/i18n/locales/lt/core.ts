@@ -635,7 +635,7 @@ export default {
   'fps.table.not4821':
     'šis atvaizdas nurodo Compact 4.8.2.1 leidimą (arba Compact XR 4.8.2.1, tą patį leidimą), bet tai nėra gamyklinis atvaizdas, kuriam parašyta kadrų dažnio pataisa (f96ac57eda75: 68 baitų komandų puslapiai, pastovus puslapis 13), todėl kadrų dažnio pataisa jam nekuriama',
   'fps.table.notInTable':
-    'šio atvaizdo nėra kadrų dažnio pataisų lentelėje, todėl šiam leidimui kadrų dažnio pataisa nekuriama. Lentelėje yra Compact 0.7.0.8–1.3.0.8 (8 Hz; 0.7.0.8 atmeta lizdų kodas), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.2.1 ir 4.16.1.7 FF leidimai bei Compact PRO 1.0.3.x ir 4.9.x leidimai; joks kitas leidimas įrašo neturi',
+    'šio atvaizdo nėra kadrų dažnio pataisų lentelėje, todėl šiam leidimui kadrų dažnio pataisa nekuriama. Lentelėje yra Compact 0.7.0.8–1.3.0.8 (8 Hz; 0.7.0.8 atmeta lizdų kodas), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 ir 4.16.1.7 FF leidimai bei Compact PRO 1.0.3.x ir 4.9.x leidimai; joks kitas leidimas įrašo neturi',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'šio leidimo plane nėra {bank:gen}',

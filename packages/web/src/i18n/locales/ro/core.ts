@@ -639,7 +639,7 @@ export default {
   'fps.table.not4821':
     'această imagine raportează build-ul Compact 4.8.2.1 (sau Compact XR 4.8.2.1, același build), dar nu este imaginea originală pentru care a fost scris patch-ul pentru rata de cadre (f96ac57eda75: paginile ei de comenzi de 68 de octeți, pagina stabilă 13), așa că nu se face niciun patch pentru rata de cadre pentru ea',
   'fps.table.notInTable':
-    'această imagine nu este în tabelul de patch-uri pentru rata de cadre, așa că nu se face niciun patch pentru acest build. Tabelul cuprinde build-urile Compact 0.7.0.8 până la 1.3.0.8 (8 Hz; 0.7.0.8 este refuzat de codul pentru sloturi), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.2.1 și 4.16.1.7 FF și build-urile Compact PRO 1.0.3.x și 4.9.x; niciun alt build nu are o intrare',
+    'această imagine nu este în tabelul de patch-uri pentru rata de cadre, așa că nu se face niciun patch pentru acest build. Tabelul cuprinde build-urile Compact 0.7.0.8 până la 1.3.0.8 (8 Hz; 0.7.0.8 este refuzat de codul pentru sloturi), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 și 4.16.1.7 FF și build-urile Compact PRO 1.0.3.x și 4.9.x; niciun alt build nu are o intrare',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'planul acestui build nu are {bank:acc}',

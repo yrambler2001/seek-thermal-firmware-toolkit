@@ -702,7 +702,7 @@ export default {
   'fps.table.not4821':
     'see kujutis teatab Compacti järku 4.8.2.1 (või Compact XR 4.8.2.1, sama järk), kuid see pole tehase kujutis, mille jaoks kaadrisageduse paik kirjutati (f96ac57eda75: selle 68-baidised käsulehed, püsiv leht 13), nii et sellele kaadrisageduse paika ei tehta',
   'fps.table.notInTable':
-    'seda kujutist pole kaadrisageduse paikade tabelis, nii et selle järgu jaoks kaadrisageduse paika ei tehta. Tabel nimetab Compacti järgud 0.7.0.8 kuni 1.3.0.8 (8 Hz; järgust 0.7.0.8 keeldub pesade kood), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.2.1 ja 4.16.1.7 FF ning Compact PRO järgud 1.0.3.x ja 4.9.x; ühelgi teisel järgul kirjet pole',
+    'seda kujutist pole kaadrisageduse paikade tabelis, nii et selle järgu jaoks kaadrisageduse paika ei tehta. Tabel nimetab Compacti järgud 0.7.0.8 kuni 1.3.0.8 (8 Hz; järgust 0.7.0.8 keeldub pesade kood), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 ja 4.16.1.7 FF ning Compact PRO järgud 1.0.3.x ja 4.9.x; ühelgi teisel järgul kirjet pole',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'selle järgu plaanis pole {bank}',

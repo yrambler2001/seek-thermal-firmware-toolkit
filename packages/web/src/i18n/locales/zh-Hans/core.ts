@@ -525,7 +525,7 @@ export default {
   'fps.table.not4821':
     '此镜像报告为 Compact 4.8.2.1 版本（或 Compact XR 4.8.2.1，同一个版本），但它不是帧率补丁所针对的原厂镜像（f96ac57eda75：68 字节的命令页，稳定页 13），因此不会为它制作帧率补丁',
   'fps.table.notInTable':
-    '此镜像不在帧率补丁表中，因此不会为这个版本制作帧率补丁。该表列出的是 Compact 0.7.0.8 到 1.3.0.8（8 Hz；0.7.0.8 会被槽位功能的代码拒绝）、1.3.0.8（16 Hz FF）、4.8.1.7、4.8.1.9、4.8.2.1 和 4.16.1.7 FF 版本，以及 Compact PRO 1.0.3.x 和 4.9.x 版本；其他版本都没有条目',
+    '此镜像不在帧率补丁表中，因此不会为这个版本制作帧率补丁。该表列出的是 Compact 0.7.0.8 到 1.3.0.8（8 Hz；0.7.0.8 会被槽位功能的代码拒绝）、1.3.0.8（16 Hz FF）、4.8.1.7、4.8.1.9、4.8.1.20、4.8.2.1 和 4.16.1.7 FF 版本，以及 Compact PRO 1.0.3.x 和 4.9.x 版本；其他版本都没有条目',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': '此版本的计划中没有{bank}',

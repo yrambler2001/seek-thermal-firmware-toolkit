@@ -636,7 +636,7 @@ export default {
   'fps.table.not4821':
     'šis attēls paziņo par Compact 4.8.2.1 būvējumu (vai Compact XR 4.8.2.1, tas pats būvējums), bet nav tas rūpnīcas attēls, kuram kadru ātruma ielāps tika rakstīts (f96ac57eda75: tā 68 baitu komandu lapas, stabilā lapa 13), tāpēc tam kadru ātruma ielāps netiek veidots',
   'fps.table.notInTable':
-    'šī attēla nav kadru ātruma ielāpu tabulā, tāpēc šim būvējumam kadru ātruma ielāps netiek veidots. Tabulā ir Compact 0.7.0.8 līdz 1.3.0.8 (8 Hz; 0.7.0.8 slotu kods nepieņem), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.2.1 un 4.16.1.7 FF būvējumi un Compact PRO 1.0.3.x un 4.9.x būvējumi; nevienam citam būvējumam ieraksta nav',
+    'šī attēla nav kadru ātruma ielāpu tabulā, tāpēc šim būvējumam kadru ātruma ielāps netiek veidots. Tabulā ir Compact 0.7.0.8 līdz 1.3.0.8 (8 Hz; 0.7.0.8 slotu kods nepieņem), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 un 4.16.1.7 FF būvējumi un Compact PRO 1.0.3.x un 4.9.x būvējumi; nevienam citam būvējumam ieraksta nav',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'šī būvējuma plānā nav {bank:gen}',

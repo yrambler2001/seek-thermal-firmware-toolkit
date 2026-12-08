@@ -10,8 +10,9 @@
  * that the camera repeats while it streams (the steady self-loop, whose next
  * and alternate links point at itself). Each is named "the steady frame row
  * (row N)", N being that row's index in the build's own table, as its label
- * gives it (a row, record, block or command page). The two 4.8.1.x labels give
- * no index; their edits name block 13 (header 04 0d 0d 00: next = alt = 0x0d).
+ * gives it (a row, record, block or command page). The three 4.8.1.x labels
+ * (4.8.1.7, 4.8.1.9, 4.8.1.20) give no index; their header 04 0d 0d 00 does
+ * (next = alt = 0x0d), and their edits name block 13.
  * ==================================================================== */
 
 /** The steady row's index in each entry's frame table, by table id. A test pins one per entry. */
@@ -23,6 +24,7 @@ const STEADY_ROW_INDEX: Readonly<Record<string, number>> = {
   'compact_32k-1.3.0.8-to32': 13,
   'compact_32k-4.8.1.7-to32': 13,
   'compact_32k-4.8.1.9-to32': 13,
+  'compact_32k-4.8.1.20-to32': 13,
   'compact_32k-1.3.0.0-to32': 8,
   'compact_32k-0.7.0.8-to32': 4,
   'compact_32k-0.8.0.0-to32': 6,

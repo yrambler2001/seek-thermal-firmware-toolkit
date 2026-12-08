@@ -645,7 +645,7 @@ export default {
   'fps.table.not4821':
     'ta slika sporoča izdajo Compact 4.8.2.1 (ali Compact XR 4.8.2.1, isto izdajo), vendar ni tovarniška slika, za katero je bil napisan popravek hitrosti sličic (f96ac57eda75: njene 68-bajtne strani ukazov, stalna stran 13), zato zanjo ni narejen noben popravek hitrosti sličic',
   'fps.table.notInTable':
-    'te slike ni v tabeli popravkov hitrosti sličic, zato za to izdajo ni narejen noben popravek hitrosti sličic. Tabela navaja izdaje Compact 0.7.0.8 do 1.3.0.8 (8 Hz; 0.7.0.8 koda za reže zavrne), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.2.1 in 4.16.1.7 FF ter izdaji Compact PRO 1.0.3.x in 4.9.x; nobena druga izdaja nima vnosa',
+    'te slike ni v tabeli popravkov hitrosti sličic, zato za to izdajo ni narejen noben popravek hitrosti sličic. Tabela navaja izdaje Compact 0.7.0.8 do 1.3.0.8 (8 Hz; 0.7.0.8 koda za reže zavrne), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 in 4.16.1.7 FF ter izdaji Compact PRO 1.0.3.x in 4.9.x; nobena druga izdaja nima vnosa',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'načrt te izdaje nima {bank:gen}',

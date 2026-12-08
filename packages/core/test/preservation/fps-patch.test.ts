@@ -235,6 +235,7 @@ describe('the stages: which entries are offered (pinned, so a change is delibera
       'compact_32k-1.3.0.8-to32',
     ]);
     expect([...FPS_STAGE_TWO_IDS].sort()).toEqual([
+      'compact_32k-4.8.1.20-to32',
       'compact_32k-4.8.1.7-to32',
       'compact_32k-4.8.1.9-to32',
       'compact_32k-4.8.2.1-to32',
@@ -303,6 +304,9 @@ describe('the no-skip branch in the 32 Hz entries, and the earlier 32 Hz images 
     'aec5364181696416e33d75cb8fb64277998ba81d9b5e4823daba1a479588b9e6',
     'd64d91b0fa87f699c32c255b2365db3e9308c6d783b0c95b48ab31f9624c10d5',
   ];
+  /** The 32 Hz entries written after 42.97 (FW-V1 fps_patch_unit_tests BORN_WITH_BRANCH): they carry the branch from
+   *  their first version, so no earlier 32 Hz-only image of them exists and none is in EARLIER_32HZ. */
+  const BORN_WITH_BRANCH = ['compact_32k-4.8.1.20-to32'];
 
   it('ends every 32 Hz Compact entry with the branch, and leaves the Compact PRO entries frame-rate only', () => {
     for (const patch of FPS_PATCHES) {
@@ -318,8 +322,15 @@ describe('the no-skip branch in the 32 Hz entries, and the earlier 32 Hz images 
         for (const edit of patch.edits) expect(isBranch(edit.after), patch.id).toBe(false);
       }
     }
-    expect(FPS_PATCHES.filter((patch) => patch.family === 'compact_32k')).toHaveLength(16);
-    expect(FPS_PATCHES).toHaveLength(20);
+    expect(FPS_PATCHES.filter((patch) => patch.family === 'compact_32k')).toHaveLength(17);
+    expect(FPS_PATCHES).toHaveLength(21);
+    // each 32 Hz entry has one earlier image, except the ones written with the branch
+    for (const id of BORN_WITH_BRANCH) {
+      expect(FPS_PATCHES.find((patch) => patch.id === id)?.family, id).toBe('compact_32k');
+    }
+    expect(EARLIER_32HZ.length + BORN_WITH_BRANCH.length).toBe(
+      FPS_PATCHES.filter((patch) => patch.family === 'compact_32k').length,
+    );
   });
 
   it('writes the image the bench Compact runs for 1.3.0.0', () => {
