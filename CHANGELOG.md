@@ -6,7 +6,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ### Added
 
-- **Make 32 FPS** and `seek-fw slots patch-fps` offer the Compact 4.8.1.20 (8 fps → 32 fps), under Key A like the 4.8.1.7, 4.8.1.9 and 4.8.2.1. The patch makes block 13 of its frame program publish every capture and carries the USB fix for phones from its first version, so no earlier 32 fps image of this build exists. Measured on the emulator (its dump: 8.06 → 32.26 fps median) and on a camera (bank A: 8.0 → 32.2 fps median, TESTING.md 42.118).
+- **Make 32 FPS** and `seek-fw slots patch-fps` offer the Compact 4.8.1.20 (8 fps → 32 fps), under Key A like the 4.8.1.7, 4.8.1.9 and 4.8.2.1. The patch makes block 13 of its frame program publish every capture and carries the USB fix for phones from its first version, so no earlier 32 fps image of this build exists. Measured on a camera on bank A (8.0 → 32.2 fps median, 180 s without a drop, TESTING.md 42.118), and on the emulator, where the patch is written, read back and booted on banks A, B and R (8.06 → 32.26 fps median, 42.117).
 
 ## [2.2.0] - 2026-12-07
 

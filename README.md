@@ -400,7 +400,7 @@ CLI: `seek-fw preserve --out ./preserve-run` runs the same steps and asks before
 | Compact PRO 4.9.1.15 | 18 fps | yes, 17.70 fps (42.32) |
 | Compact PRO 4.9.2.0 | 18 fps | yes, about 17.3 fps in [the video](#compact-pro-4920--18-fps) (the emulator: 17.68 Hz) |
 
-The 32 fps rates were measured before the USB fix for phones joined the patch (FPS_32HZ.md); the Compact 1.3.0.0 on the bench runs the current image. Any other build is refused, with the reason.
+The 32 fps rates were measured before the USB fix for phones joined the patch (FPS_32HZ.md), except the Compact 4.8.1.20's, whose patch has carried it from its first version; the Compact 1.3.0.0 on the bench runs the current image. Any other build is refused, with the reason.
 
 ## Safety and undo
 

@@ -321,11 +321,13 @@ so a flip to R would not drop the rate there (not tested by flipping the word). 
 
 ## 10. Not established
 
-- Hi FPS on the emulator for 4.8.1.7 and 4.8.1.9 (the build refuses mode 3), and for the XR as its own corpus entry.
+- Hi FPS on the emulator for 4.8.1.7 and 4.8.1.9 (the build refuses mode 3), and for the XR as its own corpus entry. Hi FPS for 4.8.1.20
+  (FW-V1's emulator ran Normal and IP 9, the camera Normal only).
 - The 4.8.1.7, 4.8.1.9, 4.16.1.7 FF, 1.3.0.8 FF, the Compact 4.8.2.1 and the Compact PRO 4.9.2.0 and 1.0.3.2 builds on a camera (4.9.1.15 is measured, 17.7 fps: 42.32; 1.0.3.0 is measured, 17.68 fps: 42.85; 4.8.1.20 is measured, 32.2 fps: 42.118). The 4.8.2.1 is measured
   on the XR only (42.24).
 - The write to banks B and R of the Key A builds: the stage-two emulator tests write bank A only, and the page offers the same patch on
-  every bank that holds the image (42.28). The 2016 keystream builds (stage three) are the same: the emulator test writes bank A only (42.29).
+  every bank that holds the image (42.28). The 4.8.1.20 case is the exception: its dump holds the image in A, B and R, and the test
+  writes, reads back and boots each of them (42.117). The 2016 keystream builds (stage three) are the same: the emulator test writes bank A only (42.29).
 - Long streams. The frame-sequence limit moves the program on and returns it after a number of captures, so a 32 Hz
   stream may leave 32 Hz on a long run (`docs/FPS_PATCH_LONG_STREAM.md`). On a camera, for the 4.8.1.20 entry (42.118):
   180 s of Normal with the camera's frame counter at 32.18 per second, 26.2 pictures per second over the run (per-second counts
