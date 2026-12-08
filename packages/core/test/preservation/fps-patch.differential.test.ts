@@ -220,12 +220,24 @@ function filesBySize(): Map<number, string[]> {
   return index;
 }
 
+/** The sha256 of a corpus file's first `prefix` bytes (or of all of it), by prefix and path: each file is read and
+ *  hashed once, not once per case (the bank test looks up ~40 banks among every 4 MiB file of the roots). */
+const fileHashes = new Map<string, string>();
+function hashOf(file: string, prefix: number | null): string {
+  const key = `${String(prefix)}\0${file}`;
+  let hash = fileHashes.get(key);
+  if (hash === undefined) {
+    const bytes = readFileSync(file);
+    hash = sha256(prefix === null ? bytes : bytes.subarray(0, prefix));
+    fileHashes.set(key, hash);
+  }
+  return hash;
+}
+
 /** The file whose first `length` bytes hash to `wanted` (an image), or whose whole bytes do (a dump). */
 function findByHash(size: number, wanted: string, prefix: number | null): Uint8Array | null {
   for (const file of filesBySize().get(size) ?? []) {
-    const bytes = new Uint8Array(readFileSync(file));
-    const head = prefix === null ? bytes : bytes.subarray(0, prefix);
-    if (sha256(head) === wanted) return bytes;
+    if (hashOf(file, prefix) === wanted) return new Uint8Array(readFileSync(file));
   }
   return null;
 }
