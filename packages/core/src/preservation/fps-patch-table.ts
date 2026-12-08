@@ -970,14 +970,20 @@ export const FPS_PATCH_TABLE: readonly FpsPatchSource[] = [
     // the Compact 4.8.2.1 dump's WHAT-IF straps), IP 8 Normal: 8.065 -> 32.258 Hz median (mean 8.047 ->
     // 32.227), level 6,799 -> 6,797, 0 of 58 frozen pairs, no 0xFFFF; IP 9 the same. A 400-frame stream:
     // median 32.258 Hz, long-run 26.429 Hz (stock 7.973): the 4.8.x trigger moves block 13 to 14
-    // (docs/FPS_PATCH_LONG_STREAM.md). Not run on a camera. NO-SKIP (TESTING.md 42.97): the entry carries
-    // the no-skip branch from its first version (the last edit, image +0x1DD2: the 4.8.1.9 skip block
-    // without its log call, so the cbz is the XR's c0 b1 -> 18 e0), image bda2d0f9. No 32 Hz-only image of
-    // this build was ever written, so no earlier patch is registered for it (EARLIER_32HZ). Emulator
-    // (emu/noskip_tests.py, IP 8, 60 frames, the last chunk of each frame read late): the same edits
-    // without the branch skip 55 of 147 field starts and deliver 12.62 fps at 0.5, 2 and 5 ms late (19.48
-    // with a prompt host); this image delivers 19.48 fps at every delay, 0 skips, 0 torn. The branch has
-    // not been run on a camera of this build.
+    // (docs/FPS_PATCH_LONG_STREAM.md). On a camera (toolkit TESTING.md 42.118, 2026-12-08: a bench Compact
+    // given the owner's dump over J-Link, bank A patched through the toolkit's slots patch-fps and booted
+    // from A): Normal 8.0 -> 32.2 fps median (four reads, per-second medians 32.10 to 32.27, one second at
+    // 30.82), 0 frozen pairs, the picture live; a 180 s stream with no drop, the camera's frame counter at
+    // 32.18 per second and 26.2 pictures per second over the run (the stock image lost a similar share on
+    // that host; why is not established). IP 9 and Hi FPS were not measured on the camera. NO-SKIP
+    // (TESTING.md 42.97): the entry carries the no-skip branch from its first version (the last edit, image
+    // +0x1DD2: the 4.8.1.9 skip block without its log call, so the cbz is the XR's c0 b1 -> 18 e0), image
+    // bda2d0f9. No 32 Hz-only image of this build was ever written, so no earlier patch is registered for
+    // it (EARLIER_32HZ). Emulator (emu/noskip_tests.py, IP 8, 60 frames, the last chunk of each frame read
+    // late): the same edits without the branch skip 55 of 147 field starts and deliver 12.62 fps at 0.5, 2
+    // and 5 ms late (19.48 with a prompt host); this image delivers 19.48 fps at every delay, 0 skips, 0
+    // torn. On the camera (42.118) the branch was in the image but was not stressed on its own: no late
+    // host, no phone, no 32 Hz-only control.
     id: 'compact_32k-4.8.1.20-to32',
     family: 'compact_32k',
     version: '4.8.1.20',
