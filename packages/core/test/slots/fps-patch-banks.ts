@@ -96,6 +96,11 @@ export interface BankRunSubject {
   readonly label: string;
   /** The verdict-table row (`name` in e2e/lib/slots-expectations.ts) whose frame-rate expectations apply. */
   readonly row: string;
+  /**
+   * For a build the verdict table (TESTING.md 42.1) does not hold yet: its frame-rate expectations, written in
+   * the suite that runs it, used in place of the table row. Absent for every table row.
+   */
+  readonly ownRow?: Pick<SlotsSubject, 'name' | 'version' | 'fps' | 'fpsNotOffered'>;
   /** The build the camera must report. */
   readonly version: string;
   /** The corpus entry the emulator boots. */
@@ -298,7 +303,8 @@ function bootDiagnosis(report: SlotsReport): string {
 
 /** Runs the steps above for one subject. Throws (through `expect`) at the first wrong fact of a write. */
 export async function runBankFlow(subject: BankRunSubject): Promise<void> {
-  const row = tableRowNamed(subject.row);
+  const row = subject.ownRow ?? tableRowNamed(subject.row);
+  expect(row.name, `${subject.label}: the row`).toBe(subject.row);
   expect(row.version, `${subject.label}: the table row's build`).toBe(subject.version);
   if (!row.fps.offer) throw new Error(`${subject.label}: the table row does not offer the patch`);
   const top = row.fps.toHz;
