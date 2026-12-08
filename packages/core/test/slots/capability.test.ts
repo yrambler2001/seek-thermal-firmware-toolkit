@@ -95,7 +95,7 @@ const EXPECT: Readonly<Record<string, Expectation>> = {
   '2.27.1.33': { line: 'modern', staging: 'key-a-ciphertext', readable: true, writable: true },
   '4.8.1.7': { line: 'modern', staging: 'key-a-ciphertext', readable: true, writable: true },
   '4.8.1.9': { line: 'modern', staging: 'key-a-ciphertext', readable: true, writable: true },
-  /* The owner's Compact (TESTING.md 42.117): its dump's banks A, B and R are at 0x14030000, 0x14050000 and
+  /* The Compact 4.8.1.20 dump (TESTING.md 42.117): its banks A, B and R are at 0x14030000, 0x14050000 and
      0x14070000, each the same Key A-staged image (stored under the bank's key, decrypts to 6f541dc1). */
   '4.8.1.20': { line: 'modern', staging: 'key-a-ciphertext', readable: true, writable: true },
   '4.8.2.1': { line: 'modern', staging: 'key-a-ciphertext', readable: true, writable: true },

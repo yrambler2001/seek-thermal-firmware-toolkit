@@ -158,12 +158,12 @@ patched  81 08 | 39 27 | 00 00 | 00 00 | 00 00     op 3 copy + publish (hdr 3, g
 - **4.8.1.7, 4.8.1.9** (52-byte pages, 18 pages in the program): page 13 (`+0x976E` and `+0x95A6`). The stock page is `04 0d 0d 00 | 11 05 20 11
 06 20 11 07 20 10 28 23`; the patched page is `01 0d 0d 00 | 11 21 23 | 00 x9`. Emulator only: Normal 8.065 to 32.258 Hz, IP 3 refused
   by the build. The 4.8.x copy is op 1 on selection 0x11; the terminator selection 0x10 (`10 21 23`, op 1 on selection 0) froze the picture on the emulator.
-- **4.8.1.20** (the owner's Compact, 42.117; 52-byte blocks, 18 in the program): block 13 (`+0x9ACA`, modes 8 and 9). Its strings
+- **4.8.1.20** (42.117; 52-byte blocks, 18 in the program): block 13 (`+0x9ACA`, modes 8 and 9). Its strings
   match the XR 4.8.2.1, but its frame program is the 4.8.1.x one: the stock block is `04 0d 0d 00 | 11 05 20 11 06 20 11 06 20 10 28 23`
   (seed, accumulate twice, mean4 with the delivery bit), the patched block `01 0d 0d 00 | 11 21 23 | 00 x9`, and the no-skip edit is the
   XR's form at `+0x1DD2` (`c0 b1` -> `18 e0`: the 4.8.1.9 skip block without its log call). Stock `6f541dc1`, patched `bda2d0f9`, the
-  sum word `0xE5D13A36`. Emulator only (FW-V1 `fps_patch_tests.py`, its dump): Normal 8.065 to 32.258 Hz median, IP 9 the same, level
-  6,799 to 6,797, 0 frozen pairs. On a camera (42.118: a bench Compact given the owner's dump over J-Link, bank A patched
+  sum word `0xE5D13A36`. On the emulator (FW-V1 `fps_patch_tests.py`, its dump): Normal 8.065 to 32.258 Hz median, IP 9 the same, level
+  6,799 to 6,797, 0 frozen pairs. On a camera (42.118: a bench Compact with the 4.8.1.20 dump written to it over J-Link, bank A patched
   through `seek-fw slots patch-fps a --write`, booted from A, word 0): Normal median 32.2 fps (four reads, per-second medians
   32.10 to 32.27 but one second at 30.82) against stock 8.0, 0 frozen pairs, level near stock's. The entry was written with the no-skip branch, so no earlier 32 Hz-only
   image of it exists.
