@@ -479,7 +479,7 @@ export function transportInfoOf(info: TransportInfo): ManifestTransportInfo {
  * device recipient. The transport also tells its `onWarning`, but a caller need
  * not pass one, and a fallback is never allowed to go unreported.
  */
-export function warnIfRecipientFellBack(ctx: WorkflowContext): void {
+export function warnIfRecipientFellBack(ctx: Pick<WorkflowContext, 'device' | 'reporter'>): void {
   const fallback = ctx.device.transport.info.recipientFallback;
   if (fallback !== null) ctx.reporter.log(`transport: ${fallback}`, 'warn');
 }

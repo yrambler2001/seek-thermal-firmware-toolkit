@@ -26,10 +26,20 @@ import {
 import { EP0_BUF, USB_COMMIT_TIMEOUT_MS } from '../protocol/ops.js';
 import type { WindowEntry } from '../profiles/types.js';
 import { isCancelled, warnIfRecipientFellBack, type WorkflowContext } from '../workflows/types.js';
-import type { SlotEntry, SlotKey } from './types.js';
+import type { SlotKey } from './types.js';
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/** What staging needs from a workflow: the camera, the reporter and the cancel signal (the Seek Scan
+ *  factory-block write, `scan/device.ts`, stages through here without a firmware profile). */
+export type StageContext = Pick<WorkflowContext, 'device' | 'reporter' | 'signal'>;
+
+/** What staging needs from a bank: its name for the logs, and its key when it is a slot. */
+export interface StagedTarget {
+  readonly name: string;
+  readonly key?: SlotKey | undefined;
 }
 
 /** Report progress this often while staging (a power of two, in bytes). */
@@ -146,8 +156,8 @@ export function flashInvalidatesAnalysis(error: unknown): boolean {
  * `dropAnalysis` and says what the status proves (`commitRefusal`).
  */
 export async function stageAndCommit(
-  ctx: WorkflowContext,
-  entry: SlotEntry,
+  ctx: StageContext,
+  entry: StagedTarget,
   write: WindowEntry,
   payload: Uint8Array,
   sum16: number,

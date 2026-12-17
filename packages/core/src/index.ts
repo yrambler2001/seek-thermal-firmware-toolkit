@@ -633,6 +633,7 @@ export type {
 } from './preservation/index.js';
 
 export * from './slots/index.js';
+export * from './scan/index.js';
 export {
   BANK_NOT_READ_VERDICT,
   lockedBootRuleMessage,
