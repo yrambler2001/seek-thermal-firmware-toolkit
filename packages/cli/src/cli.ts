@@ -14,6 +14,7 @@
  *   dump        Dump & decrypt 4.x/Nano
  *   decrypt     Decrypt File/Slot   (decrypt file <dump> | decrypt slot <file>)
  *   slots       Work with firmware slots
+ *   scan        Seek Scan (check | to-mosaic | to-scan | restore <file>)
  *
  * A flag that a command does not use is refused for that command, not ignored:
  * `seek-fw dump --family x` is a usage error, because a flag that silently does
@@ -50,6 +51,7 @@ import { dumpCommand } from './commands/dump.js';
 import { decryptCommand } from './commands/decrypt.js';
 import { preserveCommand } from './commands/preserve.js';
 import { slotsCommand } from './commands/slots.js';
+import { SCAN_ACTIONS, isScanAction, scanCommand } from './commands/scan.js';
 
 /* ==================================================================== *
  * Options
@@ -150,7 +152,7 @@ const RECIPIENTS: readonly RecipientPreference[] = ['interface', 'device', 'auto
  * so are not listed.
  */
 const FLAG_COMMANDS: Readonly<Record<string, readonly CommandName[]>> = {
-  out: ['preserve', 'dump', 'decrypt', 'slots'],
+  out: ['preserve', 'dump', 'decrypt', 'slots', 'scan'],
   zip: ['preserve', 'dump', 'decrypt', 'slots'],
   family: ['info', 'decrypt', 'slots'],
   probe: ['info', 'dump', 'slots'],
@@ -158,10 +160,10 @@ const FLAG_COMMANDS: Readonly<Record<string, readonly CommandName[]>> = {
   'gap-fill': ['info', 'dump'],
   retries: ['info', 'dump'],
   'retry-delay': ['info', 'dump'],
-  recipient: ['info', 'preserve', 'dump', 'slots'],
-  serial: ['info', 'preserve', 'dump', 'slots'],
+  recipient: ['info', 'preserve', 'dump', 'slots', 'scan'],
+  serial: ['info', 'preserve', 'dump', 'slots', 'scan'],
   decrypt: ['dump'],
-  yes: ['preserve', 'slots'],
+  yes: ['preserve', 'slots', 'scan'],
   devices: ['info'],
   families: ['info'],
   'all-selectors': ['dump'],
@@ -331,6 +333,24 @@ export function parseCli(argv: readonly string[]): ParsedCli {
       throw new UsageError(`unexpected argument '${extra[0] ?? ''}' after 'decrypt ${form}'`);
     }
   }
+  if (commandWord === 'scan') {
+    const [action, file, ...extra] = rest;
+    if (action === undefined || !isScanAction(action)) {
+      throw new UsageError(
+        action === undefined
+          ? `scan needs an action: ${SCAN_ACTIONS.join(', ')}`
+          : `scan takes ${SCAN_ACTIONS.join(', ')}, got '${action}'`,
+        'seek-fw scan check  |  seek-fw scan to-mosaic  |  seek-fw scan to-scan  |  seek-fw scan restore <file>',
+      );
+    }
+    if (action === 'restore' && file === undefined) {
+      throw new UsageError('scan restore needs the backup file: seek-fw scan restore <file>');
+    }
+    const unexpected = action === 'restore' ? extra[0] : file;
+    if (unexpected !== undefined) {
+      throw new UsageError(`unexpected argument '${unexpected}' after 'scan ${action}'`);
+    }
+  }
   if (commandWord === 'info' && values.devices && values.families) {
     throw new UsageError('--devices and --families each list something; pass one of them');
   }
@@ -464,6 +484,7 @@ const COMMANDS: Record<CommandName, Command> = {
   dump: dumpCommand,
   decrypt: decryptCommand,
   slots: slotsCommand,
+  scan: scanCommand,
 };
 
 /**

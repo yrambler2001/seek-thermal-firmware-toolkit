@@ -3,7 +3,7 @@
  * block names the options that command takes (cli.ts refuses the others).
  */
 
-export const COMMAND_NAMES = ['info', 'preserve', 'dump', 'decrypt', 'slots'] as const;
+export const COMMAND_NAMES = ['info', 'preserve', 'dump', 'decrypt', 'slots', 'scan'] as const;
 
 export type CommandName = (typeof COMMAND_NAMES)[number];
 
@@ -37,6 +37,10 @@ Commands: one for each tab of the web app
                          Work with firmware slots: identify, dump, write, copy one bank into
                          another, restore one from a full flash backup, or raise the frame
                          rate of one bank (A, B or R) or of every bank
+  scan check|to-mosaic|to-scan|restore <file>
+                         Seek Scan: present a Seek Scan as a Mosaic 206x156 core by rewriting
+                         four fields of its factory block, convert it back, or restore the
+                         block from the backup each write saves first
 
 Run \`seek-fw <command> --help\` for the options each command takes.
 
@@ -49,6 +53,7 @@ Examples
   seek-fw decrypt file flash_4m.bin --out ./decrypted
   seek-fw decrypt slot slot-a.bin --out ./decrypted
   seek-fw slots flash b image-KeyA-....-KeyB-....bin --yes
+  seek-fw scan to-mosaic --out ./scan-backups
 
 Under --json stdout carries exactly one JSON document, --help and --version
 included, and every human line goes to stderr.
@@ -260,6 +265,48 @@ plaintext with a report.
 
 ${EVERY_COMMAND}
 `,
+  scan: `seek-fw scan — the Seek Scan tab: present a Seek Scan as a Mosaic 206x156 core, and back
+
+Usage
+  seek-fw scan check [--serial <id>] [--json]
+  seek-fw scan to-mosaic [--yes] [--out <dir>] [options]
+  seek-fw scan to-scan [--yes] [--out <dir>] [options]
+  seek-fw scan restore <file> [--yes] [--out <dir>] [options]
+
+A Seek Scan carries the Mosaic's 206x156 core. Its factory block (flash
+0x14020000, one 64 KiB block, plaintext) tells the host software it is a
+103x78 part in four fields:
+
+  part_number  +0x0C04  "3150"  (Mosaic "3070")
+  scale        +0x131C  0x1000  (Mosaic 0x0800)
+  width        +0x1328  103     (Mosaic 206)
+  height       +0x132A  78      (Mosaic 156)
+
+check reads the block (twice, the reads must agree) and shows the four
+fields. to-mosaic is offered only when all four are exactly the Scan values,
+to-scan only when all four are exactly the Mosaic values; anything else is
+refused with every field's value. Only those bytes change; every other byte of
+the block, the serial and the calibration included, is written back as read.
+Firmware 3.8.1.24 only (its write path for this block is read from source).
+
+Every write first saves the camera's block to --out (the working directory by
+default) as seek-factory-<serial>-<state>-<time>.bin, and stops if it cannot.
+The camera erases the whole block and programs it inside one commit: a power
+cut during those seconds can leave the block blank, so keep the backup. The
+block is then read back and compared byte for byte; a mismatch exits 1 and
+names the restore command. restore takes only a 65536-byte backup whose four
+fields are all Scan or all Mosaic and whose ids and serial are this camera's.
+Unplug and replug the camera after a write.
+
+Options
+  --yes                  write without asking (required when stdin is not a terminal)
+  --out <dir>            where the backup is saved (default: the working directory)
+  --serial <id>          pick the camera by serial number
+  --recipient <r>        interface | device | auto (default auto)
+
+${EVERY_COMMAND}
+`,
+
   slots: `seek-fw slots — the Work with firmware slots tab: the three banks, one at a time
 
 Usage

@@ -33,6 +33,7 @@ const TABS: readonly { readonly tab: string; readonly command: CommandName }[] =
   { tab: 'Dump & decrypt 4.x/Nano', command: 'dump' },
   { tab: 'Decrypt File/Slot', command: 'decrypt' },
   { tab: 'Work with firmware slots', command: 'slots' },
+  { tab: 'Seek Scan', command: 'scan' },
 ];
 
 describe('the command set mirrors the web tabs', () => {
