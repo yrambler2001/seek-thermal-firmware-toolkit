@@ -95,6 +95,7 @@ describe('seek-fw info', () => {
     expect(stdout.text).toContain('Tabs');
     expect(stdout.text).toContain('Dump & decrypt 4.x/Nano, dump 3.x');
     expect(stdout.text).toContain('seek-fw decrypt file|slot');
+    expect(stdout.text).toMatch(/Seek Scan +seek-fw scan +firmware 3\.8\.1\.24/);
   });
 
   it('is read-only: no write opcode is ever sent', async () => {

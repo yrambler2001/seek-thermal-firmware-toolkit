@@ -495,6 +495,11 @@ export const TABS: readonly {
     does: 'list, dump, write or raise the frame rate of one bank (A, B or R)',
   },
   {
+    tab: 'Seek Scan',
+    command: 'seek-fw scan',
+    does: `firmware ${SCAN_TAB_VERSION}: present a Seek Scan as a Mosaic 206x156 core, and back`,
+  },
+  {
     tab: AES_TAB,
     command: '(none)',
     does: `the 3.x AES toolkit: ${AES_TOOLKIT_LINKS.github} and ${AES_TOOLKIT_LINKS.website}`,
