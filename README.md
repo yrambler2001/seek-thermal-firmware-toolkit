@@ -44,7 +44,7 @@ The **Info** tab tells you which firmware a camera runs and which tab reads it.
     <tr><th colspan="5" align="left">Mosaic</th></tr>
     <tr><td>Mosaic 3.8.1.24</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 8 fps → 32 fps</td></tr>
     <tr><td>Seek Scan 3.8.1.24</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 8 fps → 32 fps; full resolution (103x78 → 206x156) and SDK support by turning it into a Mosaic on the Seek Scan tab</td></tr>
-    <tr><td>Mosaic 3.10.1.25</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 7 fps → 18 fps; the temperature is measured on frames that are not displayed: about twice a second or once a second (see below)</td></tr>
+    <tr><td>Mosaic 3.10.1.25</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 7 fps → 18 fps; the temperature is measured on frames that are not displayed: every 0.5 s or every 1 s (see below)</td></tr>
     <tr><td>Other Mosaic not listed here (CPU PCB glued to the sensor PCB)</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>open a GitHub issue</td></tr>
     <tr><td>Mosaic (CPU PCB connected to the sensor PCB through a flex cable)</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>❌ no patch: the sensor sets the frame rate (see below)</td></tr>
   </tbody>
@@ -61,7 +61,7 @@ Cameras with the LPC43S30FET100 processor, a CPU with AES built in, have AES-enc
 **The Mosaic 3.10.1.25 frame rate.** Its sensor delivers captures, and the firmware turns each capture into a picture (displayed), a temperature frame (sent to the app and used to measure the temperature, but not displayed) or nothing (not sent).
 
 - **Stock: about 14 captures a second, one every 71.7 ms.** Each capture includes 76 empty rows that carry no picture data and only add time; the camera's own settings say 4 rows. In every 8 captures (0.57 s) the camera sends 4 pictures, on captures 1, 3, 5 and 7, and 1 temperature frame, on capture 8; captures 2, 4 and 6 are not sent. So pictures come every 143 ms (7 fps), and the temperature frame is an extra frame sent between two pictures: no picture is replaced and the gap between pictures does not change.
-- **Patched: about 18 captures a second, one every 56.4 ms**, because the patch uses 4 empty rows, and the camera sends every capture. One capture in 9 (every 0.51 s, about twice a second) or one in 18 (every 1.01 s, about once a second) is the temperature frame, sent instead of a picture: the gap between the two pictures around it doubles to 113 ms, which looks like a dropped frame. That leaves about 15.8 pictures a second (1 in 9) or 16.8 (1 in 18).
+- **Patched: about 18 captures a second, one every 56.4 ms**, because the patch uses 4 empty rows, and the camera sends every capture. One capture in 9 (every 0.5 s) or one in 18 (every 1 s) is the temperature frame, sent instead of a picture: the gap between the two pictures around it doubles to 113 ms, which looks like a dropped frame. That leaves about 16 pictures a second (1 in 9) or 17 (1 in 18).
 
 The table's 7 → 18 fps is the usual gap between two pictures.
 
