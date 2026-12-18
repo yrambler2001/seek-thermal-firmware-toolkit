@@ -4,6 +4,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-18
+
 ### Added
 
 - **Seek Scan** tab (`#/scan`) and `seek-fw scan check|to-mosaic|to-scan|restore <file>`: makes a Seek Scan on firmware 3.8.1.24 present itself as a Mosaic 206x156 by rewriting four fields of its factory block (0x14020000) over USB, converts it back, and restores the block from a backup. A block whose four fields are not exactly all-Scan or all-Mosaic is refused with each field's value; every other byte is written back as read. The backup is saved before every write (the page enables the write buttons only after the download), the block is re-read before the write and read back after it, and a restore file must be a 64 KiB backup of the same camera. `seek-fw info` lists the tab in its tab map. In all 20 languages.
@@ -154,7 +156,8 @@ The original single-file page: `index.html`, run in the browser over WebUSB.
 - Offline mode: decrypt a flash image you already have, in any browser and with no camera.
 - **Firmware and flashing** view (`#flash`): read what the camera runs, then write a new plaintext firmware image to it through the camera's own upgrade path. This works on the 2018-and-later cameras (Compact, Compact PRO, Compact PRO FF, Compact XR, Nano 300).
 
-[Unreleased]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/yrambler2001/seek-thermal-firmware-toolkit/compare/v2.1.0...v2.1.1
