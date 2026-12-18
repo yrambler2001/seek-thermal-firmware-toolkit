@@ -63,6 +63,14 @@ Cameras with the LPC43S30FET100 processor, a CPU with AES built in, have AES-enc
 - **Stock: about 14 captures a second, one every 71.7 ms.** Each capture includes 76 empty rows that carry no picture data and only add time; the camera's own settings say 4 rows. In every 8 captures (0.57 s) the camera sends 4 pictures, on captures 1, 3, 5 and 7, and 1 temperature frame, on capture 8; captures 2, 4 and 6 are not sent. So pictures come every 143 ms (7 fps), and the temperature frame is an extra frame sent between two pictures: no picture is replaced and the gap between pictures does not change.
 - **Patched: about 18 captures a second, one every 56.4 ms**, because the patch uses 4 empty rows, and the camera sends every capture. One capture in 9 (every 0.5 s) or one in 18 (every 1 s) is the temperature frame, sent instead of a picture: the gap between the two pictures around it doubles to 113 ms, which looks like a dropped frame. That leaves about 16 pictures a second (1 in 9) or 17 (1 in 18).
 
+Two seconds of captures, one letter per capture: `P` a picture (sent and displayed), `T` a temperature frame (sent, not displayed), `x` a capture that is not sent. Spaces only separate the repeating groups.
+
+```text
+Stock, 28 captures (2.0 s)             PxPxPxPT PxPxPxPT PxPxPxPT PxPx           14 P, 3 T, 11 x
+Patched, 1 in 9, 36 captures (2.0 s)   PPPPPPPPT PPPPPPPPT PPPPPPPPT PPPPPPPPT   32 P, 4 T
+Patched, 1 in 18, 36 captures (2.0 s)  PPPPPPPPPPPPPPPPPT PPPPPPPPPPPPPPPPPT     34 P, 2 T
+```
+
 The table's 7 → 18 fps is the usual gap between two pictures.
 
 A Mosaic core whose sensor PCB connects to the CPU PCB through a flex cable does not use AES: its firmware decrypts, but it gets no frame-rate patch either. Its frame rate is limited on the sensor side by a crystal oscillator under epoxy, and the sensor is calibrated for that lower frequency, so raising the frequency is not straightforward.
