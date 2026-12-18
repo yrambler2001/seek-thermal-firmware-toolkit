@@ -44,7 +44,7 @@ The **Info** tab tells you which firmware a camera runs and which tab reads it.
     <tr><th colspan="5" align="left">Mosaic</th></tr>
     <tr><td>Mosaic 3.8.1.24</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 8 fps → 32 fps</td></tr>
     <tr><td>Seek Scan 3.8.1.24</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 8 fps → 32 fps; full resolution (103x78 → 206x156) and SDK support by turning it into a Mosaic on the Seek Scan tab</td></tr>
-    <tr><td>Mosaic 3.10.1.25</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 7 fps → 18 fps (both counts include the frames that are not displayed); this firmware measures the temperature only about twice a second, on a frame of its own that is not displayed; the patch keeps that or makes it once a second</td></tr>
+    <tr><td>Mosaic 3.10.1.25</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 7 fps → 18 fps; the temperature is measured on frames that are not displayed: about twice a second, as stock, or once a second (see below)</td></tr>
     <tr><td>Other Mosaic not listed here (CPU PCB glued to the sensor PCB)</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>open a GitHub issue</td></tr>
     <tr><td>Mosaic (CPU PCB connected to the sensor PCB through a flex cable)</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>❌ no patch: the sensor sets the frame rate (see below)</td></tr>
   </tbody>
@@ -57,6 +57,13 @@ The Seek Thermal app for Android draws the picture at a constant 15 fps, whateve
 To patch a camera with a Lightning connector (the iPhone model), plug it into the computer or an Android phone through a Lightning to USB-C adapter: see [this post](https://4pda.to/forum/index.php?showtopic=851614&view=findpost&p=141878777) and [this one](https://4pda.to/forum/index.php?showtopic=851614&view=findpost&p=141892858).
 
 Cameras with the LPC43S30FET100 processor, a CPU with AES built in, have AES-encrypted 3.x firmware: the Seek Scan, and Mosaic and HTI cores whose sensor PCB is glued to the CPU PCB. This page reads and backs up their flash on the Dump & decrypt 4.x/Nano, dump 3.x tab and names their firmware family AES. They are decrypted and patched with the [S Advanced Firmware Toolkit](https://github.com/yrambler2001/s-advanced-firmware-toolkit) ([web page](https://yrambler2001.github.io/s-advanced-firmware-toolkit/)), which the Dump & decrypt & patch 3.x AES tab links to.
+
+**The Mosaic 3.10.1.25 frame rate.** Its sensor delivers captures, and the firmware turns each capture into a picture (displayed), a temperature frame (sent to the app and used to measure the temperature, but not displayed) or nothing (not sent).
+
+- **Stock: about 14 captures a second, one every 71.7 ms.** Each capture includes 76 empty rows that carry no picture data and only add time; the camera's own settings say 4 rows. In every 8 captures (0.57 s) the camera sends 4 pictures, on captures 1, 3, 5 and 7, and 1 temperature frame, on capture 8; captures 2, 4 and 6 are not sent. So pictures come every 143 ms (7 fps), and the temperature frame is an extra frame sent between two pictures: no picture is replaced and the gap between pictures does not change.
+- **Patched: about 18 captures a second, one every 56.4 ms**, because the patch uses 4 empty rows, and the camera sends every capture. One capture in 10 (every 0.56 s, about as often as stock) or one in 16 (every 0.90 s) is the temperature frame, sent instead of a picture: the gap between the two pictures around it doubles to 113 ms, which looks like a dropped frame. That leaves about 16 pictures a second (1 in 10) or 16.6 (1 in 16).
+
+The table's 7 → 18 fps is the usual gap between two pictures.
 
 A Mosaic core whose sensor PCB connects to the CPU PCB through a flex cable does not use AES: its firmware decrypts, but it gets no frame-rate patch either. Its frame rate is limited on the sensor side by a crystal oscillator under epoxy, and the sensor is calibrated for that lower frequency, so raising the frequency is not straightforward.
 
