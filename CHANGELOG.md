@@ -4,6 +4,10 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- **Seek Scan** tab (`#/scan`) and `seek-fw scan check|to-mosaic|to-scan|restore <file>`: makes a Seek Scan on firmware 3.8.1.24 present itself as a Mosaic 206x156 by rewriting four fields of its factory block (0x14020000) over USB, converts it back, and restores the block from a backup. A block whose four fields are not exactly all-Scan or all-Mosaic is refused with each field's value; every other byte is written back as read. The backup is saved before every write (the page enables the write buttons only after the download), the block is re-read before the write and read back after it, and a restore file must be a 64 KiB backup of the same camera. In all 20 languages.
+
 ## [2.3.0] - 2026-12-08
 
 ### Added

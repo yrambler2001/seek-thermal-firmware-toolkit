@@ -59,7 +59,7 @@ A Mosaic core whose sensor PCB connects to the CPU PCB through a flex cable does
 
 "Write a bank" is the Work with firmware slots tab, on every build from 0.8.0.0. The details per build are in [HOW_IT_WORKS.md](HOW_IT_WORKS.md#which-cameras) and [PRESERVATION.md](PRESERVATION.md#the-supported-builds).
 
-## The five tabs
+## The six tabs
 
 Each tab has its own address. Connect the camera with **Connect device** at the top of a tab and pick it in Chrome's list.
 
@@ -96,6 +96,19 @@ No camera needed. **Choose dump file…** decrypts a whole flash dump (from this
 ![The Work with firmware slots tab on a Compact PRO, with Make 18 FPS](.github/readme/slots-pro.avif)
 
 **Read slots** shows the three firmware banks (slot A, slot B and recovery R) and what each holds. A bank can be dumped, written from a decrypted image, copied into another bank, restored from a whole-flash backup, or given the frame-rate patch with **Make N FPS**. Every write asks first, saves the bank first and reads it back after. CLI: `seek-fw slots`.
+
+### Seek Scan (`#/scan`)
+
+A Seek Scan carries the Mosaic's 206x156 core. Its factory block (flash `0x14020000`, 64 KiB, plaintext) tells the host software it is a 103x78 part in four fields:
+
+| Field                             | Offset in the block | Seek Scan | Mosaic 206x156 |
+| --------------------------------- | ------------------- | --------- | -------------- |
+| `part_number` (16 bytes)          | `+0x0C04`           | `"3150"`  | `"3070"`       |
+| `operating_characteristics.scale` | `+0x131C`           | `0x1000`  | `0x0800`       |
+| output width                      | `+0x1328`           | 103       | 206            |
+| output height                     | `+0x132A`           | 78        | 156            |
+
+**Read the camera** reads the block (twice; the reads must agree) on firmware 3.8.1.24 and shows the four fields. **Convert to Mosaic** is offered only when all four are exactly the Scan values, **Convert back to Scan** only when all four are exactly the Mosaic values; any other block is refused with each field's value. Only those bytes change: the serial, the calibration and every other byte of the block are written back as they were read. The write buttons stay off until the block has been downloaded as a backup. The camera erases the whole block and programs it in one commit, so a power cut in those seconds can leave it blank; the block is read back and compared byte for byte after every write. **Restore from a backup file** writes such a backup back, and accepts only a 65536-byte file whose four fields are one model and whose ids and serial are this camera's. Unplug and replug the camera after a write. What the host software makes of a converted Scan is not checked here. CLI: `seek-fw scan check|to-mosaic|to-scan|restore <file>`.
 
 ## Raise the frame rate (32 / 18 fps)
 
@@ -423,7 +436,7 @@ npm ci && npm run build
 node packages/cli/dist/bin.js --help
 ```
 
-`npm link --workspace @seek-fw/cli` puts `seek-fw` on your `PATH`; otherwise use `node packages/cli/dist/bin.js` where this page says `seek-fw`. There is one command per tab: `seek-fw info` (Info), `seek-fw preserve` (Dump & decrypt 0.x/1.x), `seek-fw dump` (Dump & decrypt 4.x/Nano), `seek-fw decrypt file` and `decrypt slot` (Decrypt File/Slot), and `seek-fw slots` (Work with firmware slots). `seek-fw <command> --help` lists each command's options, and [HOW_IT_WORKS.md](HOW_IT_WORKS.md#command-line-reference) has the common ones. On Linux the CLI needs the udev rule below.
+`npm link --workspace @seek-fw/cli` puts `seek-fw` on your `PATH`; otherwise use `node packages/cli/dist/bin.js` where this page says `seek-fw`. There is one command per tab: `seek-fw info` (Info), `seek-fw preserve` (Dump & decrypt 0.x/1.x), `seek-fw dump` (Dump & decrypt 4.x/Nano), `seek-fw decrypt file` and `decrypt slot` (Decrypt File/Slot), `seek-fw slots` (Work with firmware slots), and `seek-fw scan` (Seek Scan). `seek-fw <command> --help` lists each command's options, and [HOW_IT_WORKS.md](HOW_IT_WORKS.md#command-line-reference) has the common ones. On Linux the CLI needs the udev rule below.
 
 ## Browser and platform support
 
