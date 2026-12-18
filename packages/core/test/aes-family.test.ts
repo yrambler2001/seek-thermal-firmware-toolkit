@@ -76,12 +76,10 @@ function cameraOf(
 ): FakeCamera {
   return fakeCamera({
     flash,
-    windows: modern4x
-      .windowMap()
-      .map((entry) => ({
-        subcmd: entry.subcmd,
-        offset: entry.address - modern4x.memory.flashBase,
-      })),
+    windows: modern4x.windowMap().map((entry) => ({
+      subcmd: entry.subcmd,
+      offset: entry.address - modern4x.memory.flashBase,
+    })),
     fwInfo: new Map([[0, buildBlock(version)]]),
     ...(stallAt.length > 0 ? { stallAt } : {}),
   });
