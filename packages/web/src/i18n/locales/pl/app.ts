@@ -52,7 +52,7 @@ export default {
   'intro.slots':
     'Odczytuje trzy sloty firmware kamery — slot A, slot B i slot odzyskiwania R — i pokazuje, co zawiera każdy z nich, z którego kamera się uruchamia i co ta kompilacja może z nim zrobić, a obok działający firmware urządzenia i jego klucze. Wszystko działa lokalnie w przeglądarce. **Ta karta zapisuje do pamięci flash:** może zapisać jeden slot odszyfrowanym obrazem lub surowymi bajtami i pyta przed każdym zapisem.',
   'intro.scan':
-    'Sprawia, że Seek Scan przedstawia się programowi na komputerze jako rdzeń Mosaic 206x156 — sensor, który w niej jest — przez zapisanie przez USB czterech pól jej bloku fabrycznego, i konwertuje z powrotem. Odrzuca każdą kamerę, której cztery pola nie odpowiadają dokładnie jednemu z dwóch modeli, zapisuje kopię bloku przed każdym zapisem i potrafi go z niej przywrócić. **Ta karta zapisuje do pamięci flash.**',
+    'Sprawia, że Seek Scan przedstawia się programowi na komputerze jako rdzeń Mosaic 206x156 — sensor, który w niej jest — przez zapisanie przez USB czterech pól jej bloku fabrycznego, i konwertuje z powrotem. Odrzuca każdą kamerę, której cztery pola nie odpowiadają dokładnie jednemu z dwóch modeli, zapisuje kopię bloku przed każdym zapisem i potrafi go z niej przywrócić. Po konwersji kamera działa z Seek Simple Viewer, pokazuje poprawne temperatury z SDK 4.4 i daje obraz w pełnej rozdzielczości, jak Seek Thermal Compact lub Mosaic C204. **Ta karta zapisuje do pamięci flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

@@ -53,7 +53,7 @@ export default {
   'intro.slots':
     'Legge i tre slot del firmware della termocamera (slot A, slot B e slot di recupero R) e mostra cosa contiene ciascuno, da quale si avvia la termocamera e cosa può farci questa build, con accanto il firmware in esecuzione e le chiavi del dispositivo. Tutto avviene in locale nel browser. **Questa scheda scrive nella memoria flash:** può scrivere uno slot da un’immagine decifrata o da byte grezzi, e chiede conferma prima di ogni scrittura.',
   'intro.scan':
-    'Fa presentare una Seek Scan al programma sul computer come un nucleo Mosaic 206x156, il sensore che monta, riscrivendo via USB quattro campi del suo blocco di fabbrica, e la riconverte. Rifiuta qualsiasi fotocamera i cui quattro campi non corrispondano esattamente a uno dei due modelli, salva il blocco prima di ogni scrittura e può ripristinarlo da quel backup. **Questa scheda scrive nella memoria flash.**',
+    'Fa presentare una Seek Scan al programma sul computer come un nucleo Mosaic 206x156, il sensore che monta, riscrivendo via USB quattro campi del suo blocco di fabbrica, e la riconverte. Rifiuta qualsiasi fotocamera i cui quattro campi non corrispondano esattamente a uno dei due modelli, salva il blocco prima di ogni scrittura e può ripristinarlo da quel backup. Dopo la conversione la fotocamera funziona con Seek Simple Viewer, mostra temperature corrette con l’SDK 4.4 e dà un’immagine a piena risoluzione, come una Seek Thermal Compact o una Mosaic C204. **Questa scheda scrive nella memoria flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

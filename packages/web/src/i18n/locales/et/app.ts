@@ -52,7 +52,7 @@ export default {
   'intro.slots':
     'Loeb kaamera kolme püsivarapesa — pesa A, pesa B ja taastepesa R — ning näitab, mida igaüks sisaldab, millisest kaamera käivitub ja mida see järk sellega teha saab, ning nende kõrval seadme töötavat püsivara ja võtmeid. Kõik toimub kohapeal teie brauseris. **See vahekaart kirjutab välkmällu:** see saab kirjutada ühte pesasse dekrüptitud kujutise või toorbaidid ning küsib enne iga kirjutamist.',
   'intro.scan':
-    'Paneb Seek Scani arvuti tarkvarale end esitlema Mosaic 206x156 tuumana — anduriga, mis selles on — kirjutades USB kaudu üle tema tehaseploki neli välja, ja teisendab tagasi. Keeldub igast kaamerast, mille neli välja ei vasta täpselt ühele kahest mudelist, salvestab ploki enne iga kirjutamist ja oskab selle sellest koopiast taastada. **See vaheleht kirjutab välkmällu.**',
+    'Paneb Seek Scani arvuti tarkvarale end esitlema Mosaic 206x156 tuumana — anduriga, mis selles on — kirjutades USB kaudu üle tema tehaseploki neli välja, ja teisendab tagasi. Keeldub igast kaamerast, mille neli välja ei vasta täpselt ühele kahest mudelist, salvestab ploki enne iga kirjutamist ja oskab selle sellest koopiast taastada. Pärast teisendust töötab kaamera Seek Simple Vieweriga, näitab SDK 4.4-ga õigeid temperatuure ja annab täislahutusega pildi nagu Seek Thermal Compact või Mosaic C204. **See vaheleht kirjutab välkmällu.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

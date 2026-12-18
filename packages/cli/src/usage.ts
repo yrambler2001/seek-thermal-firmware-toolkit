@@ -298,6 +298,11 @@ names the restore command. restore takes only a 65536-byte backup whose four
 fields are all Scan or all Mosaic and whose ids and serial are this camera's.
 Unplug and replug the camera after a write.
 
+What the conversion gives you (reported from a converted camera; not
+checked by this tool): the camera works with Seek Simple Viewer, shows
+correct temperatures with SDK 4.4, and gives a full-resolution image like a
+Seek Thermal Compact or Mosaic C204.
+
 Options
   --yes                  write without asking (required when stdin is not a terminal)
   --out <dir>            where the backup is saved (default: the working directory)

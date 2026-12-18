@@ -52,7 +52,7 @@ export default {
   'intro.slots':
     'Citește cele trei sloturi de firmware ale camerei — slotul A, slotul B și slotul de recuperare R — și arată ce conține fiecare, din care pornește camera și ce permite acest build să facă cu el, alături de firmware-ul care rulează pe dispozitiv și de chei. Totul rulează local, în browserul dumneavoastră. **Această filă scrie în memoria flash:** poate scrie un slot dintr-o imagine decriptată sau din octeți bruți și vă întreabă înainte de fiecare scriere.',
   'intro.scan':
-    'Face ca o Seek Scan să se prezinte programului de pe computer ca un nucleu Mosaic 206x156, senzorul pe care îl are, rescriind prin USB patru câmpuri ale blocului ei de fabrică, și o convertește înapoi. Refuză orice cameră ale cărei patru câmpuri nu corespund exact unuia dintre cele două modele, salvează blocul înaintea fiecărei scrieri și îl poate restaura din acea copie. **Această filă scrie în memoria flash.**',
+    'Face ca o Seek Scan să se prezinte programului de pe computer ca un nucleu Mosaic 206x156, senzorul pe care îl are, rescriind prin USB patru câmpuri ale blocului ei de fabrică, și o convertește înapoi. Refuză orice cameră ale cărei patru câmpuri nu corespund exact unuia dintre cele două modele, salvează blocul înaintea fiecărei scrieri și îl poate restaura din acea copie. După conversie, camera funcționează cu Seek Simple Viewer, arată temperaturi corecte cu SDK 4.4 și dă o imagine la rezoluție completă, ca o Seek Thermal Compact sau o Mosaic C204. **Această filă scrie în memoria flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

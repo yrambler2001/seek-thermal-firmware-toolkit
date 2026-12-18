@@ -53,7 +53,7 @@ export default {
   'intro.slots':
     'Nuskaito tris kameros mikroprogramos lizdus — lizdą A, lizdą B ir atkūrimo lizdą R — ir parodo, kas kiekviename yra, iš kurio kamera pasileidžia ir ką su juo gali padaryti šis leidimas, o šalia — įrenginyje veikiančią mikroprogramą ir raktus. Viskas vyksta vietoje, jūsų naršyklėje. **Šis skirtukas rašo į flash atmintį:** jis gali įrašyti vieną lizdą iš iššifruoto atvaizdo arba iš neapdorotų baitų ir prieš kiekvieną įrašymą paklausia.',
   'intro.scan':
-    'Priverčia Seek Scan kompiuterio programai prisistatyti kaip Mosaic 206x156 branduoliui — jutikliui, kurį ji turi, — per USB perrašant keturis jos gamyklinio bloko laukus, ir konvertuoja atgal. Atmeta bet kurią kamerą, kurios keturi laukai tiksliai neatitinka vieno iš dviejų modelių, prieš kiekvieną rašymą išsaugo bloką ir gali jį atkurti iš tos kopijos. **Šis skirtukas rašo į „flash“ atmintį.**',
+    'Priverčia Seek Scan kompiuterio programai prisistatyti kaip Mosaic 206x156 branduoliui — jutikliui, kurį ji turi, — per USB perrašant keturis jos gamyklinio bloko laukus, ir konvertuoja atgal. Atmeta bet kurią kamerą, kurios keturi laukai tiksliai neatitinka vieno iš dviejų modelių, prieš kiekvieną rašymą išsaugo bloką ir gali jį atkurti iš tos kopijos. Po konvertavimo kamera veikia su Seek Simple Viewer, su SDK 4.4 rodo teisingas temperatūras ir duoda pilnos raiškos vaizdą, kaip Seek Thermal Compact ar Mosaic C204. **Šis skirtukas rašo į „flash“ atmintį.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

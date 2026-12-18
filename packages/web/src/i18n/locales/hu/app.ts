@@ -53,7 +53,7 @@ export default {
   'intro.slots':
     'Kiolvassa a kamera három firmware-slotját – az A-slotot, a B-slotot és a helyreállító R-slotot –, és megmutatja, mit tartalmaz mindegyik, melyikről indul a kamera, és mit tud vele kezdeni ez a változat; mellettük az eszközön futó firmware és a kulcsok láthatók. Minden helyben, a böngészőben fut. **Ez a fül ír a flash memóriába:** egy slotba visszafejtett lemezképet vagy nyers bájtokat tud írni, és minden írás előtt rákérdez.',
   'intro.scan':
-    'Eléri, hogy egy Seek Scan a számítógépes program felé Mosaic 206x156 magként — a benne lévő érzékelőként — jelentkezzen, azáltal, hogy USB-n átírja gyári blokkjának négy mezőjét, és vissza is alakítja. Elutasít minden kamerát, amelynek négy mezője nem pontosan az egyik modellnek felel meg, minden írás előtt elmenti a blokkot, és ebből a mentésből vissza is tudja állítani. **Ez a lap a flashbe ír.**',
+    'Eléri, hogy egy Seek Scan a számítógépes program felé Mosaic 206x156 magként — a benne lévő érzékelőként — jelentkezzen, azáltal, hogy USB-n átírja gyári blokkjának négy mezőjét, és vissza is alakítja. Elutasít minden kamerát, amelynek négy mezője nem pontosan az egyik modellnek felel meg, minden írás előtt elmenti a blokkot, és ebből a mentésből vissza is tudja állítani. Az átalakítás után a kamera működik a Seek Simple Viewerrel, az SDK 4.4-gyel helyes hőmérsékletet mutat, és teljes felbontású képet ad, mint egy Seek Thermal Compact vagy Mosaic C204. **Ez a lap a flashbe ír.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

@@ -52,7 +52,7 @@ export default {
   'intro.slots':
     'Prebere tri reže vdelane programske opreme v kameri — režo A, režo B in obnovitveno režo R — in pokaže, kaj je v vsaki, iz katere se kamera zažene in kaj ta izdaja zmore z njo, poleg tega pa še vdelano programsko opremo, ki teče v napravi, in njene ključe. Vse teče lokalno v vašem brskalniku. **Ta zavihek piše v bliskovni pomnilnik:** v eno režo lahko zapiše dešifrirano sliko ali surove bajte in vas vpraša pred vsakim zapisom.',
   'intro.scan':
-    'Poskrbi, da se Seek Scan programu v računalniku predstavi kot jedro Mosaic 206x156 — senzor, ki ga nosi — tako da prek USB prepiše štiri polja njenega tovarniškega bloka, in jo pretvori nazaj. Zavrne vsako kamero, katere štiri polja se ne ujemajo natanko z enim od obeh modelov, pred vsakim pisanjem shrani blok in ga lahko obnovi iz te kopije. **Ta zavihek piše v pomnilnik flash.**',
+    'Poskrbi, da se Seek Scan programu v računalniku predstavi kot jedro Mosaic 206x156 — senzor, ki ga nosi — tako da prek USB prepiše štiri polja njenega tovarniškega bloka, in jo pretvori nazaj. Zavrne vsako kamero, katere štiri polja se ne ujemajo natanko z enim od obeh modelov, pred vsakim pisanjem shrani blok in ga lahko obnovi iz te kopije. Po pretvorbi kamera deluje s Seek Simple Viewer, z SDK 4.4 prikazuje pravilne temperature in daje sliko v polni ločljivosti, kot Seek Thermal Compact ali Mosaic C204. **Ta zavihek piše v pomnilnik flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

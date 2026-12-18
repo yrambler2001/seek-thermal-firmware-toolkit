@@ -52,7 +52,7 @@ export default {
   'intro.slots':
     'Čita tri slota firmvera kamere — slot A, slot B i slot za oporavak R — i pokazuje šta svaki sadrži, iz kog se kamera pokreće i šta se na ovom izdanju može uraditi s njim, uz firmver i ključeve koje uređaj trenutno koristi. Sve se izvršava lokalno u vašem pregledaču. **Ova kartica upisuje u fleš:** može da upiše jedan slot iz dešifrovane slike ili iz sirovih bajtova, i pita pre svakog upisa.',
   'intro.scan':
-    'Navodi Seek Scan da se programu na računaru predstavlja kao jezgro Mosaic 206x156 — senzor koji nosi — prepisivanjem četiri polja njenog fabričkog bloka preko USB-a, i konvertuje je nazad. Odbija svaku kameru čija četiri polja ne odgovaraju tačno jednom od dva modela, čuva blok pre svakog upisa i može da ga vrati iz te kopije. **Ova kartica upisuje u fleš memoriju.**',
+    'Navodi Seek Scan da se programu na računaru predstavlja kao jezgro Mosaic 206x156 — senzor koji nosi — prepisivanjem četiri polja njenog fabričkog bloka preko USB-a, i konvertuje je nazad. Odbija svaku kameru čija četiri polja ne odgovaraju tačno jednom od dva modela, čuva blok pre svakog upisa i može da ga vrati iz te kopije. Posle konverzije kamera radi sa Seek Simple Viewer, prikazuje tačne temperature sa SDK 4.4 i daje sliku u punoj rezoluciji, kao Seek Thermal Compact ili Mosaic C204. **Ova kartica upisuje u fleš memoriju.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

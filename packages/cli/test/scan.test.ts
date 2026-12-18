@@ -16,6 +16,7 @@ import {
 } from '../../core/test/scan/fixture.js';
 import { run } from '../src/cli.js';
 import { EXIT_FAILED, EXIT_OK, EXIT_USAGE } from '../src/errors.js';
+import { usageFor } from '../src/usage.js';
 import { fixedBackend, tempDir, testIo } from './helpers.js';
 
 const STAGE_OP = 0x50;
@@ -222,6 +223,13 @@ describe('seek-fw scan restore', () => {
 });
 
 describe('seek-fw scan usage', () => {
+  it('the help says what the conversion gives, as reported', () => {
+    const help = usageFor('scan');
+    for (const name of ['Seek Simple Viewer', 'SDK 4.4', 'Seek Thermal Compact', 'Mosaic C204']) {
+      expect(help).toContain(name);
+    }
+  });
+
   it.each([[[]], [['frobnicate']], [['restore']], [['check', 'extra']]])(
     'scan %j exits 2',
     async (argv) => {

@@ -52,7 +52,7 @@ export default {
   'intro.slots':
     'Nolasa trīs kameras aparātprogrammatūras slotus — slotu A, slotu B un atkopšanas slotu R — un parāda, kas ir katrā, no kura kamera sāknējas un ko šis būvējums ar to var izdarīt, un blakus tiem — ierīcē strādājošo aparātprogrammatūru un atslēgas. Viss notiek lokāli jūsu pārlūkprogrammā. **Šī cilne raksta zibatmiņā:** tā var ierakstīt vienu slotu no atšifrēta attēla vai no neapstrādātiem baitiem un pirms katras ierakstīšanas pajautā.',
   'intro.scan':
-    'Liek Seek Scan datora programmai pieteikties kā Mosaic 206x156 kodolam — sensoram, kas tajā ir —, caur USB pārrakstot četrus tās rūpnīcas bloka laukus, un pārveido atpakaļ. Noraida jebkuru kameru, kuras četri lauki precīzi neatbilst vienam no diviem modeļiem, pirms katras rakstīšanas saglabā bloku un var to atjaunot no šīs kopijas. **Šī cilne raksta zibatmiņā.**',
+    'Liek Seek Scan datora programmai pieteikties kā Mosaic 206x156 kodolam — sensoram, kas tajā ir —, caur USB pārrakstot četrus tās rūpnīcas bloka laukus, un pārveido atpakaļ. Noraida jebkuru kameru, kuras četri lauki precīzi neatbilst vienam no diviem modeļiem, pirms katras rakstīšanas saglabā bloku un var to atjaunot no šīs kopijas. Pēc pārveidošanas kamera darbojas ar Seek Simple Viewer, ar SDK 4.4 rāda pareizas temperatūras un dod pilnas izšķirtspējas attēlu kā Seek Thermal Compact vai Mosaic C204. **Šī cilne raksta zibatmiņā.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

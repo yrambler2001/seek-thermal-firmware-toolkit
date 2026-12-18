@@ -52,7 +52,7 @@ export default {
   'intro.slots':
     "Reads the camera's three firmware banks — slot A, slot B and recovery R — and shows what each holds, which one the camera boots, and what this build can do with it, with the device's running firmware and keys beside them. Everything runs locally in your browser. **This tab writes to flash:** it can flash one bank from a decrypted image or from raw bytes, and asks before every write.",
   'intro.scan':
-    'Makes a Seek Scan present itself to the host software as a Mosaic 206x156 core, the sensor it carries, by rewriting four fields of its factory block over USB, and converts it back. It refuses any camera whose four fields are not exactly one of the two models, saves the block before every write, and can restore it from that backup. **This tab writes to flash.**',
+    'Makes a Seek Scan present itself to the host software as a Mosaic 206x156 core, the sensor it carries, by rewriting four fields of its factory block over USB, and converts it back. It refuses any camera whose four fields are not exactly one of the two models, saves the block before every write, and can restore it from that backup. After the conversion the camera works with Seek Simple Viewer, shows correct temperatures with SDK 4.4, and gives a full-resolution image like a Seek Thermal Compact or Mosaic C204. **This tab writes to flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

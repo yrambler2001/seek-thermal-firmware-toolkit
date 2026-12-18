@@ -52,7 +52,7 @@ export default {
   'intro.slots':
     'Lit les trois emplacements de firmware de la caméra — emplacement A, emplacement B et emplacement de secours R — et montre ce que contient chacun, celui depuis lequel la caméra démarre et ce que ce build permet d’en faire, avec à côté le firmware en cours et les clés de l’appareil. Tout s’exécute localement dans votre navigateur. **Cet onglet écrit dans la mémoire flash :** il peut écrire un emplacement à partir d’une image déchiffrée ou d’octets bruts, et demande confirmation avant chaque écriture.',
   'intro.scan':
-    'Fait se présenter une Seek Scan au logiciel de l’ordinateur comme un cœur Mosaic 206x156, le capteur qu’elle embarque, en réécrivant par USB quatre champs de son bloc d’usine, et la reconvertit. Refuse toute caméra dont les quatre champs ne correspondent pas exactement à l’un des deux modèles, sauvegarde le bloc avant chaque écriture et peut le restaurer depuis cette sauvegarde. **Cet onglet écrit dans la mémoire flash.**',
+    'Fait se présenter une Seek Scan au logiciel de l’ordinateur comme un cœur Mosaic 206x156, le capteur qu’elle embarque, en réécrivant par USB quatre champs de son bloc d’usine, et la reconvertit. Refuse toute caméra dont les quatre champs ne correspondent pas exactement à l’un des deux modèles, sauvegarde le bloc avant chaque écriture et peut le restaurer depuis cette sauvegarde. Après la conversion, la caméra fonctionne avec Seek Simple Viewer, affiche des températures correctes avec le SDK 4.4 et donne une image en pleine résolution, comme une Seek Thermal Compact ou une Mosaic C204. **Cet onglet écrit dans la mémoire flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

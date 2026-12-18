@@ -52,7 +52,7 @@ export default {
   'intro.slots':
     'Lê as três ranhuras de firmware da câmara — ranhura A, ranhura B e ranhura de recuperação R — e mostra o que cada uma contém, a partir de qual a câmara arranca e o que esta compilação pode fazer com ela, com o firmware em execução e as chaves do dispositivo ao lado. Tudo corre localmente no seu browser. **Este separador escreve na memória flash:** pode escrever uma ranhura a partir de uma imagem desencriptada ou de bytes em bruto, e pede confirmação antes de cada escrita.',
   'intro.scan':
-    'Faz uma Seek Scan apresentar-se ao programa do computador como um núcleo Mosaic 206x156, o sensor que traz, reescrevendo por USB quatro campos do seu bloco de fábrica, e converte-a de volta. Recusa qualquer câmara cujos quatro campos não correspondam exatamente a um dos dois modelos, guarda o bloco antes de cada escrita e pode restaurá-lo a partir dessa cópia. **Este separador escreve na memória flash.**',
+    'Faz uma Seek Scan apresentar-se ao programa do computador como um núcleo Mosaic 206x156, o sensor que traz, reescrevendo por USB quatro campos do seu bloco de fábrica, e converte-a de volta. Recusa qualquer câmara cujos quatro campos não correspondam exatamente a um dos dois modelos, guarda o bloco antes de cada escrita e pode restaurá-lo a partir dessa cópia. Após a conversão, a câmara funciona com o Seek Simple Viewer, mostra temperaturas corretas com o SDK 4.4 e dá uma imagem em resolução total, como uma Seek Thermal Compact ou uma Mosaic C204. **Este separador escreve na memória flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

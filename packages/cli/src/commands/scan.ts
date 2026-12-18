@@ -39,6 +39,11 @@ export function isScanAction(value: string): value is ScanAction {
   return (SCAN_ACTIONS as readonly string[]).includes(value);
 }
 
+/** What a converted Scan does, as reported from a converted camera (not checked by this tool). */
+const MOSAIC_RESULT =
+  'Reported after this conversion: the camera works with Seek Simple Viewer, shows correct ' +
+  'temperatures with SDK 4.4, and gives a full-resolution image like a Seek Thermal Compact or Mosaic C204.';
+
 const REPLUG =
   'Unplug the camera and plug it in again: the host software reads the block when it opens the camera.';
 
@@ -201,6 +206,7 @@ export async function scanCommand(ctx: CommandContext): Promise<CommandResult> {
     if (ctx.human) {
       ctx.out(`written and read back equal: the camera's factory block now holds ${target}`);
       ctx.out(REPLUG);
+      if (action === 'to-mosaic') ctx.out(MOSAIC_RESULT);
     }
     return {
       action,

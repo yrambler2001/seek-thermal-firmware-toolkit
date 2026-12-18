@@ -53,7 +53,7 @@ export default {
   'intro.slots':
     'Liest die drei Firmware-Slots der Kamera — Slot A, Slot B und Recovery-Slot R — und zeigt, was jeder enthält, aus welchem die Kamera startet und was dieser Build damit tun kann, daneben die laufende Firmware und die Schlüssel des Geräts. Alles läuft lokal in Ihrem Browser. **Dieser Tab schreibt in den Flash-Speicher:** Er kann einen Slot aus einem entschlüsselten Image oder aus Rohdaten beschreiben und fragt vor jedem Schreibvorgang nach.',
   'intro.scan':
-    'Lässt eine Seek Scan sich gegenüber der Software auf dem Rechner als Mosaic-206x156-Kern ausgeben, den Sensor, den sie trägt, indem vier Felder ihres Werksblocks über USB neu geschrieben werden, und wandelt sie zurück. Jede Kamera, deren vier Felder nicht genau einem der beiden Modelle entsprechen, wird abgelehnt; vor jedem Schreiben wird der Block gesichert und kann aus dieser Sicherung wiederhergestellt werden. **Dieser Tab schreibt in den Flash.**',
+    'Lässt eine Seek Scan sich gegenüber der Software auf dem Rechner als Mosaic-206x156-Kern ausgeben, den Sensor, den sie trägt, indem vier Felder ihres Werksblocks über USB neu geschrieben werden, und wandelt sie zurück. Jede Kamera, deren vier Felder nicht genau einem der beiden Modelle entsprechen, wird abgelehnt; vor jedem Schreiben wird der Block gesichert und kann aus dieser Sicherung wiederhergestellt werden. Nach der Umwandlung funktioniert die Kamera mit Seek Simple Viewer, zeigt mit SDK 4.4 korrekte Temperaturen und liefert ein Bild in voller Auflösung wie eine Seek Thermal Compact oder Mosaic C204. **Dieser Tab schreibt in den Flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

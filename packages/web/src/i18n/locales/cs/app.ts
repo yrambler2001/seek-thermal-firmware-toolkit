@@ -52,7 +52,7 @@ export default {
   'intro.slots':
     'Přečte tři sloty firmwaru kamery — slot A, slot B a slot pro obnovu R — a ukáže, co který obsahuje, ze kterého kamera startuje a co s ním toto sestavení dokáže, a vedle nich běžící firmware zařízení a jeho klíče. Vše běží místně ve vašem prohlížeči. **Tato karta zapisuje do paměti flash:** dokáže zapsat jeden slot z dešifrovaného obrazu nebo ze surových bajtů a před každým zápisem se zeptá.',
   'intro.scan':
-    'Přiměje Seek Scan, aby se programu v počítači hlásila jako jádro Mosaic 206x156 — senzor, který v ní je — přepsáním čtyř polí jejího továrního bloku přes USB, a převede ji zpět. Odmítne každou kameru, jejíž čtyři pole neodpovídají přesně jednomu ze dvou modelů, před každým zápisem blok uloží a umí ho z té zálohy obnovit. **Tato karta zapisuje do flash paměti.**',
+    'Přiměje Seek Scan, aby se programu v počítači hlásila jako jádro Mosaic 206x156 — senzor, který v ní je — přepsáním čtyř polí jejího továrního bloku přes USB, a převede ji zpět. Odmítne každou kameru, jejíž čtyři pole neodpovídají přesně jednomu ze dvou modelů, před každým zápisem blok uloží a umí ho z té zálohy obnovit. Po převodu kamera funguje se Seek Simple Viewer, se SDK 4.4 ukazuje správné teploty a dává obraz v plném rozlišení jako Seek Thermal Compact nebo Mosaic C204. **Tato karta zapisuje do flash paměti.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':
