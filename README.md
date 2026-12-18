@@ -77,7 +77,7 @@ A Mosaic core whose sensor PCB connects to the CPU PCB through a flex cable does
 
 "Write a bank" is the Work with firmware slots tab, on every build from 0.8.0.0. The details per build are in [HOW_IT_WORKS.md](HOW_IT_WORKS.md#which-cameras) and [PRESERVATION.md](PRESERVATION.md#the-supported-builds).
 
-## The six tabs
+## The seven tabs
 
 Each tab has its own address. Connect the camera with **Connect device** at the top of a tab and pick it in Chrome's list.
 
@@ -89,7 +89,7 @@ The page is in English, Čeština, Deutsch, Eesti, Español, Français, Italiano
 
 ![The Info tab after Read firmware version](.github/readme/info.avif)
 
-**Read firmware version** asks the camera what it runs, how it boots, which keys it holds and what each bank holds, and names the tab for that camera. It writes nothing to the flash. CLI: `seek-fw info`.
+**Read firmware version** asks the camera what it runs, how it boots, which keys it holds and what each bank holds, and names the tab for that camera. It writes nothing to the flash. On a 3.x camera it reads the bootloader block and stops there: it shows the version, the serial and the firmware family (AES when the first 8 KiB of that block are ciphertext, or "3.x, unencrypted bootloader" on a modified camera), checks none of the slots, and points to the Dump & decrypt & patch 3.x AES tab, and on 3.8.1.24 to the Seek Scan tab as well. CLI: `seek-fw info`.
 
 ### Dump & decrypt 0.x/1.x (`#/preserve`)
 
@@ -97,11 +97,11 @@ The page is in English, Čeština, Deutsch, Eesti, Español, Français, Italiano
 
 For the 2014 to 2017 cameras. They only let 31 of their 64 flash blocks be read, so this tab backs up what it can, writes a small temporary patch, reads the whole flash, then puts the original firmware back and checks it byte for byte. The two steps that write ask first. CLI: `seek-fw preserve`.
 
-### Dump & decrypt 4.x/Nano (`#/v4`)
+### Dump & decrypt 4.x/Nano, dump 3.x (`#/v4`)
 
 ![The Dump & decrypt 4.x/Nano tab](.github/readme/dump-4x.avif)
 
-For the 2018-and-later cameras. **Start dump** reads the whole flash but one block (`0x14060000`, which no request reaches and which holds no firmware bank on these cameras), decrypts the firmware and downloads it as one zip; it only reads. CLI: `seek-fw dump`.
+For the 2018-and-later cameras. **Start dump** reads the whole flash but one block (`0x14060000`, which no request reaches and which holds no firmware bank on these cameras), decrypts the firmware and downloads it as one zip; it only reads. On a 3.x camera it saves the same plain 4 MiB dump, a backup of the whole flash, and does not decrypt it: that firmware is AES-encrypted, and the Dump & decrypt & patch 3.x AES tab links to the toolkit that decrypts and patches it. CLI: `seek-fw dump`.
 
 ### Decrypt File/Slot (`#/decrypt`)
 
@@ -127,6 +127,10 @@ A Seek Scan carries the Mosaic's 206x156 core. Its factory block (flash `0x14020
 | output height                     | `+0x132A`           | 78        | 156            |
 
 **Read the camera** reads the block (twice; the reads must agree) on firmware 3.8.1.24 and shows the four fields. **Convert to Mosaic** is offered only when all four are exactly the Scan values, **Convert back to Scan** only when all four are exactly the Mosaic values; any other block is refused with each field's value. Only those bytes change: the serial, the calibration and every other byte of the block are written back as they were read. The write buttons stay off until the block has been downloaded as a backup. The camera erases the whole block and programs it in one commit, so a power cut in those seconds can leave it blank; the block is read back and compared byte for byte after every write. **Restore from a backup file** writes such a backup back, and accepts only a 65536-byte file whose four fields are one model and whose ids and serial are this camera's. Unplug and replug the camera after a write. The owner reports that after the conversion the camera works with Seek Simple Viewer, shows correct temperatures with SDK 4.4, and gives a full-resolution image like a Seek Thermal Compact or Mosaic C204; this tool's tests check the write, not what the host software does with it. CLI: `seek-fw scan check|to-mosaic|to-scan|restore <file>`.
+
+### Dump & decrypt & patch 3.x AES (`#/aes`)
+
+No camera needed. The tab holds two links to the [S Advanced Firmware Toolkit](https://github.com/yrambler2001/s-advanced-firmware-toolkit) ([web page](https://yrambler2001.github.io/s-advanced-firmware-toolkit/)), which dumps, decrypts and patches the AES-encrypted 3.x firmware. This site names a camera's firmware family AES when the first 8 KiB of its bootloader block (`0x14000000`) measure more than 7.90 bits per byte, whatever its version says: the AES cameras measured 7.976 to 7.980, every other bootloader 6.18 to 6.78. A 3.x camera whose bootloader is not encrypted is named "3.x, unencrypted bootloader", and one whose bootloader block could not be read is named from its version only. On all three the Info tab checks no slot, the Work with firmware slots tab refuses at once, and the Dump & decrypt 4.x/Nano, dump 3.x tab saves the plain dump without decrypting it. There is no CLI command for this tab: `seek-fw info`, `seek-fw slots` and `seek-fw dump` print its two links instead.
 
 ## Raise the frame rate (32 / 18 fps)
 
@@ -284,7 +288,7 @@ https://github.com/user-attachments/assets/96c10fa0-8efa-4740-90de-3be0fe72bd0e
 
 </details>
 
-1. **Back up the whole flash** on **Dump & decrypt 4.x/Nano**: press **Connect device**, pick the camera and press **Start dump**. It only reads. Keep the zip it downloads: it holds the 4 MiB flash image (`flash_dump_original.bin`) and the decrypted firmware, and to undo you can pick the zip itself in **Restore from full flash backup (.bin or .zip)…**. The one block no request reaches, `0x14060000`, holds no bank on this camera ([why it costs nothing](HOW_IT_WORKS.md#known-limitation-the-0x14060000-gap-on-4x-and-nano)).
+1. **Back up the whole flash** on **Dump & decrypt 4.x/Nano, dump 3.x**: press **Connect device**, pick the camera and press **Start dump**. It only reads. Keep the zip it downloads: it holds the 4 MiB flash image (`flash_dump_original.bin`) and the decrypted firmware, and to undo you can pick the zip itself in **Restore from full flash backup (.bin or .zip)…**. The one block no request reaches, `0x14060000`, holds no bank on this camera ([why it costs nothing](HOW_IT_WORKS.md#known-limitation-the-0x14060000-gap-on-4x-and-nano)).
 2. On **Info**, press **Read firmware version**: the firmware is 4.9.2.0.
 3. On **Work with firmware slots**, press **Read slots**. Each bank that holds 4.9.2.0 has **Make 18 FPS**.
 4. Press **Make 18 FPS in every bank**, read the plan, tick the box and press **Yes — patch … banks**.
@@ -413,7 +417,7 @@ CLI: `seek-fw preserve --out ./preserve-run` runs the same steps and asks before
 - **Unplug and replug.** The page says "NOW UNPLUG AND REPLUG THE CAMERA." No reset is sent, and a bank only runs after the camera starts again. The replug also ends the unlock described under [Safety and undo](#safety-and-undo).
 - **The check.** After **Read slots**, each patched bank says "Frame-rate patch applied: this image runs at 32 Hz." Then open the camera in the Seek app.
 
-**To undo**, unzip the backup and write each bank's decrypted file back with **Flash decrypted image…** on that bank (`seek-fw slots flash a <file> --acknowledge-risk`), or use **Restore from full flash backup (.bin or .zip)…** with a 4 MiB flash image, your preservation run file, or the zip of **Dump & decrypt 4.x/Nano** or **Dump all selectors**, picked as it is (`seek-fw slots restore a <file> --acknowledge-risk`). Then unplug and replug the camera.
+**To undo**, unzip the backup and write each bank's decrypted file back with **Flash decrypted image…** on that bank (`seek-fw slots flash a <file> --acknowledge-risk`), or use **Restore from full flash backup (.bin or .zip)…** with a 4 MiB flash image, your preservation run file, or the zip of **Dump & decrypt 4.x/Nano, dump 3.x** or **Dump all selectors**, picked as it is (`seek-fw slots restore a <file> --acknowledge-risk`). Then unplug and replug the camera.
 
 ### Every build the patch supports
 
@@ -454,7 +458,7 @@ npm ci && npm run build
 node packages/cli/dist/bin.js --help
 ```
 
-`npm link --workspace @seek-fw/cli` puts `seek-fw` on your `PATH`; otherwise use `node packages/cli/dist/bin.js` where this page says `seek-fw`. There is one command per tab: `seek-fw info` (Info), `seek-fw preserve` (Dump & decrypt 0.x/1.x), `seek-fw dump` (Dump & decrypt 4.x/Nano), `seek-fw decrypt file` and `decrypt slot` (Decrypt File/Slot), `seek-fw slots` (Work with firmware slots), and `seek-fw scan` (Seek Scan). `seek-fw <command> --help` lists each command's options, and [HOW_IT_WORKS.md](HOW_IT_WORKS.md#command-line-reference) has the common ones. On Linux the CLI needs the udev rule below.
+`npm link --workspace @seek-fw/cli` puts `seek-fw` on your `PATH`; otherwise use `node packages/cli/dist/bin.js` where this page says `seek-fw`. There is one command per tab: `seek-fw info` (Info), `seek-fw preserve` (Dump & decrypt 0.x/1.x), `seek-fw dump` (Dump & decrypt 4.x/Nano, dump 3.x), `seek-fw decrypt file` and `decrypt slot` (Decrypt File/Slot), `seek-fw slots` (Work with firmware slots), and `seek-fw scan` (Seek Scan). Dump & decrypt & patch 3.x AES has no command: where the page would point to that tab, the CLI prints its two links. `seek-fw <command> --help` lists each command's options, and [HOW_IT_WORKS.md](HOW_IT_WORKS.md#command-line-reference) has the common ones. On Linux the CLI needs the udev rule below.
 
 ## Browser and platform support
 

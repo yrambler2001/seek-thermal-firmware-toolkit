@@ -7,6 +7,12 @@ All notable changes to this project are listed here. The format follows [Keep a 
 ### Added
 
 - **Seek Scan** tab (`#/scan`) and `seek-fw scan check|to-mosaic|to-scan|restore <file>`: makes a Seek Scan on firmware 3.8.1.24 present itself as a Mosaic 206x156 by rewriting four fields of its factory block (0x14020000) over USB, converts it back, and restores the block from a backup. A block whose four fields are not exactly all-Scan or all-Mosaic is refused with each field's value; every other byte is written back as read. The backup is saved before every write (the page enables the write buttons only after the download), the block is re-read before the write and read back after it, and a restore file must be a 64 KiB backup of the same camera. In all 20 languages.
+- **Dump & decrypt & patch 3.x AES** tab (`#/aes`): two links to the toolkit that dumps, decrypts and patches the AES-encrypted 3.x firmware (GitHub and its web page). It uses no camera. The Info tab's tab guide has its row. In all 20 languages.
+- Firmware family **AES**: a camera whose bootloader block's first 8 KiB measure more than 7.90 bits per byte (Shannon entropy) is named AES, whatever its version; a 3.x camera below that is "3.x, unencrypted bootloader", and a 3.x camera whose bootloader block could not be read is named from its version only. On all three, Info (`seek-fw info`) shows the version, the serial and the family and checks no slot, key table, active-slot word or acceptance sum, so the page of errors those checks printed on a 3.x camera is gone; it points to the new tab, and on 3.8.1.24 to the Seek Scan tab. The Work with firmware slots tab (`seek-fw slots`) refuses at once, and the dump (`seek-fw dump`) still saves the plain 4 MiB dump but does not decrypt it. The CLI prints the new tab's two links. The emulator suites now run and pin the three 3.x corpus dumps (Seek Scan 3.8.1.24, HT-201 and HT-A1 3.10.1.25).
+
+### Changed
+
+- The **Dump & decrypt 4.x/Nano** tab is now **Dump & decrypt 4.x/Nano, dump 3.x**, in all 20 languages and in the CLI's help.
 
 ## [2.3.0] - 2026-12-08
 
