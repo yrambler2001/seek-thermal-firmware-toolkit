@@ -11,6 +11,7 @@ import core from './core';
 import decrypt from './decrypt';
 import info from './info';
 import preserve from './preserve';
+import scan from './scan';
 import shared from './shared';
 import slots from './slots';
 import v4 from './v4';
@@ -25,6 +26,7 @@ export const en = {
   v4,
   slots,
   preserve,
+  scan,
 } as const;
 
 export default en;

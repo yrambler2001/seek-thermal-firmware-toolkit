@@ -78,6 +78,10 @@ export default {
     'Prebere tri reže vdelane programske opreme (režo A, režo B in obnovitveno režo R), pokaže, kaj je v vsaki in iz katere se kamera zažene, ter lahko izpiše ali zapiše po eno režo naenkrat.',
   'tabs.slots.cameras': 'Kamere z vdelano programsko opremo 0.8.0.0 in novejšo.',
   'tabs.slots.writes': 'Da, po eno režo naenkrat, in vsak zapis prej vpraša.',
+  'tabs.scan.does':
+    'Pretvori Seek Scan v Mosaic 206x156 in nazaj s prepisom štirih polj tovarniškega bloka ter obnovi blok iz varnostne kopije.',
+  'tabs.scan.cameras': 'Seek Scan, pretvorjena ali ne, z vdelano programsko opremo 3.8.1.24.',
+  'tabs.scan.writes': 'Da, tovarniški blok, po varnostni kopiji, in vsak zapis prej vpraša.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

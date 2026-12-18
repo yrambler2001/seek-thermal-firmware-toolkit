@@ -78,6 +78,11 @@ export default {
     'Citește cele trei sloturi de firmware (slotul A, slotul B și slotul de recuperare R), arată ce conține fiecare și din care pornește camera și poate extrage sau scrie câte un slot pe rând.',
   'tabs.slots.cameras': 'Camere cu firmware 0.8.0.0 sau mai nou.',
   'tabs.slots.writes': 'Da, câte un slot pe rând, și fiecare scriere întreabă mai întâi.',
+  'tabs.scan.does':
+    'Convertește o Seek Scan în Mosaic 206x156 și înapoi rescriind patru câmpuri ale blocului de fabrică și restaurează blocul dintr-o copie de rezervă.',
+  'tabs.scan.cameras': 'Seek Scan, convertită sau nu, cu firmware 3.8.1.24.',
+  'tabs.scan.writes':
+    'Da, blocul de fabrică, după o copie de rezervă, și fiecare scriere întreabă mai întâi.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

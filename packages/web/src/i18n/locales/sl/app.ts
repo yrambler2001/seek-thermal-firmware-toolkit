@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Izpis in dešifriranje 4.x/Nano',
   'tab.decrypt': 'Dešifriranje datoteke/reže',
   'tab.slots': 'Delo z režami vdelane programske opreme',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Vdelana programska oprema Seek Thermal — {tab} (WebUSB)',
 
@@ -50,6 +51,8 @@ export default {
     'Dešifrira vdelano programsko opremo, ki jo že imate, na tem računalniku: celoten izpis bliskovnega pomnilnika ali eno režo vdelane programske opreme velikosti 64 KB. **Kamera ni potrebna**, zato to deluje brez priključene naprave in tudi v brskalnikih brez dostopa do USB. Datoteka se prebere tukaj in se nikoli ne naloži.',
   'intro.slots':
     'Prebere tri reže vdelane programske opreme v kameri — režo A, režo B in obnovitveno režo R — in pokaže, kaj je v vsaki, iz katere se kamera zažene in kaj ta izdaja zmore z njo, poleg tega pa še vdelano programsko opremo, ki teče v napravi, in njene ključe. Vse teče lokalno v vašem brskalniku. **Ta zavihek piše v bliskovni pomnilnik:** v eno režo lahko zapiše dešifrirano sliko ali surove bajte in vas vpraša pred vsakim zapisom.',
+  'intro.scan':
+    'Poskrbi, da se Seek Scan programu v računalniku predstavi kot jedro Mosaic 206x156 — senzor, ki ga nosi — tako da prek USB prepiše štiri polja njenega tovarniškega bloka, in jo pretvori nazaj. Zavrne vsako kamero, katere štiri polja se ne ujemajo natanko z enim od obeh modelov, pred vsakim pisanjem shrani blok in ga lahko obnovi iz te kopije. **Ta zavihek piše v pomnilnik flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

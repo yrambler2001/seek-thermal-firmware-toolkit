@@ -7,7 +7,7 @@
 import { useEffect, useState } from 'react';
 import { t, useLanguage } from '@/i18n';
 
-export type Route = 'info' | 'preserve' | 'v4' | 'decrypt' | 'slots';
+export type Route = 'info' | 'preserve' | 'v4' | 'decrypt' | 'slots' | 'scan';
 
 export const ROUTE_HREF: Readonly<Record<Route, string>> = {
   info: '#/',
@@ -15,10 +15,11 @@ export const ROUTE_HREF: Readonly<Record<Route, string>> = {
   v4: '#/v4',
   decrypt: '#/decrypt',
   slots: '#/slots',
+  scan: '#/scan',
 };
 
 /** The tabs in nav order. */
-export const ROUTES: readonly Route[] = ['info', 'preserve', 'v4', 'decrypt', 'slots'];
+export const ROUTES: readonly Route[] = ['info', 'preserve', 'v4', 'decrypt', 'slots', 'scan'];
 
 /**
  * A record whose values are read through `t()` each time, so they follow the
@@ -48,6 +49,7 @@ export function parseRoute(hash: string): Route {
   if (cleaned === 'v4') return 'v4';
   if (cleaned === 'decrypt') return 'decrypt';
   if (cleaned === 'slots') return 'slots';
+  if (cleaned === 'scan') return 'scan';
   return 'info';
 }
 

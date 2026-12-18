@@ -77,6 +77,11 @@ export default {
     'Lee las tres ranuras de firmware (ranura A, ranura B y ranura de recuperación R), muestra lo que contiene cada una y desde cuál arranca la cámara, y puede volcar o escribir una ranura cada vez.',
   'tabs.slots.cameras': 'Cámaras con firmware 0.8.0.0 y posteriores.',
   'tabs.slots.writes': 'Sí, una ranura cada vez, y cada escritura pregunta antes.',
+  'tabs.scan.does':
+    'Convierte una Seek Scan en Mosaic 206x156 y viceversa reescribiendo cuatro campos de su bloque de fábrica, y restaura el bloque desde una copia de seguridad.',
+  'tabs.scan.cameras': 'La Seek Scan, convertida o no, con firmware 3.8.1.24.',
+  'tabs.scan.writes':
+    'Sí, el bloque de fábrica, tras una copia de seguridad, y cada escritura pregunta antes.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

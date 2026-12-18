@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Nuskaityti ir iššifruoti 4.x/Nano',
   'tab.decrypt': 'Iššifruoti failą/lizdą',
   'tab.slots': 'Darbas su mikroprogramos lizdais',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal mikroprograma — {tab} (WebUSB)',
 
@@ -51,6 +52,8 @@ export default {
     'Iššifruoja jau turimą mikroprogramą šiame kompiuteryje: visą flash atminties išklotinę arba vieną 64 KB mikroprogramos lizdą. **Kamera nenaudojama**, todėl tai veikia ir nieko neprijungus, ir naršyklėse be USB prieigos. Failas skaitomas čia ir niekur neįkeliamas.',
   'intro.slots':
     'Nuskaito tris kameros mikroprogramos lizdus — lizdą A, lizdą B ir atkūrimo lizdą R — ir parodo, kas kiekviename yra, iš kurio kamera pasileidžia ir ką su juo gali padaryti šis leidimas, o šalia — įrenginyje veikiančią mikroprogramą ir raktus. Viskas vyksta vietoje, jūsų naršyklėje. **Šis skirtukas rašo į flash atmintį:** jis gali įrašyti vieną lizdą iš iššifruoto atvaizdo arba iš neapdorotų baitų ir prieš kiekvieną įrašymą paklausia.',
+  'intro.scan':
+    'Priverčia Seek Scan kompiuterio programai prisistatyti kaip Mosaic 206x156 branduoliui — jutikliui, kurį ji turi, — per USB perrašant keturis jos gamyklinio bloko laukus, ir konvertuoja atgal. Atmeta bet kurią kamerą, kurios keturi laukai tiksliai neatitinka vieno iš dviejų modelių, prieš kiekvieną rašymą išsaugo bloką ir gali jį atkurti iš tos kopijos. **Šis skirtukas rašo į „flash“ atmintį.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

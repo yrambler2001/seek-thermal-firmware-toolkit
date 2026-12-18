@@ -35,6 +35,7 @@ const TAB_LABELS = [
   'Dump & decrypt 4.x/Nano',
   'Decrypt File/Slot',
   'Work with firmware slots',
+  'Seek Scan',
 ];
 
 function goTo(hash: string): void {
@@ -64,7 +65,7 @@ afterEach(() => {
 });
 
 describe('the tabs', () => {
-  it('are five, in the owner-set order, with the owner-set labels, and the current one is marked', () => {
+  it('are six, in the owner-set order, with the owner-set labels, and the current one is marked', () => {
     window.location.hash = '#/';
     const { container, unmount } = render(<App support={READY} />);
 
@@ -148,7 +149,7 @@ describe('Info', () => {
     const hrefs = [...(table?.querySelectorAll('a') ?? [])].map((link) =>
       link.getAttribute('href'),
     );
-    expect(hrefs).toEqual(['#/', '#/preserve', '#/v4', '#/decrypt', '#/slots']);
+    expect(hrefs).toEqual(['#/', '#/preserve', '#/v4', '#/decrypt', '#/slots', '#/scan']);
     unmount();
   });
 });

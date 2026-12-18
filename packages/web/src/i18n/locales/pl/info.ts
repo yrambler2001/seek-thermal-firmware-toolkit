@@ -79,6 +79,10 @@ export default {
     'Odczytuje trzy sloty firmware (slot A, slot B i slot odzyskiwania R), pokazuje, co zawiera każdy z nich i z którego kamera się uruchamia, i może zrzucić lub zapisać jeden slot naraz.',
   'tabs.slots.cameras': 'Kamery z firmware 0.8.0.0 i nowszym.',
   'tabs.slots.writes': 'Tak, jeden slot naraz, i każdy zapis najpierw pyta.',
+  'tabs.scan.does':
+    'Konwertuje Seek Scan na Mosaic 206x156 i z powrotem, zmieniając cztery pola bloku fabrycznego, oraz przywraca blok z kopii zapasowej.',
+  'tabs.scan.cameras': 'Seek Scan, przekonwertowana lub nie, z firmware 3.8.1.24.',
+  'tabs.scan.writes': 'Tak, blok fabryczny, po kopii zapasowej, i każdy zapis najpierw pyta.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

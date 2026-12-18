@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Auslesen & entschlüsseln 4.x/Nano',
   'tab.decrypt': 'Datei/Slot entschlüsseln',
   'tab.slots': 'Firmware-Slots bearbeiten',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal Firmware — {tab} (WebUSB)',
 
@@ -51,6 +52,8 @@ export default {
     'Entschlüsselt Firmware, die Sie bereits haben, auf diesem Computer: ein vollständiges Flash-Abbild oder einen einzelnen 64-KB-Firmware-Slot. **Es wird keine Kamera verwendet**, das funktioniert also auch ohne angeschlossenes Gerät und in Browsern ohne USB-Zugriff. Die Datei wird hier gelesen und nie hochgeladen.',
   'intro.slots':
     'Liest die drei Firmware-Slots der Kamera — Slot A, Slot B und Recovery-Slot R — und zeigt, was jeder enthält, aus welchem die Kamera startet und was dieser Build damit tun kann, daneben die laufende Firmware und die Schlüssel des Geräts. Alles läuft lokal in Ihrem Browser. **Dieser Tab schreibt in den Flash-Speicher:** Er kann einen Slot aus einem entschlüsselten Image oder aus Rohdaten beschreiben und fragt vor jedem Schreibvorgang nach.',
+  'intro.scan':
+    'Lässt eine Seek Scan sich gegenüber der Software auf dem Rechner als Mosaic-206x156-Kern ausgeben, den Sensor, den sie trägt, indem vier Felder ihres Werksblocks über USB neu geschrieben werden, und wandelt sie zurück. Jede Kamera, deren vier Felder nicht genau einem der beiden Modelle entsprechen, wird abgelehnt; vor jedem Schreiben wird der Block gesichert und kann aus dieser Sicherung wiederhergestellt werden. **Dieser Tab schreibt in den Flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

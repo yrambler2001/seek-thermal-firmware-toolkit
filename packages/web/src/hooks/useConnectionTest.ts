@@ -23,6 +23,7 @@ const READY_LINE: Readonly<Record<Route, string>> = {
   v4: 'transport works — ready to dump',
   decrypt: 'transport works — this tab does not need the camera',
   slots: 'transport works — press "Read slots" to see the three firmware banks',
+  scan: 'transport works — press "Read the camera" to see the factory block\'s four fields',
 };
 
 export interface ConnectionTestParams {

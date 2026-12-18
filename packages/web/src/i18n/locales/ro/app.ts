@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Extragere și decriptare 4.x/Nano',
   'tab.decrypt': 'Decriptare fișier/slot',
   'tab.slots': 'Lucru cu sloturile de firmware',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 
@@ -50,6 +51,8 @@ export default {
     'Decriptează firmware pe care îl aveți deja, pe acest calculator: un dump complet al memoriei flash sau un singur slot de firmware de 64 KB. **Nu se folosește nicio cameră**, așa că funcționează fără nimic conectat și în browserele care nu au acces la USB. Fișierul este citit aici și nu este încărcat niciodată.',
   'intro.slots':
     'Citește cele trei sloturi de firmware ale camerei — slotul A, slotul B și slotul de recuperare R — și arată ce conține fiecare, din care pornește camera și ce permite acest build să facă cu el, alături de firmware-ul care rulează pe dispozitiv și de chei. Totul rulează local, în browserul dumneavoastră. **Această filă scrie în memoria flash:** poate scrie un slot dintr-o imagine decriptată sau din octeți bruți și vă întreabă înainte de fiecare scriere.',
+  'intro.scan':
+    'Face ca o Seek Scan să se prezinte programului de pe computer ca un nucleu Mosaic 206x156, senzorul pe care îl are, rescriind prin USB patru câmpuri ale blocului ei de fabrică, și o convertește înapoi. Refuză orice cameră ale cărei patru câmpuri nu corespund exact unuia dintre cele două modele, salvează blocul înaintea fiecărei scrieri și îl poate restaura din acea copie. **Această filă scrie în memoria flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

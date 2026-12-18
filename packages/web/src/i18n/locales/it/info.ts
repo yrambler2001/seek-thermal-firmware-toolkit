@@ -78,6 +78,11 @@ export default {
     'Legge i tre slot del firmware (slot A, slot B e slot di recupero R), mostra cosa contiene ciascuno e da quale si avvia la termocamera, e può estrarre o scrivere uno slot alla volta.',
   'tabs.slots.cameras': 'Termocamere con firmware 0.8.0.0 o successivo.',
   'tabs.slots.writes': 'Sì, uno slot alla volta, e ogni scrittura chiede prima conferma.',
+  'tabs.scan.does':
+    'Converte una Seek Scan in Mosaic 206x156 e viceversa riscrivendo quattro campi del suo blocco di fabbrica, e ripristina il blocco da un backup.',
+  'tabs.scan.cameras': 'La Seek Scan, convertita o no, con firmware 3.8.1.24.',
+  'tabs.scan.writes':
+    'Sì, il blocco di fabbrica, dopo un backup, e ogni scrittura chiede prima conferma.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

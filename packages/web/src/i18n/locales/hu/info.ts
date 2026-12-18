@@ -79,6 +79,11 @@ export default {
     'Kiolvassa a három firmware-slotot (az A-slotot, a B-slotot és a helyreállító R-slotot), megmutatja, mit tartalmaz mindegyik, és melyikről indul a kamera, és egyszerre egy slotot tud kiolvasni vagy írni.',
   'tabs.slots.cameras': '0.8.0.0-s és újabb firmware-es kamerák.',
   'tabs.slots.writes': 'Igen, egyszerre egy slotot, és minden írás előbb rákérdez.',
+  'tabs.scan.does':
+    'Seek Scant alakít Mosaic 206x156-tá és vissza a gyári blokk négy mezőjének átírásával, és biztonsági mentésből visszaállítja a blokkot.',
+  'tabs.scan.cameras': 'A Seek Scan, átalakítva vagy sem, 3.8.1.24-es firmware-rel.',
+  'tabs.scan.writes':
+    'Igen, a gyári blokkot, biztonsági mentés után, és minden írás előbb rákérdez.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

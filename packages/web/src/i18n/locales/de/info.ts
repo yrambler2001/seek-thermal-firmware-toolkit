@@ -79,6 +79,11 @@ export default {
     'Liest die drei Firmware-Slots (Slot A, Slot B und Recovery-Slot R), zeigt, was jeder enthält und aus welchem die Kamera startet, und kann jeweils einen Slot auslesen oder beschreiben.',
   'tabs.slots.cameras': 'Kameras mit Firmware 0.8.0.0 und neuer.',
   'tabs.slots.writes': 'Ja, jeweils einen Slot, und jeder Schreibvorgang fragt vorher nach.',
+  'tabs.scan.does':
+    'Wandelt eine Seek Scan in eine Mosaic 206x156 und zurück, indem vier Felder ihres Werksblocks neu geschrieben werden, und stellt den Block aus einer Sicherung wieder her.',
+  'tabs.scan.cameras': 'Die Seek Scan, umgewandelt oder nicht, mit Firmware 3.8.1.24.',
+  'tabs.scan.writes':
+    'Ja, den Werksblock, nach einer Sicherung, und jeder Schreibvorgang fragt vorher nach.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

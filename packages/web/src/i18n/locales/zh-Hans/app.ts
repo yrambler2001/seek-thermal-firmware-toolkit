@@ -27,6 +27,7 @@ export default {
   'tab.v4': '导出并解密 4.x/Nano',
   'tab.decrypt': '解密文件/槽位',
   'tab.slots': '固件槽位操作',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal 固件 — {tab}（WebUSB）',
 
@@ -50,6 +51,8 @@ export default {
     '在这台电脑上解密你已有的固件：一份完整的闪存镜像，或单个 64 KB 固件槽位。**不使用相机**，因此不连接任何设备也能使用，在没有 USB 访问权限的浏览器中也能使用。文件只在本地读取，绝不上传。',
   'intro.slots':
     '读取相机的三个固件槽位——槽位 A、槽位 B 和恢复槽位 R——显示每个槽位存放的内容、相机从哪个槽位启动，以及此版本能对它做什么，旁边列出设备正在运行的固件和密钥。一切都在你的浏览器本地运行。**此标签页会写入闪存：**它可以用解密后的镜像或原始字节写入一个槽位，并在每次写入前征求确认。',
+  'intro.scan':
+    '通过 USB 改写 Seek Scan 出厂数据块中的四个字段，使其在电脑软件面前自报为 Mosaic 206x156 核心（即它所搭载的传感器），也可转换回去。四个字段不完全符合两种型号之一的相机一律拒绝；每次写入前都会保存数据块，并可从该备份恢复。**此标签页会写入闪存。**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title': '**iOS 和 iPadOS 上没有 WebUSB，**因此这台设备无法读取相机的闪存。',

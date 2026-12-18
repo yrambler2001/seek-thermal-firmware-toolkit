@@ -78,6 +78,10 @@ export default {
     'Loeb kolme püsivarapesa (pesa A, pesa B ja taastepesa R), näitab, mida igaüks sisaldab ja millisest kaamera käivitub, ning saab korraga teha tõmmise ühest pesast või kirjutada ühte pesasse.',
   'tabs.slots.cameras': 'Kaamerad püsivaraga 0.8.0.0 ja uuem.',
   'tabs.slots.writes': 'Jah, üks pesa korraga, ja iga kirjutamine küsib enne luba.',
+  'tabs.scan.does':
+    'Teisendab Seek Scani Mosaic 206x156-ks ja tagasi, kirjutades üle tehaseploki neli välja, ning taastab ploki varukoopiast.',
+  'tabs.scan.cameras': 'Seek Scan, teisendatud või mitte, püsivaraga 3.8.1.24.',
+  'tabs.scan.writes': 'Jah, tehaseploki, pärast varukoopiat, ja iga kirjutamine küsib enne luba.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

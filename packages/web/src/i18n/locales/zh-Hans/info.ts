@@ -75,6 +75,10 @@ export default {
     '读取三个固件槽位（槽位 A、槽位 B 和恢复槽位 R），显示每个槽位存放的内容以及相机从哪个槽位启动，并可以一次导出或写入一个槽位。',
   'tabs.slots.cameras': '运行 0.8.0.0 及更新固件的相机。',
   'tabs.slots.writes': '是，一次一个槽位，每次写入前都会先征求确认。',
+  'tabs.scan.does':
+    '通过改写出厂数据块的四个字段，将 Seek Scan 转换为 Mosaic 206x156 或转换回去，并可从备份恢复数据块。',
+  'tabs.scan.cameras': '运行固件 3.8.1.24 的 Seek Scan（无论是否已转换）。',
+  'tabs.scan.writes': '是，写出厂数据块，先备份，且每次写入前都会先征求确认。',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

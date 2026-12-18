@@ -8,7 +8,7 @@
  */
 
 import type { ReactElement } from 'react';
-import { Archive, FileKey2, Info, Layers, Thermometer } from 'lucide-react';
+import { Archive, FileKey2, Info, Layers, Shuffle, Thermometer } from 'lucide-react';
 import { REPO_URL } from '@seek-fw/core';
 import { useT } from '@/i18n';
 import { ROUTE_HREF, ROUTE_LABEL, ROUTES, type Route } from '@/lib/routing';
@@ -44,15 +44,16 @@ const ICONS: Readonly<Record<Route, ReactElement>> = {
   v4: <Archive className="size-4" />,
   decrypt: <FileKey2 className="size-4" />,
   slots: <Layers className="size-4" />,
+  scan: <Shuffle className="size-4" />,
 };
 
-/* Only the slots tab writes without a guided run: its writes ask first, one bank
- * at a time. The 0.x/1.x tab writes too, but as a guided run that asks before
+/* Only the slots and Seek Scan tabs write without a guided run: their writes ask
+ * first, one bank (or the one factory block) at a time. The 0.x/1.x tab writes too, but as a guided run that asks before
  * each write and puts the camera back, so it reads like the dump tabs. */
 const NAV: readonly NavItem[] = ROUTES.map((route) => ({
   route,
   icon: ICONS[route],
-  danger: route === 'slots',
+  danger: route === 'slots' || route === 'scan',
 }));
 
 export function AppHeader({ route, connected, canUseUsb }: AppHeaderProps): ReactElement {
@@ -64,7 +65,7 @@ export function AppHeader({ route, connected, canUseUsb }: AppHeaderProps): Reac
         aria-hidden="true"
         className={cn(
           'absolute inset-x-0 top-0 h-0.5',
-          route === 'slots' ? 'bg-destructive' : 'bg-primary/70',
+          route === 'slots' || route === 'scan' ? 'bg-destructive' : 'bg-primary/70',
         )}
       />
       <div className="mx-auto w-full max-w-[64rem] px-4 pt-5 pb-0 sm:px-6">

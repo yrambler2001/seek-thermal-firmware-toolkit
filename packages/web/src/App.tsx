@@ -1,5 +1,5 @@
 /**
- * The shell: the masthead, the support banner, the five-tab nav and the Connect
+ * The shell: the masthead, the support banner, the six-tab nav and the Connect
  * panel that the camera tabs share — then whichever tab the hash selects.
  *
  * All the state that outlives a tab lives here (the device, the run lock, the
@@ -22,6 +22,7 @@ import { useOfflineDecrypt } from './hooks/useOfflineDecrypt';
 import { usePreservePanel } from './hooks/usePreservePanel';
 import { useRunner } from './hooks/useRunner';
 import { useSlotFileDecrypt } from './hooks/useSlotFileDecrypt';
+import { useScanPanel } from './hooks/useScanPanel';
 import { useSlotsPanel } from './hooks/useSlotsPanel';
 import { useT } from './i18n';
 import { reportInUseElsewhere, withCameraLock } from './lib/camera-lock';
@@ -32,6 +33,7 @@ import { detectSupport, readBrowserEnvironment, type SupportStatus } from './lib
 import { DecryptView } from './views/DecryptView';
 import { InfoView } from './views/InfoView';
 import { PreserveView } from './views/PreserveView';
+import { ScanView } from './views/ScanView';
 import { SlotsView } from './views/SlotsView';
 import { V4View } from './views/V4View';
 
@@ -78,6 +80,8 @@ export function App({ support }: AppProps = {}): ReactElement {
 
   const slots = useSlotsPanel({ runner, device, form: options, onOptionsFailure });
 
+  const scan = useScanPanel({ runner, device, form: options });
+
   const offline = useOfflineDecrypt({ id: 'offline', runner });
   const slotFile = useSlotFileDecrypt();
 
@@ -90,9 +94,11 @@ export function App({ support }: AppProps = {}): ReactElement {
       ? preserve.phaseReporters[preserve.activePhase ?? 'read-build']
       : route === 'slots'
         ? slots.reporter
-        : route === 'v4'
-          ? dump.reporter
-          : info.reporter;
+        : route === 'scan'
+          ? scan.reporter
+          : route === 'v4'
+            ? dump.reporter
+            : info.reporter;
   const { testing, test } = useConnectionTest({
     runner,
     device,
@@ -186,6 +192,8 @@ export function App({ support }: AppProps = {}): ReactElement {
           />
         ) : route === 'decrypt' ? (
           <DecryptView offline={offline} slotFile={slotFile} busy={runner.busy} />
+        ) : route === 'scan' ? (
+          <ScanView scan={scan} connected={device.device !== null} busy={runner.busy} />
         ) : (
           <SlotsView slots={slots} connected={device.device !== null} busy={runner.busy} />
         )}

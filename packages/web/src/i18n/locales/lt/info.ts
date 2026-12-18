@@ -79,6 +79,11 @@ export default {
     'Nuskaito tris mikroprogramos lizdus (lizdą A, lizdą B ir atkūrimo lizdą R), parodo, kas kiekviename yra ir iš kurio kamera pasileidžia, ir gali nuskaityti arba įrašyti po vieną lizdą.',
   'tabs.slots.cameras': 'Kameros su 0.8.0.0 ir naujesne mikroprograma.',
   'tabs.slots.writes': 'Taip, po vieną lizdą, ir prieš kiekvieną įrašymą paklausia.',
+  'tabs.scan.does':
+    'Konvertuoja Seek Scan į Mosaic 206x156 ir atgal, perrašydamas keturis gamyklinio bloko laukus, ir atkuria bloką iš atsarginės kopijos.',
+  'tabs.scan.cameras': 'Seek Scan, konvertuota ar ne, su mikroprograma 3.8.1.24.',
+  'tabs.scan.writes':
+    'Taip, gamyklinį bloką, po atsarginės kopijos, ir prieš kiekvieną įrašymą paklausia.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

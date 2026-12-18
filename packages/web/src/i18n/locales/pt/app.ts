@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Dump e desencriptação 4.x/Nano',
   'tab.decrypt': 'Desencriptar ficheiro/ranhura',
   'tab.slots': 'Gerir ranhuras de firmware',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 
@@ -50,6 +51,8 @@ export default {
     'Desencripta firmware que já tem, neste computador: um dump completo da flash ou uma ranhura de firmware de 64 KB. **Não usa nenhuma câmara**, por isso funciona sem nada conectado e em browsers sem acesso a USB. O ficheiro é lido aqui e nunca é enviado.',
   'intro.slots':
     'Lê as três ranhuras de firmware da câmara — ranhura A, ranhura B e ranhura de recuperação R — e mostra o que cada uma contém, a partir de qual a câmara arranca e o que esta compilação pode fazer com ela, com o firmware em execução e as chaves do dispositivo ao lado. Tudo corre localmente no seu browser. **Este separador escreve na memória flash:** pode escrever uma ranhura a partir de uma imagem desencriptada ou de bytes em bruto, e pede confirmação antes de cada escrita.',
+  'intro.scan':
+    'Faz uma Seek Scan apresentar-se ao programa do computador como um núcleo Mosaic 206x156, o sensor que traz, reescrevendo por USB quatro campos do seu bloco de fábrica, e converte-a de volta. Recusa qualquer câmara cujos quatro campos não correspondam exatamente a um dos dois modelos, guarda o bloco antes de cada escrita e pode restaurá-lo a partir dessa cópia. **Este separador escreve na memória flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

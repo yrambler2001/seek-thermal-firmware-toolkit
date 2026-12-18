@@ -79,6 +79,11 @@ export default {
   'tabs.slots.cameras': 'Caméras en firmware 0.8.0.0 et plus récent.',
   'tabs.slots.writes':
     'Oui, un emplacement à la fois, et chaque écriture demande d’abord confirmation.',
+  'tabs.scan.does':
+    'Convertit une Seek Scan en Mosaic 206x156 et inversement en réécrivant quatre champs de son bloc d’usine, et restaure le bloc depuis une sauvegarde.',
+  'tabs.scan.cameras': 'La Seek Scan, convertie ou non, en firmware 3.8.1.24.',
+  'tabs.scan.writes':
+    'Oui, le bloc d’usine, après une sauvegarde, et chaque écriture demande d’abord confirmation.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Zrzut i odszyfrowanie 4.x/Nano',
   'tab.decrypt': 'Odszyfruj plik/slot',
   'tab.slots': 'Sloty firmware',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal Firmware — {tab} (WebUSB)',
 
@@ -50,6 +51,8 @@ export default {
     'Odszyfrowuje firmware, który już masz, na tym komputerze: cały zrzut pamięci flash albo jeden 64 KB slot firmware. **Kamera nie jest używana**, więc działa to bez niczego podłączonego i w przeglądarkach bez dostępu do USB. Plik jest odczytywany tutaj i nigdy nie jest wysyłany.',
   'intro.slots':
     'Odczytuje trzy sloty firmware kamery — slot A, slot B i slot odzyskiwania R — i pokazuje, co zawiera każdy z nich, z którego kamera się uruchamia i co ta kompilacja może z nim zrobić, a obok działający firmware urządzenia i jego klucze. Wszystko działa lokalnie w przeglądarce. **Ta karta zapisuje do pamięci flash:** może zapisać jeden slot odszyfrowanym obrazem lub surowymi bajtami i pyta przed każdym zapisem.',
+  'intro.scan':
+    'Sprawia, że Seek Scan przedstawia się programowi na komputerze jako rdzeń Mosaic 206x156 — sensor, który w niej jest — przez zapisanie przez USB czterech pól jej bloku fabrycznego, i konwertuje z powrotem. Odrzuca każdą kamerę, której cztery pola nie odpowiadają dokładnie jednemu z dwóch modeli, zapisuje kopię bloku przed każdym zapisem i potrafi go z niej przywrócić. **Ta karta zapisuje do pamięci flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

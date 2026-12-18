@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Výpis a dešifrování 4.x/Nano',
   'tab.decrypt': 'Dešifrovat soubor/slot',
   'tab.slots': 'Práce se sloty firmwaru',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 
@@ -50,6 +51,8 @@ export default {
     'Dešifruje firmware, který už máte, přímo na tomto počítači: celý výpis paměti flash nebo jeden slot firmwaru o velikosti 64 KB. **Nepoužívá se žádná kamera**, takže to funguje, i když nic není připojeno, a také v prohlížečích bez přístupu k USB. Soubor se čte zde a nikdy se nenahrává.',
   'intro.slots':
     'Přečte tři sloty firmwaru kamery — slot A, slot B a slot pro obnovu R — a ukáže, co který obsahuje, ze kterého kamera startuje a co s ním toto sestavení dokáže, a vedle nich běžící firmware zařízení a jeho klíče. Vše běží místně ve vašem prohlížeči. **Tato karta zapisuje do paměti flash:** dokáže zapsat jeden slot z dešifrovaného obrazu nebo ze surových bajtů a před každým zápisem se zeptá.',
+  'intro.scan':
+    'Přiměje Seek Scan, aby se programu v počítači hlásila jako jádro Mosaic 206x156 — senzor, který v ní je — přepsáním čtyř polí jejího továrního bloku přes USB, a převede ji zpět. Odmítne každou kameru, jejíž čtyři pole neodpovídají přesně jednomu ze dvou modelů, před každým zápisem blok uloží a umí ho z té zálohy obnovit. **Tato karta zapisuje do flash paměti.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

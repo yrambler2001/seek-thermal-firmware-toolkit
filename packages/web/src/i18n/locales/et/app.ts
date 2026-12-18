@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Tõmmis ja dekrüptimine 4.x/Nano',
   'tab.decrypt': 'Faili/pesa dekrüptimine',
   'tab.slots': 'Püsivarapesad',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermali püsivara — {tab} (WebUSB)',
 
@@ -50,6 +51,8 @@ export default {
     'Dekrüptib püsivara, mis teil juba on, selles arvutis: kogu välkmälu tõmmise või ühe 64 KB püsivarapesa. **Kaamerat ei kasutata**, nii et see töötab ka siis, kui midagi pole ühendatud, ja brauserites, millel USB-juurdepääs puudub. Fail loetakse siin ja seda ei laadita kunagi üles.',
   'intro.slots':
     'Loeb kaamera kolme püsivarapesa — pesa A, pesa B ja taastepesa R — ning näitab, mida igaüks sisaldab, millisest kaamera käivitub ja mida see järk sellega teha saab, ning nende kõrval seadme töötavat püsivara ja võtmeid. Kõik toimub kohapeal teie brauseris. **See vahekaart kirjutab välkmällu:** see saab kirjutada ühte pesasse dekrüptitud kujutise või toorbaidid ning küsib enne iga kirjutamist.',
+  'intro.scan':
+    'Paneb Seek Scani arvuti tarkvarale end esitlema Mosaic 206x156 tuumana — anduriga, mis selles on — kirjutades USB kaudu üle tema tehaseploki neli välja, ja teisendab tagasi. Keeldub igast kaamerast, mille neli välja ei vasta täpselt ühele kahest mudelist, salvestab ploki enne iga kirjutamist ja oskab selle sellest koopiast taastada. **See vaheleht kirjutab välkmällu.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

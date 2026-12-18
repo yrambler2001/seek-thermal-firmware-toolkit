@@ -82,6 +82,12 @@ function tabGuides(): readonly TabGuide[] {
       cameras: t('info:tabs.slots.cameras'),
       writes: t('info:tabs.slots.writes'),
     },
+    {
+      route: 'scan',
+      does: t('info:tabs.scan.does'),
+      cameras: t('info:tabs.scan.cameras'),
+      writes: t('info:tabs.scan.writes'),
+    },
   ];
 }
 

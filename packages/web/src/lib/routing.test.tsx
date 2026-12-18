@@ -15,14 +15,15 @@ afterEach(() => {
 });
 
 describe('the tabs', () => {
-  it('are the five tabs, in the owner-set order and with the owner-set labels', () => {
-    expect(ROUTES).toEqual(['info', 'preserve', 'v4', 'decrypt', 'slots']);
+  it('are the six tabs, in the owner-set order and with the owner-set labels', () => {
+    expect(ROUTES).toEqual(['info', 'preserve', 'v4', 'decrypt', 'slots', 'scan']);
     expect(ROUTES.map((route) => ROUTE_LABEL[route])).toEqual([
       'Info',
       'Dump & decrypt 0.x/1.x',
       'Dump & decrypt 4.x/Nano',
       'Decrypt File/Slot',
       'Work with firmware slots',
+      'Seek Scan',
     ]);
   });
 
@@ -33,6 +34,7 @@ describe('the tabs', () => {
       '#/v4',
       '#/decrypt',
       '#/slots',
+      '#/scan',
     ]);
     for (const route of ROUTES) {
       expect(parseRoute(ROUTE_HREF[route])).toBe(route);

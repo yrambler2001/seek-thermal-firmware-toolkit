@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Nolasīt un atšifrēt 4.x/Nano',
   'tab.decrypt': 'Atšifrēt failu/slotu',
   'tab.slots': 'Darbs ar aparātprogrammatūras slotiem',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal aparātprogrammatūra — {tab} (WebUSB)',
 
@@ -50,6 +51,8 @@ export default {
     'Atšifrē aparātprogrammatūru, kas jums jau ir, šajā datorā: visas zibatmiņas izmeti vai vienu 64 KB aparātprogrammatūras slotu. **Kamera netiek izmantota**, tāpēc tas darbojas arī tad, ja nekas nav pievienots, un pārlūkprogrammās bez USB piekļuves. Fails tiek nolasīts šeit un nekad netiek augšupielādēts.',
   'intro.slots':
     'Nolasa trīs kameras aparātprogrammatūras slotus — slotu A, slotu B un atkopšanas slotu R — un parāda, kas ir katrā, no kura kamera sāknējas un ko šis būvējums ar to var izdarīt, un blakus tiem — ierīcē strādājošo aparātprogrammatūru un atslēgas. Viss notiek lokāli jūsu pārlūkprogrammā. **Šī cilne raksta zibatmiņā:** tā var ierakstīt vienu slotu no atšifrēta attēla vai no neapstrādātiem baitiem un pirms katras ierakstīšanas pajautā.',
+  'intro.scan':
+    'Liek Seek Scan datora programmai pieteikties kā Mosaic 206x156 kodolam — sensoram, kas tajā ir —, caur USB pārrakstot četrus tās rūpnīcas bloka laukus, un pārveido atpakaļ. Noraida jebkuru kameru, kuras četri lauki precīzi neatbilst vienam no diviem modeļiem, pirms katras rakstīšanas saglabā bloku un var to atjaunot no šīs kopijas. **Šī cilne raksta zibatmiņā.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

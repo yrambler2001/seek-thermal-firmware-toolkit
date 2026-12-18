@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Extraire et déchiffrer 4.x/Nano',
   'tab.decrypt': 'Déchiffrer fichier/emplacement',
   'tab.slots': 'Emplacements du firmware',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 
@@ -50,6 +51,8 @@ export default {
     'Déchiffre, sur cet ordinateur, un firmware que vous avez déjà : un dump complet de la mémoire flash, ou un seul emplacement de firmware de 64 Ko. **Aucune caméra n’est utilisée** : cela fonctionne sans rien de branché, et dans les navigateurs sans accès USB. Le fichier est lu ici et n’est jamais envoyé.',
   'intro.slots':
     'Lit les trois emplacements de firmware de la caméra — emplacement A, emplacement B et emplacement de secours R — et montre ce que contient chacun, celui depuis lequel la caméra démarre et ce que ce build permet d’en faire, avec à côté le firmware en cours et les clés de l’appareil. Tout s’exécute localement dans votre navigateur. **Cet onglet écrit dans la mémoire flash :** il peut écrire un emplacement à partir d’une image déchiffrée ou d’octets bruts, et demande confirmation avant chaque écriture.',
+  'intro.scan':
+    'Fait se présenter une Seek Scan au logiciel de l’ordinateur comme un cœur Mosaic 206x156, le capteur qu’elle embarque, en réécrivant par USB quatre champs de son bloc d’usine, et la reconvertit. Refuse toute caméra dont les quatre champs ne correspondent pas exactement à l’un des deux modèles, sauvegarde le bloc avant chaque écriture et peut le restaurer depuis cette sauvegarde. **Cet onglet écrit dans la mémoire flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

@@ -77,6 +77,10 @@ export default {
     'Prečíta tri sloty firmvéru (slot A, slot B a slot na obnovu R), ukáže, čo ktorý obsahuje a z ktorého kamera štartuje, a dokáže vypísať alebo zapísať vždy jeden slot.',
   'tabs.slots.cameras': 'Kamery s firmvérom 0.8.0.0 a novším.',
   'tabs.slots.writes': 'Áno, vždy jeden slot, a každý zápis sa najprv opýta.',
+  'tabs.scan.does':
+    'Prevádza Seek Scan na Mosaic 206x156 a späť prepísaním štyroch polí továrenského bloku a obnovuje blok zo zálohy.',
+  'tabs.scan.cameras': 'Seek Scan, prevedená aj neprevedená, s firmvérom 3.8.1.24.',
+  'tabs.scan.writes': 'Áno, továrenský blok, po zálohe, a každý zápis sa najprv opýta.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

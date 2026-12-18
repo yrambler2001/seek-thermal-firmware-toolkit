@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Estrai e decifra 4.x/Nano',
   'tab.decrypt': 'Decifra file/slot',
   'tab.slots': 'Gestisci gli slot del firmware',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 
@@ -51,6 +52,8 @@ export default {
     'Decifra un firmware che hai già, su questo computer: un dump completo della flash o un singolo slot del firmware da 64 KB. **Non serve nessuna termocamera**, quindi funziona senza nulla collegato e anche nei browser senza accesso USB. Il file viene letto qui e non viene mai caricato.',
   'intro.slots':
     'Legge i tre slot del firmware della termocamera (slot A, slot B e slot di recupero R) e mostra cosa contiene ciascuno, da quale si avvia la termocamera e cosa può farci questa build, con accanto il firmware in esecuzione e le chiavi del dispositivo. Tutto avviene in locale nel browser. **Questa scheda scrive nella memoria flash:** può scrivere uno slot da un’immagine decifrata o da byte grezzi, e chiede conferma prima di ogni scrittura.',
+  'intro.scan':
+    'Fa presentare una Seek Scan al programma sul computer come un nucleo Mosaic 206x156, il sensore che monta, riscrivendo via USB quattro campi del suo blocco di fabbrica, e la riconverte. Rifiuta qualsiasi fotocamera i cui quattro campi non corrispondano esattamente a uno dei due modelli, salva il blocco prima di ogni scrittura e può ripristinarlo da quel backup. **Questa scheda scrive nella memoria flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

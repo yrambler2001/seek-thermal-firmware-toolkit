@@ -77,6 +77,10 @@ export default {
     'Reads the three firmware banks (slot A, slot B and recovery R), shows what each holds and which one the camera boots, and can dump or write one bank at a time.',
   'tabs.slots.cameras': 'Cameras on 0.8.0.0 and newer firmware.',
   'tabs.slots.writes': 'Yes, one bank at a time, and each write asks first.',
+  'tabs.scan.does':
+    'Converts a Seek Scan to a Mosaic 206x156 and back by rewriting four fields of its factory block, and restores the block from a backup.',
+  'tabs.scan.cameras': 'The Seek Scan, converted or not, on firmware 3.8.1.24.',
+  'tabs.scan.writes': 'Yes, the factory block, after a backup, and each write asks first.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Iščitavanje i dešifrovanje 4.x/Nano',
   'tab.decrypt': 'Dešifrovanje datoteke/slota',
   'tab.slots': 'Rad sa slotovima firmvera',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal firmver — {tab} (WebUSB)',
 
@@ -50,6 +51,8 @@ export default {
     'Dešifruje firmver koji već imate, na ovom računaru: kopiju celog fleša ili jedan slot firmvera od 64 KB. **Kamera se ne koristi**, pa ovo radi i kada ništa nije priključeno, i u pregledačima koji nemaju pristup USB-u. Datoteka se čita ovde i nikada se ne otprema.',
   'intro.slots':
     'Čita tri slota firmvera kamere — slot A, slot B i slot za oporavak R — i pokazuje šta svaki sadrži, iz kog se kamera pokreće i šta se na ovom izdanju može uraditi s njim, uz firmver i ključeve koje uređaj trenutno koristi. Sve se izvršava lokalno u vašem pregledaču. **Ova kartica upisuje u fleš:** može da upiše jedan slot iz dešifrovane slike ili iz sirovih bajtova, i pita pre svakog upisa.',
+  'intro.scan':
+    'Navodi Seek Scan da se programu na računaru predstavlja kao jezgro Mosaic 206x156 — senzor koji nosi — prepisivanjem četiri polja njenog fabričkog bloka preko USB-a, i konvertuje je nazad. Odbija svaku kameru čija četiri polja ne odgovaraju tačno jednom od dva modela, čuva blok pre svakog upisa i može da ga vrati iz te kopije. **Ova kartica upisuje u fleš memoriju.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

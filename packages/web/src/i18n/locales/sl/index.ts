@@ -98,10 +98,11 @@ import core from './core';
 import decrypt from './decrypt';
 import info from './info';
 import preserve from './preserve';
+import scan from './scan';
 import shared from './shared';
 import slots from './slots';
 import v4 from './v4';
 
-const sl: Dictionary = { common, app, core, shared, info, decrypt, v4, slots, preserve };
+const sl: Dictionary = { common, app, core, shared, info, decrypt, v4, slots, preserve, scan };
 
 export default sl;

@@ -27,6 +27,7 @@ export default {
   'tab.v4': 'Volcar y descifrar 4.x/Nano',
   'tab.decrypt': 'Descifrar archivo/ranura',
   'tab.slots': 'Gestionar ranuras de firmware',
+  'tab.scan': 'Seek Scan',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware de Seek Thermal — {tab} (WebUSB)',
 
@@ -50,6 +51,8 @@ export default {
     'Descifra firmware que ya tienes, en este equipo: un volcado completo de la flash o una ranura de firmware de 64 KB. **No se usa ninguna cámara**, así que funciona sin nada conectado y en navegadores sin acceso USB. El archivo se lee aquí y nunca se sube.',
   'intro.slots':
     'Lee las tres ranuras de firmware de la cámara (ranura A, ranura B y ranura de recuperación R) y muestra lo que contiene cada una, desde cuál arranca la cámara y qué puede hacer esta compilación con ella, junto al firmware en ejecución y las claves del dispositivo. Todo se ejecuta localmente en tu navegador. **Esta pestaña escribe en la flash:** puede escribir una ranura a partir de una imagen descifrada o de bytes sin procesar, y pregunta antes de cada escritura.',
+  'intro.scan':
+    'Hace que una Seek Scan se presente ante el programa del ordenador como un núcleo Mosaic 206x156, el sensor que lleva, reescribiendo por USB cuatro campos de su bloque de fábrica, y la vuelve a convertir. Rechaza cualquier cámara cuyos cuatro campos no coincidan exactamente con uno de los dos modelos, guarda el bloque antes de cada escritura y puede restaurarlo desde esa copia. **Esta pestaña escribe en la memoria flash.**',
 
   /* ---- support banner (lib/support.ts) ---- */
   'support.ios.title':

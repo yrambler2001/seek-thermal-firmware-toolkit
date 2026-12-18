@@ -75,10 +75,11 @@ import core from './core';
 import decrypt from './decrypt';
 import info from './info';
 import preserve from './preserve';
+import scan from './scan';
 import shared from './shared';
 import slots from './slots';
 import v4 from './v4';
 
-const cs: Dictionary = { common, app, core, shared, info, decrypt, v4, slots, preserve };
+const cs: Dictionary = { common, app, core, shared, info, decrypt, v4, slots, preserve, scan };
 
 export default cs;

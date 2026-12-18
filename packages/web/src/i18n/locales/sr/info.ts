@@ -78,6 +78,10 @@ export default {
     'Čita tri slota firmvera (slot A, slot B i slot za oporavak R), pokazuje šta svaki sadrži i iz kog se kamera pokreće, i može da iščita ili upiše po jedan slot.',
   'tabs.slots.cameras': 'Kamere sa firmverom 0.8.0.0 i novijim.',
   'tabs.slots.writes': 'Da, po jedan slot, i svaki upis prvo pita.',
+  'tabs.scan.does':
+    'Konvertuje Seek Scan u Mosaic 206x156 i nazad prepisivanjem četiri polja fabričkog bloka i vraća blok iz rezervne kopije.',
+  'tabs.scan.cameras': 'Seek Scan, konvertovana ili ne, sa firmverom 3.8.1.24.',
+  'tabs.scan.writes': 'Da, fabrički blok, posle rezervne kopije, i svaki upis prvo pita.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

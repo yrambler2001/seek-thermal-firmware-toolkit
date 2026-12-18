@@ -79,6 +79,11 @@ export default {
     'Nolasa trīs aparātprogrammatūras slotus (slotu A, slotu B un atkopšanas slotu R), parāda, kas ir katrā un no kura kamera sāknējas, un var saglabāt vai ierakstīt pa vienam slotam.',
   'tabs.slots.cameras': 'Kameras ar 0.8.0.0 un jaunāku aparātprogrammatūru.',
   'tabs.slots.writes': 'Jā, pa vienam slotam, un katra ierakstīšana vispirms pajautā.',
+  'tabs.scan.does':
+    'Pārveido Seek Scan par Mosaic 206x156 un atpakaļ, pārrakstot četrus rūpnīcas bloka laukus, un atjauno bloku no rezerves kopijas.',
+  'tabs.scan.cameras': 'Seek Scan, pārveidota vai nē, ar aparātprogrammatūru 3.8.1.24.',
+  'tabs.scan.writes':
+    'Jā, rūpnīcas bloku, pēc rezerves kopijas, un katra ierakstīšana vispirms pajautā.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).

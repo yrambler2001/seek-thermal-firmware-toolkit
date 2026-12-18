@@ -77,6 +77,11 @@ export default {
     'Lê as três ranhuras de firmware (ranhura A, ranhura B e ranhura de recuperação R), mostra o que cada uma contém e a partir de qual a câmara arranca, e pode fazer o dump ou escrever uma ranhura de cada vez.',
   'tabs.slots.cameras': 'Câmaras com firmware 0.8.0.0 ou posterior.',
   'tabs.slots.writes': 'Sim, uma ranhura de cada vez, e cada escrita pede confirmação antes.',
+  'tabs.scan.does':
+    'Converte uma Seek Scan numa Mosaic 206x156 e de volta, reescrevendo quatro campos do seu bloco de fábrica, e restaura o bloco a partir de uma cópia de segurança.',
+  'tabs.scan.cameras': 'A Seek Scan, convertida ou não, com firmware 3.8.1.24.',
+  'tabs.scan.writes':
+    'Sim, o bloco de fábrica, após uma cópia de segurança, e cada escrita pede confirmação antes.',
 
   /*
    * components/CameraReport: the page's panels after a read (labels only).
