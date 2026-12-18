@@ -16,7 +16,7 @@ export default {
     'Links zum Toolkit, das die AES-verschlüsselte 3.x-Firmware ausliest, entschlüsselt und patcht.',
   'tabs.aes.cameras':
     'Kameras mit Firmware 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
-  'tabs.aes.writes': 'Nein. Er verwendet keine Kamera.',
+  'tabs.aes.writes': 'Ja.',
   'result.rangeThree': '3.x: die Kameras Seek Scan, Mosaic 206x156, HT-201 und HT-A1',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':

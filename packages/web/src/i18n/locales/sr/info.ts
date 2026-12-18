@@ -16,7 +16,7 @@ export default {
     'Linkovi ka skupu alata koji iščitava, dešifruje i menja firmver 3.x šifrovan AES-om.',
   'tabs.aes.cameras':
     'Kamere sa firmverom 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
-  'tabs.aes.writes': 'Ne. Ne koristi kameru.',
+  'tabs.aes.writes': 'Da.',
   'result.rangeThree': '3.x: kamere Seek Scan, Mosaic 206x156, HT-201 i HT-A1',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':

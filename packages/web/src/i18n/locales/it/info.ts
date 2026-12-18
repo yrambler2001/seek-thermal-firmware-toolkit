@@ -16,7 +16,7 @@ export default {
     'Link al toolkit che estrae, decifra e applica patch al firmware 3.x cifrato con AES.',
   'tabs.aes.cameras':
     'Termocamere con firmware 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
-  'tabs.aes.writes': 'No. Non usa la termocamera.',
+  'tabs.aes.writes': 'Sì.',
   'result.rangeThree': '3.x: le termocamere Seek Scan, Mosaic 206x156, HT-201 e HT-A1',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':

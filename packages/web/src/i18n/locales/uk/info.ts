@@ -16,7 +16,7 @@ export default {
     'Посилання на набір інструментів, який знімає дамп, розшифровує і патчить прошивку 3.x, зашифровану AES.',
   'tabs.aes.cameras':
     'Камери з прошивкою 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
-  'tabs.aes.writes': 'Ні. Камера не використовується.',
+  'tabs.aes.writes': 'Так.',
   'result.rangeThree': '3.x: камери Seek Scan, Mosaic 206x156, HT-201 і HT-A1',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':

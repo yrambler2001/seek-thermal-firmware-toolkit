@@ -16,7 +16,7 @@ export default {
     'Saites uz rīkkopu, kas nolasa, atšifrē un labo ar AES šifrētu 3.x aparātprogrammatūru.',
   'tabs.aes.cameras':
     'Kameras ar 3.x aparātprogrammatūru: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
-  'tabs.aes.writes': 'Nē. Tā neizmanto kameru.',
+  'tabs.aes.writes': 'Jā.',
   'result.rangeThree': '3.x: kameras Seek Scan, Mosaic 206x156, HT-201 un HT-A1',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':

@@ -16,7 +16,7 @@ export default {
     'Linkuri către setul de instrumente care extrage, decriptează și modifică firmware-ul 3.x criptat cu AES.',
   'tabs.aes.cameras':
     'Camere cu firmware 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
-  'tabs.aes.writes': 'Nu. Nu folosește camera.',
+  'tabs.aes.writes': 'Da.',
   'result.rangeThree': '3.x: camerele Seek Scan, Mosaic 206x156, HT-201 și HT-A1',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':

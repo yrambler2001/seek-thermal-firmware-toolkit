@@ -16,7 +16,7 @@ export default {
     'Hivatkozások arra az eszközkészletre, amely kiolvassa, visszafejti és patcheli az AES-sel titkosított 3.x firmware-t.',
   'tabs.aes.cameras':
     '3.x firmware-es kamerák: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
-  'tabs.aes.writes': 'Nem. Nem használ kamerát.',
+  'tabs.aes.writes': 'Igen.',
   'result.rangeThree': '3.x: a Seek Scan, Mosaic 206x156, HT-201 és HT-A1 kamerák',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':

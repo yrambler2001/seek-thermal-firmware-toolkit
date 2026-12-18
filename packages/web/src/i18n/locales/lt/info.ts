@@ -16,7 +16,7 @@ export default {
     'Nuorodos į įrankių rinkinį, kuris nuskaito, iššifruoja ir pataiso AES šifruotą 3.x mikroprogramą.',
   'tabs.aes.cameras':
     'Kameros su 3.x mikroprograma: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
-  'tabs.aes.writes': 'Ne. Kameros nenaudoja.',
+  'tabs.aes.writes': 'Taip.',
   'result.rangeThree': '3.x: kameros Seek Scan, Mosaic 206x156, HT-201 ir HT-A1',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':

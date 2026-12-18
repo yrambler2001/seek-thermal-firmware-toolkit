@@ -16,7 +16,7 @@ export default {
     'Lingid tööriistakomplektile, mis tõmbab, dekrüptib ja paikab AES-iga krüptitud 3.x püsivara.',
   'tabs.aes.cameras':
     'Kaamerad püsivaraga 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
-  'tabs.aes.writes': 'Ei. See ei kasuta kaamerat.',
+  'tabs.aes.writes': 'Jah.',
   'result.rangeThree': '3.x: kaamerad Seek Scan, Mosaic 206x156, HT-201 ja HT-A1',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':

@@ -15,7 +15,7 @@ export default {
   'tabs.aes.does':
     'Връзки към инструментариума, който прави дъмп, дешифрира и пачва AES-шифрования фърмуер 3.x.',
   'tabs.aes.cameras': 'Камери с фърмуер 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
-  'tabs.aes.writes': 'Не. Не използва камера.',
+  'tabs.aes.writes': 'Да.',
   'result.rangeThree': '3.x: камерите Seek Scan, Mosaic 206x156, HT-201 и HT-A1',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':

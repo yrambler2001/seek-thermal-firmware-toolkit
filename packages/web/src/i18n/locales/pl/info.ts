@@ -15,7 +15,7 @@ export default {
   'tabs.aes.does':
     'Odnośniki do zestawu narzędzi, który zrzuca, odszyfrowuje i łata firmware 3.x zaszyfrowany AES.',
   'tabs.aes.cameras': 'Kamery z firmware 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
-  'tabs.aes.writes': 'Nie. Nie używa kamery.',
+  'tabs.aes.writes': 'Tak.',
   'result.rangeThree': '3.x: kamery Seek Scan, Mosaic 206x156, HT-201 i HT-A1',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':

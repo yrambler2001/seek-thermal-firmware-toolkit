@@ -14,7 +14,7 @@ export default {
   /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
   'tabs.aes.does': '指向一套工具的链接：它导出、解密并修补以 AES 加密的 3.x 固件。',
   'tabs.aes.cameras': '运行 3.x 固件的相机：Seek Scan、Mosaic 206x156（3.8.1.24）、HT-201、HT-A1。',
-  'tabs.aes.writes': '否。不使用相机。',
+  'tabs.aes.writes': '是。',
   'result.rangeThree': '3.x：Seek Scan、Mosaic 206x156、HT-201 和 HT-A1 相机',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':
