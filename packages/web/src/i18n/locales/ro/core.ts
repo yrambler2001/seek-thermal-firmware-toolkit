@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, bootloader necriptat',
+  'family3x.unread': '3.x, doar după versiunea firmware-ului',
+  'family3x.why.aes':
+    'primii 8 KB ai blocului bootloaderului măsoară {entropy} biți pe octet, peste {threshold}: bootloaderul este criptat',
+  'family3x.why.plain':
+    'firmware-ul {version} este o versiune 3.x, iar primii 8 KB ai blocului bootloaderului măsoară {entropy} biți pe octet, nu peste {threshold}: bootloaderul nu este criptat',
+  'family3x.why.unread':
+    'firmware-ul {version} este o versiune 3.x; blocul bootloaderului nu a putut fi citit, deci familia reiese doar din versiune',
+  'support.threeX':
+    'firmware-ul {version} este o versiune 3.x: bootloaderul și sloturile sale nu sunt verificate și nici scrise aici; vedeți fila "Extragere, decriptare și patch 3.x AES"',
+  'support.threeXFamily':
+    'familia firmware-ului este {family}: bootloaderul și sloturile sale nu sunt verificate și nici scrise aici; vedeți fila "Extragere, decriptare și patch 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'camera rămâne deblocată până la o oprire și repornire a alimentării, iar până atunci alte instrumente o pot citi greșit; opriți-o și reporniți-o înainte să le folosiți',
@@ -166,7 +180,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': 'o imagine a memoriei flash de 4 MB',
   'restore.kind.preserve-run': 'un fișier de rulare Preserve',
-  'restore.kind.dump': 'o arhivă zip „Extragere și decriptare 4.x/Nano”',
+  'restore.kind.dump': 'o arhivă zip „Extragere și decriptare 4.x/Nano, extragere 3.x”',
   'restore.kind.all-selectors': 'o arhivă zip „Extragerea tuturor selectorilor”',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'o imagine',
@@ -977,7 +991,7 @@ export default {
     'camera raportează firmware-ul {camera}, iar rularea are nevoie de {version} — patch-ul este derivat din octeții unui build și nu trebuie trimis altuia',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'firmware-ul {version} nu este un build 0.x sau 1.x, iar această rulare acoperă doar build-urile din 2014 și 2016. Nu s-a citit nimic în afară de versiune. Citiți în schimb această cameră cu „Extragere și decriptare 4.x/Nano”: ea citește memoria flash fără patch, fiecare bloc în afară de cel de la 0x14060000, la care nu ajunge nicio fereastră de citire pe acele build-uri.',
+    'firmware-ul {version} nu este un build 0.x sau 1.x, iar această rulare acoperă doar build-urile din 2014 și 2016. Nu s-a citit nimic în afară de versiune. Citiți în schimb această cameră cu „Extragere și decriptare 4.x/Nano, extragere 3.x”: ea citește memoria flash fără patch, fiecare bloc în afară de cel de la 0x14060000, la care nu ajunge nicio fereastră de citire pe acele build-uri.',
   'preserve.refused.preWidening':
     'firmware-ul {version} este anterior rutei de lărgire, iar rularea refuză în loc să scrie peste un slot pe care nu îl poate reciti. Pe această generație, camera respinge orice mod de a porni citirea de care are nevoie ruta (măsurat pe 0.3.0.1), comanda ei de citire nu ajunge la începutul memoriei flash, iar dimensiunea pe care ar schimba-o patch-ul este stocată altfel. Nu are nici vreo citire pe care să o poată folosi un dump obișnuit. Nu s-a citit nimic în afară de versiune.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1162,9 +1176,9 @@ export default {
     '{file} este un ZIP care nu poate fi citit aici ({error}). Nu s-a scris nimic.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} nu conține o memorie flash completă. Un ZIP este acceptat când este un fișier de rulare Preserve care conține {preserve} (după ce pasul lui de citire completă a rulat), o arhivă zip „Extragere și decriptare 4.x/Nano” ({dump}) sau o arhivă zip „Extragerea tuturor selectorilor” ({selectors}); acest ZIP conține {names}. Nu s-a scris nimic.',
+    '{file} nu conține o memorie flash completă. Un ZIP este acceptat când este un fișier de rulare Preserve care conține {preserve} (după ce pasul lui de citire completă a rulat), o arhivă zip „Extragere și decriptare 4.x/Nano, extragere 3.x” ({dump}) sau o arhivă zip „Extragerea tuturor selectorilor” ({selectors}); acest ZIP conține {names}. Nu s-a scris nimic.',
   'restore.refused.noWholeFlashPatched':
-    '{file} nu conține o memorie flash completă. Un ZIP este acceptat când este un fișier de rulare Preserve care conține {preserve} (după ce pasul lui de citire completă a rulat), o arhivă zip „Extragere și decriptare 4.x/Nano” ({dump}) sau o arhivă zip „Extragerea tuturor selectorilor” ({selectors}); acest ZIP conține {names}. Fișierul {patched} din el este memoria flash cu patch-ul temporar al rulării, așa că nu este acceptat. Nu s-a scris nimic.',
+    '{file} nu conține o memorie flash completă. Un ZIP este acceptat când este un fișier de rulare Preserve care conține {preserve} (după ce pasul lui de citire completă a rulat), o arhivă zip „Extragere și decriptare 4.x/Nano, extragere 3.x” ({dump}) sau o arhivă zip „Extragerea tuturor selectorilor” ({selectors}); acest ZIP conține {names}. Fișierul {patched} din el este memoria flash cu patch-ul temporar al rulării, așa că nu este acceptat. Nu s-a scris nimic.',
   'restore.refused.zipEmpty': 'nimic',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

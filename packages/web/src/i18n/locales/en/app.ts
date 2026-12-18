@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Info',
   'tab.preserve': 'Dump & decrypt 0.x/1.x',
-  'tab.v4': 'Dump & decrypt 4.x/Nano',
+  'tab.v4': 'Dump & decrypt 4.x/Nano, dump 3.x',
   'tab.decrypt': 'Decrypt File/Slot',
   'tab.slots': 'Work with firmware slots',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Dump & decrypt & patch 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Website',
+  'intro.aes':
+    'The toolkit for the 3.x cameras, whose bootloader and firmware slots are AES-encrypted. This tab uses no camera.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal Firmware — {tab} (WebUSB)',
 

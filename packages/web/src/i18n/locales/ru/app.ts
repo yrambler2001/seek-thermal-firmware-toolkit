@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Сведения',
   'tab.preserve': 'Дамп и расшифровка 0.x/1.x',
-  'tab.v4': 'Дамп и расшифровка 4.x/Nano',
+  'tab.v4': 'Дамп и расшифровка 4.x/Nano, дамп 3.x',
   'tab.decrypt': 'Расшифровать файл/слот',
   'tab.slots': 'Слоты прошивки',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Дамп, расшифровка и патч 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Сайт',
+  'intro.aes':
+    'Набор инструментов для камер 3.x, у которых загрузчик и слоты прошивки зашифрованы AES. Эта вкладка не использует камеру.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Прошивка Seek Thermal — {tab} (WebUSB)',
 

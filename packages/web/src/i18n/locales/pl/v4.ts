@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Rodzina firmware {family}: zrzut jest zapisywany tak, jak został odczytany, a jego sloty nie są tu odszyfrowywane. Odszyfrowuje się je i łata w <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Uruchamianie ...',
   'status.building': 'Tworzenie archiwum ...',

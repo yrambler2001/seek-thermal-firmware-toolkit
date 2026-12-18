@@ -973,7 +973,7 @@ describe('SlotsView: an empty bank', () => {
       );
       expect(row.textContent).toContain(
         'Pick a full flash backup: a .bin (a whole 4 MiB flash image, such as a J-Link read) or a .zip that ' +
-          'holds one (a Preserve run file, or the zip a Dump & decrypt 4.x/Nano or a Dump all selectors saves).',
+          'holds one (a Preserve run file, or the zip a Dump & decrypt 4.x/Nano, dump 3.x or a Dump all selectors saves).',
       );
     }
     const input = container.querySelector<HTMLInputElement>('#slot-b-restore-file');

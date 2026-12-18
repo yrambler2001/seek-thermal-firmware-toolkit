@@ -79,7 +79,7 @@ export default {
     'The image does not carry the key pair its filename claims. Use the decrypted file exactly as the dump wrote it, name and all.',
   'hint.flashRefused': 'Nothing was written to the camera.',
   'hint.familyUnsupported':
-    'Nothing was read or written. Each tab covers a range of firmware versions: 0.x and 1.x cameras go to "Dump & decrypt 0.x/1.x", 4.x and Nano cameras to "Dump & decrypt 4.x/Nano". The Info tab says which tab the camera goes to.',
+    'Nothing was read or written. Each tab covers a range of firmware versions: 0.x and 1.x cameras go to "Dump & decrypt 0.x/1.x", 4.x and Nano cameras to "Dump & decrypt 4.x/Nano, dump 3.x". The Info tab says which tab the camera goes to.',
   'hint.firmwareTooOld':
     'No firmware family can read this build here: its firmware has no read handler for the command this tab reads flash with, so nothing that could be misread was sent to it. A Compact on 0.7.0.7 or 0.7.0.8 can be read on "Dump & decrypt 0.x/1.x". A dump taken with an SPI programmer or over SWD/J-Link can still be decrypted on this page, under "Decrypt File/Slot".',
   'hint.powerCycle':

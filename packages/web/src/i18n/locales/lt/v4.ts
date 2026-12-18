@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Mikroprogramos šeima {family}: išklotinė išsaugoma tokia, kokia nuskaityta, o jos lizdai čia neiššifruojami. Jie iššifruojami ir pataisomi skirtuke <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Pradedama…',
   'status.building': 'Kuriamas archyvas…',

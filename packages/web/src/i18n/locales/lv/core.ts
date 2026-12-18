@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, nešifrēts sāknētājs',
+  'family3x.unread': '3.x, tikai pēc aparātprogrammatūras versijas',
+  'family3x.why.aes':
+    'sāknētāja bloka pirmie 8 KB uzrāda {entropy} bitus uz baitu, virs {threshold}: sāknētājs ir šifrēts',
+  'family3x.why.plain':
+    'aparātprogrammatūra {version} ir 3.x būvējums, un sāknētāja bloka pirmie 8 KB uzrāda {entropy} bitus uz baitu, ne virs {threshold}: sāknētājs nav šifrēts',
+  'family3x.why.unread':
+    'aparātprogrammatūra {version} ir 3.x būvējums; sāknētāja bloku neizdevās nolasīt, tāpēc saime noteikta tikai pēc versijas',
+  'support.threeX':
+    'aparātprogrammatūra {version} ir 3.x būvējums: tās sāknētājs un sloti šeit netiek pārbaudīti un rakstīti; skatiet cilni "Nolasīt, atšifrēt un labot 3.x AES"',
+  'support.threeXFamily':
+    'aparātprogrammatūras saime ir {family}: tās sāknētājs un sloti šeit netiek pārbaudīti un rakstīti; skatiet cilni "Nolasīt, atšifrēt un labot 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'kamera paliek atbloķēta līdz barošanas pārslēgšanai, un līdz tam citi rīki to var nolasīt kļūdaini; pirms to izmantošanas izslēdziet un ieslēdziet kameru',
@@ -166,7 +180,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': '4 MB zibatmiņas attēls',
   'restore.kind.preserve-run': '0.x/1.x cilnes sesijas fails',
-  'restore.kind.dump': '„Nolasīt un atšifrēt 4.x/Nano“ ZIP fails',
+  'restore.kind.dump': '„Nolasīt un atšifrēt 4.x/Nano, nolasīt 3.x“ ZIP fails',
   'restore.kind.all-selectors': '„Nolasīt visus selektorus“ ZIP fails',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'attēlu',
@@ -964,7 +978,7 @@ export default {
     'kamera paziņo aparātprogrammatūru {camera}, vajag {version} — ielāps ir atvasināts no viena būvējuma baitiem, un to nedrīkst sūtīt citam',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'aparātprogrammatūra {version} nav 0.x vai 1.x būvējums, un šī sesija aptver tikai 2014. un 2016. gada būvējumus. Netika nolasīts nekas, izņemot versiju. Tā vietā nolasiet šo kameru ar „Nolasīt un atšifrēt 4.x/Nano“: tā nolasa zibatmiņu bez ielāpa, katru bloku, izņemot to, kas adresē 0x14060000, ko šajos būvējumos nesasniedz neviens lasīšanas logs.',
+    'aparātprogrammatūra {version} nav 0.x vai 1.x būvējums, un šī sesija aptver tikai 2014. un 2016. gada būvējumus. Netika nolasīts nekas, izņemot versiju. Tā vietā nolasiet šo kameru ar „Nolasīt un atšifrēt 4.x/Nano, nolasīt 3.x“: tā nolasa zibatmiņu bez ielāpa, katru bloku, izņemot to, kas adresē 0x14060000, ko šajos būvējumos nesasniedz neviens lasīšanas logs.',
   'preserve.refused.preWidening':
     'aparātprogrammatūra {version} ir vecāka par paplašināšanas ceļu, un sesija atsakās, nevis raksta pāri slotam, ko tā nevar nolasīt atpakaļ. Šajā paaudzē kamera noraida katru veidu, kā sākt šim ceļam vajadzīgo nolasīšanu (izmērīts ar 0.3.0.1), tās lasīšanas komanda nesasniedz zibatmiņas sākumu, un izmērs, ko ielāps mainītu, glabājas citādi. Tai nav arī nolasīšanas, ko varētu izmantot standarta izmete. Netika nolasīts nekas, izņemot versiju.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1147,9 +1161,9 @@ export default {
     '{file} ir ZIP fails, ko šeit nevar nolasīt ({error}). Nekas netika ierakstīts.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} nesatur visu zibatmiņu. ZIP fails tiek pieņemts, ja tas ir 0.x/1.x cilnes sesijas fails, kurā ir {preserve} (kad ir notikusi tā pilnās izmetes darbība), „Nolasīt un atšifrēt 4.x/Nano“ ZIP fails ({dump}) vai „Nolasīt visus selektorus“ ZIP fails ({selectors}); šī ZIP faila saturs: {names}. Nekas netika ierakstīts.',
+    '{file} nesatur visu zibatmiņu. ZIP fails tiek pieņemts, ja tas ir 0.x/1.x cilnes sesijas fails, kurā ir {preserve} (kad ir notikusi tā pilnās izmetes darbība), „Nolasīt un atšifrēt 4.x/Nano, nolasīt 3.x“ ZIP fails ({dump}) vai „Nolasīt visus selektorus“ ZIP fails ({selectors}); šī ZIP faila saturs: {names}. Nekas netika ierakstīts.',
   'restore.refused.noWholeFlashPatched':
-    '{file} nesatur visu zibatmiņu. ZIP fails tiek pieņemts, ja tas ir 0.x/1.x cilnes sesijas fails, kurā ir {preserve} (kad ir notikusi tā pilnās izmetes darbība), „Nolasīt un atšifrēt 4.x/Nano“ ZIP fails ({dump}) vai „Nolasīt visus selektorus“ ZIP fails ({selectors}); šī ZIP faila saturs: {names}. Tā {patched} ir zibatmiņa ar sesijas pagaidu ielāpu, tāpēc tas netiek pieņemts. Nekas netika ierakstīts.',
+    '{file} nesatur visu zibatmiņu. ZIP fails tiek pieņemts, ja tas ir 0.x/1.x cilnes sesijas fails, kurā ir {preserve} (kad ir notikusi tā pilnās izmetes darbība), „Nolasīt un atšifrēt 4.x/Nano, nolasīt 3.x“ ZIP fails ({dump}) vai „Nolasīt visus selektorus“ ZIP fails ({selectors}); šī ZIP faila saturs: {names}. Tā {patched} ir zibatmiņa ar sesijas pagaidu ielāpu, tāpēc tas netiek pieņemts. Nekas netika ierakstīts.',
   'restore.refused.zipEmpty': 'tukšs',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

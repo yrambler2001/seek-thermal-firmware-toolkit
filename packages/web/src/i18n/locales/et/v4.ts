@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Püsivara perekond {family}: tõmmis salvestatakse loetud kujul ja selle pesasid siin ei dekrüptita. Need dekrüptitakse ja paigatakse vahekaardil <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Alustamine ...',
   'status.building': 'Arhiivi koostamine ...',

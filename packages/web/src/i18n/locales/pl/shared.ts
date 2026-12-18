@@ -87,7 +87,7 @@ export default {
     'Obraz nie zawiera pary kluczy, którą podaje jego nazwa pliku. Użyj odszyfrowanego pliku dokładnie w takiej postaci, w jakiej zapisał go zrzut, łącznie z nazwą.',
   'hint.flashRefused': 'Do kamery nic nie zostało zapisane.',
   'hint.familyUnsupported':
-    'Nic nie zostało odczytane ani zapisane. Każda karta obsługuje pewien zakres wersji firmware: kamery 0.x i 1.x obsługuje „Zrzut i odszyfrowanie 0.x/1.x”, kamery 4.x i Nano — „Zrzut i odszyfrowanie 4.x/Nano”. Karta „Info” podaje, która karta jest właściwa dla kamery.',
+    'Nic nie zostało odczytane ani zapisane. Każda karta obsługuje pewien zakres wersji firmware: kamery 0.x i 1.x obsługuje „Zrzut i odszyfrowanie 0.x/1.x”, kamery 4.x i Nano — „Zrzut i odszyfrowanie 4.x/Nano, zrzut 3.x”. Karta „Info” podaje, która karta jest właściwa dla kamery.',
   'hint.firmwareTooOld':
     'Żadna rodzina firmware nie może tu odczytać tej kompilacji: jej firmware nie obsługuje polecenia, którym ta karta odczytuje pamięć flash, więc nie wysłano do niej niczego, co mogłoby zostać błędnie odczytane. Kamerę Compact z wersją 0.7.0.7 lub 0.7.0.8 można odczytać na karcie „Zrzut i odszyfrowanie 0.x/1.x”. Zrzut wykonany programatorem SPI lub przez SWD/J-Link nadal można odszyfrować na tej stronie, na karcie „Odszyfruj plik/slot”.',
   'hint.powerCycle':

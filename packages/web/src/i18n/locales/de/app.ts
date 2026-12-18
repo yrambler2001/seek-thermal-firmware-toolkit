@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Info',
   'tab.preserve': 'Auslesen & entschlüsseln 0.x/1.x',
-  'tab.v4': 'Auslesen & entschlüsseln 4.x/Nano',
+  'tab.v4': 'Auslesen & entschlüsseln 4.x/Nano, auslesen 3.x',
   'tab.decrypt': 'Datei/Slot entschlüsseln',
   'tab.slots': 'Firmware-Slots bearbeiten',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Auslesen, entschlüsseln & patchen 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Website',
+  'intro.aes':
+    'Das Toolkit für die 3.x-Kameras, deren Bootloader und Firmware-Slots AES-verschlüsselt sind. Dieser Reiter verwendet keine Kamera.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal Firmware — {tab} (WebUSB)',
 

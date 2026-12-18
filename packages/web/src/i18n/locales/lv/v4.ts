@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Aparātprogrammatūras saime {family}: izmete tiek saglabāta tāda, kāda nolasīta, un tās sloti šeit netiek atšifrēti. Tos atšifrē un labo cilnē <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Sāk ...',
   'status.building': 'Veido arhīvu ...',

@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Семейство фърмуер {family}: дъмпът е записан както е прочетен, а слотовете му не се дешифрират тук. Те се дешифрират и пачват в <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Стартиране…',
   'status.building': 'Създаване на архива…',

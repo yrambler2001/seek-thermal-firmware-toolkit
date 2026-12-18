@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Firmware-Familie {family}: Das Abbild wird so gespeichert, wie es gelesen wurde, und seine Slots werden hier nicht entschlüsselt. Entschlüsselt und gepatcht werden sie unter <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Wird gestartet ...',
   'status.building': 'Archiv wird erstellt ...',

@@ -84,7 +84,7 @@ export default {
     'A imagem não tem o par de chaves que o nome do ficheiro indica. Use o ficheiro desencriptado exatamente como o dump o escreveu, incluindo o nome.',
   'hint.flashRefused': 'Não foi escrito nada na câmara.',
   'hint.familyUnsupported':
-    'Não foi lido nem escrito nada. Cada separador cobre um intervalo de versões de firmware: as câmaras 0.x e 1.x vão para «Dump e desencriptação 0.x/1.x», as câmaras 4.x e Nano para «Dump e desencriptação 4.x/Nano». O separador Informação indica qual é o separador da câmara.',
+    'Não foi lido nem escrito nada. Cada separador cobre um intervalo de versões de firmware: as câmaras 0.x e 1.x vão para «Dump e desencriptação 0.x/1.x», as câmaras 4.x e Nano para «Dump e desencriptação 4.x/Nano, dump 3.x». O separador Informação indica qual é o separador da câmara.',
   'hint.firmwareTooOld':
     'Nenhuma família de firmware consegue ler esta compilação aqui: o firmware não tem resposta de leitura para o comando com que este separador lê a flash, por isso não lhe foi enviado nada cuja resposta pudesse ser mal lida. Uma Compact com 0.7.0.7 ou 0.7.0.8 pode ser lida em «Dump e desencriptação 0.x/1.x». Um dump feito com um programador SPI ou por SWD/J-Link pode ainda ser desencriptado nesta página, em «Desencriptar ficheiro/ranhura».',
   'hint.powerCycle':

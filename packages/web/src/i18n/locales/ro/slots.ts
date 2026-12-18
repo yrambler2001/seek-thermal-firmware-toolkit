@@ -182,7 +182,7 @@ export default {
   'table.copyNote':
     'Copiază firmware-ul din acest slot, așa cum l-a decriptat această citire, în slotul pe care îl alegeți, indiferent ce conține acum acel slot. Verificați planul înainte să se trimită ceva.',
   'table.restoreNote':
-    'Alegeți o copie de rezervă completă a memoriei flash: un .bin (o imagine completă de 4 MB a memoriei flash, cum ar fi o citire J-Link) sau un .zip care conține una (un fișier de rulare Preserve sau arhiva zip salvată de „Extragere și decriptare 4.x/Nano” ori de „Extragerea tuturor selectorilor”). Acest slot este decupat din ea, decriptat și afișat ca plan înainte să se trimită ceva.',
+    'Alegeți o copie de rezervă completă a memoriei flash: un .bin (o imagine completă de 4 MB a memoriei flash, cum ar fi o citire J-Link) sau un .zip care conține una (un fișier de rulare Preserve sau arhiva zip salvată de „Extragere și decriptare 4.x/Nano, extragere 3.x” ori de „Extragerea tuturor selectorilor”). Acest slot este decupat din ea, decriptat și afișat ca plan înainte să se trimită ceva.',
   'table.fpsNote':
     'Ridică acest slot de la {fromHz} Hz la {toHz} Hz, modificându-i octeții. Slotul este salvat mai întâi, într-o arhivă zip descărcată, iar fișierul decriptat din ea este calea de întoarcere.',
   /*
@@ -477,7 +477,7 @@ export default {
   'how.ff':
     'Scrierea în slotul {letterR} cere confirmarea suplimentară, ca orice scriere în slotul de recuperare. Un slot **gol** (fereastra antetului se citește numai 0xFF, cum este {b:acc} pe multe camere din 2014) este o stare, nu o defecțiune. Se scrie exact ca orice alt slot.',
   'how.copy':
-    '**Restaurare din copia de rezervă** ia un .bin (o imagine completă de 4 MB a memoriei flash, cum ar fi o citire J-Link) sau un .zip care conține una (un fișier de rulare Preserve sau arhiva zip salvată de „Extragere și decriptare 4.x/Nano” ori de „Extragerea tuturor selectorilor”), decupează din ea acest slot, îl decriptează și arată planul; dacă o copie de rezervă pare să fie a altei camere sau a altui firmware, planul o spune.',
+    '**Restaurare din copia de rezervă** ia un .bin (o imagine completă de 4 MB a memoriei flash, cum ar fi o citire J-Link) sau un .zip care conține una (un fișier de rulare Preserve sau arhiva zip salvată de „Extragere și decriptare 4.x/Nano, extragere 3.x” ori de „Extragerea tuturor selectorilor”), decupează din ea acest slot, îl decriptează și arată planul; dacă o copie de rezervă pare să fie a altei camere sau a altui firmware, planul o spune.',
   'how.fps':
     '**Trecere la N FPS** de pe rândul unui slot modifică imaginea acelui slot pentru o rată de cadre mai mare, iar **Trecere la N FPS în toate sloturile** face același lucru în fiecare slot în care patch-ul este disponibil, cu o singură confirmare, slotul din care pornește camera acum fiind ultimul. Pentru un slot în care nu este disponibil, pagina spune de ce.',
   /* {example} is a file name; keep it as it is. */

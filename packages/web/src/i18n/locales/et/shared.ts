@@ -80,7 +80,7 @@ export default {
     'Kujutises pole võtmepaari, mida selle failinimi väidab. Kasutage dekrüptitud faili täpselt sellisena, nagu tõmmis selle kirjutas, ka sama nimega.',
   'hint.flashRefused': 'Kaamerasse ei kirjutatud midagi.',
   'hint.familyUnsupported':
-    'Midagi ei loetud ega kirjutatud. Iga vahekaart katab teatud püsivara versioonide vahemiku: 0.x ja 1.x kaamerad kuuluvad vahekaardile „Tõmmis ja dekrüptimine 0.x/1.x“, 4.x ja Nano kaamerad vahekaardile „Tõmmis ja dekrüptimine 4.x/Nano“. Vahekaart „Teave“ ütleb, millisele vahekaardile kaamera kuulub.',
+    'Midagi ei loetud ega kirjutatud. Iga vahekaart katab teatud püsivara versioonide vahemiku: 0.x ja 1.x kaamerad kuuluvad vahekaardile „Tõmmis ja dekrüptimine 0.x/1.x“, 4.x ja Nano kaamerad vahekaardile „Tõmmis ja dekrüptimine 4.x/Nano, tõmmis 3.x“. Vahekaart „Teave“ ütleb, millisele vahekaardile kaamera kuulub.',
   'hint.firmwareTooOld':
     'Ükski püsivaraperekond ei saa seda järku siin lugeda: selle püsivaral puudub lugemiskäsitleja käsule, millega see vahekaart välkmälu loeb, nii et kaamerale ei saadetud midagi, mida võiks valesti lugeda. Compacti püsivaraga 0.7.0.7 või 0.7.0.8 saab lugeda vahekaardil „Tõmmis ja dekrüptimine 0.x/1.x“. SPI-programmaatoriga või SWD/J-Linki kaudu tehtud tõmmise saab sellel lehel siiski dekrüptida, vahekaardil „Faili/pesa dekrüptimine“.',
   'hint.powerCycle':

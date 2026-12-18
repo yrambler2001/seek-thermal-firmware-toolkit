@@ -11,6 +11,21 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does':
+    'Hivatkozások arra az eszközkészletre, amely kiolvassa, visszafejti és patcheli az AES-sel titkosított 3.x firmware-t.',
+  'tabs.aes.cameras':
+    '3.x firmware-es kamerák: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.writes': 'Nem. Nem használ kamerát.',
+  'result.rangeThree': '3.x: a Seek Scan, Mosaic 206x156, HT-201 és HT-A1 kamerák',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    'Ehhez a kamerához nyissa meg a(z) <tab>{tab}</tab> lapot: ez az oldal nem ellenőrzi egy 3.x-es vagy AES-kamera bootloaderét és slotjait. A(z) <dump>{dump}</dump> lap ettől még elmenti a flash egyszerű memóriaképét.',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab':
+    '{version} firmware: a(z) <tab>{tab}</tab> lap is működik ezzel a kamerával.',
+  'report.threeX':
+    'Ennél a családnál a kulcstábla, a slotok, az aktívslot-szó és az elfogadási összegek nincsenek ellenőrizve.',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': 'Még nincs kiolvasva.',
   'status.reading': 'Olvasás…',
@@ -67,7 +82,7 @@ export default {
   'tabs.v4.does':
     'Kiolvassa egy 4.x vagy Nano kamera teljes flash memóriáját, és visszafejti a talált firmware-slotokat. Csak olvas: hat olvasási parancsot küld, írásit egyet sem.',
   'tabs.v4.cameras':
-    '4.x firmware-es kamerák (Compact, Compact PRO, Compact XR), Mosaic (10.x és 2.x) és Nano (42.x és 44.x), 2018-tól.',
+    '4.x firmware-es kamerák (Compact, Compact PRO, Compact XR), Mosaic (10.x és 2.x) és Nano (42.x és 44.x), 2018-tól. 3.x firmware-en: csak a kiolvasás.',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': 'Nem.',
   'tabs.decrypt.does':

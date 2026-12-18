@@ -184,7 +184,7 @@ export default {
   'table.copyNote':
     'Copia el firmware que contiene esta ranura, tal como lo descifró esta lectura, en la ranura que elijas, contenga lo que contenga ahora. Revisas el plan antes de que se envíe nada.',
   'table.restoreNote':
-    'Elige una copia de seguridad completa de la flash: un .bin (una imagen completa de la flash de 4 MB, como una lectura con J-Link) o un .zip que contenga una (un archivo de ejecución de Preserve, o el zip que guarda «Volcar y descifrar 4.x/Nano» o «Volcar todos los selectores»). Esta ranura se extrae de ella, se descifra y se muestra como un plan antes de enviar nada.',
+    'Elige una copia de seguridad completa de la flash: un .bin (una imagen completa de la flash de 4 MB, como una lectura con J-Link) o un .zip que contenga una (un archivo de ejecución de Preserve, o el zip que guarda «Volcar y descifrar 4.x/Nano, volcar 3.x» o «Volcar todos los selectores»). Esta ranura se extrae de ella, se descifra y se muestra como un plan antes de enviar nada.',
   'table.fpsNote':
     'Sube esta ranura de {fromHz} Hz a {toHz} Hz editando sus bytes. Antes se guarda la ranura, en una descarga zip, y el archivo descifrado que contiene es la forma de volver atrás.',
   /*
@@ -478,7 +478,7 @@ export default {
   'how.ff':
     'Escribir en {letterR} pide la confirmación adicional, como cualquier escritura en la ranura de recuperación. Una ranura **vacía** (su ventana de cabecera se lee toda como 0xFF, como {b:loc} de muchas cámaras de 2014) es un estado, no un fallo. Se escribe exactamente igual que cualquier otra ranura.',
   'how.copy':
-    '**Restaurar desde copia de seguridad completa** toma un .bin (una imagen completa de la flash de 4 MB, como una lectura con J-Link) o un .zip que contenga una (un archivo de ejecución de Preserve, o el zip que guarda «Volcar y descifrar 4.x/Nano» o «Volcar todos los selectores»), extrae de él esta ranura, la descifra y muestra el plan; si la copia parece de otra cámara o de otro firmware, el plan lo dice.',
+    '**Restaurar desde copia de seguridad completa** toma un .bin (una imagen completa de la flash de 4 MB, como una lectura con J-Link) o un .zip que contenga una (un archivo de ejecución de Preserve, o el zip que guarda «Volcar y descifrar 4.x/Nano, volcar 3.x» o «Volcar todos los selectores»), extrae de él esta ranura, la descifra y muestra el plan; si la copia parece de otra cámara o de otro firmware, el plan lo dice.',
   'how.fps':
     '**Pasar a N FPS** en la fila de una ranura edita la imagen de esa ranura para una velocidad de fotogramas más alta, y **Pasar todas las ranuras a N FPS** lo hace en todas las ranuras en las que el parche está disponible, con una sola confirmación, y deja para el final la ranura desde la que arranca ahora la cámara. Para una ranura en la que no está disponible, la página dice por qué.',
   /* {example} is a file name; keep it as it is. */

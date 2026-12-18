@@ -11,6 +11,21 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does':
+    'Link al toolkit che estrae, decifra e applica patch al firmware 3.x cifrato con AES.',
+  'tabs.aes.cameras':
+    'Termocamere con firmware 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.writes': 'No. Non usa la termocamera.',
+  'result.rangeThree': '3.x: le termocamere Seek Scan, Mosaic 206x156, HT-201 e HT-A1',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    'Per questa termocamera apri <tab>{tab}</tab>: questo sito non controlla il bootloader né gli slot di una termocamera 3.x o AES. <dump>{dump}</dump> salva comunque un dump semplice della sua flash.',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab':
+    'Firmware {version}: anche <tab>{tab}</tab> funziona con questa termocamera.',
+  'report.threeX':
+    'Per questa famiglia non vengono controllati la tabella delle chiavi, gli slot, la parola dello slot attivo né le somme di accettazione.',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': 'Non ancora letto.',
   'status.reading': 'Lettura in corso…',
@@ -66,7 +81,7 @@ export default {
   'tabs.v4.does':
     'Legge l’intera flash di una termocamera 4.x o Nano e decifra gli slot del firmware che trova. Sola lettura: invia sei comandi di lettura e nessuna scrittura.',
   'tabs.v4.cameras':
-    'Termocamere con firmware 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x e 2.x) e Nano (42.x e 44.x), dal 2018 in poi.',
+    'Termocamere con firmware 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x e 2.x) e Nano (42.x e 44.x), dal 2018 in poi. Con firmware 3.x: solo l’estrazione.',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': 'No.',
   'tabs.decrypt.does':

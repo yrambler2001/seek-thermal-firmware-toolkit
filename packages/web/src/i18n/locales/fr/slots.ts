@@ -183,7 +183,7 @@ export default {
   'table.copyNote':
     'Copie le firmware que contient cet emplacement, tel que cette lecture l’a déchiffré, dans l’emplacement que vous choisissez, quel que soit son contenu actuel. Vous vérifiez le plan avant tout envoi.',
   'table.restoreNote':
-    'Choisissez une sauvegarde complète de la flash : un .bin (une image complète de 4 Mo de la flash, comme une lecture J-Link) ou un .zip qui en contient une (un fichier d’exécution Preserve, ou le zip qu’enregistre « Extraire et déchiffrer 4.x/Nano » ou « Extraire tous les sélecteurs »). Cet emplacement en est extrait, déchiffré et présenté sous forme de plan avant tout envoi.',
+    'Choisissez une sauvegarde complète de la flash : un .bin (une image complète de 4 Mo de la flash, comme une lecture J-Link) ou un .zip qui en contient une (un fichier d’exécution Preserve, ou le zip qu’enregistre « Extraire et déchiffrer 4.x/Nano, extraire 3.x » ou « Extraire tous les sélecteurs »). Cet emplacement en est extrait, déchiffré et présenté sous forme de plan avant tout envoi.',
   'table.fpsNote':
     'Fait passer cet emplacement de {fromHz} Hz à {toHz} Hz en modifiant ses octets. L’emplacement est d’abord enregistré, dans un zip téléchargé, et le fichier déchiffré qu’il contient permet de revenir en arrière.',
   /*
@@ -478,7 +478,7 @@ export default {
   'how.ff':
     'Écrire {letterR} demande la confirmation supplémentaire, comme toute écriture de l’emplacement de secours. Un emplacement **vide** (sa fenêtre d’en-tête se lit entièrement comme 0xFF, comme {b:acc} de nombreuses caméras de 2014) est un état, pas une panne. Il s’écrit exactement comme n’importe quel autre emplacement.',
   'how.copy':
-    '**Restaurer depuis une sauvegarde complète** prend un .bin (une image complète de 4 Mo de la flash, comme une lecture J-Link) ou un .zip qui en contient une (un fichier d’exécution Preserve, ou le zip qu’enregistre « Extraire et déchiffrer 4.x/Nano » ou « Extraire tous les sélecteurs »), en extrait cet emplacement, le déchiffre et affiche le plan ; une sauvegarde qui semble venir d’une autre caméra, ou d’un autre firmware, est signalée dans le plan.',
+    '**Restaurer depuis une sauvegarde complète** prend un .bin (une image complète de 4 Mo de la flash, comme une lecture J-Link) ou un .zip qui en contient une (un fichier d’exécution Preserve, ou le zip qu’enregistre « Extraire et déchiffrer 4.x/Nano, extraire 3.x » ou « Extraire tous les sélecteurs »), en extrait cet emplacement, le déchiffre et affiche le plan ; une sauvegarde qui semble venir d’une autre caméra, ou d’un autre firmware, est signalée dans le plan.',
   'how.fps':
     '**Passer à N FPS** sur la ligne d’un emplacement modifie l’image de cet emplacement pour une fréquence d’images plus élevée, et **Passer tous les emplacements à N FPS** le fait pour chaque emplacement où le correctif est disponible, en une seule confirmation, l’emplacement depuis lequel la caméra démarre actuellement en dernier. Pour un emplacement où il ne l’est pas, la page indique pourquoi.',
   /* {example} is a file name; keep it as it is. */

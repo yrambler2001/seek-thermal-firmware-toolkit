@@ -85,7 +85,7 @@ export default {
     'La imagen no lleva el par de claves que indica su nombre de archivo. Usa el archivo descifrado exactamente como lo escribió el volcado, con su nombre incluido.',
   'hint.flashRefused': 'No se escribió nada en la cámara.',
   'hint.familyUnsupported':
-    'No se leyó ni se escribió nada. Cada pestaña cubre un intervalo de versiones de firmware: las cámaras 0.x y 1.x van a «Volcar y descifrar 0.x/1.x», y las 4.x y Nano a «Volcar y descifrar 4.x/Nano». La pestaña «Información» dice a qué pestaña va la cámara.',
+    'No se leyó ni se escribió nada. Cada pestaña cubre un intervalo de versiones de firmware: las cámaras 0.x y 1.x van a «Volcar y descifrar 0.x/1.x», y las 4.x y Nano a «Volcar y descifrar 4.x/Nano, volcar 3.x». La pestaña «Información» dice a qué pestaña va la cámara.',
   'hint.firmwareTooOld':
     'Ninguna familia de firmware puede leer aquí esta compilación: su firmware no tiene manejador de lectura para el comando con el que esta pestaña lee la flash, así que no se le envió nada que pudiera malinterpretarse. Una Compact con 0.7.0.7 o 0.7.0.8 se puede leer en «Volcar y descifrar 0.x/1.x». Un volcado hecho con un programador SPI o por SWD/J-Link se puede descifrar igualmente en esta página, en «Descifrar archivo/ranura».',
   'hint.powerCycle':

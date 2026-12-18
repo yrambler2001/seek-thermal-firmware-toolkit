@@ -182,7 +182,7 @@ export default {
   'table.copyNote':
     'Kopira firmver koji ovaj slot sadrži, onako kako ga je ovo čitanje dešifrovalo, u slot koji izaberete, šta god taj slot sada sadržao. Plan pregledate pre nego što se bilo šta pošalje.',
   'table.restoreNote':
-    'Izaberite potpunu rezervnu kopiju fleša: .bin (celu sliku fleša od 4 MB, na primer čitanje preko J-Linka) ili .zip koji je sadrži (datoteku sesije sa kartice 0.x/1.x ili zip koji sačuvaju „Iščitavanje i dešifrovanje 4.x/Nano“ ili „Iščitaj sve selektore“). Ovaj slot se iseca iz nje, dešifruje i prikazuje kao plan pre nego što se bilo šta pošalje.',
+    'Izaberite potpunu rezervnu kopiju fleša: .bin (celu sliku fleša od 4 MB, na primer čitanje preko J-Linka) ili .zip koji je sadrži (datoteku sesije sa kartice 0.x/1.x ili zip koji sačuvaju „Iščitavanje i dešifrovanje 4.x/Nano, iščitavanje 3.x“ ili „Iščitaj sve selektore“). Ovaj slot se iseca iz nje, dešifruje i prikazuje kao plan pre nego što se bilo šta pošalje.',
   'table.fpsNote':
     'Podiže ovaj slot sa {fromHz} Hz na {toHz} Hz izmenom njegovih bajtova. Slot se prvo čuva, u zip preuzimanju, a dešifrovana datoteka u njemu je put nazad.',
   /*
@@ -467,7 +467,7 @@ export default {
   'how.ff':
     'Upis u slot {letterR} traži dodatnu potvrdu, kao svaki upis u slot za oporavak. **Prazan** slot (njegov prozor zaglavlja čita se kao sve 0xFF, kao {b} na mnogim kamerama iz 2014. godine) je stanje, a ne greška. Upisuje se tačno kao svaki drugi slot.',
   'how.copy':
-    '**Vrati iz potpune rezervne kopije fleša** uzima .bin (celu sliku fleša od 4 MB, na primer čitanje preko J-Linka) ili .zip koji je sadrži (datoteku sesije sa kartice 0.x/1.x ili zip koji sačuvaju „Iščitavanje i dešifrovanje 4.x/Nano“ ili „Iščitaj sve selektore“), iseca ovaj slot iz nje, dešifruje ga i prikazuje plan; ako rezervna kopija izgleda kao da je sa druge kamere ili sa drugog firmvera, plan to kaže.',
+    '**Vrati iz potpune rezervne kopije fleša** uzima .bin (celu sliku fleša od 4 MB, na primer čitanje preko J-Linka) ili .zip koji je sadrži (datoteku sesije sa kartice 0.x/1.x ili zip koji sačuvaju „Iščitavanje i dešifrovanje 4.x/Nano, iščitavanje 3.x“ ili „Iščitaj sve selektore“), iseca ovaj slot iz nje, dešifruje ga i prikazuje plan; ako rezervna kopija izgleda kao da je sa druge kamere ili sa drugog firmvera, plan to kaže.',
   'how.fps':
     '**Ubrzaj na N FPS** u redu slota menja sliku tog slota na veću brzinu kadrova, a **Ubrzaj na N FPS u svim slotovima** to radi u svakom slotu u kom je zakrpa dostupna, uz jednu potvrdu, a slot iz kog se kamera sada pokreće poslednji. Za slot u kom nije dostupna, stranica kaže zašto.',
   /* {example} is a file name; keep it as it is. */

@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, nešifrovan butloader',
+  'family3x.unread': '3.x, samo po verziji firmvera',
+  'family3x.why.aes':
+    'prvih 8 KB bloka butloadera meri {entropy} bita po bajtu, iznad {threshold}: butloader je šifrovan',
+  'family3x.why.plain':
+    'firmver {version} je verzija 3.x, a prvih 8 KB bloka butloadera meri {entropy} bita po bajtu, ne iznad {threshold}: butloader nije šifrovan',
+  'family3x.why.unread':
+    'firmver {version} je verzija 3.x; blok butloadera nije mogao da se pročita, pa porodica potiče samo od verzije',
+  'support.threeX':
+    'firmver {version} je verzija 3.x: njegov butloader i slotovi se ovde ne proveravaju i ne upisuju; pogledajte karticu "Iščitavanje, dešifrovanje i zakrpa 3.x AES"',
+  'support.threeXFamily':
+    'porodica firmvera je {family}: njen butloader i slotovi se ovde ne proveravaju i ne upisuju; pogledajte karticu "Iščitavanje, dešifrovanje i zakrpa 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'kamera ostaje otključana dok joj se ne isključi napajanje, a drugi alati je do tada mogu pogrešno pročitati; isključite je i ponovo uključite pre nego što ih upotrebite',
@@ -164,7 +178,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': 'slika fleša od 4 MB',
   'restore.kind.preserve-run': 'datoteka sesije sa kartice 0.x/1.x',
-  'restore.kind.dump': 'zip sa kartice „Iščitavanje i dešifrovanje 4.x/Nano“',
+  'restore.kind.dump': 'zip sa kartice „Iščitavanje i dešifrovanje 4.x/Nano, iščitavanje 3.x“',
   'restore.kind.all-selectors': 'zip dugmeta „Iščitaj sve selektore“',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'sliku',
@@ -957,7 +971,7 @@ export default {
     'kamera prijavljuje firmver {camera}, a očekuje se {version} — zakrpa je izvedena iz bajtova jednog izdanja i ne sme da se pošalje drugom',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'firmver {version} nije izdanje 0.x ili 1.x, a ova sesija pokriva samo izdanja iz 2014. i 2016. godine. Ništa osim verzije nije pročitano. Ovu kameru umesto toga pročitajte na kartici „Iščitavanje i dešifrovanje 4.x/Nano“: ona čita fleš bez zakrpe, svaki blok osim onog na 0x14060000, do kog na tim izdanjima ne dopire nijedan prozor čitanja.',
+    'firmver {version} nije izdanje 0.x ili 1.x, a ova sesija pokriva samo izdanja iz 2014. i 2016. godine. Ništa osim verzije nije pročitano. Ovu kameru umesto toga pročitajte na kartici „Iščitavanje i dešifrovanje 4.x/Nano, iščitavanje 3.x“: ona čita fleš bez zakrpe, svaki blok osim onog na 0x14060000, do kog na tim izdanjima ne dopire nijedan prozor čitanja.',
   'preserve.refused.preWidening':
     'firmver {version} je stariji od puta proširenja, a sesija radije odbija nego da upisuje preko slota koji ne može kontrolno da pročita. Na ovoj generaciji kamera odbija svaki način pokretanja čitanja koji je tom putu potreban (izmereno na 0.3.0.1), njena komanda za čitanje ne dopire do početka fleša, a veličina koju bi zakrpa menjala čuva se na drugačiji način. Nema ni čitanje koje bi standardno iščitavanje moglo da koristi. Ništa osim verzije nije pročitano.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1137,9 +1151,9 @@ export default {
     '{file} je ZIP koji ovde ne može da se pročita ({error}). Ništa nije upisano.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} ne sadrži ceo fleš. ZIP se prihvata kada je to datoteka sesije sa kartice 0.x/1.x koja sadrži {preserve} (pošto se izvrši njen korak potpunog čitanja), zip sa kartice „Iščitavanje i dešifrovanje 4.x/Nano“ ({dump}) ili zip dugmeta „Iščitaj sve selektore“ ({selectors}); ovaj ZIP sadrži: {names}. Ništa nije upisano.',
+    '{file} ne sadrži ceo fleš. ZIP se prihvata kada je to datoteka sesije sa kartice 0.x/1.x koja sadrži {preserve} (pošto se izvrši njen korak potpunog čitanja), zip sa kartice „Iščitavanje i dešifrovanje 4.x/Nano, iščitavanje 3.x“ ({dump}) ili zip dugmeta „Iščitaj sve selektore“ ({selectors}); ovaj ZIP sadrži: {names}. Ništa nije upisano.',
   'restore.refused.noWholeFlashPatched':
-    '{file} ne sadrži ceo fleš. ZIP se prihvata kada je to datoteka sesije sa kartice 0.x/1.x koja sadrži {preserve} (pošto se izvrši njen korak potpunog čitanja), zip sa kartice „Iščitavanje i dešifrovanje 4.x/Nano“ ({dump}) ili zip dugmeta „Iščitaj sve selektore“ ({selectors}); ovaj ZIP sadrži: {names}. Datoteka {patched} u njemu je fleš sa privremenom zakrpom sesije, pa se ne prihvata. Ništa nije upisano.',
+    '{file} ne sadrži ceo fleš. ZIP se prihvata kada je to datoteka sesije sa kartice 0.x/1.x koja sadrži {preserve} (pošto se izvrši njen korak potpunog čitanja), zip sa kartice „Iščitavanje i dešifrovanje 4.x/Nano, iščitavanje 3.x“ ({dump}) ili zip dugmeta „Iščitaj sve selektore“ ({selectors}); ovaj ZIP sadrži: {names}. Datoteka {patched} u njemu je fleš sa privremenom zakrpom sesije, pa se ne prihvata. Ništa nije upisano.',
   'restore.refused.zipEmpty': 'ništa',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

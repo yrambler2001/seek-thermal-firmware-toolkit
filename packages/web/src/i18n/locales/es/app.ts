@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Información',
   'tab.preserve': 'Volcar y descifrar 0.x/1.x',
-  'tab.v4': 'Volcar y descifrar 4.x/Nano',
+  'tab.v4': 'Volcar y descifrar 4.x/Nano, volcar 3.x',
   'tab.decrypt': 'Descifrar archivo/ranura',
   'tab.slots': 'Gestionar ranuras de firmware',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Volcar, descifrar y parchear 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Sitio web',
+  'intro.aes':
+    'El kit de herramientas para las cámaras 3.x, cuyo cargador de arranque y ranuras de firmware están cifrados con AES. Esta pestaña no usa ninguna cámara.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware de Seek Thermal — {tab} (WebUSB)',
 

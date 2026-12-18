@@ -183,7 +183,7 @@ export default {
   'table.copyNote':
     'Copia il firmware contenuto in questo slot, come l’ha decifrato questa lettura, nello slot che scegli, qualunque cosa contenga ora. Prima di inviare qualsiasi cosa, potrai controllare il piano.',
   'table.restoreNote':
-    'Scegli un backup completo della flash: un .bin (un’intera immagine della flash da 4 MB, come una lettura J-Link) o un .zip che ne contenga uno (un file di esecuzione di Preserve, oppure lo zip salvato da Estrai e decifra 4.x/Nano o da Estrai tutti i selettori). Questo slot viene ritagliato dal file, decifrato e mostrato come piano prima di inviare qualsiasi cosa.',
+    'Scegli un backup completo della flash: un .bin (un’intera immagine della flash da 4 MB, come una lettura J-Link) o un .zip che ne contenga uno (un file di esecuzione di Preserve, oppure lo zip salvato da Estrai e decifra 4.x/Nano, estrai 3.x o da Estrai tutti i selettori). Questo slot viene ritagliato dal file, decifrato e mostrato come piano prima di inviare qualsiasi cosa.',
   'table.fpsNote':
     'Porta questo slot da {fromHz} Hz a {toHz} Hz modificandone i byte. Prima lo slot viene salvato in uno zip scaricato, e il file decifrato al suo interno è la via per tornare indietro.',
   /*
@@ -477,7 +477,7 @@ export default {
   'how.ff':
     'Scrivere {letterR} richiede la conferma in più, come ogni scrittura dello slot di recupero. Uno slot **vuoto** (la finestra dell’intestazione si legge tutta come 0xFF, come {b:loc} di molte termocamere del 2014) è uno stato, non un guasto. Si scrive esattamente come qualsiasi altro slot.',
   'how.copy':
-    '**Ripristina da backup completo della flash** prende un .bin (un’intera immagine della flash da 4 MB, come una lettura J-Link) o un .zip che ne contenga uno (un file di esecuzione di Preserve, oppure lo zip salvato da Estrai e decifra 4.x/Nano o da Estrai tutti i selettori), ne ritaglia questo slot, lo decifra e mostra il piano; se il backup sembra di un’altra termocamera o di un altro firmware, il piano lo dice.',
+    '**Ripristina da backup completo della flash** prende un .bin (un’intera immagine della flash da 4 MB, come una lettura J-Link) o un .zip che ne contenga uno (un file di esecuzione di Preserve, oppure lo zip salvato da Estrai e decifra 4.x/Nano, estrai 3.x o da Estrai tutti i selettori), ne ritaglia questo slot, lo decifra e mostra il piano; se il backup sembra di un’altra termocamera o di un altro firmware, il piano lo dice.',
   'how.fps':
     '**Passa a N FPS** sulla riga di uno slot modifica l’immagine di quello slot portandola a una frequenza dei fotogrammi più alta, e **Passa a N FPS in ogni slot** fa lo stesso su ogni slot per cui è disponibile, con una sola conferma, per ultimo lo slot da cui la termocamera si avvia ora. Se per uno slot la patch non è disponibile, la pagina dice perché.',
   /* {example} is a file name; keep it as it is. */

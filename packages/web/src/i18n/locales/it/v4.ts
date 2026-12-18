@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Famiglia di firmware {family}: il dump è salvato così come è stato letto e i suoi slot qui non vengono decifrati. Si decifrano e si modificano in <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Avvio in corso…',
   'status.building': 'Creazione dell’archivio in corso…',

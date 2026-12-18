@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Teave',
   'tab.preserve': 'Tõmmis ja dekrüptimine 0.x/1.x',
-  'tab.v4': 'Tõmmis ja dekrüptimine 4.x/Nano',
+  'tab.v4': 'Tõmmis ja dekrüptimine 4.x/Nano, tõmmis 3.x',
   'tab.decrypt': 'Faili/pesa dekrüptimine',
   'tab.slots': 'Püsivarapesad',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Tõmmis, dekrüptimine ja paikamine 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Veebileht',
+  'intro.aes':
+    'Tööriistakomplekt 3.x kaameratele, mille alglaadur ja püsivarapesad on AES-iga krüptitud. See vahekaart ei kasuta kaamerat.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermali püsivara — {tab} (WebUSB)',
 

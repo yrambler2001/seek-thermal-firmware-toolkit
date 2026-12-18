@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    '{family} firmware-család: a memóriakép a beolvasott formában mentődik, a slotjait itt nem fejtjük vissza. Visszafejtésük és patchelésük a(z) <tab>{tab}</tab> lapon történik.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Indítás…',
   'status.building': 'Archívum összeállítása…',

@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Info',
   'tab.preserve': 'Iščitavanje i dešifrovanje 0.x/1.x',
-  'tab.v4': 'Iščitavanje i dešifrovanje 4.x/Nano',
+  'tab.v4': 'Iščitavanje i dešifrovanje 4.x/Nano, iščitavanje 3.x',
   'tab.decrypt': 'Dešifrovanje datoteke/slota',
   'tab.slots': 'Rad sa slotovima firmvera',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Iščitavanje, dešifrovanje i zakrpa 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Veb-sajt',
+  'intro.aes':
+    'Skup alata za kamere 3.x, čiji su butloader i slotovi firmvera šifrovani AES-om. Ova kartica ne koristi kameru.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal firmver — {tab} (WebUSB)',
 

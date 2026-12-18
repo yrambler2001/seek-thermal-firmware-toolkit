@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Porodica firmvera {family}: kopija se čuva onako kako je pročitana, a njeni slotovi se ovde ne dešifruju. Dešifruju se i menjaju u <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Pokretanje ...',
   'status.building': 'Pravljenje arhive ...',

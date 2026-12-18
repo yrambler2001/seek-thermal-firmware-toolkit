@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Info',
   'tab.preserve': '0.x/1.x kiolvasása és visszafejtése',
-  'tab.v4': '4.x/Nano kiolvasása és visszafejtése',
+  'tab.v4': '4.x/Nano kiolvasása és visszafejtése, 3.x kiolvasása',
   'tab.decrypt': 'Fájl/slot visszafejtése',
   'tab.slots': 'Firmware-slotok kezelése',
   'tab.scan': 'Seek Scan',
+  'tab.aes': '3.x AES kiolvasása, visszafejtése és patchelése',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Weboldal',
+  'intro.aes':
+    'Eszközkészlet a 3.x-es kamerákhoz, amelyek bootloadere és firmware-slotjai AES-sel titkosítottak. Ez a lap nem használ kamerát.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal firmware – {tab} (WebUSB)',
 

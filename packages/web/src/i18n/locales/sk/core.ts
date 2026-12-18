@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, nešifrovaný zavádzač',
+  'family3x.unread': '3.x, len podľa verzie firmvéru',
+  'family3x.why.aes':
+    'prvých 8 KB bloku zavádzača má {entropy} bitov na bajt, viac ako {threshold}: zavádzač je šifrovaný',
+  'family3x.why.plain':
+    'firmvér {version} je zostavenie 3.x a prvých 8 KB bloku zavádzača má {entropy} bitov na bajt, nie viac ako {threshold}: zavádzač nie je šifrovaný',
+  'family3x.why.unread':
+    'firmvér {version} je zostavenie 3.x; blok zavádzača sa nepodarilo prečítať, takže rodina vychádza len z verzie',
+  'support.threeX':
+    'firmvér {version} je zostavenie 3.x: jeho zavádzač a sloty sa tu nekontrolujú ani nezapisujú; pozrite kartu "Výpis, dešifrovanie a úprava 3.x AES"',
+  'support.threeXFamily':
+    'rodina firmvéru je {family}: jej zavádzač a sloty sa tu nekontrolujú ani nezapisujú; pozrite kartu "Výpis, dešifrovanie a úprava 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'kamera zostane odomknutá až do vypnutia a zapnutia a iné nástroje ju dovtedy môžu čítať chybne; skôr než ich použijete, kameru vypnite a zapnite',

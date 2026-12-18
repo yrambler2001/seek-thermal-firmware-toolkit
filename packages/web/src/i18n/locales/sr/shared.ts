@@ -81,7 +81,7 @@ export default {
     'Slika ne sadrži par ključeva koji navodi njeno ime datoteke. Koristite dešifrovanu datoteku tačno onakvu kakvu je iščitavanje zapisalo, zajedno sa imenom.',
   'hint.flashRefused': 'Ništa nije upisano u kameru.',
   'hint.familyUnsupported':
-    'Ništa nije pročitano ni upisano. Svaka kartica pokriva opseg verzija firmvera: kamere 0.x i 1.x idu na karticu „Iščitavanje i dešifrovanje 0.x/1.x“, kamere 4.x i Nano na „Iščitavanje i dešifrovanje 4.x/Nano“. Kartica Info kaže na koju karticu kamera ide.',
+    'Ništa nije pročitano ni upisano. Svaka kartica pokriva opseg verzija firmvera: kamere 0.x i 1.x idu na karticu „Iščitavanje i dešifrovanje 0.x/1.x“, kamere 4.x i Nano na „Iščitavanje i dešifrovanje 4.x/Nano, iščitavanje 3.x“. Kartica Info kaže na koju karticu kamera ide.',
   'hint.firmwareTooOld':
     'Nijedna porodica firmvera ovde ne može da pročita ovo izdanje: njegov firmver nema obradu za komandu kojom ova kartica čita fleš, pa mu nije poslato ništa što bi moglo biti pogrešno pročitano. Compact sa 0.7.0.7 ili 0.7.0.8 može da se pročita na kartici „Iščitavanje i dešifrovanje 0.x/1.x“. Kopija fleša napravljena SPI programatorom ili preko SWD/J-Link može se i dalje dešifrovati na ovoj stranici, na kartici „Dešifrovanje datoteke/slota“.',
   'hint.powerCycle':

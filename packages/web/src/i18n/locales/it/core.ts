@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, bootloader non cifrato',
+  'family3x.unread': '3.x, solo in base alla versione del firmware',
+  'family3x.why.aes':
+    'i primi 8 KB del blocco del bootloader misurano {entropy} bit per byte, sopra {threshold}: il bootloader è cifrato',
+  'family3x.why.plain':
+    'il firmware {version} è una build 3.x, e i primi 8 KB del blocco del bootloader misurano {entropy} bit per byte, non sopra {threshold}: il bootloader non è cifrato',
+  'family3x.why.unread':
+    'il firmware {version} è una build 3.x; non è stato possibile leggere il blocco del bootloader, quindi la famiglia deriva solo dalla versione',
+  'support.threeX':
+    'il firmware {version} è una build 3.x: il suo bootloader e i suoi slot qui non vengono controllati né scritti; vedi la scheda "Estrai, decifra e applica patch 3.x AES"',
+  'support.threeXFamily':
+    'la famiglia del firmware è {family}: il suo bootloader e i suoi slot qui non vengono controllati né scritti; vedi la scheda "Estrai, decifra e applica patch 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'la termocamera resta sbloccata finché non viene spenta e riaccesa, e fino ad allora altri strumenti potrebbero leggerla male; spegnila e riaccendila prima di usarli',
@@ -165,7 +179,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': 'un’immagine della flash da 4 MB',
   'restore.kind.preserve-run': 'un file di esecuzione di Preserve',
-  'restore.kind.dump': 'uno zip di Estrai e decifra 4.x/Nano',
+  'restore.kind.dump': 'uno zip di Estrai e decifra 4.x/Nano, estrai 3.x',
   'restore.kind.all-selectors': 'uno zip di Estrai tutti i selettori',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'un’immagine',
@@ -979,7 +993,7 @@ export default {
     'la termocamera comunica il firmware {camera}, serve {version}: la patch è ricavata dai byte di una build e non deve essere inviata a un’altra',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'il firmware {version} non è una build 0.x o 1.x, e questa esecuzione copre solo le build del 2014 e del 2016. Non è stato letto nulla oltre alla versione. Leggi invece questa termocamera con Estrai e decifra 4.x/Nano: legge la flash senza patch, ogni blocco tranne quello a 0x14060000, che su quelle build nessuna finestra di lettura raggiunge.',
+    'il firmware {version} non è una build 0.x o 1.x, e questa esecuzione copre solo le build del 2014 e del 2016. Non è stato letto nulla oltre alla versione. Leggi invece questa termocamera con Estrai e decifra 4.x/Nano, estrai 3.x: legge la flash senza patch, ogni blocco tranne quello a 0x14060000, che su quelle build nessuna finestra di lettura raggiunge.',
   'preserve.refused.preWidening':
     'il firmware {version} è precedente al percorso di allargamento, e l’esecuzione si rifiuta invece di scrivere su uno slot che non può rileggere. Su questa generazione la termocamera respinge ogni modo di avviare la lettura che serve al percorso (misurato su 0.3.0.1), il suo comando di lettura non raggiunge l’inizio della flash, e la dimensione che la patch cambierebbe è conservata in un altro modo. Non ha nemmeno una lettura utilizzabile da un dump normale. Non è stato letto nulla oltre alla versione.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1168,9 +1182,9 @@ export default {
     '{file} è uno ZIP che qui non si può leggere ({error}). Non è stato scritto nulla.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} non contiene una flash completa. Uno ZIP viene accettato se è un file di esecuzione di Preserve che contiene {preserve} (dopo che è stato eseguito il suo passaggio di dump completo), uno zip di Estrai e decifra 4.x/Nano ({dump}) o uno zip di Estrai tutti i selettori ({selectors}); questo ZIP contiene {names}. Non è stato scritto nulla.',
+    '{file} non contiene una flash completa. Uno ZIP viene accettato se è un file di esecuzione di Preserve che contiene {preserve} (dopo che è stato eseguito il suo passaggio di dump completo), uno zip di Estrai e decifra 4.x/Nano, estrai 3.x ({dump}) o uno zip di Estrai tutti i selettori ({selectors}); questo ZIP contiene {names}. Non è stato scritto nulla.',
   'restore.refused.noWholeFlashPatched':
-    '{file} non contiene una flash completa. Uno ZIP viene accettato se è un file di esecuzione di Preserve che contiene {preserve} (dopo che è stato eseguito il suo passaggio di dump completo), uno zip di Estrai e decifra 4.x/Nano ({dump}) o uno zip di Estrai tutti i selettori ({selectors}); questo ZIP contiene {names}. Il suo {patched} è la flash con dentro la patch temporanea dell’esecuzione, quindi non viene accettato. Non è stato scritto nulla.',
+    '{file} non contiene una flash completa. Uno ZIP viene accettato se è un file di esecuzione di Preserve che contiene {preserve} (dopo che è stato eseguito il suo passaggio di dump completo), uno zip di Estrai e decifra 4.x/Nano, estrai 3.x ({dump}) o uno zip di Estrai tutti i selettori ({selectors}); questo ZIP contiene {names}. Il suo {patched} è la flash con dentro la patch temporanea dell’esecuzione, quindi non viene accettato. Non è stato scritto nulla.',
   'restore.refused.zipEmpty': 'nulla',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

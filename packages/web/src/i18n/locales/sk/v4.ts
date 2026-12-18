@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Rodina firmvéru {family}: výpis sa uloží tak, ako bol prečítaný, a jeho sloty sa tu nedešifrujú. Dešifrujú a upravujú sa na karte <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Spúšťa sa…',
   'status.building': 'Zostavuje sa archív…',

@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Informação',
   'tab.preserve': 'Dump e desencriptação 0.x/1.x',
-  'tab.v4': 'Dump e desencriptação 4.x/Nano',
+  'tab.v4': 'Dump e desencriptação 4.x/Nano, dump 3.x',
   'tab.decrypt': 'Desencriptar ficheiro/ranhura',
   'tab.slots': 'Gerir ranhuras de firmware',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Dump, desencriptação e patch 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Site',
+  'intro.aes':
+    'O conjunto de ferramentas para as câmaras 3.x, cujo bootloader e ranhuras de firmware estão encriptados com AES. Este separador não usa nenhuma câmara.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 

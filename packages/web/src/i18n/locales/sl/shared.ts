@@ -86,7 +86,7 @@ export default {
     'Slika ne vsebuje para ključev, ki ga navaja ime datoteke. Uporabite dešifrirano datoteko natanko tako, kot jo je zapisal izpis, vključno z imenom.',
   'hint.flashRefused': 'V kamero ni bilo zapisano nič.',
   'hint.familyUnsupported':
-    'Nič ni bilo prebrano ali zapisano. Vsak zavihek pokriva svoj obseg različic vdelane programske opreme: kamere 0.x in 1.x sodijo na zavihek „Izpis in dešifriranje 0.x/1.x“, kamere 4.x in Nano na „Izpis in dešifriranje 4.x/Nano“. Zavihek Informacije pove, na kateri zavihek sodi kamera.',
+    'Nič ni bilo prebrano ali zapisano. Vsak zavihek pokriva svoj obseg različic vdelane programske opreme: kamere 0.x in 1.x sodijo na zavihek „Izpis in dešifriranje 0.x/1.x“, kamere 4.x in Nano na „Izpis in dešifriranje 4.x/Nano, izpis 3.x“. Zavihek Informacije pove, na kateri zavihek sodi kamera.',
   'hint.firmwareTooOld':
     'Nobena družina vdelane programske opreme tukaj ne more prebrati te izdaje: njena vdelana programska oprema nima obdelovalnika za ukaz, s katerim ta zavihek bere bliskovni pomnilnik, zato ji ni bilo poslano nič, kar bi se lahko napačno prebralo. Compact z 0.7.0.7 ali 0.7.0.8 lahko preberete na zavihku „Izpis in dešifriranje 0.x/1.x“. Izpis, narejen s programatorjem SPI ali prek SWD/J-Link, lahko na tej strani še vedno dešifrirate pod „Dešifriranje datoteke/reže“.',
   'hint.powerCycle':

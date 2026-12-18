@@ -83,7 +83,7 @@ export default {
     'Das Image enthält nicht das Schlüsselpaar, das sein Dateiname angibt. Verwenden Sie die entschlüsselte Datei genau so, wie das Auslesen sie gespeichert hat, auch mit unverändertem Namen.',
   'hint.flashRefused': 'Es wurde nichts in die Kamera geschrieben.',
   'hint.familyUnsupported':
-    'Es wurde nichts gelesen oder geschrieben. Jeder Tab deckt einen Bereich von Firmware-Versionen ab: Kameras mit 0.x und 1.x gehören zu „Auslesen & entschlüsseln 0.x/1.x“, Kameras mit 4.x und Nano zu „Auslesen & entschlüsseln 4.x/Nano“. Der Tab „Info“ sagt, zu welchem Tab die Kamera gehört.',
+    'Es wurde nichts gelesen oder geschrieben. Jeder Tab deckt einen Bereich von Firmware-Versionen ab: Kameras mit 0.x und 1.x gehören zu „Auslesen & entschlüsseln 0.x/1.x“, Kameras mit 4.x und Nano zu „Auslesen & entschlüsseln 4.x/Nano, auslesen 3.x“. Der Tab „Info“ sagt, zu welchem Tab die Kamera gehört.',
   'hint.firmwareTooOld':
     'Keine Firmware-Familie kann diesen Build hier lesen: Seine Firmware hat keinen Lese-Handler für den Befehl, mit dem dieser Tab den Flash-Speicher liest. Deshalb wurde nichts an sie gesendet, was falsch gelesen werden könnte. Eine Compact mit 0.7.0.7 oder 0.7.0.8 lässt sich unter „Auslesen & entschlüsseln 0.x/1.x“ lesen. Ein Flash-Abbild, das mit einem SPI-Programmiergerät oder über SWD/J-Link erstellt wurde, kann auf dieser Seite trotzdem entschlüsselt werden, unter „Datei/Slot entschlüsseln“.',
   'hint.powerCycle':

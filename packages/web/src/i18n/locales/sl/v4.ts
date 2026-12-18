@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Družina vdelane programske opreme {family}: izpis se shrani, kot je bil prebran, njegove reže pa se tukaj ne dešifrirajo. Dešifrirajo in popravijo se v <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Zaganjanje …',
   'status.building': 'Sestavljanje arhiva …',

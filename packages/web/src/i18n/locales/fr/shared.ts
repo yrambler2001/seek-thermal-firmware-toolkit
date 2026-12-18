@@ -81,7 +81,7 @@ export default {
     'L’image ne contient pas la paire de clés que son nom de fichier annonce. Utilisez le fichier déchiffré exactement tel que le dump l’a écrit, nom compris.',
   'hint.flashRefused': 'Rien n’a été écrit dans la caméra.',
   'hint.familyUnsupported':
-    'Rien n’a été lu ni écrit. Chaque onglet couvre une plage de versions de firmware : les caméras 0.x et 1.x relèvent de « Extraire et déchiffrer 0.x/1.x », les caméras 4.x et Nano de « Extraire et déchiffrer 4.x/Nano ». L’onglet Infos indique l’onglet qui convient à la caméra.',
+    'Rien n’a été lu ni écrit. Chaque onglet couvre une plage de versions de firmware : les caméras 0.x et 1.x relèvent de « Extraire et déchiffrer 0.x/1.x », les caméras 4.x et Nano de « Extraire et déchiffrer 4.x/Nano, extraire 3.x ». L’onglet Infos indique l’onglet qui convient à la caméra.',
   'hint.firmwareTooOld':
     'Aucune famille de firmware ne peut lire ce build ici : son firmware n’a pas de gestionnaire de lecture pour la commande avec laquelle cet onglet lit la flash, donc rien qui puisse être mal interprété ne lui a été envoyé. Une Compact en 0.7.0.7 ou 0.7.0.8 peut être lue dans « Extraire et déchiffrer 0.x/1.x ». Un dump fait avec un programmateur SPI ou par SWD/J-Link peut quand même être déchiffré sur cette page, dans « Déchiffrer fichier/emplacement ».',
   'hint.powerCycle':

@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Familia de firmware {family}: dumpul este salvat așa cum a fost citit, iar sloturile sale nu sunt decriptate aici. Ele se decriptează și se modifică în <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Se pornește ...',
   'status.building': 'Se construiește arhiva ...',

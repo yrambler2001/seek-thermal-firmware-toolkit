@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, cargador de arranque sin cifrar',
+  'family3x.unread': '3.x, solo por la versión del firmware',
+  'family3x.why.aes':
+    'los primeros 8 KB del bloque del cargador de arranque miden {entropy} bits por byte, por encima de {threshold}: el cargador está cifrado',
+  'family3x.why.plain':
+    'el firmware {version} es una versión 3.x, y los primeros 8 KB del bloque del cargador de arranque miden {entropy} bits por byte, no por encima de {threshold}: el cargador no está cifrado',
+  'family3x.why.unread':
+    'el firmware {version} es una versión 3.x; no se pudo leer el bloque del cargador de arranque, así que la familia sale solo de la versión',
+  'support.threeX':
+    'el firmware {version} es una versión 3.x: su cargador de arranque y sus ranuras no se comprueban ni se escriben aquí; consulta la pestaña "Volcar, descifrar y parchear 3.x AES"',
+  'support.threeXFamily':
+    'la familia del firmware es {family}: su cargador de arranque y sus ranuras no se comprueban ni se escriben aquí; consulta la pestaña "Volcar, descifrar y parchear 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'la cámara sigue desbloqueada hasta que se apague y se vuelva a encender, y otras herramientas pueden leerla mal hasta entonces; apágala y vuelve a encenderla antes de usarlas',
@@ -166,7 +180,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': 'una imagen de flash de 4 MB',
   'restore.kind.preserve-run': 'un archivo de ejecución de Preserve',
-  'restore.kind.dump': 'un zip de «Volcar y descifrar 4.x/Nano»',
+  'restore.kind.dump': 'un zip de «Volcar y descifrar 4.x/Nano, volcar 3.x»',
   'restore.kind.all-selectors': 'un zip de «Volcar todos los selectores»',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'una imagen',
@@ -986,7 +1000,7 @@ export default {
     'la cámara indica el firmware {camera} y se esperaba {version}: el parche se deriva de los bytes de una compilación y no debe enviarse a otra',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'el firmware {version} no es una compilación 0.x ni 1.x, y esta ejecución solo cubre las compilaciones de 2014 y 2016. No se leyó nada más que la versión. Lee esta cámara con «Volcar y descifrar 4.x/Nano»: lee la flash sin parche, todos los bloques salvo el de 0x14060000, al que ninguna ventana de lectura llega en esas compilaciones.',
+    'el firmware {version} no es una compilación 0.x ni 1.x, y esta ejecución solo cubre las compilaciones de 2014 y 2016. No se leyó nada más que la versión. Lee esta cámara con «Volcar y descifrar 4.x/Nano, volcar 3.x»: lee la flash sin parche, todos los bloques salvo el de 0x14060000, al que ninguna ventana de lectura llega en esas compilaciones.',
   'preserve.refused.preWidening':
     'el firmware {version} es anterior a la vía de ampliación, y la ejecución se niega antes que escribir sobre una ranura que no puede releer. En esta generación la cámara rechaza todas las formas de iniciar la lectura que necesita esa vía (medido en 0.3.0.1), su comando de lectura no llega al principio de la flash, y el tamaño que cambiaría el parche se almacena de otra forma. Tampoco tiene ninguna lectura que pueda usar un volcado normal. No se leyó nada más que la versión.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1174,9 +1188,9 @@ export default {
     '{file} es un ZIP que aquí no se puede leer ({error}). No se escribió nada.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} no contiene una flash completa. Se acepta un ZIP cuando es un archivo de ejecución de Preserve que contiene {preserve} (una vez ejecutado su paso de volcado completo), un zip de «Volcar y descifrar 4.x/Nano» ({dump}) o un zip de «Volcar todos los selectores» ({selectors}); este ZIP contiene {names}. No se escribió nada.',
+    '{file} no contiene una flash completa. Se acepta un ZIP cuando es un archivo de ejecución de Preserve que contiene {preserve} (una vez ejecutado su paso de volcado completo), un zip de «Volcar y descifrar 4.x/Nano, volcar 3.x» ({dump}) o un zip de «Volcar todos los selectores» ({selectors}); este ZIP contiene {names}. No se escribió nada.',
   'restore.refused.noWholeFlashPatched':
-    '{file} no contiene una flash completa. Se acepta un ZIP cuando es un archivo de ejecución de Preserve que contiene {preserve} (una vez ejecutado su paso de volcado completo), un zip de «Volcar y descifrar 4.x/Nano» ({dump}) o un zip de «Volcar todos los selectores» ({selectors}); este ZIP contiene {names}. Su {patched} es la flash con el parche temporal de la ejecución, así que no se acepta. No se escribió nada.',
+    '{file} no contiene una flash completa. Se acepta un ZIP cuando es un archivo de ejecución de Preserve que contiene {preserve} (una vez ejecutado su paso de volcado completo), un zip de «Volcar y descifrar 4.x/Nano, volcar 3.x» ({dump}) o un zip de «Volcar todos los selectores» ({selectors}); este ZIP contiene {names}. Su {patched} es la flash con el parche temporal de la ejecución, así que no se acepta. No se escribió nada.',
   'restore.refused.zipEmpty': 'nada',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

@@ -184,7 +184,7 @@ export default {
   'table.copyNote':
     'Kopē šajā slotā esošo aparātprogrammatūru tādu, kādu to atšifrēja šī nolasīšana, jūsu izvēlētajā slotā, lai kas tur pašlaik būtu. Pirms kaut kas tiek nosūtīts, jūs pārskatāt plānu.',
   'table.restoreNote':
-    'Izvēlieties pilnu zibatmiņas rezerves kopiju: .bin (visas 4 MB zibatmiņas attēls, piemēram, ar J-Link nolasīts) vai .zip, kurā tāds ir (0.x/1.x cilnes sesijas fails vai ZIP fails, ko saglabā „Nolasīt un atšifrēt 4.x/Nano“ vai „Nolasīt visus selektorus“). Šis slots tiek no tās izgriezts, atšifrēts un parādīts kā plāns, pirms kaut kas tiek nosūtīts.',
+    'Izvēlieties pilnu zibatmiņas rezerves kopiju: .bin (visas 4 MB zibatmiņas attēls, piemēram, ar J-Link nolasīts) vai .zip, kurā tāds ir (0.x/1.x cilnes sesijas fails vai ZIP fails, ko saglabā „Nolasīt un atšifrēt 4.x/Nano, nolasīt 3.x“ vai „Nolasīt visus selektorus“). Šis slots tiek no tās izgriezts, atšifrēts un parādīts kā plāns, pirms kaut kas tiek nosūtīts.',
   'table.fpsNote':
     'Paaugstina šī slota kadru ātrumu no {fromHz} Hz līdz {toHz} Hz, mainot tā baitus. Slots vispirms tiek saglabāts ZIP lejupielādē, un tajā esošais atšifrētais fails ir ceļš atpakaļ.',
   /*
@@ -476,7 +476,7 @@ export default {
   'how.ff':
     '{letterR} ierakstīšanai vajag papildu apstiprinājumu tāpat kā jebkurai atkopšanas slota ierakstīšanai. **Tukšs** slots (tā galvenes logs nolasās kā tikai 0xFF, kā daudzām 2014. gada kamerām {b:loc}) ir stāvoklis, nevis kļūme. To ieraksta tieši tāpat kā jebkuru citu slotu.',
   'how.copy':
-    '**Atjaunot no pilnas zibatmiņas rezerves kopijas** ņem .bin (visas 4 MB zibatmiņas attēlu, piemēram, ar J-Link nolasītu) vai .zip, kurā tāds ir (0.x/1.x cilnes sesijas failu vai ZIP failu, ko saglabā „Nolasīt un atšifrēt 4.x/Nano“ vai „Nolasīt visus selektorus“), izgriež no tā šo slotu, atšifrē to un parāda plānu; ja rezerves kopija izskatās pēc citas kameras vai citas aparātprogrammatūras kopijas, plāns to pasaka.',
+    '**Atjaunot no pilnas zibatmiņas rezerves kopijas** ņem .bin (visas 4 MB zibatmiņas attēlu, piemēram, ar J-Link nolasītu) vai .zip, kurā tāds ir (0.x/1.x cilnes sesijas failu vai ZIP failu, ko saglabā „Nolasīt un atšifrēt 4.x/Nano, nolasīt 3.x“ vai „Nolasīt visus selektorus“), izgriež no tā šo slotu, atšifrē to un parāda plānu; ja rezerves kopija izskatās pēc citas kameras vai citas aparātprogrammatūras kopijas, plāns to pasaka.',
   'how.fps':
     '**Iestatīt N FPS** slota rindā maina šī slota attēlu uz lielāku kadru ātrumu, un **Iestatīt N FPS visos slotos** to dara katrā slotā, kur ielāps ir pieejams, ar vienu apstiprinājumu, slotu, no kura kamera tagad sāknējas, — pēdējo. Ja slotam ielāps nav pieejams, lapa pasaka, kāpēc.',
   /* {example} is a file name; keep it as it is. */

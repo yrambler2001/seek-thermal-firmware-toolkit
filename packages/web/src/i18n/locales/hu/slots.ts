@@ -179,7 +179,7 @@ export default {
   'table.copyNote':
     'Átmásolja a slotban lévő firmware-t – úgy, ahogy ez az olvasás visszafejtette – a kiválasztott slotba, bármi legyen is most abban. Bármi elküldése előtt átnézheti a tervet.',
   'table.restoreNote':
-    'Válasszon egy teljes flash-mentést: egy .bin fájlt (egy teljes 4 MB-os flash-memóriakép, például egy J-Link olvasás) vagy egy ilyet tartalmazó .zip fájlt (megőrzési futtatási fájl, vagy a „4.x/Nano kiolvasása és visszafejtése” vagy a „Minden szelektor kiolvasása” által mentett zip). Ezt a slotot kivágja belőle, visszafejti, és tervként megmutatja, mielőtt bármit elküldene.',
+    'Válasszon egy teljes flash-mentést: egy .bin fájlt (egy teljes 4 MB-os flash-memóriakép, például egy J-Link olvasás) vagy egy ilyet tartalmazó .zip fájlt (megőrzési futtatási fájl, vagy a „4.x/Nano kiolvasása és visszafejtése, 3.x kiolvasása” vagy a „Minden szelektor kiolvasása” által mentett zip). Ezt a slotot kivágja belőle, visszafejti, és tervként megmutatja, mielőtt bármit elküldene.',
   'table.fpsNote':
     'A bájtjai szerkesztésével {fromHz} Hz-ről {toHz} Hz-re emeli ezt a slotot. A slotot előbb elmenti egy zip letöltésbe, és a benne lévő visszafejtett fájl jelenti a visszautat.',
   /*
@@ -455,7 +455,7 @@ export default {
   'how.ff':
     'Az {letterR}-slot írásához ugyanúgy külön megerősítés kell, mint bármely helyreállító írásnál. Az **üres** slot (fejlécablaka csupa 0xFF, ahogy sok 2014-es kamerán {b:nom} is) állapot, nem hiba. Pontosan úgy íródik, mint bármely más slot.',
   'how.copy':
-    'A **Visszaállítás teljes flash-mentésből** egy .bin fájlt (egy teljes 4 MB-os flash-memóriakép, például egy J-Link olvasás) vagy egy ilyet tartalmazó .zip fájlt (megőrzési futtatási fájl, vagy a „4.x/Nano kiolvasása és visszafejtése” vagy a „Minden szelektor kiolvasása” által mentett zip) fogad, kivágja belőle ezt a slotot, visszafejti, és megmutatja a tervet; ha a mentés egy másik kameráénak vagy más firmware-nek tűnik, a terv ezt jelzi.',
+    'A **Visszaállítás teljes flash-mentésből** egy .bin fájlt (egy teljes 4 MB-os flash-memóriakép, például egy J-Link olvasás) vagy egy ilyet tartalmazó .zip fájlt (megőrzési futtatási fájl, vagy a „4.x/Nano kiolvasása és visszafejtése, 3.x kiolvasása” vagy a „Minden szelektor kiolvasása” által mentett zip) fogad, kivágja belőle ezt a slotot, visszafejti, és megmutatja a tervet; ha a mentés egy másik kameráénak vagy más firmware-nek tűnik, a terv ezt jelzi.',
   'how.fps':
     'Egy slot sorában az **N FPS beállítása** nagyobb képkockasebességre szerkeszti a slot lemezképét, az **N FPS beállítása minden slotban** pedig minden olyan slotra elvégzi, ahol a módosítás elérhető, egyetlen megerősítéssel, a most futó slotot utoljára. Ahol nem érhető el, az oldal megmondja, miért.',
   /* {example} is a file name; keep it as it is. */

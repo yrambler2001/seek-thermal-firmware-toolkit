@@ -8,7 +8,7 @@
  */
 
 import type { ReactElement } from 'react';
-import { Archive, FileKey2, Info, Layers, Shuffle, Thermometer } from 'lucide-react';
+import { Archive, ExternalLink, FileKey2, Info, Layers, Shuffle, Thermometer } from 'lucide-react';
 import { REPO_URL } from '@seek-fw/core';
 import { useT } from '@/i18n';
 import { ROUTE_HREF, ROUTE_LABEL, ROUTES, type Route } from '@/lib/routing';
@@ -45,6 +45,7 @@ const ICONS: Readonly<Record<Route, ReactElement>> = {
   decrypt: <FileKey2 className="size-4" />,
   slots: <Layers className="size-4" />,
   scan: <Shuffle className="size-4" />,
+  aes: <ExternalLink className="size-4" />,
 };
 
 /* Only the slots and Seek Scan tabs write without a guided run: their writes ask

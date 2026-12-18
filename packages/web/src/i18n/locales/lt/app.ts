@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Informacija',
   'tab.preserve': 'Nuskaityti ir iššifruoti 0.x/1.x',
-  'tab.v4': 'Nuskaityti ir iššifruoti 4.x/Nano',
+  'tab.v4': 'Nuskaityti ir iššifruoti 4.x/Nano, nuskaityti 3.x',
   'tab.decrypt': 'Iššifruoti failą/lizdą',
   'tab.slots': 'Darbas su mikroprogramos lizdais',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Nuskaityti, iššifruoti ir pataisyti 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Svetainė',
+  'intro.aes':
+    'Įrankių rinkinys 3.x kameroms, kurių paleidyklė ir mikroprogramos lizdai šifruoti AES. Šis skirtukas kameros nenaudoja.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal mikroprograma — {tab} (WebUSB)',
 

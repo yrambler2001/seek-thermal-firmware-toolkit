@@ -177,7 +177,7 @@ export default {
   'table.copyNote':
     'Copies the firmware this bank holds, as this read decrypted it, into the bank you pick, whatever that bank holds now. You review the plan before anything is sent.',
   'table.restoreNote':
-    'Pick a full flash backup: a .bin (a whole 4 MiB flash image, such as a J-Link read) or a .zip that holds one (a Preserve run file, or the zip a Dump & decrypt 4.x/Nano or a Dump all selectors saves). This bank is cut out of it, decrypted, and shown as a plan before anything is sent.',
+    'Pick a full flash backup: a .bin (a whole 4 MiB flash image, such as a J-Link read) or a .zip that holds one (a Preserve run file, or the zip a Dump & decrypt 4.x/Nano, dump 3.x or a Dump all selectors saves). This bank is cut out of it, decrypted, and shown as a plan before anything is sent.',
   'table.fpsNote':
     'Raises this bank from {fromHz} Hz to {toHz} Hz by editing its bytes. The bank is saved first, in a zip download, and the decrypted file in it is the way back.',
   /*
@@ -455,7 +455,7 @@ export default {
   'how.ff':
     "Writing {letterR} asks for the extra confirmation like any recovery write. An **empty** bank (its header window reads as all 0xFF, as on many 2014 cameras' {b}) is a state, not a fault. It is written exactly like any other bank.",
   'how.copy':
-    "**Restore from full flash backup** takes a .bin (a whole 4 MiB flash image, such as a J-Link read) or a .zip that holds one (a Preserve run file, or the zip a Dump & decrypt 4.x/Nano or a Dump all selectors saves), cuts this bank out of it, decrypts it, and shows the plan; a backup that looks like another camera's, or another firmware, is said in the plan.",
+    "**Restore from full flash backup** takes a .bin (a whole 4 MiB flash image, such as a J-Link read) or a .zip that holds one (a Preserve run file, or the zip a Dump & decrypt 4.x/Nano, dump 3.x or a Dump all selectors saves), cuts this bank out of it, decrypts it, and shows the plan; a backup that looks like another camera's, or another firmware, is said in the plan.",
   'how.fps':
     "**Make N FPS** on a bank row edits that bank's image to a higher frame rate, and **Make N FPS in every bank** does it to every bank where the patch is available, in one confirmation, the bank the camera boots now last. For a bank where it is not available, the page says why.",
   /* {example} is a file name; keep it as it is. */

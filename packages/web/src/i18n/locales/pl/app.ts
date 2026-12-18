@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Info',
   'tab.preserve': 'Zrzut i odszyfrowanie 0.x/1.x',
-  'tab.v4': 'Zrzut i odszyfrowanie 4.x/Nano',
+  'tab.v4': 'Zrzut i odszyfrowanie 4.x/Nano, zrzut 3.x',
   'tab.decrypt': 'Odszyfruj plik/slot',
   'tab.slots': 'Sloty firmware',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Zrzut, odszyfrowanie i łatanie 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Strona',
+  'intro.aes':
+    'Zestaw narzędzi dla kamer 3.x, których bootloader i sloty firmware są zaszyfrowane AES. Ta karta nie używa kamery.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal Firmware — {tab} (WebUSB)',
 

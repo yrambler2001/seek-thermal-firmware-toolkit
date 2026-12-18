@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, titkosítatlan bootloader',
+  'family3x.unread': '3.x, csak a firmware-verzió alapján',
+  'family3x.why.aes':
+    'a bootloader-blokk első 8 KB-ja bájtonként {entropy} bitet mér, ami {threshold} fölött van: a bootloader titkosított',
+  'family3x.why.plain':
+    'a(z) {version} firmware 3.x-es build, és a bootloader-blokk első 8 KB-ja bájtonként {entropy} bitet mér, ami nincs {threshold} fölött: a bootloader nincs titkosítva',
+  'family3x.why.unread':
+    'a(z) {version} firmware 3.x-es build; a bootloader-blokkot nem sikerült beolvasni, így a család csak a verzióból adódik',
+  'support.threeX':
+    'a(z) {version} firmware 3.x-es build: a bootloaderét és a slotjait itt nem ellenőrizzük és nem írjuk; lásd a "3.x AES kiolvasása, visszafejtése és patchelése" lapot',
+  'support.threeXFamily':
+    'a firmware-család: {family}; a bootloaderét és a slotjait itt nem ellenőrizzük és nem írjuk; lásd a "3.x AES kiolvasása, visszafejtése és patchelése" lapot',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'a kamera a következő ki- és bekapcsolásig feloldva marad, és addig más eszközök hibásan olvashatják; mielőtt azokat használná, kapcsolja ki és be',
@@ -165,7 +179,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': '4 MB-os flash-memóriakép',
   'restore.kind.preserve-run': 'megőrzési futtatási fájl',
-  'restore.kind.dump': '„4.x/Nano kiolvasása és visszafejtése” zip',
+  'restore.kind.dump': '„4.x/Nano kiolvasása és visszafejtése, 3.x kiolvasása” zip',
   'restore.kind.all-selectors': '„Minden szelektor kiolvasása” zip',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'lemezkép',
@@ -1074,7 +1088,7 @@ export default {
     'a kamera firmware-e {camera}, a futtatásé {version} – a módosítás egy változat bájtjaiból származik, és nem szabad másikra küldeni',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'a firmware ({version}) nem 0.x vagy 1.x változat, ez a futtatás pedig csak a 2014-es és 2016-os változatokat kezeli. A verzión kívül semmi sem lett kiolvasva. Ehelyett a „4.x/Nano kiolvasása és visszafejtése” füllel olvassa ki ezt a kamerát: módosítás nélkül olvassa ki a flash memóriát, minden blokkot, kivéve a 0x14060000 címen lévőt, amelyet ezeken a változatokon egyetlen olvasási ablak sem ér el.',
+    'a firmware ({version}) nem 0.x vagy 1.x változat, ez a futtatás pedig csak a 2014-es és 2016-os változatokat kezeli. A verzión kívül semmi sem lett kiolvasva. Ehelyett a „4.x/Nano kiolvasása és visszafejtése, 3.x kiolvasása” füllel olvassa ki ezt a kamerát: módosítás nélkül olvassa ki a flash memóriát, minden blokkot, kivéve a 0x14060000 címen lévőt, amelyet ezeken a változatokon egyetlen olvasási ablak sem ér el.',
   'preserve.refused.preWidening':
     'a firmware ({version}) régebbi a kiszélesítési módszernél, és a futtatás inkább elutasítja, semhogy felülírjon egy slotot, amelyet nem tud visszaolvasni. Ebben a generációban a kamera a módszerhez szükséges olvasás minden indítási módját elutasítja (a 0.3.0.1-en mérve), az olvasási parancsa nem éri el a flash memória elejét, és az a méret, amelyet a módosítás megváltoztatna, másképp van tárolva. Olyan olvasása sincs, amelyet egy szokásos kiolvasás használhatna. A verzión kívül semmi sem lett kiolvasva.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1260,9 +1274,9 @@ export default {
     '{file}: ez a ZIP itt nem olvasható ({error}). Semmi sem íródott.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file}: nincs benne teljes flash memória. A ZIP akkor fogadható el, ha egy megőrzési futtatási fájl, amely tartalmazza ezt: {preserve} (miután a teljes kiolvasás lépése lefutott), egy „4.x/Nano kiolvasása és visszafejtése” zip ({dump}) vagy egy „Minden szelektor kiolvasása” zip ({selectors}); ebben a ZIP-ben ez van: {names}. Semmi sem íródott.',
+    '{file}: nincs benne teljes flash memória. A ZIP akkor fogadható el, ha egy megőrzési futtatási fájl, amely tartalmazza ezt: {preserve} (miután a teljes kiolvasás lépése lefutott), egy „4.x/Nano kiolvasása és visszafejtése, 3.x kiolvasása” zip ({dump}) vagy egy „Minden szelektor kiolvasása” zip ({selectors}); ebben a ZIP-ben ez van: {names}. Semmi sem íródott.',
   'restore.refused.noWholeFlashPatched':
-    '{file}: nincs benne teljes flash memória. A ZIP akkor fogadható el, ha egy megőrzési futtatási fájl, amely tartalmazza ezt: {preserve} (miután a teljes kiolvasás lépése lefutott), egy „4.x/Nano kiolvasása és visszafejtése” zip ({dump}) vagy egy „Minden szelektor kiolvasása” zip ({selectors}); ebben a ZIP-ben ez van: {names}. A benne lévő {patched} a flash memória a futtatás ideiglenes módosításával, ezért nem fogadható el. Semmi sem íródott.',
+    '{file}: nincs benne teljes flash memória. A ZIP akkor fogadható el, ha egy megőrzési futtatási fájl, amely tartalmazza ezt: {preserve} (miután a teljes kiolvasás lépése lefutott), egy „4.x/Nano kiolvasása és visszafejtése, 3.x kiolvasása” zip ({dump}) vagy egy „Minden szelektor kiolvasása” zip ({selectors}); ebben a ZIP-ben ez van: {names}. A benne lévő {patched} a flash memória a futtatás ideiglenes módosításával, ezért nem fogadható el. Semmi sem íródott.',
   'restore.refused.zipEmpty': 'semmi',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

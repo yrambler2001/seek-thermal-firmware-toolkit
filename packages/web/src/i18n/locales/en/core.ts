@@ -62,6 +62,20 @@
 import type { NamespaceMessages } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, unencrypted bootloader',
+  'family3x.unread': '3.x, from the firmware version only',
+  'family3x.why.aes':
+    'the first 8 KiB of the bootloader block measure {entropy} bits per byte, above {threshold}: the bootloader is encrypted',
+  'family3x.why.plain':
+    'firmware {version} is a 3.x build, and the first 8 KiB of the bootloader block measure {entropy} bits per byte, not above {threshold}: the bootloader is not encrypted',
+  'family3x.why.unread':
+    'firmware {version} is a 3.x build; the bootloader block could not be read, so the family comes from the version only',
+  'support.threeX':
+    'firmware {version} is a 3.x build: its bootloader and slots are not checked or written here; see the Dump & decrypt & patch 3.x AES tab',
+  'support.threeXFamily':
+    'the firmware family is {family}: its bootloader and slots are not checked or written here; see the Dump & decrypt & patch 3.x AES tab',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'the camera stays unlocked until a power cycle, and other tools may misread it until then; power-cycle it before you use them',
@@ -159,10 +173,10 @@ export default {
   /** The preview's Source row. `{file}`: the backup's file name. */
   'restore.from': '{where} in the full flash backup {file}',
   'restore.fromVersion': '{where} in the full flash backup {file}, firmware {version}',
-  /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
+  /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano, dump 3.x" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': 'a 4 MiB flash image',
   'restore.kind.preserve-run': 'a Preserve run file',
-  'restore.kind.dump': 'a Dump & decrypt 4.x/Nano zip',
+  'restore.kind.dump': 'a Dump & decrypt 4.x/Nano, dump 3.x zip',
   'restore.kind.all-selectors': 'a Dump all selectors zip',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'an image',
@@ -1070,9 +1084,9 @@ export default {
     '{file} is a ZIP that cannot be read here ({error}). Nothing was written.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} holds no whole flash. A ZIP is taken when it is a Preserve run file that holds {preserve} (once its full-dump step has run), a Dump & decrypt 4.x/Nano zip ({dump}) or a Dump all selectors zip ({selectors}); this ZIP holds {names}. Nothing was written.',
+    '{file} holds no whole flash. A ZIP is taken when it is a Preserve run file that holds {preserve} (once its full-dump step has run), a Dump & decrypt 4.x/Nano, dump 3.x zip ({dump}) or a Dump all selectors zip ({selectors}); this ZIP holds {names}. Nothing was written.',
   'restore.refused.noWholeFlashPatched':
-    "{file} holds no whole flash. A ZIP is taken when it is a Preserve run file that holds {preserve} (once its full-dump step has run), a Dump & decrypt 4.x/Nano zip ({dump}) or a Dump all selectors zip ({selectors}); this ZIP holds {names}. Its {patched} is the flash with the run's temporary patch in it, so it is not taken. Nothing was written.",
+    "{file} holds no whole flash. A ZIP is taken when it is a Preserve run file that holds {preserve} (once its full-dump step has run), a Dump & decrypt 4.x/Nano, dump 3.x zip ({dump}) or a Dump all selectors zip ({selectors}); this ZIP holds {names}. Its {patched} is the flash with the run's temporary patch in it, so it is not taken. Nothing was written.",
   'restore.refused.zipEmpty': 'nothing',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

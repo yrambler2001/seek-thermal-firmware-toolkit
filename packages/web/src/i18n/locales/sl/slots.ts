@@ -185,7 +185,7 @@ export default {
   'table.copyNote':
     'Kopira vdelano programsko opremo iz te reže, kot jo je dešifriralo to branje, v režo, ki jo izberete, ne glede na to, kaj je v njej zdaj. Načrt pregledate, preden se karkoli pošlje.',
   'table.restoreNote':
-    'Izberite polno varnostno kopijo bliskovnega pomnilnika: datoteko .bin (celotno 4 MB sliko bliskovnega pomnilnika, na primer branje prek J-Link) ali .zip, ki jo vsebuje (datoteko izvedbe zavihka 0.x/1.x ali zip, ki ga shrani „Izpis in dešifriranje 4.x/Nano“ ali „Izpiši vse selektorje“). Ta reža se izreže iz nje, dešifrira in prikaže kot načrt, preden se karkoli pošlje.',
+    'Izberite polno varnostno kopijo bliskovnega pomnilnika: datoteko .bin (celotno 4 MB sliko bliskovnega pomnilnika, na primer branje prek J-Link) ali .zip, ki jo vsebuje (datoteko izvedbe zavihka 0.x/1.x ali zip, ki ga shrani „Izpis in dešifriranje 4.x/Nano, izpis 3.x“ ali „Izpiši vse selektorje“). Ta reža se izreže iz nje, dešifrira in prikaže kot načrt, preden se karkoli pošlje.',
   'table.fpsNote':
     'S spremembo bajtov poskrbi, da ta reža namesto pri {fromHz} Hz teče pri {toHz} Hz. Reža se najprej shrani v prenos zip, dešifrirana datoteka v njem pa je pot nazaj.',
   /*
@@ -485,7 +485,7 @@ export default {
   'how.ff':
     'Zapis v režo {letterR} zahteva dodatno potrditev kot vsak zapis v obnovitveno režo. **Prazna** reža (njeno okno glave se bere kot sam 0xFF, kot pri {b:loc} mnogih kamer iz leta 2014) je stanje, ne napaka. Zapiše se natanko tako kot vsaka druga reža.',
   'how.copy':
-    '**Obnovi iz polne varnostne kopije** vzame datoteko .bin (celotno 4 MB sliko bliskovnega pomnilnika, na primer branje prek J-Link) ali .zip, ki jo vsebuje (datoteko izvedbe zavihka 0.x/1.x ali zip, ki ga shrani „Izpis in dešifriranje 4.x/Nano“ ali „Izpiši vse selektorje“), iz nje izreže to režo, jo dešifrira in pokaže načrt; če je varnostna kopija videti kot kopija druge kamere ali druge vdelane programske opreme, načrt to pove.',
+    '**Obnovi iz polne varnostne kopije** vzame datoteko .bin (celotno 4 MB sliko bliskovnega pomnilnika, na primer branje prek J-Link) ali .zip, ki jo vsebuje (datoteko izvedbe zavihka 0.x/1.x ali zip, ki ga shrani „Izpis in dešifriranje 4.x/Nano, izpis 3.x“ ali „Izpiši vse selektorje“), iz nje izreže to režo, jo dešifrira in pokaže načrt; če je varnostna kopija videti kot kopija druge kamere ali druge vdelane programske opreme, načrt to pove.',
   'how.fps':
     '**Nastavi N FPS** v vrstici reže spremeni sliko te reže na višjo hitrost sličic, **Nastavi N FPS v vseh režah** pa to z eno potrditvijo naredi v vseh režah, za katere je popravek na voljo, pri čemer je reža, iz katere se kamera zdaj zažene, zadnja. Za režo, kjer popravek ni na voljo, stran pove zakaj.',
   /* {example} is a file name; keep it as it is. */

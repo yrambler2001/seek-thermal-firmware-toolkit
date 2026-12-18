@@ -11,6 +11,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does':
+    'Linkovi ka skupu alata koji iščitava, dešifruje i menja firmver 3.x šifrovan AES-om.',
+  'tabs.aes.cameras':
+    'Kamere sa firmverom 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.writes': 'Ne. Ne koristi kameru.',
+  'result.rangeThree': '3.x: kamere Seek Scan, Mosaic 206x156, HT-201 i HT-A1',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    'Za ovu kameru otvorite <tab>{tab}</tab>: ovaj sajt ne proverava butloader ni slotove kamere 3.x ili AES. <dump>{dump}</dump> i dalje čuva običnu kopiju njenog fleša.',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab': 'Firmver {version}: sa ovom kamerom radi i <tab>{tab}</tab>.',
+  'report.threeX':
+    'Za ovu porodicu ne proveravaju se tabela ključeva, slotovi, reč aktivnog slota ni sume prihvatanja.',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': 'Još nije pročitano.',
   'status.reading': 'Čitanje ...',
@@ -66,7 +80,7 @@ export default {
   'tabs.v4.does':
     'Čita ceo fleš kamere 4.x ili Nano i dešifruje slotove firmvera koje pronađe. Samo čitanje: šalje šest komandi za čitanje i nijednu za upis.',
   'tabs.v4.cameras':
-    'Kamere sa firmverom 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x i 2.x) i Nano (42.x i 44.x), od 2018. godine.',
+    'Kamere sa firmverom 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x i 2.x) i Nano (42.x i 44.x), od 2018. godine. Sa firmverom 3.x: samo iščitavanje.',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': 'Ne.',
   'tabs.decrypt.does':

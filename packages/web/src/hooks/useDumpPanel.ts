@@ -22,6 +22,7 @@
  * whatever has been read so far".
  */
 
+import type { ThreeXFamily } from '@seek-fw/core';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CancelledError,
@@ -91,6 +92,8 @@ export interface DumpPanelApi {
    * shared by every panel (TESTING.md 42.57, 42.59). The page says so; nothing is gated on it.
    */
   readonly unlockNote: boolean;
+  /** The 3.x / AES family the last dump found (core profiles/aes.ts): it was saved, not decrypted. */
+  readonly threeX?: ThreeXFamily | null;
   start: (mode: DumpMode) => Promise<void>;
   cancel: () => void;
 }
@@ -137,6 +140,7 @@ export function useDumpPanel(params: DumpPanelParams): DumpPanelApi {
   const running = runner.active === id;
   const [acting, setActing] = useState<ActingProfile | null>(null);
   const [refusal, setRefusal] = useState<Refusal | null>(null);
+  const [threeX, setThreeX] = useState<ThreeXFamily | null>(null);
   /* The camera's unlock flag is the device's, shared with every panel (TESTING.md 42.59). */
   const unlockNote = device.unlocked;
 
@@ -192,6 +196,7 @@ export function useDumpPanel(params: DumpPanelParams): DumpPanelApi {
         };
         const result =
           mode === 'sweep' ? await runSweep(ctx, dumpOptions) : await runDump(ctx, dumpOptions);
+        setThreeX('threeX' in result ? (result.threeX ?? null) : null);
 
         reporter.setStatus(t('v4:status.building'));
         await yieldToUi();
@@ -299,7 +304,7 @@ export function useDumpPanel(params: DumpPanelParams): DumpPanelApi {
   }, [reporter, runner]);
 
   return useMemo(
-    () => ({ reporter, running, acting, refusal, unlockNote, start, cancel }),
-    [reporter, running, acting, refusal, unlockNote, start, cancel],
+    () => ({ reporter, running, acting, refusal, unlockNote, threeX, start, cancel }),
+    [reporter, running, acting, refusal, unlockNote, threeX, start, cancel],
   );
 }

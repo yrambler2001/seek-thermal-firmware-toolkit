@@ -11,6 +11,21 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does':
+    'Povezave do zbirke orodij, ki izpiše, dešifrira in popravi z AES šifrirano vdelano programsko opremo 3.x.',
+  'tabs.aes.cameras':
+    'Kamere z vdelano programsko opremo 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.writes': 'Ne. Ne uporablja kamere.',
+  'result.rangeThree': '3.x: kamere Seek Scan, Mosaic 206x156, HT-201 in HT-A1',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    'Za to kamero odprite <tab>{tab}</tab>: ta stran ne preverja zagonskega nalagalnika in rež kamere 3.x ali AES. <dump>{dump}</dump> kljub temu shrani preprost izpis njenega pomnilnika flash.',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab':
+    'Vdelana programska oprema {version}: s to kamero deluje tudi <tab>{tab}</tab>.',
+  'report.threeX':
+    'Pri tej družini se tabela ključev, reže, beseda aktivne reže in vsote sprejema ne preverjajo.',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': 'Še ni prebrano.',
   'status.reading': 'Branje …',
@@ -66,7 +81,7 @@ export default {
   'tabs.v4.does':
     'Prebere celoten bliskovni pomnilnik kamere 4.x ali Nano in dešifrira reže vdelane programske opreme, ki jih najde. Samo branje: pošlje šest ukazov za branje in nobenega za zapis.',
   'tabs.v4.cameras':
-    'Kamere z vdelano programsko opremo 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x in 2.x) in Nano (42.x in 44.x), od leta 2018 naprej.',
+    'Kamere z vdelano programsko opremo 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x in 2.x) in Nano (42.x in 44.x), od leta 2018 naprej. Z vdelano programsko opremo 3.x: samo izpis.',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': 'Ne.',
   'tabs.decrypt.does':

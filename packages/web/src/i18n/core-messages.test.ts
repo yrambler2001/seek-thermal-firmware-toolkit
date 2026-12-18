@@ -13,6 +13,9 @@
 
 import {
   MODERN_BOOT,
+  threeXFamilyOf,
+  threeXFamilyRefusal,
+  threeXSlotsRefusal,
   bootedReportMessage,
   lastStartReportMessage,
   nextStartReportMessage,
@@ -1335,6 +1338,18 @@ function samples(base: DeviceState): CoreMessage[] {
   add(SLOT_FILE_WORDS.storedPlain());
   add(SLOT_FILE_WORDS.decrypted(51848, 'VERIFIED(family)', 0, null));
   add(SLOT_FILE_WORDS.decrypted(51848, 'VERIFIED(structural)', 0x1234abcd, 'Key A'));
+  /* The 3.x / AES family (core profiles/aes.ts): each kind's name and reason, and the slots page's refusals. */
+  for (const found of [
+    threeXFamilyOf({ bootloaderEntropy: 7.978 }),
+    threeXFamilyOf({ firmwareVersion: '3.10.1.25', bootloaderEntropy: 6.5 }),
+    threeXFamilyOf({ firmwareVersion: '3.8.1.24' }),
+  ]) {
+    if (found === null) throw new Error('no 3.x family');
+    add(found.nameMessage);
+    add(found.reasonMessage);
+    add(threeXFamilyRefusal(found));
+  }
+  add(threeXSlotsRefusal('3.8.1.24'));
 
   const all: CoreMessage[] = [];
   out.forEach((message) => {

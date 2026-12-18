@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, unverschlüsselter Bootloader',
+  'family3x.unread': '3.x, nur nach der Firmware-Version',
+  'family3x.why.aes':
+    'die ersten 8 KB des Bootloader-Blocks messen {entropy} Bit pro Byte, über {threshold}: der Bootloader ist verschlüsselt',
+  'family3x.why.plain':
+    'Firmware {version} ist ein 3.x-Build, und die ersten 8 KB des Bootloader-Blocks messen {entropy} Bit pro Byte, nicht über {threshold}: der Bootloader ist nicht verschlüsselt',
+  'family3x.why.unread':
+    'Firmware {version} ist ein 3.x-Build; der Bootloader-Block ließ sich nicht lesen, daher stammt die Familie nur aus der Version',
+  'support.threeX':
+    'Firmware {version} ist ein 3.x-Build: Bootloader und Slots werden hier weder geprüft noch beschrieben; siehe den Reiter "Auslesen, entschlüsseln & patchen 3.x AES"',
+  'support.threeXFamily':
+    'die Firmware-Familie ist {family}: Bootloader und Slots werden hier weder geprüft noch beschrieben; siehe den Reiter "Auslesen, entschlüsseln & patchen 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'die Kamera bleibt entsperrt, bis sie aus- und wieder eingeschaltet wird, und andere Programme lesen sie bis dahin womöglich falsch; schalten Sie sie aus und wieder ein, bevor Sie diese verwenden',
@@ -166,7 +180,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': 'ein 4-MB-Flash-Abbild',
   'restore.kind.preserve-run': 'eine Preserve-Durchlaufdatei',
-  'restore.kind.dump': 'eine ZIP-Datei von „Auslesen & entschlüsseln 4.x/Nano“',
+  'restore.kind.dump': 'eine ZIP-Datei von „Auslesen & entschlüsseln 4.x/Nano, auslesen 3.x“',
   'restore.kind.all-selectors': 'eine ZIP-Datei von „Alle Selektoren auslesen“',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'ein Image',
@@ -921,7 +935,7 @@ export default {
     'die Kamera meldet Firmware {camera}, erwartet wird {version} — der Patch ist aus den Bytes eines Builds abgeleitet und darf nicht an einen anderen gesendet werden',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'Firmware {version} ist kein Build mit 0.x oder 1.x, und dieser Durchlauf deckt nur die Builds von 2014 und 2016 ab. Außer der Version wurde nichts gelesen. Lesen Sie diese Kamera stattdessen mit „Auslesen & entschlüsseln 4.x/Nano“: Dieser Tab liest den Flash-Speicher ohne Patch, jeden Block außer dem bei 0x14060000, den auf diesen Builds kein Lesefenster erreicht.',
+    'Firmware {version} ist kein Build mit 0.x oder 1.x, und dieser Durchlauf deckt nur die Builds von 2014 und 2016 ab. Außer der Version wurde nichts gelesen. Lesen Sie diese Kamera stattdessen mit „Auslesen & entschlüsseln 4.x/Nano, auslesen 3.x“: Dieser Tab liest den Flash-Speicher ohne Patch, jeden Block außer dem bei 0x14060000, den auf diesen Builds kein Lesefenster erreicht.',
   'preserve.refused.preWidening':
     'Firmware {version} ist älter als der Erweiterungsweg, und der Durchlauf lehnt ab, statt über einen Slot zu schreiben, den er nicht zurücklesen kann. Auf dieser Generation weist die Kamera jeden Weg ab, das Lesen zu starten, das der Weg braucht (an 0.3.0.1 gemessen), ihr Lesebefehl erreicht den Anfang des Flash-Speichers nicht, und die Größe, die der Patch ändern würde, ist anders gespeichert. Sie hat auch kein Lesen, das ein normales Auslesen nutzen kann. Außer der Version wurde nichts gelesen.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1109,9 +1123,9 @@ export default {
     '{file} ist eine ZIP-Datei, die hier nicht gelesen werden kann ({error}). Es wurde nichts geschrieben.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} enthält keinen vollständigen Flash-Speicher. Eine ZIP-Datei wird angenommen, wenn sie eine Preserve-Durchlaufdatei mit {preserve} ist (sobald ihr Schritt des vollen Auslesens gelaufen ist), eine ZIP-Datei von „Auslesen & entschlüsseln 4.x/Nano“ ({dump}) oder eine von „Alle Selektoren auslesen“ ({selectors}); diese ZIP-Datei enthält: {names}. Es wurde nichts geschrieben.',
+    '{file} enthält keinen vollständigen Flash-Speicher. Eine ZIP-Datei wird angenommen, wenn sie eine Preserve-Durchlaufdatei mit {preserve} ist (sobald ihr Schritt des vollen Auslesens gelaufen ist), eine ZIP-Datei von „Auslesen & entschlüsseln 4.x/Nano, auslesen 3.x“ ({dump}) oder eine von „Alle Selektoren auslesen“ ({selectors}); diese ZIP-Datei enthält: {names}. Es wurde nichts geschrieben.',
   'restore.refused.noWholeFlashPatched':
-    '{file} enthält keinen vollständigen Flash-Speicher. Eine ZIP-Datei wird angenommen, wenn sie eine Preserve-Durchlaufdatei mit {preserve} ist (sobald ihr Schritt des vollen Auslesens gelaufen ist), eine ZIP-Datei von „Auslesen & entschlüsseln 4.x/Nano“ ({dump}) oder eine von „Alle Selektoren auslesen“ ({selectors}); diese ZIP-Datei enthält: {names}. Die Datei {patched} darin ist der Flash-Speicher mit dem vorübergehenden Patch des Durchlaufs, daher wird sie nicht angenommen. Es wurde nichts geschrieben.',
+    '{file} enthält keinen vollständigen Flash-Speicher. Eine ZIP-Datei wird angenommen, wenn sie eine Preserve-Durchlaufdatei mit {preserve} ist (sobald ihr Schritt des vollen Auslesens gelaufen ist), eine ZIP-Datei von „Auslesen & entschlüsseln 4.x/Nano, auslesen 3.x“ ({dump}) oder eine von „Alle Selektoren auslesen“ ({selectors}); diese ZIP-Datei enthält: {names}. Die Datei {patched} darin ist der Flash-Speicher mit dem vorübergehenden Patch des Durchlaufs, daher wird sie nicht angenommen. Es wurde nichts geschrieben.',
   'restore.refused.zipEmpty': 'nichts',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

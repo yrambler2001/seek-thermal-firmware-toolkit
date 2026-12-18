@@ -6,6 +6,7 @@
  * needs on each system before it can see the camera.
  */
 
+import { SCAN_TAB_VERSION, scanTabApplies } from '@seek-fw/core';
 import { useState, type ReactElement } from 'react';
 import { CircleStop, Info as InfoIcon, ListChecks, ScanSearch } from 'lucide-react';
 import { KeyValue, type KeyValueRow } from '@/components/KeyValue';
@@ -88,13 +89,24 @@ function tabGuides(): readonly TabGuide[] {
       cameras: t('info:tabs.scan.cameras'),
       writes: t('info:tabs.scan.writes'),
     },
+    {
+      route: 'aes',
+      does: t('info:tabs.aes.does'),
+      cameras: t('info:tabs.aes.cameras'),
+      writes: t('info:tabs.aes.writes'),
+    },
   ];
 }
 
-/** The tab a version belongs to, or null when the version says nothing. */
-function tabFor(version: string | null): Route | null {
+/**
+ * The tab a version belongs to, or null when the version says nothing. `aes` is the read's own answer
+ * (core's profiles/aes.ts, by the bootloader block), which wins over the version.
+ */
+function tabFor(version: string | null, aes: boolean): Route | null {
+  if (aes) return 'aes';
   const line = firmwareLineOf(version);
   if (line === 'legacy') return 'preserve';
+  if (line === 'three') return 'aes';
   if (line === 'modern') return 'v4';
   return null;
 }
@@ -102,6 +114,7 @@ function tabFor(version: string | null): Route | null {
 function lineLabel(version: string | null): string {
   const line = firmwareLineOf(version);
   if (line === 'legacy') return t('info:result.rangeLegacy');
+  if (line === 'three') return t('info:result.rangeThree');
   if (line === 'modern') return t('info:result.rangeModern');
   return t('info:result.rangeUnknown');
 }
@@ -112,7 +125,8 @@ export function InfoView({ info, connected, busy }: InfoViewProps): ReactElement
   const [showDetails, setShowDetails] = useState(false);
   const { result } = info;
   const version = result?.version ?? null;
-  const target = tabFor(version);
+  const aes = (result?.state?.threeX ?? null) !== null;
+  const target = tabFor(version, aes);
   const rows: readonly KeyValueRow[] | null =
     result === null
       ? null
@@ -194,7 +208,28 @@ export function InfoView({ info, connected, busy }: InfoViewProps): ReactElement
                   <p>{coreText(result.gate.reasonMessage ?? result.gate.reason)}</p>
                 </Alert>
               )}
-              {result.gate.permitsArming && target !== null && (
+              {result.gate.permitsArming && target === 'aes' && (
+                <Prose className="mt-3">
+                  <p>
+                    {rich('info:result.openAesTab', {
+                      params: { tab: ROUTE_LABEL.aes, dump: ROUTE_LABEL.v4 },
+                      slots: {
+                        tab: (text) => <a href={ROUTE_HREF.aes}>{text}</a>,
+                        dump: (text) => <a href={ROUTE_HREF.v4}>{text}</a>,
+                      },
+                    })}
+                  </p>
+                  {scanTabApplies(version) && (
+                    <p>
+                      {rich('info:result.openScanTab', {
+                        params: { version: SCAN_TAB_VERSION, tab: ROUTE_LABEL.scan },
+                        slots: { tab: (text) => <a href={ROUTE_HREF.scan}>{text}</a> },
+                      })}
+                    </p>
+                  )}
+                </Prose>
+              )}
+              {result.gate.permitsArming && target !== null && target !== 'aes' && (
                 <Prose className="mt-3">
                   <p>
                     {rich('info:result.openTab', {

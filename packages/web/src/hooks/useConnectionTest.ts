@@ -24,6 +24,7 @@ const READY_LINE: Readonly<Record<Route, string>> = {
   decrypt: 'transport works — this tab does not need the camera',
   slots: 'transport works — press "Read slots" to see the three firmware banks',
   scan: 'transport works — press "Read the camera" to see the factory block\'s four fields',
+  aes: 'transport works — this tab does not need the camera',
 };
 
 export interface ConnectionTestParams {

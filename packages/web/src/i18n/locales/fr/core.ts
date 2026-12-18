@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, chargeur d’amorçage non chiffré',
+  'family3x.unread': '3.x, d’après la seule version du firmware',
+  'family3x.why.aes':
+    'les 8 premiers Ko du bloc du chargeur d’amorçage mesurent {entropy} bits par octet, au-dessus de {threshold} : le chargeur est chiffré',
+  'family3x.why.plain':
+    'le firmware {version} est une version 3.x, et les 8 premiers Ko du bloc du chargeur d’amorçage mesurent {entropy} bits par octet, pas au-dessus de {threshold} : le chargeur n’est pas chiffré',
+  'family3x.why.unread':
+    'le firmware {version} est une version 3.x ; le bloc du chargeur d’amorçage n’a pas pu être lu, la famille vient donc de la seule version',
+  'support.threeX':
+    'le firmware {version} est une version 3.x : son chargeur d’amorçage et ses emplacements ne sont ni vérifiés ni écrits ici ; voir l’onglet "Extraire, déchiffrer et patcher 3.x AES"',
+  'support.threeXFamily':
+    'la famille de firmware est {family} : son chargeur d’amorçage et ses emplacements ne sont ni vérifiés ni écrits ici ; voir l’onglet "Extraire, déchiffrer et patcher 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'la caméra reste déverrouillée jusqu’à ce qu’elle soit éteinte puis rallumée, et d’ici là d’autres outils risquent de mal la lire ; éteignez-la puis rallumez-la avant de les utiliser',
@@ -167,7 +181,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': 'une image de la flash de 4 Mo',
   'restore.kind.preserve-run': 'un fichier d’exécution Preserve',
-  'restore.kind.dump': 'un zip de « Extraire et déchiffrer 4.x/Nano »',
+  'restore.kind.dump': 'un zip de « Extraire et déchiffrer 4.x/Nano, extraire 3.x »',
   'restore.kind.all-selectors': 'un zip de « Extraire tous les sélecteurs »',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'une image',
@@ -1161,9 +1175,9 @@ export default {
     '{file} est un ZIP qui ne peut pas être lu ici ({error}). Rien n’a été écrit.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} ne contient pas de flash complète. Un ZIP est accepté s’il s’agit d’un fichier d’exécution Preserve qui contient {preserve} (une fois son étape de dump complet faite), d’un zip de « Extraire et déchiffrer 4.x/Nano » ({dump}) ou d’un zip de « Extraire tous les sélecteurs » ({selectors}) ; ce ZIP contient {names}. Rien n’a été écrit.',
+    '{file} ne contient pas de flash complète. Un ZIP est accepté s’il s’agit d’un fichier d’exécution Preserve qui contient {preserve} (une fois son étape de dump complet faite), d’un zip de « Extraire et déchiffrer 4.x/Nano, extraire 3.x » ({dump}) ou d’un zip de « Extraire tous les sélecteurs » ({selectors}) ; ce ZIP contient {names}. Rien n’a été écrit.',
   'restore.refused.noWholeFlashPatched':
-    '{file} ne contient pas de flash complète. Un ZIP est accepté s’il s’agit d’un fichier d’exécution Preserve qui contient {preserve} (une fois son étape de dump complet faite), d’un zip de « Extraire et déchiffrer 4.x/Nano » ({dump}) ou d’un zip de « Extraire tous les sélecteurs » ({selectors}) ; ce ZIP contient {names}. Son {patched} est la flash avec le correctif temporaire de l’exécution : il n’est donc pas accepté. Rien n’a été écrit.',
+    '{file} ne contient pas de flash complète. Un ZIP est accepté s’il s’agit d’un fichier d’exécution Preserve qui contient {preserve} (une fois son étape de dump complet faite), d’un zip de « Extraire et déchiffrer 4.x/Nano, extraire 3.x » ({dump}) ou d’un zip de « Extraire tous les sélecteurs » ({selectors}) ; ce ZIP contient {names}. Son {patched} est la flash avec le correctif temporaire de l’exécution : il n’est donc pas accepté. Rien n’a été écrit.',
   'restore.refused.zipEmpty': 'rien',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

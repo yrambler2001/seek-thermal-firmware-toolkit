@@ -80,7 +80,7 @@ export default {
     'A lemezkép nem azt a kulcspárt hordozza, amelyet a fájlneve állít. A visszafejtett fájlt pontosan úgy használja, ahogy a kiolvasás megírta, a nevével együtt.',
   'hint.flashRefused': 'Semmi sem került a kamerára.',
   'hint.familyUnsupported':
-    'Semmi sem lett kiolvasva vagy írva. Minden fül a firmware-verziók egy tartományát kezeli: a 0.x és 1.x kamerák a „0.x/1.x kiolvasása és visszafejtése”, a 4.x és Nano kamerák a „4.x/Nano kiolvasása és visszafejtése” fülre valók. Az Info fül megmondja, melyik fülre való a kamera.',
+    'Semmi sem lett kiolvasva vagy írva. Minden fül a firmware-verziók egy tartományát kezeli: a 0.x és 1.x kamerák a „0.x/1.x kiolvasása és visszafejtése”, a 4.x és Nano kamerák a „4.x/Nano kiolvasása és visszafejtése, 3.x kiolvasása” fülre valók. Az Info fül megmondja, melyik fülre való a kamera.',
   'hint.firmwareTooOld':
     'Itt egyetlen firmware-család sem tudja kiolvasni ezt a változatot: a firmware-ében nincs olvasáskezelő ahhoz a parancshoz, amellyel ez a fül a flash memóriát olvassa, ezért semmi olyat nem küldött neki, amit félreolvashatna. A 0.7.0.7-es vagy 0.7.0.8-as Compact a „0.x/1.x kiolvasása és visszafejtése” fülön olvasható ki. Az SPI-programozóval vagy SWD/J-Linken keresztül készült memóriakép ezen az oldalon is visszafejthető, a „Fájl/slot visszafejtése” fülön.',
   'hint.powerCycle':

@@ -11,6 +11,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does':
+    'Nuorodos į įrankių rinkinį, kuris nuskaito, iššifruoja ir pataiso AES šifruotą 3.x mikroprogramą.',
+  'tabs.aes.cameras':
+    'Kameros su 3.x mikroprograma: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.writes': 'Ne. Kameros nenaudoja.',
+  'result.rangeThree': '3.x: kameros Seek Scan, Mosaic 206x156, HT-201 ir HT-A1',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    'Šiai kamerai atverkite <tab>{tab}</tab>: ši svetainė netikrina 3.x ar AES kameros paleidyklės ir lizdų. <dump>{dump}</dump> vis tiek išsaugo paprastą jos atminties išklotinę.',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab': 'Mikroprograma {version}: su šia kamera veikia ir <tab>{tab}</tab>.',
+  'report.threeX':
+    'Šiai šeimai raktų lentelė, lizdai, aktyvaus lizdo žodis ir priėmimo sumos netikrinami.',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': 'Dar nenuskaityta.',
   'status.reading': 'Skaitoma…',
@@ -67,7 +81,7 @@ export default {
   'tabs.v4.does':
     'Nuskaito visą 4.x arba Nano kameros flash atmintį ir iššifruoja rastus mikroprogramos lizdus. Tik skaitymas: siunčia šešias skaitymo komandas ir nė vienos rašymo komandos.',
   'tabs.v4.cameras':
-    'Kameros su 4.x mikroprograma (Compact, Compact PRO, Compact XR), Mosaic (10.x ir 2.x) ir Nano (42.x ir 44.x), nuo 2018 m.',
+    'Kameros su 4.x mikroprograma (Compact, Compact PRO, Compact XR), Mosaic (10.x ir 2.x) ir Nano (42.x ir 44.x), nuo 2018 m. Su 3.x mikroprograma: tik nuskaitymas.',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': 'Ne.',
   'tabs.decrypt.does':

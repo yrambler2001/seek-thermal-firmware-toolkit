@@ -81,7 +81,7 @@ export default {
     'L’immagine non contiene la coppia di chiavi indicata dal suo nome file. Usa il file decifrato esattamente come l’ha scritto il dump, nome compreso.',
   'hint.flashRefused': 'Non è stato scritto nulla nella termocamera.',
   'hint.familyUnsupported':
-    'Non è stato letto né scritto nulla. Ogni scheda copre un intervallo di versioni del firmware: le termocamere 0.x e 1.x vanno in «Estrai e decifra 0.x/1.x», quelle 4.x e Nano in «Estrai e decifra 4.x/Nano». La scheda Info dice in quale scheda va la termocamera.',
+    'Non è stato letto né scritto nulla. Ogni scheda copre un intervallo di versioni del firmware: le termocamere 0.x e 1.x vanno in «Estrai e decifra 0.x/1.x», quelle 4.x e Nano in «Estrai e decifra 4.x/Nano, estrai 3.x». La scheda Info dice in quale scheda va la termocamera.',
   'hint.firmwareTooOld':
     'Nessuna famiglia di firmware può leggere questa build qui: il suo firmware non ha un gestore di lettura per il comando con cui questa scheda legge la flash, quindi non le è stato inviato nulla che potesse essere letto male. Una Compact con 0.7.0.7 o 0.7.0.8 si può leggere in «Estrai e decifra 0.x/1.x». Un dump fatto con un programmatore SPI o tramite SWD/J-Link si può comunque decifrare in questa pagina, in «Decifra file/slot».',
   'hint.powerCycle':

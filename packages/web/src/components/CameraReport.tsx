@@ -18,6 +18,7 @@ import {
   recordedParam,
   runningApplicationOf,
   type DeviceState,
+  type ThreeXFamily,
   type ReportMessageRow,
   type SlotKey,
   type SlotState,
@@ -124,7 +125,64 @@ function bankPresence(
   };
 }
 
+/**
+ * The report of a 3.x / AES camera (core's profiles/aes.ts): the camera, its firmware and its family.
+ * Its key table, slots, active-slot word and acceptance sums were not checked, so no panel of them is shown.
+ */
+function ThreeXReport({ state, found }: { state: DeviceState; found: ThreeXFamily }): ReactElement {
+  return (
+    <>
+      <Panel>
+        <PanelTitle>{t('info:report.camera')}</PanelTitle>
+        <KeyValue
+          rows={[
+            [t('info:report.product'), state.description.productName ?? t('info:report.noProduct')],
+            [
+              t('info:report.serial'),
+              state.serial ?? state.description.serialNumber ?? t('info:report.unreadable'),
+            ],
+          ]}
+        />
+      </Panel>
+      <Panel>
+        <PanelTitle>{t('info:report.firmware')}</PanelTitle>
+        <KeyValue
+          rows={[
+            [
+              t('info:report.running'),
+              state.version === null
+                ? t('info:report.unreadable')
+                : `${state.version}${state.buildString === null ? '' : `  ${state.buildString}`}`,
+            ],
+            [
+              t('info:report.bootloader'),
+              state.bootloaderVersion === null
+                ? t('info:report.unreadable')
+                : `${state.bootloaderVersion}${
+                    state.bootloaderString === null ? '' : `  ${state.bootloaderString}`
+                  }`,
+            ],
+          ]}
+        />
+      </Panel>
+      <Panel>
+        <PanelTitle>{t('info:report.family')}</PanelTitle>
+        <KeyValue rows={[[t('shared:deviceInfo.family'), coreText(found.nameMessage)]]} />
+        <Prose className="mt-2">
+          <ul>
+            <li>{coreText(found.reasonMessage)}</li>
+          </ul>
+          <p>{t('info:report.threeX')}</p>
+        </Prose>
+      </Panel>
+    </>
+  );
+}
+
 export function CameraReport({ state }: CameraReportProps): ReactElement {
+  if (state.threeX !== undefined && state.threeX !== null) {
+    return <ThreeXReport state={state} found={state.threeX} />;
+  }
   const warning = nullableCoreText(
     /* A bank the read did not list is still named as a bank ("Slot B"), never by its bare letter. */
     pageUpgradeWarning(

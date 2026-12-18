@@ -11,6 +11,9 @@
 import type { NamespaceMessages } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Firmware family {family}: the dump is saved as read, and its slots are not decrypted here. They are decrypted and patched on <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Starting ...',
   'status.building': 'Building archive ...',

@@ -11,6 +11,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does':
+    'Enlaces al kit de herramientas que vuelca, descifra y parchea el firmware 3.x cifrado con AES.',
+  'tabs.aes.cameras':
+    'Cámaras con firmware 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.writes': 'No. No usa ninguna cámara.',
+  'result.rangeThree': '3.x: las cámaras Seek Scan, Mosaic 206x156, HT-201 y HT-A1',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    'Abre <tab>{tab}</tab> para esta cámara: este sitio no comprueba el cargador de arranque ni las ranuras de una cámara 3.x o AES. <dump>{dump}</dump> sigue guardando un volcado simple de su flash.',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab': 'Firmware {version}: <tab>{tab}</tab> también funciona con esta cámara.',
+  'report.threeX':
+    'En esta familia no se comprueban la tabla de claves, las ranuras, la palabra de ranura activa ni las sumas de aceptación.',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': 'Aún no se ha leído.',
   'status.reading': 'Leyendo...',
@@ -65,7 +79,7 @@ export default {
   'tabs.v4.does':
     'Lee toda la flash de una cámara 4.x o Nano y descifra las ranuras de firmware que encuentra. Solo lectura: envía seis comandos de lectura y ninguno de escritura.',
   'tabs.v4.cameras':
-    'Cámaras con firmware 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x y 2.x) y Nano (42.x y 44.x), de 2018 en adelante.',
+    'Cámaras con firmware 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x y 2.x) y Nano (42.x y 44.x), de 2018 en adelante. Con firmware 3.x: solo el volcado.',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': 'No.',
   'tabs.decrypt.does':

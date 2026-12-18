@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Familia de firmware {family}: el volcado se guarda tal como se leyó y sus ranuras no se descifran aquí. Se descifran y parchean en <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Iniciando...',
   'status.building': 'Creando el archivo comprimido...',

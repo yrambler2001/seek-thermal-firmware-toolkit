@@ -28,6 +28,11 @@ export default {
   'tab.decrypt': 'Dešifrovat soubor/slot',
   'tab.slots': 'Práce se sloty firmwaru',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Výpis, dešifrování a úprava 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Web',
+  'intro.aes':
+    'Sada nástrojů pro kamery s 3.x, jejichž zavaděč a sloty firmwaru jsou šifrované AES. Tato karta nepoužívá kameru.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 

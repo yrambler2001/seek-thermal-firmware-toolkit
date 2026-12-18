@@ -11,6 +11,21 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does':
+    'Saites uz rīkkopu, kas nolasa, atšifrē un labo ar AES šifrētu 3.x aparātprogrammatūru.',
+  'tabs.aes.cameras':
+    'Kameras ar 3.x aparātprogrammatūru: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.writes': 'Nē. Tā neizmanto kameru.',
+  'result.rangeThree': '3.x: kameras Seek Scan, Mosaic 206x156, HT-201 un HT-A1',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    'Šai kamerai atveriet <tab>{tab}</tab>: šī vietne nepārbauda 3.x vai AES kameras sāknētāju un slotus. <dump>{dump}</dump> tomēr saglabā vienkāršu tās zibatmiņas izmeti.',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab':
+    'Aparātprogrammatūra {version}: ar šo kameru darbojas arī <tab>{tab}</tab>.',
+  'report.threeX':
+    'Šai saimei netiek pārbaudīta atslēgu tabula, sloti, aktīvā slota vārds un pieņemšanas summas.',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': 'Vēl nav nolasīts.',
   'status.reading': 'Nolasa ...',
@@ -67,7 +82,7 @@ export default {
   'tabs.v4.does':
     'Nolasa visu 4.x vai Nano kameras zibatmiņu un atšifrē atrastos aparātprogrammatūras slotus. Tikai lasīšana: nosūta sešas lasīšanas komandas un nevienu rakstīšanas komandu.',
   'tabs.v4.cameras':
-    'Kameras ar 4.x aparātprogrammatūru (Compact, Compact PRO, Compact XR), Mosaic (10.x un 2.x) un Nano (42.x un 44.x), sākot no 2018. gada.',
+    'Kameras ar 4.x aparātprogrammatūru (Compact, Compact PRO, Compact XR), Mosaic (10.x un 2.x) un Nano (42.x un 44.x), sākot no 2018. gada. Ar 3.x aparātprogrammatūru: tikai nolasīšana.',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': 'Nē.',
   'tabs.decrypt.does':

@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Info',
   'tab.preserve': 'Estrai e decifra 0.x/1.x',
-  'tab.v4': 'Estrai e decifra 4.x/Nano',
+  'tab.v4': 'Estrai e decifra 4.x/Nano, estrai 3.x',
   'tab.decrypt': 'Decifra file/slot',
   'tab.slots': 'Gestisci gli slot del firmware',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Estrai, decifra e applica patch 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Sito web',
+  'intro.aes':
+    'Il toolkit per le termocamere 3.x, il cui bootloader e i cui slot del firmware sono cifrati con AES. Questa scheda non usa la termocamera.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 

@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, bootloader não encriptado',
+  'family3x.unread': '3.x, só pela versão do firmware',
+  'family3x.why.aes':
+    'os primeiros 8 KB do bloco do bootloader medem {entropy} bits por byte, acima de {threshold}: o bootloader está encriptado',
+  'family3x.why.plain':
+    'o firmware {version} é uma versão 3.x, e os primeiros 8 KB do bloco do bootloader medem {entropy} bits por byte, não acima de {threshold}: o bootloader não está encriptado',
+  'family3x.why.unread':
+    'o firmware {version} é uma versão 3.x; não foi possível ler o bloco do bootloader, por isso a família vem só da versão',
+  'support.threeX':
+    'o firmware {version} é uma versão 3.x: o seu bootloader e as suas ranhuras não são verificados nem escritos aqui; veja o separador "Dump, desencriptação e patch 3.x AES"',
+  'support.threeXFamily':
+    'a família do firmware é {family}: o seu bootloader e as suas ranhuras não são verificados nem escritos aqui; veja o separador "Dump, desencriptação e patch 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'a câmara fica desbloqueada até ser desligada e voltar a ser ligada, e até lá outras ferramentas podem lê-la mal; desligue-a e volte a ligá-la antes de as usar',
@@ -166,7 +180,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': 'uma imagem da flash de 4 MB',
   'restore.kind.preserve-run': 'um ficheiro de execução do Preserve',
-  'restore.kind.dump': 'um zip de «Dump e desencriptação 4.x/Nano»',
+  'restore.kind.dump': 'um zip de «Dump e desencriptação 4.x/Nano, dump 3.x»',
   'restore.kind.all-selectors': 'um zip de «Dump de todos os seletores»',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'uma imagem',
@@ -979,7 +993,7 @@ export default {
     'a câmara indica o firmware {camera}, mas é preciso o {version} — o patch é derivado dos bytes de uma compilação e não pode ser enviado para outra',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'o firmware {version} não é uma compilação 0.x ou 1.x, e esta execução só cobre as compilações de 2014 e 2016. Não foi lido nada além da versão. Leia antes esta câmara com «Dump e desencriptação 4.x/Nano»: lê a flash sem patch, todos os blocos exceto o de 0x14060000, a que nenhuma janela de leitura chega nessas compilações.',
+    'o firmware {version} não é uma compilação 0.x ou 1.x, e esta execução só cobre as compilações de 2014 e 2016. Não foi lido nada além da versão. Leia antes esta câmara com «Dump e desencriptação 4.x/Nano, dump 3.x»: lê a flash sem patch, todos os blocos exceto o de 0x14060000, a que nenhuma janela de leitura chega nessas compilações.',
   'preserve.refused.preWidening':
     'o firmware {version} é anterior à via de alargamento, e a execução recusa em vez de escrever sobre uma ranhura que não consegue reler. Nesta geração, a câmara rejeita todas as formas de iniciar a leitura de que a via precisa (medido na 0.3.0.1), o seu comando de leitura não chega ao início da flash, e o tamanho que o patch alteraria está guardado de outra forma. Também não tem nenhuma leitura que um dump normal possa usar. Não foi lido nada além da versão.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1165,9 +1179,9 @@ export default {
     '{file} é um ZIP que não é possível ler aqui ({error}). Não foi escrito nada.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} não contém uma flash completa. Um ZIP é aceite quando é um ficheiro de execução do Preserve que contém {preserve} (depois de o passo do dump completo ter corrido), um zip de «Dump e desencriptação 4.x/Nano» ({dump}) ou um zip de «Dump de todos os seletores» ({selectors}); este ZIP contém {names}. Não foi escrito nada.',
+    '{file} não contém uma flash completa. Um ZIP é aceite quando é um ficheiro de execução do Preserve que contém {preserve} (depois de o passo do dump completo ter corrido), um zip de «Dump e desencriptação 4.x/Nano, dump 3.x» ({dump}) ou um zip de «Dump de todos os seletores» ({selectors}); este ZIP contém {names}. Não foi escrito nada.',
   'restore.refused.noWholeFlashPatched':
-    '{file} não contém uma flash completa. Um ZIP é aceite quando é um ficheiro de execução do Preserve que contém {preserve} (depois de o passo do dump completo ter corrido), um zip de «Dump e desencriptação 4.x/Nano» ({dump}) ou um zip de «Dump de todos os seletores» ({selectors}); este ZIP contém {names}. O seu {patched} é a flash com o patch temporário da execução, por isso não é aceite. Não foi escrito nada.',
+    '{file} não contém uma flash completa. Um ZIP é aceite quando é um ficheiro de execução do Preserve que contém {preserve} (depois de o passo do dump completo ter corrido), um zip de «Dump e desencriptação 4.x/Nano, dump 3.x» ({dump}) ou um zip de «Dump de todos os seletores» ({selectors}); este ZIP contém {names}. O seu {patched} é a flash com o patch temporário da execução, por isso não é aceite. Não foi escrito nada.',
   'restore.refused.zipEmpty': 'nada',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

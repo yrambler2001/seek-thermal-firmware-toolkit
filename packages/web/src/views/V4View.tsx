@@ -24,6 +24,8 @@ import { Toolbar } from '@/components/ui/toolbar';
 import type { DumpPanelApi } from '@/hooks/useDumpPanel';
 import type { OptionField, OptionsForm } from '@/lib/options';
 import { t, useT } from '@/i18n';
+import { coreText } from '@/lib/core-text';
+import { ROUTE_HREF, ROUTE_LABEL } from '@/lib/routing';
 
 /** The archive's files (names as written) and what each is, translated at render. */
 function archiveRows(): readonly (readonly [string, string])[] {
@@ -102,6 +104,16 @@ export function V4View({
           trimmed={dump.reporter.trimmed}
         />
         {dump.unlockNote && <UnlockNote />}
+        {dump.threeX !== undefined && dump.threeX !== null && (
+          <Prose>
+            <p>
+              {rich('v4:threeX.note', {
+                params: { family: coreText(dump.threeX.nameMessage), tab: ROUTE_LABEL.aes },
+                slots: { tab: (text) => <a href={ROUTE_HREF.aes}>{text}</a> },
+              })}
+            </p>
+          </Prose>
+        )}
 
         <OptionsDetails
           value={options}

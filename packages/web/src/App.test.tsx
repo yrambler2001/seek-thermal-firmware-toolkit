@@ -32,10 +32,11 @@ const NO_USB = detectSupport({
 const TAB_LABELS = [
   'Info',
   'Dump & decrypt 0.x/1.x',
-  'Dump & decrypt 4.x/Nano',
+  'Dump & decrypt 4.x/Nano, dump 3.x',
   'Decrypt File/Slot',
   'Work with firmware slots',
   'Seek Scan',
+  'Dump & decrypt & patch 3.x AES',
 ];
 
 function goTo(hash: string): void {
@@ -65,7 +66,7 @@ afterEach(() => {
 });
 
 describe('the tabs', () => {
-  it('are six, in the owner-set order, with the owner-set labels, and the current one is marked', () => {
+  it('are seven, in the owner-set order, with the owner-set labels, and the current one is marked', () => {
     window.location.hash = '#/';
     const { container, unmount } = render(<App support={READY} />);
 
@@ -82,7 +83,7 @@ describe('the tabs', () => {
     window.location.hash = '#/v4';
     const { container, unmount } = render(<App support={READY} />);
     const current = nav(container).querySelector('[aria-current="page"]');
-    expect(current?.textContent).toBe('Dump & decrypt 4.x/Nano');
+    expect(current?.textContent).toBe('Dump & decrypt 4.x/Nano, dump 3.x');
     expect(document.title).toBe(ROUTE_TITLE.v4);
     unmount();
   });
@@ -149,7 +150,7 @@ describe('Info', () => {
     const hrefs = [...(table?.querySelectorAll('a') ?? [])].map((link) =>
       link.getAttribute('href'),
     );
-    expect(hrefs).toEqual(['#/', '#/preserve', '#/v4', '#/decrypt', '#/slots', '#/scan']);
+    expect(hrefs).toEqual(['#/', '#/preserve', '#/v4', '#/decrypt', '#/slots', '#/scan', '#/aes']);
     unmount();
   });
 });

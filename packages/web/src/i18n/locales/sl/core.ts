@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, nešifriran zagonski nalagalnik',
+  'family3x.unread': '3.x, samo po različici vdelane programske opreme',
+  'family3x.why.aes':
+    'prvih 8 KB bloka zagonskega nalagalnika meri {entropy} bitov na bajt, nad {threshold}: zagonski nalagalnik je šifriran',
+  'family3x.why.plain':
+    'vdelana programska oprema {version} je različica 3.x, prvih 8 KB bloka zagonskega nalagalnika pa meri {entropy} bitov na bajt, ne nad {threshold}: zagonski nalagalnik ni šifriran',
+  'family3x.why.unread':
+    'vdelana programska oprema {version} je različica 3.x; bloka zagonskega nalagalnika ni bilo mogoče prebrati, zato družina izhaja samo iz različice',
+  'support.threeX':
+    'vdelana programska oprema {version} je različica 3.x: njen zagonski nalagalnik in reže se tukaj ne preverjajo in ne zapisujejo; glejte zavihek "Izpis, dešifriranje in popravek 3.x AES"',
+  'support.threeXFamily':
+    'družina vdelane programske opreme je {family}: njen zagonski nalagalnik in reže se tukaj ne preverjajo in ne zapisujejo; glejte zavihek "Izpis, dešifriranje in popravek 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'kamera ostane odklenjena do izklopa in vklopa, druga orodja pa jo lahko do takrat napačno preberejo; preden jih uporabite, kamero izklopite in znova vklopite',
@@ -165,7 +179,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': 'slika bliskovnega pomnilnika velikosti 4 MB',
   'restore.kind.preserve-run': 'datoteka izvedbe zavihka 0.x/1.x',
-  'restore.kind.dump': 'zip zavihka „Izpis in dešifriranje 4.x/Nano“',
+  'restore.kind.dump': 'zip zavihka „Izpis in dešifriranje 4.x/Nano, izpis 3.x“',
   'restore.kind.all-selectors': 'zip gumba „Izpiši vse selektorje“',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'sliko',
@@ -988,7 +1002,7 @@ export default {
     'kamera sporoča vdelano programsko opremo {camera}, pričakovana je {version} — popravek je izpeljan iz bajtov ene izdaje in se ne sme poslati drugi',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'vdelana programska oprema {version} ni izdaja 0.x ali 1.x, ta izvedba pa pokriva le izdaje iz let 2014 in 2016. Razen različice ni bilo prebrano nič. To kamero namesto tega preberite na zavihku „Izpis in dešifriranje 4.x/Nano“: ta bliskovni pomnilnik prebere brez popravka, vse bloke razen tistega na 0x14060000, ki ga v teh izdajah ne doseže nobeno bralno okno.',
+    'vdelana programska oprema {version} ni izdaja 0.x ali 1.x, ta izvedba pa pokriva le izdaje iz let 2014 in 2016. Razen različice ni bilo prebrano nič. To kamero namesto tega preberite na zavihku „Izpis in dešifriranje 4.x/Nano, izpis 3.x“: ta bliskovni pomnilnik prebere brez popravka, vse bloke razen tistega na 0x14060000, ki ga v teh izdajah ne doseže nobeno bralno okno.',
   'preserve.refused.preWidening':
     'vdelana programska oprema {version} je starejša od poti razširitve, izvedba pa raje zavrne, kot da bi pisala čez režo, ki je ne more kontrolno prebrati. V tej generaciji kamera zavrne vsak način začetka branja, ki ga pot potrebuje (izmerjeno na 0.3.0.1), njen bralni ukaz ne doseže začetka bliskovnega pomnilnika, velikost, ki bi jo popravek spremenil, pa je shranjena drugače. Prav tako nima branja, ki bi ga lahko uporabil običajni izpis. Razen različice ni bilo prebrano nič.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1170,9 +1184,9 @@ export default {
     '{file} je ZIP, ki ga tukaj ni mogoče prebrati ({error}). Nič ni bilo zapisano.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} ne vsebuje celotnega bliskovnega pomnilnika. ZIP je sprejet, če je datoteka izvedbe zavihka 0.x/1.x, ki vsebuje {preserve} (ko se je izvedel njen korak polnega izpisa), zip zavihka „Izpis in dešifriranje 4.x/Nano“ ({dump}) ali zip gumba „Izpiši vse selektorje“ ({selectors}); vsebina tega ZIP-a: {names}. Nič ni bilo zapisano.',
+    '{file} ne vsebuje celotnega bliskovnega pomnilnika. ZIP je sprejet, če je datoteka izvedbe zavihka 0.x/1.x, ki vsebuje {preserve} (ko se je izvedel njen korak polnega izpisa), zip zavihka „Izpis in dešifriranje 4.x/Nano, izpis 3.x“ ({dump}) ali zip gumba „Izpiši vse selektorje“ ({selectors}); vsebina tega ZIP-a: {names}. Nič ni bilo zapisano.',
   'restore.refused.noWholeFlashPatched':
-    '{file} ne vsebuje celotnega bliskovnega pomnilnika. ZIP je sprejet, če je datoteka izvedbe zavihka 0.x/1.x, ki vsebuje {preserve} (ko se je izvedel njen korak polnega izpisa), zip zavihka „Izpis in dešifriranje 4.x/Nano“ ({dump}) ali zip gumba „Izpiši vse selektorje“ ({selectors}); vsebina tega ZIP-a: {names}. Datoteka {patched} v njem je bliskovni pomnilnik z začasnim popravkom izvedbe, zato ni sprejeta. Nič ni bilo zapisano.',
+    '{file} ne vsebuje celotnega bliskovnega pomnilnika. ZIP je sprejet, če je datoteka izvedbe zavihka 0.x/1.x, ki vsebuje {preserve} (ko se je izvedel njen korak polnega izpisa), zip zavihka „Izpis in dešifriranje 4.x/Nano, izpis 3.x“ ({dump}) ali zip gumba „Izpiši vse selektorje“ ({selectors}); vsebina tega ZIP-a: {names}. Datoteka {patched} v njem je bliskovni pomnilnik z začasnim popravkom izvedbe, zato ni sprejeta. Nič ni bilo zapisano.',
   'restore.refused.zipEmpty': 'nič',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

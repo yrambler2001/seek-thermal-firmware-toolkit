@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Informācija',
   'tab.preserve': 'Nolasīt un atšifrēt 0.x/1.x',
-  'tab.v4': 'Nolasīt un atšifrēt 4.x/Nano',
+  'tab.v4': 'Nolasīt un atšifrēt 4.x/Nano, nolasīt 3.x',
   'tab.decrypt': 'Atšifrēt failu/slotu',
   'tab.slots': 'Darbs ar aparātprogrammatūras slotiem',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Nolasīt, atšifrēt un labot 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Tīmekļa vietne',
+  'intro.aes':
+    'Rīkkopa 3.x kamerām, kuru sāknētājs un aparātprogrammatūras sloti ir šifrēti ar AES. Šī cilne neizmanto kameru.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal aparātprogrammatūra — {tab} (WebUSB)',
 

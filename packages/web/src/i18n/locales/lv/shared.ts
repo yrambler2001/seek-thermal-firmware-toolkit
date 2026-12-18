@@ -81,7 +81,7 @@ export default {
     'Attēlā nav tā atslēgu pāra, kas norādīts faila nosaukumā. Izmantojiet atšifrēto failu tieši tādu, kādu to ierakstīja nolasīšana, arī ar to pašu nosaukumu.',
   'hint.flashRefused': 'Kamerā nekas netika ierakstīts.',
   'hint.familyUnsupported':
-    'Nekas netika ne nolasīts, ne ierakstīts. Katra cilne aptver savu aparātprogrammatūras versiju diapazonu: 0.x un 1.x kamerām ir „Nolasīt un atšifrēt 0.x/1.x“, 4.x un Nano kamerām — „Nolasīt un atšifrēt 4.x/Nano“. Cilne „Informācija“ pasaka, kura cilne der kamerai.',
+    'Nekas netika ne nolasīts, ne ierakstīts. Katra cilne aptver savu aparātprogrammatūras versiju diapazonu: 0.x un 1.x kamerām ir „Nolasīt un atšifrēt 0.x/1.x“, 4.x un Nano kamerām — „Nolasīt un atšifrēt 4.x/Nano, nolasīt 3.x“. Cilne „Informācija“ pasaka, kura cilne der kamerai.',
   'hint.firmwareTooOld':
     'Neviena aparātprogrammatūras saime šeit nevar nolasīt šo būvējumu: tā aparātprogrammatūrai nav lasīšanas apstrādātāja komandai, ar kuru šī cilne lasa zibatmiņu, tāpēc tai netika nosūtīts nekas, ko varētu nolasīt kļūdaini. Compact ar 0.7.0.7 vai 0.7.0.8 var nolasīt cilnē „Nolasīt un atšifrēt 0.x/1.x“. Izmeti, kas iegūta ar SPI programmatoru vai pa SWD/J-Link, šajā lapā joprojām var atšifrēt cilnē „Atšifrēt failu/slotu“.',
   'hint.powerCycle':

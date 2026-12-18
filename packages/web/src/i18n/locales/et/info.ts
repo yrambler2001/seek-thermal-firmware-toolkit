@@ -11,6 +11,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does':
+    'Lingid tööriistakomplektile, mis tõmbab, dekrüptib ja paikab AES-iga krüptitud 3.x püsivara.',
+  'tabs.aes.cameras':
+    'Kaamerad püsivaraga 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.writes': 'Ei. See ei kasuta kaamerat.',
+  'result.rangeThree': '3.x: kaamerad Seek Scan, Mosaic 206x156, HT-201 ja HT-A1',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    'Avage selle kaamera jaoks <tab>{tab}</tab>: see sait ei kontrolli 3.x- või AES-kaamera alglaadurit ega pesasid. <dump>{dump}</dump> salvestab siiski selle välkmälu lihtsa tõmmise.',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab': 'Püsivara {version}: selle kaameraga töötab ka <tab>{tab}</tab>.',
+  'report.threeX':
+    'Selle perekonna puhul ei kontrollita võtmetabelit, pesasid, aktiivse pesa sõna ega aktsepteerimissummasid.',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': 'Pole veel loetud.',
   'status.reading': 'Lugemine ...',
@@ -66,7 +80,7 @@ export default {
   'tabs.v4.does':
     'Loeb 4.x või Nano kaamera kogu välkmälu ja dekrüptib leitud püsivarapesad. Ainult lugemine: saadab kuus lugemiskäsku ja mitte ühtegi kirjutamiskäsku.',
   'tabs.v4.cameras':
-    'Kaamerad püsivaraga 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x ja 2.x) ja Nano (42.x ja 44.x), alates 2018. aastast.',
+    'Kaamerad püsivaraga 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x ja 2.x) ja Nano (42.x ja 44.x), alates 2018. aastast. Püsivaraga 3.x: ainult tõmmis.',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': 'Ei.',
   'tabs.decrypt.does':

@@ -185,7 +185,7 @@ export default {
   'table.copyNote':
     'Kopiuje firmware, który zawiera ten slot, w postaci odszyfrowanej przez ten odczyt, do wybranego slotu, niezależnie od tego, co ten slot teraz zawiera. Plan można przejrzeć, zanim cokolwiek zostanie wysłane.',
   'table.restoreNote':
-    'Wybierz pełną kopię zapasową pamięci flash: plik .bin (cały 4 MB obraz pamięci flash, na przykład odczyt przez J-Link) lub plik .zip, który go zawiera (plik przebiegu Preserve albo zip zapisany przez „Zrzut i odszyfrowanie 4.x/Nano” lub „Zrzuć wszystkie selektory”). Ten slot zostanie z niego wycięty, odszyfrowany i pokazany jako plan, zanim cokolwiek zostanie wysłane.',
+    'Wybierz pełną kopię zapasową pamięci flash: plik .bin (cały 4 MB obraz pamięci flash, na przykład odczyt przez J-Link) lub plik .zip, który go zawiera (plik przebiegu Preserve albo zip zapisany przez „Zrzut i odszyfrowanie 4.x/Nano, zrzut 3.x” lub „Zrzuć wszystkie selektory”). Ten slot zostanie z niego wycięty, odszyfrowany i pokazany jako plan, zanim cokolwiek zostanie wysłane.',
   'table.fpsNote':
     'Podnosi liczbę klatek tego slotu z {fromHz} Hz do {toHz} Hz przez edycję jego bajtów. Slot jest najpierw zachowywany w pliku zip do pobrania, a odszyfrowany plik w środku pozwala wrócić do poprzedniego stanu.',
   /*
@@ -483,7 +483,7 @@ export default {
   'how.ff':
     'Zapis do slotu {letterR} wymaga dodatkowego potwierdzenia, jak każdy zapis do slotu odzyskiwania. **Pusty** slot (jego okno nagłówka odczytuje się jako same 0xFF, jak {b} w wielu kamerach z 2014 roku) to stan, a nie usterka. Zapisuje się go dokładnie tak jak każdy inny slot.',
   'how.copy':
-    '**Przywróć z pełnej kopii pamięci flash** przyjmuje plik .bin (cały 4 MB obraz pamięci flash, na przykład odczyt przez J-Link) lub plik .zip, który go zawiera (plik przebiegu Preserve albo zip zapisany przez „Zrzut i odszyfrowanie 4.x/Nano” lub „Zrzuć wszystkie selektory”), wycina z niego ten slot, odszyfrowuje go i pokazuje plan; jeśli kopia wygląda na pochodzącą z innej kamery albo z innego firmware, plan to podaje.',
+    '**Przywróć z pełnej kopii pamięci flash** przyjmuje plik .bin (cały 4 MB obraz pamięci flash, na przykład odczyt przez J-Link) lub plik .zip, który go zawiera (plik przebiegu Preserve albo zip zapisany przez „Zrzut i odszyfrowanie 4.x/Nano, zrzut 3.x” lub „Zrzuć wszystkie selektory”), wycina z niego ten slot, odszyfrowuje go i pokazuje plan; jeśli kopia wygląda na pochodzącą z innej kamery albo z innego firmware, plan to podaje.',
   'how.fps':
     '**Ustaw N FPS** w wierszu slotu zmienia obraz tego slotu na wyższą liczbę klatek, a **Ustaw N FPS we wszystkich slotach** robi to w każdym slocie, dla którego łatka jest dostępna, w ramach jednego potwierdzenia, przy czym slot, z którego kamera teraz się uruchamia, jest ostatni. Dla slotu, dla którego łatka nie jest dostępna, strona podaje przyczynę.',
   /* {example} is a file name; keep it as it is. */

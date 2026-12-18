@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Info',
   'tab.preserve': 'Extragere și decriptare 0.x/1.x',
-  'tab.v4': 'Extragere și decriptare 4.x/Nano',
+  'tab.v4': 'Extragere și decriptare 4.x/Nano, extragere 3.x',
   'tab.decrypt': 'Decriptare fișier/slot',
   'tab.slots': 'Lucru cu sloturile de firmware',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Extragere, decriptare și patch 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Site web',
+  'intro.aes':
+    'Setul de instrumente pentru camerele 3.x, al căror bootloader și ale căror sloturi de firmware sunt criptate cu AES. Această filă nu folosește camera.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 

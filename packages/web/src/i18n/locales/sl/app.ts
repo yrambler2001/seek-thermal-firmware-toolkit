@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Informacije',
   'tab.preserve': 'Izpis in dešifriranje 0.x/1.x',
-  'tab.v4': 'Izpis in dešifriranje 4.x/Nano',
+  'tab.v4': 'Izpis in dešifriranje 4.x/Nano, izpis 3.x',
   'tab.decrypt': 'Dešifriranje datoteke/reže',
   'tab.slots': 'Delo z režami vdelane programske opreme',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Izpis, dešifriranje in popravek 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Spletna stran',
+  'intro.aes':
+    'Zbirka orodij za kamere 3.x, katerih zagonski nalagalnik in reže vdelane programske opreme so šifrirani z AES. Ta zavihek ne uporablja kamere.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Vdelana programska oprema Seek Thermal — {tab} (WebUSB)',
 

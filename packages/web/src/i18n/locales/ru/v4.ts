@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    'Семейство прошивки {family}: дамп сохраняется в прочитанном виде, а его слоты здесь не расшифровываются. Они расшифровываются и патчатся на вкладке <tab>{tab}</tab>.',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': 'Запуск ...',
   'status.building': 'Сборка архива ...',

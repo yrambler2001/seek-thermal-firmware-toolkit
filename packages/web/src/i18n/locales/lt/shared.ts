@@ -87,7 +87,7 @@ export default {
     'Atvaizde nėra raktų poros, kurią nurodo jo failo pavadinimas. Naudokite iššifruotą failą lygiai tokį, kokį įrašė nuskaitymas, ir su tuo pačiu pavadinimu.',
   'hint.flashRefused': 'Į kamerą nieko neįrašyta.',
   'hint.familyUnsupported':
-    'Nieko nenuskaityta ir neįrašyta. Kiekvienas skirtukas skirtas tam tikram mikroprogramos versijų intervalui: 0.x ir 1.x kameros — skirtukui „Nuskaityti ir iššifruoti 0.x/1.x“, 4.x ir Nano kameros — skirtukui „Nuskaityti ir iššifruoti 4.x/Nano“. Skirtukas „Informacija“ nurodo, kuriam skirtukui priklauso kamera.',
+    'Nieko nenuskaityta ir neįrašyta. Kiekvienas skirtukas skirtas tam tikram mikroprogramos versijų intervalui: 0.x ir 1.x kameros — skirtukui „Nuskaityti ir iššifruoti 0.x/1.x“, 4.x ir Nano kameros — skirtukui „Nuskaityti ir iššifruoti 4.x/Nano, nuskaityti 3.x“. Skirtukas „Informacija“ nurodo, kuriam skirtukui priklauso kamera.',
   'hint.firmwareTooOld':
     'Jokia mikroprogramos šeima čia negali nuskaityti šio leidimo: jo mikroprograma neapdoroja komandos, kuria šis skirtukas skaito flash atmintį, todėl jai nebuvo išsiųsta nieko, kas galėtų būti perskaityta klaidingai. Compact su 0.7.0.7 arba 0.7.0.8 galima nuskaityti skirtuke „Nuskaityti ir iššifruoti 0.x/1.x“. Išklotinę, padarytą SPI programatoriumi arba per SWD/J-Link, vis tiek galima iššifruoti šiame puslapyje, skirtuke „Iššifruoti failą/lizdą“.',
   'hint.powerCycle':

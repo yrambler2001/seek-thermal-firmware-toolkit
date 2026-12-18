@@ -11,6 +11,9 @@
 import type { Translation } from '../../types';
 
 export default {
+  /** `{family}` is core:family3x.* (AES, …); `{tab}` is app:tab.aes, a link. */
+  'threeX.note':
+    '固件系列 {family}：镜像按读取原样保存，其槽位不在此处解密。它们在<tab>{tab}</tab>中解密并修补。',
   /* hooks/useDumpPanel: the status line. */
   'status.starting': '正在开始…',
   'status.building': '正在生成压缩包…',

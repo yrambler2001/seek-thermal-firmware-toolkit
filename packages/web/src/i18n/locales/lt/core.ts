@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, nešifruota paleidyklė',
+  'family3x.unread': '3.x, tik pagal mikroprogramos versiją',
+  'family3x.why.aes':
+    'pirmieji 8 KB paleidyklės bloko rodo {entropy} bito baitui, daugiau nei {threshold}: paleidyklė užšifruota',
+  'family3x.why.plain':
+    'mikroprograma {version} yra 3.x versija, o pirmieji 8 KB paleidyklės bloko rodo {entropy} bito baitui, ne daugiau nei {threshold}: paleidyklė neužšifruota',
+  'family3x.why.unread':
+    'mikroprograma {version} yra 3.x versija; paleidyklės bloko perskaityti nepavyko, todėl šeima nustatyta tik pagal versiją',
+  'support.threeX':
+    'mikroprograma {version} yra 3.x versija: jos paleidyklė ir lizdai čia netikrinami ir nerašomi; žr. skirtuką "Nuskaityti, iššifruoti ir pataisyti 3.x AES"',
+  'support.threeXFamily':
+    'mikroprogramos šeima yra {family}: jos paleidyklė ir lizdai čia netikrinami ir nerašomi; žr. skirtuką "Nuskaityti, iššifruoti ir pataisyti 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'kamera lieka atrakinta, kol jos maitinimas bus išjungtas ir vėl įjungtas, o kiti įrankiai iki tol gali ją nuskaityti klaidingai; prieš juos naudodami išjunkite ir vėl įjunkite kamerą',
@@ -166,7 +180,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': '4 MB flash atminties atvaizdas',
   'restore.kind.preserve-run': '0.x/1.x skirtuko seanso failas',
-  'restore.kind.dump': '„Nuskaityti ir iššifruoti 4.x/Nano“ ZIP failas',
+  'restore.kind.dump': '„Nuskaityti ir iššifruoti 4.x/Nano, nuskaityti 3.x“ ZIP failas',
   'restore.kind.all-selectors': '„Nuskaityti visus selektorius“ ZIP failas',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'atvaizdą',
@@ -970,7 +984,7 @@ export default {
     'kamera nurodo mikroprogramą {camera}, reikia {version} — pataisa išvesta iš vieno leidimo baitų ir negali būti siunčiama kitam',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'mikroprograma {version} nėra 0.x ar 1.x leidimas, o šis seansas apima tik 2014 ir 2016 m. leidimus. Be versijos niekas nenuskaityta. Šią kamerą nuskaitykite skirtuke „Nuskaityti ir iššifruoti 4.x/Nano“: jis nuskaito flash atmintį be pataisos, visus blokus, išskyrus esantį adresu 0x14060000, kurio tuose leidimuose nepasiekia joks skaitymo langas.',
+    'mikroprograma {version} nėra 0.x ar 1.x leidimas, o šis seansas apima tik 2014 ir 2016 m. leidimus. Be versijos niekas nenuskaityta. Šią kamerą nuskaitykite skirtuke „Nuskaityti ir iššifruoti 4.x/Nano, nuskaityti 3.x“: jis nuskaito flash atmintį be pataisos, visus blokus, išskyrus esantį adresu 0x14060000, kurio tuose leidimuose nepasiekia joks skaitymo langas.',
   'preserve.refused.preWidening':
     'mikroprograma {version} senesnė už išplėtimo būdą, ir seansas atsisako, užuot rašęs ant lizdo, kurio negali perskaityti atgal. Šioje kartoje kamera atmeta kiekvieną būdą pradėti skaitymą, kurio reikia šiam būdui (išmatuota su 0.3.0.1), jos skaitymo komanda nepasiekia flash atminties pradžios, o dydis, kurį pakeistų pataisa, saugomas kitaip. Ji taip pat neturi skaitymo, kurį galėtų naudoti įprastas nuskaitymas. Be versijos niekas nenuskaityta.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1156,9 +1170,9 @@ export default {
     '{file} yra ZIP failas, kurio čia perskaityti negalima ({error}). Niekas neįrašyta.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} neturi visos flash atminties. ZIP failas priimamas, jei tai 0.x/1.x skirtuko seanso failas, kuriame yra {preserve} (kai jo pilno nuskaitymo žingsnis jau atliktas), „Nuskaityti ir iššifruoti 4.x/Nano“ ZIP failas ({dump}) arba „Nuskaityti visus selektorius“ ZIP failas ({selectors}); šiame ZIP faile yra: {names}. Niekas neįrašyta.',
+    '{file} neturi visos flash atminties. ZIP failas priimamas, jei tai 0.x/1.x skirtuko seanso failas, kuriame yra {preserve} (kai jo pilno nuskaitymo žingsnis jau atliktas), „Nuskaityti ir iššifruoti 4.x/Nano, nuskaityti 3.x“ ZIP failas ({dump}) arba „Nuskaityti visus selektorius“ ZIP failas ({selectors}); šiame ZIP faile yra: {names}. Niekas neįrašyta.',
   'restore.refused.noWholeFlashPatched':
-    '{file} neturi visos flash atminties. ZIP failas priimamas, jei tai 0.x/1.x skirtuko seanso failas, kuriame yra {preserve} (kai jo pilno nuskaitymo žingsnis jau atliktas), „Nuskaityti ir iššifruoti 4.x/Nano“ ZIP failas ({dump}) arba „Nuskaityti visus selektorius“ ZIP failas ({selectors}); šiame ZIP faile yra: {names}. Jame esantis {patched} yra flash atmintis su laikina seanso pataisa, todėl jis nepriimamas. Niekas neįrašyta.',
+    '{file} neturi visos flash atminties. ZIP failas priimamas, jei tai 0.x/1.x skirtuko seanso failas, kuriame yra {preserve} (kai jo pilno nuskaitymo žingsnis jau atliktas), „Nuskaityti ir iššifruoti 4.x/Nano, nuskaityti 3.x“ ZIP failas ({dump}) arba „Nuskaityti visus selektorius“ ZIP failas ({selectors}); šiame ZIP faile yra: {names}. Jame esantis {patched} yra flash atmintis su laikina seanso pataisa, todėl jis nepriimamas. Niekas neįrašyta.',
   'restore.refused.zipEmpty': 'nieko',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

@@ -178,7 +178,7 @@ export default {
   'table.copyNote':
     'Kopeerib selle pesa püsivara, nagu see lugemine selle dekrüptis, valitud pesasse, ükskõik mis seal praegu on. Enne saatmist vaatate plaani üle.',
   'table.restoreNote':
-    'Valige täielik välkmälu varukoopia: .bin (kogu 4 MB välkmälu tõmmis, näiteks J-Linkiga loetud) või .zip, milles see on (0.x/1.x vahekaardi seansifail või ZIP-fail, mille salvestab vahekaart „Tõmmis ja dekrüptimine 4.x/Nano“ või nupp „Loe kõik selektorid“). See pesa lõigatakse sellest välja, dekrüptitakse ja näidatakse plaanina enne, kui midagi saadetakse.',
+    'Valige täielik välkmälu varukoopia: .bin (kogu 4 MB välkmälu tõmmis, näiteks J-Linkiga loetud) või .zip, milles see on (0.x/1.x vahekaardi seansifail või ZIP-fail, mille salvestab vahekaart „Tõmmis ja dekrüptimine 4.x/Nano, tõmmis 3.x“ või nupp „Loe kõik selektorid“). See pesa lõigatakse sellest välja, dekrüptitakse ja näidatakse plaanina enne, kui midagi saadetakse.',
   'table.fpsNote':
     'Tõstab selle pesa sageduselt {fromHz} Hz sagedusele {toHz} Hz, muutes selle baite. Pesa salvestatakse esmalt ZIP-allalaadimisena ja selles olev dekrüptitud fail on tagasitee.',
   /*
@@ -452,7 +452,7 @@ export default {
   'how.ff':
     'Taastepesa {letterR} kirjutamine nõuab lisakinnitust nagu iga kirjutamine taastepesasse. **Tühi** pesa (selle päiseaken on täielikult 0xFF, nagu paljude 2014. aasta kaamerate {b} puhul) on olek, mitte viga. Seda kirjutatakse täpselt nagu iga teist pesa.',
   'how.copy':
-    '**Taasta täielikust välkmälu varukoopiast** võtab .bin-faili (kogu 4 MB välkmälu tõmmis, näiteks J-Linkiga loetud) või .zip-faili, milles see on (0.x/1.x vahekaardi seansifail või ZIP-fail, mille salvestab vahekaart „Tõmmis ja dekrüptimine 4.x/Nano“ või nupp „Loe kõik selektorid“), lõikab sellest selle pesa välja, dekrüptib selle ja näitab plaani; kui varukoopia näib olevat teise kaamera või teise püsivara oma, öeldakse see plaanis.',
+    '**Taasta täielikust välkmälu varukoopiast** võtab .bin-faili (kogu 4 MB välkmälu tõmmis, näiteks J-Linkiga loetud) või .zip-faili, milles see on (0.x/1.x vahekaardi seansifail või ZIP-fail, mille salvestab vahekaart „Tõmmis ja dekrüptimine 4.x/Nano, tõmmis 3.x“ või nupp „Loe kõik selektorid“), lõikab sellest selle pesa välja, dekrüptib selle ja näitab plaani; kui varukoopia näib olevat teise kaamera või teise püsivara oma, öeldakse see plaanis.',
   'how.fps':
     'Pesa real olev **Sea N FPS** muudab selle pesa kujutise kõrgemale kaadrisagedusele ja **Sea N FPS igas pesas** teeb seda ühe kinnitusega igas pesas, kus paik on saadaval, praegu käivitatud pesa viimasena. Pesa kohta, kus see pole saadaval, ütleb leht, miks.',
   /* {example} is a file name; keep it as it is. */

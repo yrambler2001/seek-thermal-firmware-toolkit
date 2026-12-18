@@ -11,6 +11,17 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does': '指向一套工具的链接：它导出、解密并修补以 AES 加密的 3.x 固件。',
+  'tabs.aes.cameras': '运行 3.x 固件的相机：Seek Scan、Mosaic 206x156（3.8.1.24）、HT-201、HT-A1。',
+  'tabs.aes.writes': '否。不使用相机。',
+  'result.rangeThree': '3.x：Seek Scan、Mosaic 206x156、HT-201 和 HT-A1 相机',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    '请为这台相机打开<tab>{tab}</tab>：本站不检查 3.x 或 AES 相机的引导程序和槽位。<dump>{dump}</dump>仍会保存其闪存的普通镜像。',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab': '固件 {version}：<tab>{tab}</tab>也适用于这台相机。',
+  'report.threeX': '对此固件系列不检查密钥表、槽位、活动槽位字和接受校验和。',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': '尚未读取。',
   'status.reading': '正在读取…',
@@ -64,7 +75,7 @@ export default {
   'tabs.v4.does':
     '读取 4.x 或 Nano 相机的整片闪存，并解密找到的固件槽位。只读：它只发送六个读取命令，不发送任何写入命令。',
   'tabs.v4.cameras':
-    '运行 4.x 固件的相机（Compact、Compact PRO、Compact XR）、Mosaic（10.x 和 2.x）以及 Nano（42.x 和 44.x），2018 年起。',
+    '运行 4.x 固件的相机（Compact、Compact PRO、Compact XR）、Mosaic（10.x 和 2.x）以及 Nano（42.x 和 44.x），2018 年起。运行 3.x 固件的相机：仅导出。',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': '否。',
   'tabs.decrypt.does':

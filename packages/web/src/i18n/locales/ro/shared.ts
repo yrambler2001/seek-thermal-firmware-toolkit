@@ -81,7 +81,7 @@ export default {
     'Imaginea nu conține perechea de chei pe care o indică numele fișierului. Folosiți fișierul decriptat exact așa cum a fost salvat la extragere, cu tot cu nume.',
   'hint.flashRefused': 'Nu s-a scris nimic în cameră.',
   'hint.familyUnsupported':
-    'Nu s-a citit și nu s-a scris nimic. Fiecare filă acoperă un interval de versiuni de firmware: camerele 0.x și 1.x merg la „Extragere și decriptare 0.x/1.x”, camerele 4.x și Nano la „Extragere și decriptare 4.x/Nano”. Fila Info spune la ce filă merge camera.',
+    'Nu s-a citit și nu s-a scris nimic. Fiecare filă acoperă un interval de versiuni de firmware: camerele 0.x și 1.x merg la „Extragere și decriptare 0.x/1.x”, camerele 4.x și Nano la „Extragere și decriptare 4.x/Nano, extragere 3.x”. Fila Info spune la ce filă merge camera.',
   'hint.firmwareTooOld':
     'Nicio familie de firmware nu poate citi aici acest build: firmware-ul lui nu are o rutină de citire pentru comanda cu care această filă citește memoria flash, așa că nu i s-a trimis nimic ce ar putea fi citit greșit. Un Compact cu 0.7.0.7 sau 0.7.0.8 poate fi citit pe „Extragere și decriptare 0.x/1.x”. Un dump făcut cu un programator SPI sau prin SWD/J-Link poate fi totuși decriptat pe această pagină, la „Decriptare fișier/slot”.',
   'hint.powerCycle':

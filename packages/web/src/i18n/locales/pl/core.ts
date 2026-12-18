@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, niezaszyfrowany bootloader',
+  'family3x.unread': '3.x, tylko na podstawie wersji firmware',
+  'family3x.why.aes':
+    'pierwsze 8 KB bloku bootloadera mierzą {entropy} bitów na bajt, powyżej {threshold}: bootloader jest zaszyfrowany',
+  'family3x.why.plain':
+    'firmware {version} to wersja 3.x, a pierwsze 8 KB bloku bootloadera mierzą {entropy} bitów na bajt, nie powyżej {threshold}: bootloader nie jest zaszyfrowany',
+  'family3x.why.unread':
+    'firmware {version} to wersja 3.x; bloku bootloadera nie udało się odczytać, więc rodzina wynika tylko z wersji',
+  'support.threeX':
+    'firmware {version} to wersja 3.x: jej bootloader i sloty nie są tu sprawdzane ani zapisywane; zobacz kartę "Zrzut, odszyfrowanie i łatanie 3.x AES"',
+  'support.threeXFamily':
+    'rodzina firmware to {family}: jej bootloader i sloty nie są tu sprawdzane ani zapisywane; zobacz kartę "Zrzut, odszyfrowanie i łatanie 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'kamera pozostaje odblokowana do wyłączenia i ponownego włączenia zasilania, a do tego czasu inne narzędzia mogą ją błędnie odczytywać; zanim ich użyjesz, wyłącz ją i włącz ponownie',
@@ -167,7 +181,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': 'obraz pamięci flash 4 MB',
   'restore.kind.preserve-run': 'plik przebiegu Preserve',
-  'restore.kind.dump': 'plik zip z „Zrzut i odszyfrowanie 4.x/Nano”',
+  'restore.kind.dump': 'plik zip z „Zrzut i odszyfrowanie 4.x/Nano, zrzut 3.x”',
   'restore.kind.all-selectors': 'plik zip z „Zrzuć wszystkie selektory”',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'obraz',
@@ -978,7 +992,7 @@ export default {
     'kamera podaje firmware {camera}, wymagany jest {version} — łatka jest wyprowadzona z bajtów jednej kompilacji i nie wolno jej wysyłać do innej',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'firmware {version} nie jest kompilacją 0.x ani 1.x, a ten przebieg obejmuje tylko kompilacje z 2014 i 2016 roku. Poza wersją nic nie zostało odczytane. Zamiast tego odczytaj tę kamerę na karcie „Zrzut i odszyfrowanie 4.x/Nano”: odczytuje ona pamięć flash bez łatki, każdy blok z wyjątkiem tego pod 0x14060000, do którego w tych kompilacjach nie sięga żadne okno odczytu.',
+    'firmware {version} nie jest kompilacją 0.x ani 1.x, a ten przebieg obejmuje tylko kompilacje z 2014 i 2016 roku. Poza wersją nic nie zostało odczytane. Zamiast tego odczytaj tę kamerę na karcie „Zrzut i odszyfrowanie 4.x/Nano, zrzut 3.x”: odczytuje ona pamięć flash bez łatki, każdy blok z wyjątkiem tego pod 0x14060000, do którego w tych kompilacjach nie sięga żadne okno odczytu.',
   'preserve.refused.preWidening':
     'firmware {version} jest starszy niż metoda poszerzenia, a przebieg odmawia zamiast zapisywać slot, którego nie może odczytać kontrolnie. W tej generacji kamera odrzuca każdy sposób rozpoczęcia odczytu, którego wymaga ta metoda (zmierzono na 0.3.0.1), jej polecenie odczytu nie sięga początku pamięci flash, a rozmiar, który zmieniłaby łatka, jest przechowywany w inny sposób. Nie ma też odczytu, którego mógłby użyć standardowy zrzut. Poza wersją nic nie zostało odczytane.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1163,9 +1177,9 @@ export default {
     '{file} to plik ZIP, którego nie da się tu odczytać ({error}). Nic nie zostało zapisane.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} nie zawiera całej pamięci flash. Plik ZIP jest przyjmowany, jeśli jest plikiem przebiegu Preserve zawierającym {preserve} (po wykonaniu kroku pełnego zrzutu), plikiem zip z „Zrzut i odszyfrowanie 4.x/Nano” ({dump}) lub plikiem zip z „Zrzuć wszystkie selektory” ({selectors}); ten ZIP zawiera: {names}. Nic nie zostało zapisane.',
+    '{file} nie zawiera całej pamięci flash. Plik ZIP jest przyjmowany, jeśli jest plikiem przebiegu Preserve zawierającym {preserve} (po wykonaniu kroku pełnego zrzutu), plikiem zip z „Zrzut i odszyfrowanie 4.x/Nano, zrzut 3.x” ({dump}) lub plikiem zip z „Zrzuć wszystkie selektory” ({selectors}); ten ZIP zawiera: {names}. Nic nie zostało zapisane.',
   'restore.refused.noWholeFlashPatched':
-    '{file} nie zawiera całej pamięci flash. Plik ZIP jest przyjmowany, jeśli jest plikiem przebiegu Preserve zawierającym {preserve} (po wykonaniu kroku pełnego zrzutu), plikiem zip z „Zrzut i odszyfrowanie 4.x/Nano” ({dump}) lub plikiem zip z „Zrzuć wszystkie selektory” ({selectors}); ten ZIP zawiera: {names}. Jego {patched} to pamięć flash z tymczasową łatką przebiegu, więc nie jest przyjmowany. Nic nie zostało zapisane.',
+    '{file} nie zawiera całej pamięci flash. Plik ZIP jest przyjmowany, jeśli jest plikiem przebiegu Preserve zawierającym {preserve} (po wykonaniu kroku pełnego zrzutu), plikiem zip z „Zrzut i odszyfrowanie 4.x/Nano, zrzut 3.x” ({dump}) lub plikiem zip z „Zrzuć wszystkie selektory” ({selectors}); ten ZIP zawiera: {names}. Jego {patched} to pamięć flash z tymczasową łatką przebiegu, więc nie jest przyjmowany. Nic nie zostało zapisane.',
   'restore.refused.zipEmpty': 'nic',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

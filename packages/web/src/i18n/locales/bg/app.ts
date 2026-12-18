@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Информация',
   'tab.preserve': 'Дъмп и дешифриране 0.x/1.x',
-  'tab.v4': 'Дъмп и дешифриране 4.x/Nano',
+  'tab.v4': 'Дъмп и дешифриране 4.x/Nano, дъмп 3.x',
   'tab.decrypt': 'Дешифриране на файл/слот',
   'tab.slots': 'Работа със слотовете на фърмуера',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Дъмп, дешифриране и пачване 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Уебсайт',
+  'intro.aes':
+    'Инструментариумът за камерите с 3.x, чийто буутлоудър и слотове на фърмуера са шифровани с AES. Този раздел не използва камера.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Фърмуер на Seek Thermal — {tab} (WebUSB)',
 

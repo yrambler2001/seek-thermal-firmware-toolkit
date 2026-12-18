@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': '信息',
   'tab.preserve': '导出并解密 0.x/1.x',
-  'tab.v4': '导出并解密 4.x/Nano',
+  'tab.v4': '导出并解密 4.x/Nano，导出 3.x',
   'tab.decrypt': '解密文件/槽位',
   'tab.slots': '固件槽位操作',
   'tab.scan': 'Seek Scan',
+  'tab.aes': '导出、解密并修补 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': '网站',
+  'intro.aes':
+    '适用于 3.x 相机的工具：这些相机的引导程序和固件槽位以 AES 加密。此选项卡不使用相机。',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal 固件 — {tab}（WebUSB）',
 

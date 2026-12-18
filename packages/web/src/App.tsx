@@ -30,6 +30,7 @@ import { DEFAULT_OPTIONS_FORM, type OptionsFailure, type OptionsForm } from './l
 import { useRoute } from './lib/routing';
 import { PRESERVE_STEP_COUNT } from './lib/preserve/types';
 import { detectSupport, readBrowserEnvironment, type SupportStatus } from './lib/support';
+import { AesView } from './views/AesView';
 import { DecryptView } from './views/DecryptView';
 import { InfoView } from './views/InfoView';
 import { PreserveView } from './views/PreserveView';
@@ -136,7 +137,8 @@ export function App({ support }: AppProps = {}): ReactElement {
     });
   }, [device, viewReporter]);
 
-  const usesCamera = route !== 'decrypt';
+  /* Decrypt File/Slot and the AES tab use no camera: no Connect, no browser-support banner. */
+  const usesCamera = route !== 'decrypt' && route !== 'aes';
 
   return (
     <div className="min-h-dvh bg-background">
@@ -192,6 +194,8 @@ export function App({ support }: AppProps = {}): ReactElement {
           />
         ) : route === 'decrypt' ? (
           <DecryptView offline={offline} slotFile={slotFile} busy={runner.busy} />
+        ) : route === 'aes' ? (
+          <AesView />
         ) : route === 'scan' ? (
           <ScanView scan={scan} connected={device.device !== null} busy={runner.busy} />
         ) : (

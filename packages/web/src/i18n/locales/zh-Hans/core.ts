@@ -61,6 +61,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x，未加密的引导程序',
+  'family3x.unread': '3.x，仅依据固件版本',
+  'family3x.why.aes':
+    '引导程序块的前 8 KB 测得每字节 {entropy} 位，高于 {threshold}：引导程序已加密',
+  'family3x.why.plain':
+    '固件 {version} 是 3.x 版本，引导程序块的前 8 KB 测得每字节 {entropy} 位，不高于 {threshold}：引导程序未加密',
+  'family3x.why.unread':
+    '固件 {version} 是 3.x 版本；无法读取引导程序块，因此固件系列仅依据版本判断',
+  'support.threeX':
+    '固件 {version} 是 3.x 版本：此处不检查也不写入其引导程序和槽位；请见"导出、解密并修补 3.x AES"选项卡',
+  'support.threeXFamily':
+    '固件系列是 {family}：此处不检查也不写入其引导程序和槽位；请见"导出、解密并修补 3.x AES"选项卡',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     '相机在断电重启之前会一直保持解锁状态，在此之前其他工具可能会误读它；使用其他工具之前，请先给相机断电重启',
@@ -146,7 +160,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': '一个 4 MB 闪存镜像',
   'restore.kind.preserve-run': '一个 Preserve 运行文件',
-  'restore.kind.dump': '一个“导出并解密 4.x/Nano”的 zip',
+  'restore.kind.dump': '一个“导出并解密 4.x/Nano，导出 3.x”的 zip',
   'restore.kind.all-selectors': '一个“导出全部选择器”的 zip',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': '一个镜像',
@@ -805,7 +819,7 @@ export default {
     '相机报告的固件是 {camera}，需要的是 {version}——补丁是从一个版本的字节推导出来的，绝不能发送给另一个版本',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    '固件 {version} 不是 0.x 或 1.x 版本，而本次运行只适用于 2014 年和 2016 年的版本。除版本外没有读取任何内容。请改用“导出并解密 4.x/Nano”读取这台相机：它无需补丁即可读取闪存中除 0x14060000 处之外的每个块，在这些版本上没有任何读取窗口能访问那个块。',
+    '固件 {version} 不是 0.x 或 1.x 版本，而本次运行只适用于 2014 年和 2016 年的版本。除版本外没有读取任何内容。请改用“导出并解密 4.x/Nano，导出 3.x”读取这台相机：它无需补丁即可读取闪存中除 0x14060000 处之外的每个块，在这些版本上没有任何读取窗口能访问那个块。',
   'preserve.refused.preWidening':
     '固件 {version} 早于扩大读取范围的方法，本次运行宁可拒绝，也不覆盖一个它无法回读的槽位。在这一代上，相机会拒绝该方法所需的每一种启动读取的方式（在 0.3.0.1 上测得），它的读取命令无法访问闪存的开头，而补丁要修改的大小也以不同的方式存储。它也没有标准导出可以使用的读取。除版本外没有读取任何内容。',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -975,9 +989,9 @@ export default {
     '{file} 是一个在这里无法读取的 ZIP（{error}）。没有写入任何内容。',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    '{file} 中没有完整闪存。可接受的 ZIP 是：含有 {preserve} 的 Preserve 运行文件（在其完整导出步骤运行之后）、“导出并解密 4.x/Nano”的 zip（{dump}）或“导出全部选择器”的 zip（{selectors}）；这个 ZIP 中的内容：{names}。没有写入任何内容。',
+    '{file} 中没有完整闪存。可接受的 ZIP 是：含有 {preserve} 的 Preserve 运行文件（在其完整导出步骤运行之后）、“导出并解密 4.x/Nano，导出 3.x”的 zip（{dump}）或“导出全部选择器”的 zip（{selectors}）；这个 ZIP 中的内容：{names}。没有写入任何内容。',
   'restore.refused.noWholeFlashPatched':
-    '{file} 中没有完整闪存。可接受的 ZIP 是：含有 {preserve} 的 Preserve 运行文件（在其完整导出步骤运行之后）、“导出并解密 4.x/Nano”的 zip（{dump}）或“导出全部选择器”的 zip（{selectors}）；这个 ZIP 中的内容：{names}。其中的 {patched} 是带有本次运行临时补丁的闪存，因此不予接受。没有写入任何内容。',
+    '{file} 中没有完整闪存。可接受的 ZIP 是：含有 {preserve} 的 Preserve 运行文件（在其完整导出步骤运行之后）、“导出并解密 4.x/Nano，导出 3.x”的 zip（{dump}）或“导出全部选择器”的 zip（{selectors}）；这个 ZIP 中的内容：{names}。其中的 {patched} 是带有本次运行临时补丁的闪存，因此不予接受。没有写入任何内容。',
   'restore.refused.zipEmpty': '无',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

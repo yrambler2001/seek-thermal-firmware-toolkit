@@ -186,7 +186,7 @@ export default {
   'table.copyNote':
     'Nukopijuoja šiame lizde esančią mikroprogramą, tokią, kokią iššifravo šis nuskaitymas, į jūsų pasirinktą lizdą, kad ir kas jame dabar būtų. Prieš ką nors išsiunčiant peržiūrėsite planą.',
   'table.restoreNote':
-    'Pasirinkite visos flash atminties atsarginę kopiją: .bin (visas 4 MB flash atminties atvaizdas, pavyzdžiui, nuskaitytas per J-Link) arba .zip, kuriame toks yra (0.x/1.x skirtuko seanso failas arba ZIP, kurį išsaugo „Nuskaityti ir iššifruoti 4.x/Nano“ ar „Nuskaityti visus selektorius“). Iš jo iškerpamas šis lizdas, iššifruojamas ir parodomas kaip planas prieš ką nors išsiunčiant.',
+    'Pasirinkite visos flash atminties atsarginę kopiją: .bin (visas 4 MB flash atminties atvaizdas, pavyzdžiui, nuskaitytas per J-Link) arba .zip, kuriame toks yra (0.x/1.x skirtuko seanso failas arba ZIP, kurį išsaugo „Nuskaityti ir iššifruoti 4.x/Nano, nuskaityti 3.x“ ar „Nuskaityti visus selektorius“). Iš jo iškerpamas šis lizdas, iššifruojamas ir parodomas kaip planas prieš ką nors išsiunčiant.',
   'table.fpsNote':
     'Pakelia šio lizdo dažnį nuo {fromHz} Hz iki {toHz} Hz, keisdamas jo baitus. Pirmiausia lizdas išsaugomas atsisiunčiamame ZIP faile, o jame esantis iššifruotas failas leidžia grįžti atgal.',
   /*
@@ -486,7 +486,7 @@ export default {
   'how.ff':
     'Įrašant atkūrimo lizdą {letterR} prašoma papildomo patvirtinimo, kaip ir per bet kurį atkūrimo lizdo įrašymą. **Tuščias** lizdas (jo antraštės langas skaitomas kaip vien 0xFF, kaip daugelio 2014 m. kamerų {b:loc}) yra būsena, o ne gedimas. Jis įrašomas lygiai taip pat, kaip bet kuris kitas lizdas.',
   'how.copy':
-    '**Atkurti iš visos flash atminties atsarginės kopijos** paima .bin (visą 4 MB flash atminties atvaizdą, pavyzdžiui, nuskaitytą per J-Link) arba jį turintį .zip (0.x/1.x skirtuko seanso failą arba ZIP, kurį išsaugo „Nuskaityti ir iššifruoti 4.x/Nano“ ar „Nuskaityti visus selektorius“), iškerpa iš jo šį lizdą, iššifruoja ir parodo planą; jei atsarginė kopija atrodo kaip kitos kameros ar kitos mikroprogramos, tai nurodoma plane.',
+    '**Atkurti iš visos flash atminties atsarginės kopijos** paima .bin (visą 4 MB flash atminties atvaizdą, pavyzdžiui, nuskaitytą per J-Link) arba jį turintį .zip (0.x/1.x skirtuko seanso failą arba ZIP, kurį išsaugo „Nuskaityti ir iššifruoti 4.x/Nano, nuskaityti 3.x“ ar „Nuskaityti visus selektorius“), iškerpa iš jo šį lizdą, iššifruoja ir parodo planą; jei atsarginė kopija atrodo kaip kitos kameros ar kitos mikroprogramos, tai nurodoma plane.',
   'how.fps':
     '**Nustatyti N FPS** lizdo eilutėje pakeičia to lizdo atvaizdą, kad kadrų dažnis būtų didesnis, o **Nustatyti N FPS visuose lizduose** tai padaro visuose lizduose, kuriems pataisa yra, vienu patvirtinimu, o lizdą, iš kurio kamera dabar pasileidžia, — paskutinį. Jei lizdui pataisos nėra, puslapis paaiškina kodėl.',
   /* {example} is a file name; keep it as it is. */

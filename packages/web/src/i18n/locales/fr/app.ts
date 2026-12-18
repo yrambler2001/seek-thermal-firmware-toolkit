@@ -24,10 +24,15 @@ export default {
   /* ---- tabs (lib/routing.ts) ---- */
   'tab.info': 'Infos',
   'tab.preserve': 'Extraire et déchiffrer 0.x/1.x',
-  'tab.v4': 'Extraire et déchiffrer 4.x/Nano',
+  'tab.v4': 'Extraire et déchiffrer 4.x/Nano, extraire 3.x',
   'tab.decrypt': 'Déchiffrer fichier/emplacement',
   'tab.slots': 'Emplacements du firmware',
   'tab.scan': 'Seek Scan',
+  'tab.aes': 'Extraire, déchiffrer et patcher 3.x AES',
+  /** The AES tab's second link (the first is GitHub). */
+  'aes.website': 'Site web',
+  'intro.aes':
+    'La boîte à outils des caméras 3.x, dont le chargeur d’amorçage et les emplacements de firmware sont chiffrés en AES. Cet onglet n’utilise aucune caméra.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 

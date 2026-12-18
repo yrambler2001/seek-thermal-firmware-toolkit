@@ -11,6 +11,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does':
+    'Odkazy na sadu nástrojů, která vypisuje, dešifruje a upravuje firmware 3.x šifrovaný AES.',
+  'tabs.aes.cameras':
+    'Kamery s firmwarem 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.writes': 'Ne. Nepoužívá kameru.',
+  'result.rangeThree': '3.x: kamery Seek Scan, Mosaic 206x156, HT-201 a HT-A1',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    'Pro tuto kameru otevřete <tab>{tab}</tab>: tento web nekontroluje zavaděč ani sloty kamery s 3.x nebo AES. <dump>{dump}</dump> přesto uloží prostý výpis její flash paměti.',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab': 'Firmware {version}: s touto kamerou pracuje také <tab>{tab}</tab>.',
+  'report.threeX':
+    'Tabulka klíčů, sloty, slovo aktivního slotu a kontrolní součty přijetí se u této rodiny nekontrolují.',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': 'Zatím nepřečteno.',
   'status.reading': 'Čtení …',
@@ -65,7 +79,7 @@ export default {
   'tabs.v4.does':
     'Přečte celou paměť flash kamery 4.x nebo Nano a dešifruje sloty firmwaru, které najde. Jen pro čtení: posílá šest příkazů ke čtení a žádný zápis.',
   'tabs.v4.cameras':
-    'Kamery s firmwarem 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x a 2.x) a Nano (42.x a 44.x), od roku 2018.',
+    'Kamery s firmwarem 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x a 2.x) a Nano (42.x a 44.x), od roku 2018. Na firmwaru 3.x: jen výpis.',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': 'Ne.',
   'tabs.decrypt.does':

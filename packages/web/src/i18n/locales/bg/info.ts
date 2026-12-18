@@ -11,6 +11,19 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does':
+    'Връзки към инструментариума, който прави дъмп, дешифрира и пачва AES-шифрования фърмуер 3.x.',
+  'tabs.aes.cameras': 'Камери с фърмуер 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.writes': 'Не. Не използва камера.',
+  'result.rangeThree': '3.x: камерите Seek Scan, Mosaic 206x156, HT-201 и HT-A1',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    'За тази камера отворете <tab>{tab}</tab>: този сайт не проверява буутлоудъра и слотовете на камера с 3.x или AES. <dump>{dump}</dump> все пак записва обикновен дъмп на флаш паметта ѝ.',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab': 'Фърмуер {version}: <tab>{tab}</tab> също работи с тази камера.',
+  'report.threeX':
+    'Таблицата с ключове, слотовете, думата за активния слот и контролните суми за приемане не се проверяват при това семейство.',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': 'Още не е прочетено.',
   'status.reading': 'Четене…',
@@ -67,7 +80,7 @@ export default {
   'tabs.v4.does':
     'Чете цялата флаш памет на камера с 4.x или Nano и дешифрира слотовете на фърмуера, които открие. Само четене: изпраща шест команди за четене и нито една за запис.',
   'tabs.v4.cameras':
-    'Камери с фърмуер 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x и 2.x) и Nano (42.x и 44.x), от 2018 г. нататък.',
+    'Камери с фърмуер 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x и 2.x) и Nano (42.x и 44.x), от 2018 г. нататък. На фърмуер 3.x: само дъмпът.',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': 'Не.',
   'tabs.decrypt.does':

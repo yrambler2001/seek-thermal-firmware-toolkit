@@ -185,7 +185,7 @@ export default {
   'table.copyNote':
     'Kopiert die Firmware dieses Slots, so wie dieses Lesen sie entschlüsselt hat, in den Slot, den Sie wählen, egal was dieser jetzt enthält. Sie prüfen den Plan, bevor irgendetwas gesendet wird.',
   'table.restoreNote':
-    'Wählen Sie eine vollständige Flash-Sicherung: eine .bin (ein ganzes 4-MB-Flash-Abbild, etwa ein Auslesen mit J-Link) oder eine .zip, die eines enthält (eine Preserve-Durchlaufdatei oder die ZIP-Datei, die „Auslesen & entschlüsseln 4.x/Nano“ oder „Alle Selektoren auslesen“ speichert). Dieser Slot wird daraus herausgeschnitten, entschlüsselt und als Plan angezeigt, bevor irgendetwas gesendet wird.',
+    'Wählen Sie eine vollständige Flash-Sicherung: eine .bin (ein ganzes 4-MB-Flash-Abbild, etwa ein Auslesen mit J-Link) oder eine .zip, die eines enthält (eine Preserve-Durchlaufdatei oder die ZIP-Datei, die „Auslesen & entschlüsseln 4.x/Nano, auslesen 3.x“ oder „Alle Selektoren auslesen“ speichert). Dieser Slot wird daraus herausgeschnitten, entschlüsselt und als Plan angezeigt, bevor irgendetwas gesendet wird.',
   'table.fpsNote':
     'Hebt diesen Slot von {fromHz} Hz auf {toHz} Hz an, indem seine Bytes bearbeitet werden. Der Slot wird zuerst gesichert, als ZIP-Download, und die entschlüsselte Datei darin ist der Weg zurück.',
   /*
@@ -466,7 +466,7 @@ export default {
   'how.ff':
     'Ein Schreiben in {letterR} verlangt wie jedes Schreiben in den Recovery-Slot die zusätzliche Bestätigung. Ein **leerer** Slot (sein Header-Fenster liest sich vollständig als 0xFF, wie bei {b} vieler Kameras von 2014) ist ein Zustand, kein Fehler. Er wird genauso beschrieben wie jeder andere Slot.',
   'how.copy':
-    '**Aus Flash-Sicherung wiederherstellen** nimmt eine .bin (ein ganzes 4-MB-Flash-Abbild, etwa ein Auslesen mit J-Link) oder eine .zip, die eines enthält (eine Preserve-Durchlaufdatei oder die ZIP-Datei, die „Auslesen & entschlüsseln 4.x/Nano“ oder „Alle Selektoren auslesen“ speichert), schneidet diesen Slot daraus heraus, entschlüsselt ihn und zeigt den Plan; sieht eine Sicherung nach einer anderen Kamera oder einer anderen Firmware aus, steht das im Plan.',
+    '**Aus Flash-Sicherung wiederherstellen** nimmt eine .bin (ein ganzes 4-MB-Flash-Abbild, etwa ein Auslesen mit J-Link) oder eine .zip, die eines enthält (eine Preserve-Durchlaufdatei oder die ZIP-Datei, die „Auslesen & entschlüsseln 4.x/Nano, auslesen 3.x“ oder „Alle Selektoren auslesen“ speichert), schneidet diesen Slot daraus heraus, entschlüsselt ihn und zeigt den Plan; sieht eine Sicherung nach einer anderen Kamera oder einer anderen Firmware aus, steht das im Plan.',
   'how.fps':
     '**Auf N FPS umstellen** in einer Slot-Zeile bearbeitet das Image dieses Slots auf eine höhere Bildrate, und **Alle Slots auf N FPS umstellen** tut das mit jedem Slot, für den der Patch verfügbar ist, mit einer einzigen Bestätigung, den Slot, aus dem die Kamera jetzt startet, als letzten. Für einen Slot, für den er nicht verfügbar ist, nennt die Seite den Grund.',
   /* {example} is a file name; keep it as it is. */

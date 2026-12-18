@@ -11,6 +11,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
+  'tabs.aes.does':
+    'Linkuri către setul de instrumente care extrage, decriptează și modifică firmware-ul 3.x criptat cu AES.',
+  'tabs.aes.cameras':
+    'Camere cu firmware 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.writes': 'Nu. Nu folosește camera.',
+  'result.rangeThree': '3.x: camerele Seek Scan, Mosaic 206x156, HT-201 și HT-A1',
+  /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
+  'result.openAesTab':
+    'Pentru această cameră deschideți <tab>{tab}</tab>: acest site nu verifică bootloaderul și sloturile unei camere 3.x sau AES. <dump>{dump}</dump> salvează totuși un dump simplu al memoriei flash.',
+  /** `{version}` is 3.8.1.24; `{tab}` is app:tab.scan, a link. */
+  'result.openScanTab': 'Firmware {version}: <tab>{tab}</tab> funcționează și cu această cameră.',
+  'report.threeX':
+    'La această familie nu se verifică tabelul de chei, sloturile, cuvântul slotului activ și sumele de acceptare.',
   /* hooks/useInfoPanel: the status line. */
   'status.notRead': 'Nu a fost citită încă.',
   'status.reading': 'Se citește ...',
@@ -66,7 +80,7 @@ export default {
   'tabs.v4.does':
     'Citește întreaga memorie flash a unei camere 4.x sau Nano și decriptează sloturile de firmware pe care le găsește. Doar citire: trimite șase comenzi de citire și nicio scriere.',
   'tabs.v4.cameras':
-    'Camere cu firmware 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x și 2.x) și Nano (42.x și 44.x), din 2018 încoace.',
+    'Camere cu firmware 4.x (Compact, Compact PRO, Compact XR), Mosaic (10.x și 2.x) și Nano (42.x și 44.x), din 2018 încoace. Cu firmware 3.x: doar extragerea.',
   /** The same answer, "no", for the 4.x tab. */
   'tabs.v4.writes': 'Nu.',
   'tabs.decrypt.does':

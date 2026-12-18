@@ -62,6 +62,20 @@
 import type { Translation } from '../../types';
 
 export default {
+  /* ---- family3x: the 3.x / AES family (profiles/aes.ts). `{entropy}` and `{threshold}` are numbers; `{family}` is one of family3x.aes/plain/unread. ---- */
+  'family3x.aes': 'AES',
+  'family3x.plain': '3.x, krüptimata alglaadur',
+  'family3x.unread': '3.x, ainult püsivara versiooni järgi',
+  'family3x.why.aes':
+    'alglaaduri ploki esimesed 8 KB annavad {entropy} bitti baidi kohta, üle {threshold}: alglaadur on krüptitud',
+  'family3x.why.plain':
+    'püsivara {version} on 3.x järk ja alglaaduri ploki esimesed 8 KB annavad {entropy} bitti baidi kohta, mitte üle {threshold}: alglaadur ei ole krüptitud',
+  'family3x.why.unread':
+    'püsivara {version} on 3.x järk; alglaaduri plokki ei õnnestunud lugeda, seega tuleneb perekond ainult versioonist',
+  'support.threeX':
+    'püsivara {version} on 3.x järk: selle alglaadurit ja pesasid siin ei kontrollita ega kirjutata; vaadake vahekaarti "Tõmmis, dekrüptimine ja paikamine 3.x AES"',
+  'support.threeXFamily':
+    'püsivara perekond on {family}: selle alglaadurit ja pesasid siin ei kontrollita ega kirjutata; vaadake vahekaarti "Tõmmis, dekrüptimine ja paikamine 3.x AES"',
   /** `UNLOCK_POWER_CYCLE_NOTE`; the page shows it as "Note: …." (app:unlockNote). */
   'unlock.powerCycleNote':
     'kaamera jääb lukust lahti, kuni selle toide välja ja uuesti sisse lülitatakse, ning muud tööriistad võivad seda seni valesti lugeda; lülitage kaamera toide enne nende kasutamist välja ja uuesti sisse',
@@ -165,7 +179,7 @@ export default {
   /** What kind of file the backup is: `{kind}` below. "Dump & decrypt 4.x/Nano" and "Dump all selectors" are the page's own tab and button names. */
   'restore.kind.flash-file': 'välkmälu 4 MB tõmmis',
   'restore.kind.preserve-run': '0.x/1.x vahekaardi seansifail',
-  'restore.kind.dump': 'vahekaardi „Tõmmis ja dekrüptimine 4.x/Nano“ ZIP-fail',
+  'restore.kind.dump': 'vahekaardi „Tõmmis ja dekrüptimine 4.x/Nano, tõmmis 3.x“ ZIP-fail',
   'restore.kind.all-selectors': 'nupu „Loe kõik selektorid“ ZIP-fail',
   /** `{decrypted}` below. */
   'restore.decryptedTo.image': 'kujutis',
@@ -1021,7 +1035,7 @@ export default {
     'kaamera teatab püsivara {camera}, vaja on {version} — paik on tuletatud ühe järgu baitidest ja seda ei tohi saata teisele',
   /* ---- preserve: the line gates, before any window is read (preservation/patch) ---- */
   'preserve.refused.outsideLine':
-    'püsivara {version} pole 0.x ega 1.x järk ja see seanss katab ainult 2014. ja 2016. aasta järke. Peale versiooni ei loetud midagi. Lugege seda kaamerat hoopis vahekaardil „Tõmmis ja dekrüptimine 4.x/Nano“: see loeb välkmälu ilma paigata, iga ploki peale selle, mis on aadressil 0x14060000, kuhu nendel järkudel ükski lugemisaken ei ulatu.',
+    'püsivara {version} pole 0.x ega 1.x järk ja see seanss katab ainult 2014. ja 2016. aasta järke. Peale versiooni ei loetud midagi. Lugege seda kaamerat hoopis vahekaardil „Tõmmis ja dekrüptimine 4.x/Nano, tõmmis 3.x“: see loeb välkmälu ilma paigata, iga ploki peale selle, mis on aadressil 0x14060000, kuhu nendel järkudel ükski lugemisaken ei ulatu.',
   'preserve.refused.preWidening':
     'püsivara {version} on vanem kui laiendamise tee ja seanss keeldub, selle asemel et kirjutada üle pesa, mida see ei saa tagasi lugeda. Selles põlvkonnas tõrjub kaamera iga viisi, kuidas teele vajalikku lugemist alustada (mõõdetud versioonil 0.3.0.1), selle lugemiskäsk ei ulatu välkmälu algusesse ja suurus, mida paik muudaks, on salvestatud teisiti. Sellel pole ka lugemist, mida tavaline tõmmis saaks kasutada. Peale versiooni ei loetud midagi.',
   /* ---- preserve: a bank whose image the run cannot patch (preservation/banks, steps) ---- */
@@ -1204,9 +1218,9 @@ export default {
     '{file} on ZIP-fail, mida siin lugeda ei saa ({error}). Midagi ei kirjutatud.',
   /** `{preserve}`, `{dump}`, `{selectors}`, `{patched}`: file names; `{names}`: the ZIP's file names, or restore.refused.zipEmpty. */
   'restore.refused.noWholeFlash':
-    'Failis {file} pole kogu välkmälu. ZIP-fail sobib, kui see on 0.x/1.x vahekaardi seansifail, milles on {preserve} (kui selle täieliku tõmmise samm on tehtud), vahekaardi „Tõmmis ja dekrüptimine 4.x/Nano“ ZIP-fail ({dump}) või nupu „Loe kõik selektorid“ ZIP-fail ({selectors}); selle ZIP-faili sisu: {names}. Midagi ei kirjutatud.',
+    'Failis {file} pole kogu välkmälu. ZIP-fail sobib, kui see on 0.x/1.x vahekaardi seansifail, milles on {preserve} (kui selle täieliku tõmmise samm on tehtud), vahekaardi „Tõmmis ja dekrüptimine 4.x/Nano, tõmmis 3.x“ ZIP-fail ({dump}) või nupu „Loe kõik selektorid“ ZIP-fail ({selectors}); selle ZIP-faili sisu: {names}. Midagi ei kirjutatud.',
   'restore.refused.noWholeFlashPatched':
-    'Failis {file} pole kogu välkmälu. ZIP-fail sobib, kui see on 0.x/1.x vahekaardi seansifail, milles on {preserve} (kui selle täieliku tõmmise samm on tehtud), vahekaardi „Tõmmis ja dekrüptimine 4.x/Nano“ ZIP-fail ({dump}) või nupu „Loe kõik selektorid“ ZIP-fail ({selectors}); selle ZIP-faili sisu: {names}. Selles olev {patched} on välkmälu koos seansi ajutise paigaga, nii et see ei sobi. Midagi ei kirjutatud.',
+    'Failis {file} pole kogu välkmälu. ZIP-fail sobib, kui see on 0.x/1.x vahekaardi seansifail, milles on {preserve} (kui selle täieliku tõmmise samm on tehtud), vahekaardi „Tõmmis ja dekrüptimine 4.x/Nano, tõmmis 3.x“ ZIP-fail ({dump}) või nupu „Loe kõik selektorid“ ZIP-fail ({selectors}); selle ZIP-faili sisu: {names}. Selles olev {patched} on välkmälu koos seansi ajutise paigaga, nii et see ei sobi. Midagi ei kirjutatud.',
   'restore.refused.zipEmpty': 'tühi',
   /** `{full}`, `{size}`: byte counts. */
   'restore.refused.wrongSize':

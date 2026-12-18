@@ -183,7 +183,7 @@ export default {
   'table.copyNote':
     'Copia o firmware que esta ranhura contém, tal como esta leitura o desencriptou, para a ranhura que escolher, seja o que for que essa ranhura contenha agora. Pode rever o plano antes de qualquer envio.',
   'table.restoreNote':
-    'Escolha uma cópia de segurança completa da flash: um .bin (uma imagem completa da flash de 4 MB, como uma leitura por J-Link) ou um .zip que contenha uma (um ficheiro de execução do Preserve, ou o zip que «Dump e desencriptação 4.x/Nano» ou «Dump de todos os seletores» guarda). Esta ranhura é extraída dela, desencriptada e mostrada como plano antes de qualquer envio.',
+    'Escolha uma cópia de segurança completa da flash: um .bin (uma imagem completa da flash de 4 MB, como uma leitura por J-Link) ou um .zip que contenha uma (um ficheiro de execução do Preserve, ou o zip que «Dump e desencriptação 4.x/Nano, dump 3.x» ou «Dump de todos os seletores» guarda). Esta ranhura é extraída dela, desencriptada e mostrada como plano antes de qualquer envio.',
   'table.fpsNote':
     'Passa esta ranhura de {fromHz} Hz para {toHz} Hz através de uma alteração dos seus bytes. Primeiro, a ranhura é guardada num zip transferido, e o ficheiro desencriptado que ele contém é a forma de voltar atrás.',
   /*
@@ -474,7 +474,7 @@ export default {
   'how.ff':
     'Escrever na ranhura {letterR} pede a confirmação extra, como qualquer escrita na ranhura de recuperação. Uma ranhura **vazia** (a janela do cabeçalho lê-se toda como 0xFF, como {b:loc} de muitas câmaras de 2014) é um estado, não uma avaria. É escrita exatamente como qualquer outra ranhura.',
   'how.copy':
-    '**Restaurar de cópia de segurança completa** recebe um .bin (uma imagem completa da flash de 4 MB, como uma leitura por J-Link) ou um .zip que contenha uma (um ficheiro de execução do Preserve, ou o zip que «Dump e desencriptação 4.x/Nano» ou «Dump de todos os seletores» guarda), extrai dele esta ranhura, desencripta-a e mostra o plano; se a cópia de segurança parecer ser de outra câmara ou de outro firmware, o plano indica-o.',
+    '**Restaurar de cópia de segurança completa** recebe um .bin (uma imagem completa da flash de 4 MB, como uma leitura por J-Link) ou um .zip que contenha uma (um ficheiro de execução do Preserve, ou o zip que «Dump e desencriptação 4.x/Nano, dump 3.x» ou «Dump de todos os seletores» guarda), extrai dele esta ranhura, desencripta-a e mostra o plano; se a cópia de segurança parecer ser de outra câmara ou de outro firmware, o plano indica-o.',
   'how.fps':
     '**Passar a N FPS** numa linha de ranhura altera a imagem dessa ranhura para uma taxa de fotogramas mais alta, e **Passar todas as ranhuras a N FPS** faz o mesmo em todas as ranhuras em que o patch está disponível, numa só confirmação, com a ranhura de arranque atual em último lugar. Para uma ranhura em que não está disponível, a página diz porquê.',
   /* {example} is a file name; keep it as it is. */

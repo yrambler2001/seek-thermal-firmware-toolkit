@@ -9,11 +9,13 @@
  * camera which family it is before it reads anything.
  */
 
-export type FirmwareLine = 'legacy' | 'modern';
+export type FirmwareLine = 'legacy' | 'three' | 'modern';
 
 export function firmwareLineOf(version: string | null): FirmwareLine | null {
   if (version === null) return null;
   const first = version.split('.')[0] ?? '';
   if (!/^\d+$/.test(first)) return null;
-  return Number(first) <= 1 ? 'legacy' : 'modern';
+  if (Number(first) <= 1) return 'legacy';
+  /* The 3.x line: AES-encrypted on every camera seen (core profiles/aes.ts), dumped only on the 4.x tab. */
+  return Number(first) === 3 ? 'three' : 'modern';
 }
