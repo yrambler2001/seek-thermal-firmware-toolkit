@@ -42,6 +42,7 @@ import type { DeviceState, WorkflowContext } from '../src/workflows/types.js';
 import {
   fakeCamera,
   patternFlash,
+  plainBootFlash,
   type FakeCamera,
   type FakeWindowSpec,
 } from './fake-transport.js';
@@ -79,7 +80,7 @@ function cameraFor(
   return fakeCamera({
     windows,
     fwInfo: new Map([[0, buildBlock(versionServedBy(profile))]]),
-    ...(options.flash ? { flash: options.flash } : {}),
+    flash: options.flash ?? plainBootFlash(),
     ...(options.stallAt ? { stallAt: options.stallAt } : {}),
     ...(authBanks.length > 0 ? { authBanks, authToken: OLD_FW_UNLOCK_TOKEN } : {}),
   });

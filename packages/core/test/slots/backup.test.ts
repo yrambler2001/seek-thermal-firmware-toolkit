@@ -578,7 +578,7 @@ describe('restore from a full flash backup', () => {
     const other = buildZip([{ name: 'run/README.md', data: utf8('hi') }]);
     await expect(fullFlashOf(other, 'run.zip')).rejects.toThrow(
       'run.zip holds no whole flash. A ZIP is taken when it is a Preserve run file that holds ' +
-        'preserve_dump_original.bin (once its full-dump step has run), a Dump & decrypt 4.x/Nano zip ' +
+        'preserve_dump_original.bin (once its full-dump step has run), a Dump & decrypt 4.x/Nano, dump 3.x zip ' +
         '(flash_dump_original.bin) or a Dump all selectors zip (flash_dump_all_selectors.bin); this ZIP ' +
         'holds README.md. Nothing was written.',
     );
@@ -603,7 +603,7 @@ describe('restore from a full flash backup', () => {
     expect(equalBytes(backup.flash, flash)).toBe(true);
   });
 
-  it('takes the flash out of a Dump & decrypt 4.x/Nano zip, with its gap fill and gaps; a bank in a gap is refused', async () => {
+  it('takes the flash out of a Dump & decrypt 4.x/Nano, dump 3.x zip, with its gap fill and gaps; a bank in a gap is refused', async () => {
     const flash = flashWith(SERIAL, { a: IMAGE_A, r: IMAGE_R });
     const manifest = {
       gapFill: '0xff',
@@ -635,14 +635,14 @@ describe('restore from a full flash backup', () => {
       { address: 0x14070000, length: 0x10000, reason: 'its read failed: stall' },
     ]);
     expect(fullFlashBackupText(backup)).toBe(
-      `dump.zip: a Dump & decrypt 4.x/Nano zip (the whole flash is its seek_dump/flash_dump_original.bin), ` +
+      `dump.zip: a Dump & decrypt 4.x/Nano, dump 3.x zip (the whole flash is its seek_dump/flash_dump_original.bin), ` +
         `sha256 ${backup.sha256}; its identity block names ${SERIAL}`,
     );
     const rep = report();
     const a = await planSlotRestore(rep, 'a', backup);
     expect(equalBytes(a.stored, bankOf(IMAGE_A))).toBe(true);
     expect(a.plan.notes.map((note) => note.text).join('\n')).toContain(
-      'in dump.zip, a Dump & decrypt 4.x/Nano zip (its seek_dump/flash_dump_original.bin): stored sha256',
+      'in dump.zip, a Dump & decrypt 4.x/Nano, dump 3.x zip (its seek_dump/flash_dump_original.bin): stored sha256',
     );
     await expect(planSlotRestore(rep, 'b', backup)).rejects.toThrow(
       "the backup's slot B (at 0x14060000) was not read by the dump dump.zip comes from: by its " +

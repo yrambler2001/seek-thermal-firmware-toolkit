@@ -1,6 +1,6 @@
 /* ==================================================================== *
  * Restoring one bank from a full flash backup: the 4 MiB image a J-Link reads, or the whole flash inside a
- * ZIP (a Preserve run file's `preserve_dump_original.bin`, a Dump & decrypt 4.x/Nano zip's
+ * ZIP (a Preserve run file's `preserve_dump_original.bin`, a Dump & decrypt 4.x/Nano, dump 3.x zip's
  * `flash_dump_original.bin`, a Dump all selectors zip's `flash_dump_all_selectors.bin`), the bank cut out
  * at its address for this camera's line, decrypted with the slot-file decryption (`decryptSlotFile`, the
  * keystream recovered from the bank's own bytes), and staged as a decrypted image, so every rule of a
@@ -86,7 +86,7 @@ export function flashIdentityOf(flash: Uint8Array): FlashIdentity {
 
 /**
  * Where a full flash backup's 4 MiB came from: a flash file as it is, or the whole flash inside a Preserve
- * run file, a Dump & decrypt 4.x/Nano zip, or a Dump all selectors zip.
+ * run file, a Dump & decrypt 4.x/Nano, dump 3.x zip, or a Dump all selectors zip.
  */
 export type FullFlashSource = 'flash-file' | 'preserve-run' | 'dump' | 'all-selectors';
 
@@ -135,7 +135,7 @@ export function fullFlashSourceWords(from: FullFlashSource): string {
     case 'preserve-run':
       return 'a Preserve run file';
     case 'dump':
-      return 'a Dump & decrypt 4.x/Nano zip';
+      return 'a Dump & decrypt 4.x/Nano, dump 3.x zip';
     case 'all-selectors':
       return 'a Dump all selectors zip';
   }
@@ -162,7 +162,7 @@ function numberOf(value: unknown): number | null {
 
 /**
  * The gap fill and the blocks a dump did not read, from its manifest.json (beside the flash entry, in the
- * same folder): for Dump & decrypt 4.x/Nano the gaps it lists and every window whose read failed; for Dump
+ * same folder): for Dump & decrypt 4.x/Nano, dump 3.x the gaps it lists and every window whose read failed; for Dump
  * all selectors every 64 KiB block no selector with that address returned data for. A manifest that is not
  * there or cannot be read gives no gap fill and no gaps.
  */
@@ -245,7 +245,7 @@ function dumpGapsOf(
 /**
  * Reads a full flash backup from a file: a 4 MiB flash image as it is, or a ZIP that holds the whole flash:
  * a Preserve run file (`preserve_dump_original.bin`, written once the run's full-dump step has run), a
- * Dump & decrypt 4.x/Nano zip (`flash_dump_original.bin`) or a Dump all selectors zip
+ * Dump & decrypt 4.x/Nano, dump 3.x zip (`flash_dump_original.bin`) or a Dump all selectors zip
  * (`flash_dump_all_selectors.bin`). A run file's `preserve_dump_patched.bin` is never taken. Throws a refusal
  * for anything else, saying what the file is.
  */
@@ -335,7 +335,7 @@ export const RESTORE_REFUSAL = {
       patched ? 'restore.refused.noWholeFlashPatched' : 'restore.refused.noWholeFlash',
       patched ? { ...files, patched: PRESERVE_DUMP_PATCHED_FILE } : files,
       `${file} holds no whole flash. A ZIP is taken when it is a Preserve run file that holds ` +
-        `${PRESERVE_DUMP_ORIGINAL_FILE} (once its full-dump step has run), a Dump & decrypt 4.x/Nano zip ` +
+        `${PRESERVE_DUMP_ORIGINAL_FILE} (once its full-dump step has run), a Dump & decrypt 4.x/Nano, dump 3.x zip ` +
         `(${FLASH_DUMP_ORIGINAL_FILE}) or a Dump all selectors zip (${FLASH_DUMP_ALL_SELECTORS_FILE}); ` +
         `this ZIP holds ${paramText(held)}.` +
         (patched

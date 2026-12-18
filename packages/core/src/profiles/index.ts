@@ -21,6 +21,22 @@ export {
 } from './registry.js';
 export type { CapabilityName } from './registry.js';
 export { DUMP_COMMAND_FAMILIES, V4_TAB_FAMILY, familyReadBy } from './routes.js';
+export {
+  AES_ENTROPY_BYTES,
+  AES_ENTROPY_THRESHOLD,
+  AES_TAB,
+  AES_TOOLKIT_LINKS,
+  SCAN_TAB_VERSION,
+  aesToolkitLines,
+  bootloaderEntropy,
+  entropyText,
+  scanTabApplies,
+  shannonEntropy,
+  threeXFamilyOf,
+  threeXFamilyRefusal,
+  threeXSlotsRefusal,
+} from './aes.js';
+export type { ThreeXFamily, ThreeXKind } from './aes.js';
 export { VERSION_SAID, evidenceMessages, versionSaid } from './evidence.js';
 export { MODERN_EVIDENCE } from './modern-4x.js';
 export { LEGACY_EVIDENCE } from './legacy-auth.js';

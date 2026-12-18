@@ -270,6 +270,12 @@ export interface DeviceEvidence {
   readonly windowReadable?: boolean;
   /** Byte offsets at which image-header magic was found in a dump. */
   readonly imageBaseOffsets?: readonly number[];
+  /**
+   * Shannon entropy, in bits per byte, of the first 8 KiB of the bootloader block (profiles/aes.ts
+   * `bootloaderEntropy`). Above 7.90 the block is ciphertext and the firmware family is AES; absent when
+   * the block was not read.
+   */
+  readonly bootloaderEntropy?: number;
 }
 
 /** One decrypted slot, as detection scores it. */

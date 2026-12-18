@@ -15,6 +15,7 @@
  *      the web app each decide what to do with the bytes.
  * ==================================================================== */
 
+import type { ThreeXFamily } from '../profiles/aes.js';
 import { SeekError } from '../errors.js';
 import type { Artifact, Reporter } from '../events.js';
 import type { DeviceDescription, TransportInfo } from '../protocol/transport.js';
@@ -141,6 +142,8 @@ export function isCancelled(ctx: { readonly signal?: AbortSignal | undefined }):
  * ==================================================================== */
 
 export interface DumpResult {
+  /** The 3.x / AES family the dump found (profiles/aes.ts): its slots were not decrypted. Null otherwise. */
+  readonly threeX?: ThreeXFamily | null;
   /** Every file the run produced, in the order it produced them. */
   readonly artifacts: readonly Artifact[];
   readonly manifest: DumpManifest | LegacyDumpManifest;
@@ -294,6 +297,12 @@ export interface SlotState {
 
 export interface DeviceState {
   readonly readAt: string;
+  /**
+   * The 3.x / AES family (profiles/aes.ts), or null (absent) for every other camera. When set, the read
+   * stopped after the bootloader block: no slot, key table, active-slot word or acceptance sum is checked,
+   * `slots` is empty, and the page and the CLI point to the Dump & decrypt & patch 3.x AES tab.
+   */
+  readonly threeX?: ThreeXFamily | null;
   /** The profile the read was performed under. */
   readonly profile: FirmwareProfile;
   /** What the evidence gathered during this read suggests the camera is. */

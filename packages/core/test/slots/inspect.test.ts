@@ -24,7 +24,7 @@ import type { SlotEntry, SlotKey, SlotPlan, SlotsReport } from '../../src/slots/
 import type * as DeviceInfo from '../../src/workflows/device-info.js';
 import { readDeviceInfo } from '../../src/workflows/device-info.js';
 import type { DeviceState, SlotState, WorkflowContext } from '../../src/workflows/types.js';
-import { fakeCamera, type FakeCamera } from '../fake-transport.js';
+import { fakeCamera, patternFlash, type FakeCamera } from '../fake-transport.js';
 
 /*
  * readDeviceInfo is the real one, except where a test replaces one answer. The
@@ -48,6 +48,9 @@ function buildBlock(version: readonly [number, number, number, number]): Uint8Ar
 /** A camera that answers the version read, and nothing else is needed for these tests. */
 function cameraAt(version: readonly [number, number, number, number] | null): FakeCamera {
   return fakeCamera({
+    /* This fake serves selector n from block n, so the modern map's bootloader selector reads block 2:
+     * every block is kept at 6 bits per byte, below the AES family's ciphertext (src/profiles/aes.ts). */
+    flash: patternFlash(4 * 1024 * 1024).map((byte) => byte & 0x3f),
     initialMode: 0,
     fwInfo: version === null ? new Map() : new Map([[0, buildBlock(version)]]),
   });

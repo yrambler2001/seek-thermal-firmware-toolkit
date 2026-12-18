@@ -17,6 +17,7 @@
  * selector), which `ops.ts` asserts is disjoint from `FLASH_OPS` at load.
  * ==================================================================== */
 
+import { AES_ENTROPY_BYTES, AES_TAB, bootloaderEntropy, threeXFamilyOf } from '../profiles/aes.js';
 import { hex, utf8 } from '../bytes.js';
 import { PROGRESS_WORDS } from '../progress-words.js';
 import { CancelledError, errorMessage, SeekError } from '../errors.js';
@@ -360,9 +361,33 @@ export async function runDump(
   /* Decryption is a bonus stage: it must never cost the user their dump. Any
    * failure is logged and recorded in the manifest, and the flash image is
    * emitted regardless. */
+  /* The 3.x / AES family (profiles/aes.ts), from the bootloader block this dump read: the dump is kept
+   * as read (it is a useful backup) and its slots are not decrypted, because nothing here decrypts them. */
+  const bootRead = records.some(
+    (record) => record.ok && Number.parseInt(record.address, 16) === flashBase,
+  );
+  const headEntropy = bootRead ? bootloaderEntropy(combined.subarray(0, AES_ENTROPY_BYTES)) : null;
+  const threeX = threeXFamilyOf({
+    ...(firmware.version === null ? {} : { firmwareVersion: firmware.version }),
+    ...(headEntropy === null ? {} : { bootloaderEntropy: headEntropy }),
+  });
+  if (threeX !== null) {
+    reporter.log('');
+    reporter.log(`firmware family: ${threeX.name} — ${threeX.reason}`, 'ok');
+    reporter.log(
+      `the dump is saved as read and its slots are not decrypted; this family is decrypted and ` +
+        `patched on the ${AES_TAB} tab`,
+      'warn',
+    );
+  }
+
   let decryption: DecryptionSummary;
   if (args.decrypt && cancelled) {
     decryption = buildDecryptionNotAttempted('the dump was cancelled');
+  } else if (args.decrypt && threeX !== null) {
+    decryption = buildDecryptionNotAttempted(
+      `firmware family ${threeX.name}: its slots are not decrypted here; see the ${AES_TAB} tab`,
+    );
   } else if (args.decrypt && okCount > 0) {
     try {
       const stem = combinedFile.replace(/\.bin$/, '');
@@ -462,6 +487,7 @@ export async function runDump(
     windowsRead: okCount,
     windowsExpected: entries.length,
     cancelled,
+    threeX,
   };
 }
 

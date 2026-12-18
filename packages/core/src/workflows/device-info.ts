@@ -16,6 +16,7 @@
  * keeps those apart, and nothing here re-conflates them.
  * ==================================================================== */
 
+import { AES_TAB, bootloaderEntropy, threeXFamilyOf } from '../profiles/aes.js';
 import { asciiz, bytesToHex, hex, hexToBytes, hexUp, sha256hex, viewOf } from '../bytes.js';
 import { CancelledError, errorCoreMessage, errorMessage } from '../errors.js';
 import { bankParam, coreMessage, paramText, type CoreMessage, type CoreParam } from '../message.js';
@@ -987,6 +988,8 @@ export async function readDeviceInfo(
 
   /* ---- bootloader block / key material ----------------------------- */
   let deviceKeySlot: Uint8Array | null = null;
+  /* The block's bytes as read, for the 3.x / AES decision below (profiles/aes.ts). */
+  let bootHead: Uint8Array | null = null;
   let candidates: ReturnType<typeof findKeyCandidates> = [];
   const bootEntry = entryForAddress(entries, profile.memory.flashBase);
   reporter.log('');
@@ -1012,12 +1015,84 @@ export async function readDeviceInfo(
      * them is exactly the case this was silently missing. */
     noteArmed(bootEntry);
     const bootBlock = await device.readArmed(chunk, BOOT_BLOCK_BYTES);
+    bootHead = bootBlock.data;
     const keyAt = profile.memory.deviceKeySlotOffset;
     const keyLen = profile.memory.deviceKeySlotLength;
     deviceKeySlot =
       bootBlock.data.length >= keyAt + keyLen ? bootBlock.data.slice(keyAt, keyAt + keyLen) : null;
     candidates = findKeyCandidates(bootBlock.data, profile.memory.bootConfigBase);
     reporter.log(`  ${String(candidates.length)} key-table candidate(s)`, 'detail');
+  }
+
+  /* ---- the 3.x line and its AES boot (profiles/aes.ts) --------------- */
+  /* Decided from the block just read, before any slot: an AES camera's slots hold no header in the
+   * clear, no keystream and no acceptance sum, and its key table is not this family's, so none of the
+   * checks below means anything there. They are skipped, not failed. */
+  const headEntropy = bootloaderEntropy(bootHead);
+  const threeX = threeXFamilyOf({
+    ...(version !== null ? { firmwareVersion: version } : {}),
+    ...(headEntropy === null ? {} : { bootloaderEntropy: headEntropy }),
+  });
+  if (threeX !== null) {
+    reporter.log('');
+    reporter.log(`firmware family: ${threeX.name} — ${threeX.reason}`, 'ok');
+    reporter.log(
+      'the key table, the slots, the active-slot word and the acceptance sums are not checked on ' +
+        `this family; it is dumped, decrypted and patched on the ${AES_TAB} tab`,
+      'detail',
+    );
+    const evidence: DeviceEvidence = {
+      ...channelEvidenceOf(ctx.detection?.evidence),
+      ...(version !== null ? { firmwareVersion: version } : {}),
+      ...(bootloaderVersion !== null ? { bootloaderVersion } : {}),
+      ...(bootloaderString !== null && bootloaderString !== '' ? { bootloaderString } : {}),
+      ...(platform !== null && platform !== '' ? { platform } : {}),
+      ...(device.transport.description.productName !== null
+        ? { productName: device.transport.description.productName }
+        : {}),
+      vendorId: device.transport.description.vendorId,
+      productId: device.transport.description.productId,
+      ...(headEntropy === null ? {} : { bootloaderEntropy: headEntropy }),
+      ...(armedBanks.some((entry) => entry.auth !== true) ? { plainSelectorWorks: true } : {}),
+    };
+    reporter.progress(1, 1, threeX.reason, undefined, threeX.reasonMessage);
+    return {
+      readAt,
+      profile,
+      detection: detectProfile(evidence),
+      evidence,
+      description: device.transport.description,
+      version,
+      buildString,
+      bootloaderVersion,
+      bootloaderString,
+      platform,
+      usbSpeed,
+      usbSpeedMessage,
+      /* Not checked on this family: the boot config, the active-slot word and the key material are
+       * left out of the state rather than shown under a family they do not belong to. */
+      activeSlotWord: null,
+      bankVerdicts: null,
+      serial,
+      cfg0: null,
+      cfgSlots: null,
+      deviceKeySlot: null,
+      keyTableCandidates: 0,
+      keyTable: null,
+      keyWhiteningK: profile.cipher.whiteningK,
+      storeKey: storeKeyOf(null, null),
+      slots: [],
+      byKey: new Map(),
+      boot: null,
+      updateTargetSubcmd: null,
+      targetConfirmed: null,
+      familyOk: false,
+      plainChain: false,
+      bankWriteRefusals: [],
+      bankWriteRefusalMessages: [],
+      checkKey: null,
+      threeX,
+    };
   }
 
   /* ---- the slots ---------------------------------------------------- */

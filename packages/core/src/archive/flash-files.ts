@@ -6,7 +6,7 @@
  * selectors `mode`, `channel` and `unlockToken`).
  */
 
-/** Dump & decrypt 4.x/Nano: the 4 MiB flash as read, every block no request reaches filled with the gap fill. */
+/** Dump & decrypt 4.x/Nano, dump 3.x: the 4 MiB flash as read, every block no request reaches filled with the gap fill. */
 export const FLASH_DUMP_ORIGINAL_FILE = 'flash_dump_original.bin';
 
 /** Dump all selectors: the 4 MiB image of the selectors whose address is known, the rest gap fill. */

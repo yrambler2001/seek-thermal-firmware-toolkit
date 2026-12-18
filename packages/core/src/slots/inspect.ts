@@ -1,4 +1,5 @@
 /* OWNER: reader agent. See ./types.ts. */
+import { threeXFamilyRefusal } from '../profiles/aes.js';
 import { hex } from '../bytes.js';
 import { SeekError } from '../errors.js';
 import { SLOT_ERROR_WORDS } from './error-words.js';
@@ -80,6 +81,15 @@ export async function inspectSlots(
   }
 
   let state = await readDeviceInfo(ctx);
+  /* A camera the read named AES (or 3.x) by its bootloader block: its slots are not checked here. */
+  if (state.threeX !== undefined && state.threeX !== null) {
+    const found = threeXFamilyRefusal(state.threeX);
+    const refused = SLOT_ERROR_WORDS.refusedBuild(found.text, found);
+    throw new SeekError('slots/refused', refused.text, {
+      detail: { firmwareVersion: firmware.version, family: state.threeX.kind },
+      coreMessage: refused,
+    });
+  }
   let finalPlan = plan;
   /* JUDGED UNDER WHAT THE CAMERA IS, as the flash page and `seek-fw info` do.
    * The first read acts under the probe's pick, chosen before any bank was

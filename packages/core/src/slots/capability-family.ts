@@ -20,6 +20,7 @@
  * from each profile's own `slots`, never from one constant here.
  * ==================================================================== */
 
+import { threeXSlotsRefusal } from '../profiles/aes.js';
 import { legacyVersionLine } from '../profiles/legacy-auth.js';
 import { bankNameOf } from '../profiles/locked-boot.js';
 import type { FirmwareProfile, SlotKey } from '../profiles/types.js';
@@ -179,6 +180,9 @@ export function classifyBuild(
           ),
         );
       }
+      /* The 3.x line (profiles/aes.ts): its bootloader and slots are AES ciphertext on every camera
+       * seen, and a modified one runs a plaintext loader; neither is checked or written here. */
+      if (version.major === 3) return refused('unidentified', version, threeXSlotsRefusal(text));
       return { family: 'modern', version, refusal: null };
 
     case 'legacy-auth':

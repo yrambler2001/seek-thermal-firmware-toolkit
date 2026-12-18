@@ -274,6 +274,22 @@ export {
   versionSource,
   versionsIn,
 } from './profiles/index.js';
+export {
+  AES_ENTROPY_BYTES,
+  AES_ENTROPY_THRESHOLD,
+  AES_TAB,
+  AES_TOOLKIT_LINKS,
+  SCAN_TAB_VERSION,
+  aesToolkitLines,
+  bootloaderEntropy,
+  entropyText,
+  scanTabApplies,
+  shannonEntropy,
+  threeXFamilyOf,
+  threeXFamilyRefusal,
+  threeXSlotsRefusal,
+} from './profiles/index.js';
+export type { ThreeXFamily, ThreeXKind } from './profiles/index.js';
 export type {
   BootPolicy,
   BootPrediction,

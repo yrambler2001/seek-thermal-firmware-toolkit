@@ -122,6 +122,18 @@ export function patternFlash(size: number, seed = 0x12345678): Uint8Array {
   return out;
 }
 
+/**
+ * `patternFlash` with a bootloader block that reads as code: its first 8 KiB take 64 values (6 bits per
+ * byte), as a real bootloader's 6.2 to 6.8 do. A pattern fill there measures about 8 bits per byte, which
+ * is the AES family's ciphertext (src/profiles/aes.ts), so a read of the plain pattern stops after the
+ * bootloader block as an AES camera's does.
+ */
+export function plainBootFlash(size = 4 * 1024 * 1024, seed = 0x12345678): Uint8Array {
+  const out = patternFlash(size, seed);
+  for (let i = 0; i < Math.min(0x2000, size); i++) out[i] = (out[i] ?? 0) & 0x3f;
+  return out;
+}
+
 function u16le(bytes: Uint8Array): number {
   return (bytes[0] ?? 0) | ((bytes[1] ?? 0) << 8);
 }
