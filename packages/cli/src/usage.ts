@@ -29,8 +29,9 @@ Commands: one for each tab of the web app
                          lists of connected cameras and firmware families (--devices, --families)
   preserve               Dump & decrypt 0.x/1.x: the six-step preservation run.
                          --backup-only is its read-only first step, which saves the zip
-  dump                   Dump & decrypt 4.x/Nano: read the whole 4 MiB flash and decrypt it
-                         (--all-selectors probes every selector instead)
+  dump                   Dump & decrypt 4.x/Nano, dump 3.x: read the whole 4 MiB flash and
+                         decrypt it; on a 3.x or AES camera, the dump only (--all-selectors
+                         probes every selector instead)
   decrypt file <dump>    Decrypt File/Slot: decrypt a dump you already have, no camera needed
   decrypt slot <file>    Decrypt File/Slot: decrypt one 64 KiB firmware bank from a file, no camera
   slots list|dump|flash|copy|restore|patch-fps
@@ -346,8 +347,8 @@ tried. The bootloader and the boot-config block are not banks and are never writ
   restore  write one bank as a full flash backup holds it, a .bin or a .zip: a
            whole 4 MiB flash image (such as a J-Link read), or a .zip that holds
            one: a Preserve run file (preserve_dump_original.bin), or the zip a
-           Dump & decrypt 4.x/Nano (flash_dump_original.bin) or a Dump all
-           selectors (flash_dump_all_selectors.bin) saves. The bank is cut out at
+           Dump & decrypt 4.x/Nano, dump 3.x (flash_dump_original.bin) or a Dump
+           all selectors (flash_dump_all_selectors.bin) saves. The bank is cut out at
            its address, decrypted, planned and written, and the read-back is
            compared with the backup's stored bytes. A backup from another camera,
            or of another firmware, is a warning; a bank that is empty in the

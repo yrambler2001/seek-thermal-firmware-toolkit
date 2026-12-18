@@ -7,6 +7,7 @@
  * anticipate gets a hint that names the next thing to try.
  */
 
+import { AES_TAB, aesToolkitLines } from '@seek-fw/core';
 import { CancelledError, isSeekError, type SeekErrorCode } from '@seek-fw/core';
 
 export const EXIT_OK = 0;
@@ -189,10 +190,13 @@ export function describeError(error: unknown, platform: string = process.platfor
         cancelled: false,
       };
     }
+    /* A 3.x / AES camera's refusal (core profiles/aes.ts) names the page's AES tab, which has no
+     * command: the hint is that tab's two links. */
+    const aes = error.message.includes(AES_TAB) ? aesToolkitLines().join('\n') : undefined;
     return {
       code: error.code,
       message: error.message,
-      hint: access ? permissionHint(platform) : SEEK_HINTS[error.code],
+      hint: access ? permissionHint(platform) : (aes ?? SEEK_HINTS[error.code]),
       exitCode: EXIT_FAILED,
       cancelled: false,
     };

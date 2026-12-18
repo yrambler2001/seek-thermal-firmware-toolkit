@@ -93,7 +93,7 @@ describe('seek-fw info', () => {
     expect(stdout.text).not.toMatch(/(read under|detected)\s+modern-4x/);
     /* The tab map, so the Info command says what each tab does. */
     expect(stdout.text).toContain('Tabs');
-    expect(stdout.text).toContain('Dump & decrypt 4.x/Nano');
+    expect(stdout.text).toContain('Dump & decrypt 4.x/Nano, dump 3.x');
     expect(stdout.text).toContain('seek-fw decrypt file|slot');
   });
 

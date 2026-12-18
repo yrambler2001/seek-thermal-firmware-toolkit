@@ -10,6 +10,14 @@
  */
 
 import {
+  AES_TAB,
+  AES_TOOLKIT_LINKS,
+  SCAN_TAB_VERSION,
+  aesToolkitLines,
+  scanTabApplies,
+  type ThreeXFamily,
+} from '@seek-fw/core';
+import {
   acceptsDescription,
   bankWritingOf,
   bootChoiceOf,
@@ -174,10 +182,25 @@ export function stateJson(state: DeviceState): Record<string, unknown> {
     running: runningJson(state),
     familyOk: state.familyOk,
     plainChain: state.plainChain,
+    /* The 3.x / AES family (core profiles/aes.ts), or null: when set, no slot was checked. */
+    threeX: threeXJson(state),
     /* How the banks are written, on every line (core's `bankWritingOf`, the Writing section): one at a time,
      * `staged` in words (null when the build takes no write), and `refusedBy` what refuses every bank of this
      * camera, the reasons behind the slots page's banner (TESTING.md 42.89). */
     bankWrites: bankWritesJson(state),
+  };
+}
+
+/** The 3.x / AES family as `--json` carries it, or null for every other camera. */
+function threeXJson(state: DeviceState): Record<string, unknown> | null {
+  const found = state.threeX ?? null;
+  if (found === null) return null;
+  return {
+    kind: found.kind,
+    family: found.name,
+    bootloaderEntropy: found.entropy,
+    reason: found.reason,
+    links: { ...AES_TOOLKIT_LINKS },
   };
 }
 
@@ -228,6 +251,11 @@ export function renderState(ctx: CommandContext, state: DeviceState): void {
           }`,
     ],
   ]);
+
+  if (state.threeX !== undefined && state.threeX !== null) {
+    renderThreeX(ctx, state, state.threeX);
+    return;
+  }
 
   ctx.out('');
   ctx.out(heading('Firmware family', ctx.color));
@@ -292,6 +320,32 @@ export function renderState(ctx: CommandContext, state: DeviceState): void {
   ctx.out('');
   ctx.out(heading('Writing', ctx.color));
   for (const line of writingLines(state)) ctx.out(line);
+  ctx.out('');
+}
+
+/**
+ * The rest of the report for a 3.x / AES camera (core profiles/aes.ts): the family and where to go. Its
+ * slots, key table, active-slot word and acceptance sums were not checked, so none of those sections is
+ * printed. The page's AES tab has no command, so its two links are printed instead.
+ */
+function renderThreeX(ctx: CommandContext, state: DeviceState, found: ThreeXFamily): void {
+  ctx.out('');
+  ctx.out(heading('Firmware family', ctx.color));
+  pairs(ctx, [['family', found.name]]);
+  ctx.out(`    · ${found.reason}`);
+  ctx.out('');
+  ctx.out(
+    "  This camera's slots are not checked here (no key table, slot header, active-slot word or",
+  );
+  ctx.out('  acceptance sum). The page dumps it on the Dump & decrypt 4.x/Nano, dump 3.x tab');
+  ctx.out('  (`seek-fw dump`, the dump only).');
+  for (const line of aesToolkitLines()) ctx.out(`  ${line}`);
+  if (scanTabApplies(state.version)) {
+    ctx.out(
+      `  Firmware ${SCAN_TAB_VERSION}: the Seek Scan tab (\`seek-fw scan\`) converts a Seek Scan to a ` +
+        'Mosaic 206x156 and back.',
+    );
+  }
   ctx.out('');
 }
 
@@ -424,9 +478,11 @@ export const TABS: readonly {
     does: 'the six-step preservation run; --backup-only saves the read-only backup as a zip',
   },
   {
-    tab: 'Dump & decrypt 4.x/Nano',
+    tab: 'Dump & decrypt 4.x/Nano, dump 3.x',
     command: 'seek-fw dump',
-    does: 'read the whole flash and decrypt it; --all-selectors probes every selector',
+    does:
+      'read the whole flash and decrypt it (a 3.x or AES camera: the dump only); ' +
+      '--all-selectors probes every selector',
   },
   {
     tab: 'Decrypt File/Slot',
@@ -437,6 +493,11 @@ export const TABS: readonly {
     tab: 'Work with firmware slots',
     command: 'seek-fw slots',
     does: 'list, dump, write or raise the frame rate of one bank (A, B or R)',
+  },
+  {
+    tab: AES_TAB,
+    command: '(none)',
+    does: `the 3.x AES toolkit: ${AES_TOOLKIT_LINKS.github} and ${AES_TOOLKIT_LINKS.website}`,
   },
 ];
 

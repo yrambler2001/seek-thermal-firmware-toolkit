@@ -30,7 +30,7 @@ function noCameraIo(overrides: Parameters<typeof testIo>[0] = {}): ReturnType<ty
 const TABS: readonly { readonly tab: string; readonly command: CommandName }[] = [
   { tab: 'Info', command: 'info' },
   { tab: 'Dump & decrypt 0.x/1.x', command: 'preserve' },
-  { tab: 'Dump & decrypt 4.x/Nano', command: 'dump' },
+  { tab: 'Dump & decrypt 4.x/Nano, dump 3.x', command: 'dump' },
   { tab: 'Decrypt File/Slot', command: 'decrypt' },
   { tab: 'Work with firmware slots', command: 'slots' },
   { tab: 'Seek Scan', command: 'scan' },
@@ -147,7 +147,9 @@ describe('the listings in info need no camera', () => {
     /* The page's words, not the capability keys; "sweep" is a removed name. */
     expect(stdout.text).toMatch(/^id +name on the page +bank writes$/m);
     expect(stdout.text).not.toMatch(/sweep|deviceInfo/);
-    expect(stdout.text).toContain('read by: the Dump & decrypt 4.x/Nano tab and `seek-fw dump`');
+    expect(stdout.text).toContain(
+      'read by: the Dump & decrypt 4.x/Nano, dump 3.x tab and `seek-fw dump`',
+    );
     expect(stdout.text).toContain(
       'read by: the preservation run on the Dump & decrypt 0.x/1.x tab (`seek-fw preserve`)',
     );
@@ -184,7 +186,7 @@ describe('the listings in info need no camera', () => {
       generic: false,
     });
     expect(byId.get('modern-4x')?.readBy).toBe(
-      'the Dump & decrypt 4.x/Nano tab and `seek-fw dump`',
+      'the Dump & decrypt 4.x/Nano, dump 3.x tab and `seek-fw dump`',
     );
     expect(byId.get('legacy-auth')?.stored).toMatch(/^plain: no key/);
     expect(byId.get('early-compact')?.refuses.map((refusal) => refusal.operation)).toEqual([

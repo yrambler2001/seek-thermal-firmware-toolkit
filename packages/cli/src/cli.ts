@@ -11,7 +11,7 @@
  *
  *   info        Info
  *   preserve    Dump & decrypt 0.x/1.x
- *   dump        Dump & decrypt 4.x/Nano
+ *   dump        Dump & decrypt 4.x/Nano, dump 3.x
  *   decrypt     Decrypt File/Slot   (decrypt file <dump> | decrypt slot <file>)
  *   slots       Work with firmware slots
  *   scan        Seek Scan (check | to-mosaic | to-scan | restore <file>)

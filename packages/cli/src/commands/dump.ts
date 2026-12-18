@@ -18,6 +18,7 @@
  * a successful one, and it is not a reason to throw the bytes away either.
  */
 
+import { AES_TOOLKIT_LINKS, aesToolkitLines } from '@seek-fw/core';
 import { DUMP_COMMAND_FAMILIES, readRunningFirmware, runDump, runSweep } from '@seek-fw/core';
 import type { CommandContext, CommandResult } from '../cli.js';
 import { CliError } from '../errors.js';
@@ -115,6 +116,13 @@ export async function dumpCommand(ctx: CommandContext): Promise<CommandResult> {
             'and recorded as unread in manifest.json, and the decrypt stage was skipped',
         );
       }
+      const found = result.threeX ?? null;
+      if (found !== null) {
+        ctx.out(
+          `firmware family ${found.name}: the dump is saved as read, its slots not decrypted`,
+        );
+        for (const line of aesToolkitLines()) ctx.out(line);
+      }
     }
 
     return {
@@ -124,6 +132,14 @@ export async function dumpCommand(ctx: CommandContext): Promise<CommandResult> {
       windowsExpected: result.windowsExpected,
       bytes: result.combined.length,
       cancelled: result.cancelled,
+      threeX:
+        result.threeX === undefined || result.threeX === null
+          ? null
+          : {
+              kind: result.threeX.kind,
+              family: result.threeX.name,
+              links: { ...AES_TOOLKIT_LINKS },
+            },
       output: { directory: written.directory, zip: written.zip, files: written.files },
       manifest: result.manifest,
     };
