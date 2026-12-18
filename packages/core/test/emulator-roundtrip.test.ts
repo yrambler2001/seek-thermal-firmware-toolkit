@@ -173,6 +173,11 @@ export interface RoundTripExpectation {
   readonly decryptedSha256: readonly string[];
   /** Which profile the capability probe picked for this camera. */
   readonly profile: string;
+  /**
+   * The 3.x / AES family the dump found (src/profiles/aes.ts), whose slots it does not decrypt; the 3.x
+   * rows only, so no other row carries the key.
+   */
+  readonly firmwareFamily?: string;
 }
 
 /**
@@ -187,7 +192,13 @@ export interface RoundTripExpectation {
  */
 function gapReason(error: unknown): string {
   const text = error instanceof Error ? error.message : String(error);
-  return text.replace(/\s*\n\s*/g, ' | ').trim();
+  /* A port is the run's, not the firmware's: the HT-A1's gap once named one (TESTING.md 42.119), so a
+   * re-run moved its row. Ports are written as <port>, as the RPC suite writes them. */
+  return text
+    .replace(/\s*\n\s*/g, ' | ')
+    .replace(/(127\.0\.0\.1|localhost):\d+/g, '$1:<port>')
+    .replace(/\bport \d+/g, 'port <port>')
+    .trim();
 }
 
 /**
@@ -313,6 +324,9 @@ async function measureRow(
       bytesStillErased: emu.ready.fill?.bytes_still_erased ?? null,
       decryptedSha256,
       profile: profile.id,
+      ...(result.threeX === undefined || result.threeX === null
+        ? {}
+        : { firmwareFamily: result.threeX.name }),
     };
     /* THE GAP IS DERIVED FROM THE MEASUREMENT, NEVER DECLARED BY HAND.
      *
@@ -474,6 +488,9 @@ describe.skipIf(EMU_DIR === null || population.length === 0)(
           /* ---- the decrypt, cross-checked against the emulator's own ---- */
           expect(now.decryptedSha256, 'sha256 of every recovered image').toEqual(
             want.decryptedSha256,
+          );
+          expect(now.firmwareFamily, 'the 3.x / AES family the dump found').toBe(
+            want.firmwareFamily,
           );
           status = now.gap === null ? 'supported' : 'known-gap';
         } catch (error) {

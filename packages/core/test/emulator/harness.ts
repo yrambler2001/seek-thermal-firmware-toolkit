@@ -160,32 +160,23 @@ export interface ManifestEntry {
  * The corpus families the website does not offer yet, by the manifest's `family`
  * field (the directory the entry sits under in FW-V1's `data/corpus`), each with
  * why. The emulator-side counterpart of scripts/gen-fps-table.py's NOT_OFFERED_FAMILIES,
- * not a copy of it: that set holds the two FW-V1 fps_patch families with a table entry
- * (seek_scan, custom_sensor); this one also holds hti_ht-a1, a corpus family with no
- * fps entry, so the generator has nothing of it to leave out.
+ * not a copy of it.
  *
- * FW-V1 imported these (2026-12-06, the LPC43S30 Scan line and the custom firmware
- * on it), but the toolkit has no family decision for them: capability.test.ts
- * refuses 3.8.1.24 and 3.10.1.25 ("decide its family first"), and neither
- * emulator suite has an expectation pinned for them. The owner (2026-12-08) chose
- * to pin the Compact 4.8.1.20 now and leave these out until they are decided.
+ * EMPTY SINCE 2026-12-18. It held the three 3.x entries FW-V1 imported on 2026-12-06
+ * (`seek_scan` 3.8.1.24, `custom_sensor` 3.10.1.25, `hti_ht-a1` 3.10.1.25) until the
+ * website decided their family (TESTING.md 42.119, 42.120). The owner decided it: family
+ * AES, by the entropy of the bootloader block's first 8 KiB (src/profiles/aes.ts), with
+ * the 3.x line's slots never checked. capability.test.ts has their rows and both emulator
+ * suites pin them (TESTING.md 42.123).
  *
  * `loadManifest` is the one place the population is read, so every emulator suite
  * (tier 1, tier 2, the slots emulator tests through `corpusEntries()`) and
  * capability.test.ts's manifest half leave out the same entries. Matching by
  * family rather than by id keeps a re-imported entry (a new serial directory or
- * build stamp) out too. Each run says on stderr what it left out. To offer a
- * family, remove it here, give capability.test.ts its row, and regenerate the
- * expectations (scripts/update-emulator-expectations.mjs).
+ * build stamp) out too. Each run says on stderr what it left out. To leave a family
+ * out again, add it here with the reason.
  */
-export const NOT_OFFERED_FAMILIES: ReadonlyMap<string, string> = new Map([
-  ['seek_scan', 'the Seek Scan 3.8.1.24: no capability row, AES slots the toolkit has no key for'],
-  ['custom_sensor', 'the custom sensor firmware 3.10.1.25 (the Scan part): no capability row'],
-  [
-    'hti_ht-a1',
-    'the HT-A1 (Mosaic core, 3.10.1.25): no capability row; its gap named a port (2026-12-06)',
-  ],
-]);
+export const NOT_OFFERED_FAMILIES: ReadonlyMap<string, string> = new Map<string, string>();
 
 const announcedLeftOut = new Set<string>();
 

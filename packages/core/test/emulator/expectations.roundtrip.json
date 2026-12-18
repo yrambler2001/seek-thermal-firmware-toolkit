@@ -263,6 +263,41 @@
       "profile": "modern-4x",
       "gap": null
     },
+    "custom_sensor/unknown-custom_firmware/0712Z0NNJ247/dump": {
+      "kind": "full-dump",
+      "family": "custom_sensor",
+      "product": "custom sensor",
+      "version": "3.10.1.25",
+      "windowsRead": 63,
+      "windowsExpected": 63,
+      "bytesComparable": 4128768,
+      "diffBytesComparable": 0,
+      "diffRangesComparable": [],
+      "bytesUnreachable": 65536,
+      "bytesStillErased": 466544,
+      "decryptedSha256": [],
+      "profile": "modern-4x",
+      "firmwareFamily": "AES",
+      "gap": null
+    },
+    "hti_ht-a1/unknown-custom_firmware/1E04Z1LG83C4/dump": {
+      "kind": "full-dump",
+      "family": "hti_ht-a1",
+      "product": "custom camera (Mosaic core)",
+      "version": "3.10.1.25",
+      "windowsRead": 0,
+      "windowsExpected": 0,
+      "bytesComparable": 0,
+      "diffBytesComparable": -1,
+      "diffRangesComparable": [],
+      "bytesUnreachable": 0,
+      "bytesStillErased": null,
+      "decryptedSha256": [],
+      "profile": "",
+      "gap": {
+        "reason": "emulator for hti_ht-a1/unknown-custom_firmware/1E04Z1LG83C4/dump never answered OP_REQ_DEVLIST: connect ECONNREFUSED 127.0.0.1:<port> | USB/IP server listening on 127.0.0.1:<port>, busid 1-1 | Linux:  sudo modprobe vhci-hcd && usbip list -r 127.0.0.1 && sudo usbip attach -r 127.0.0.1 -b 1-1 | Here: "
+      }
+    },
     "mosaic/2019.11.19-09.59.21-10.9.1.31/no-serial/dump": {
       "kind": "full-dump",
       "family": "mosaic",
@@ -343,6 +378,23 @@
         "31f1ed53342e575edc88aada1b201a77ee82dcba6691cb58f7dee8d5ac951da9"
       ],
       "profile": "modern-4x",
+      "gap": null
+    },
+    "seek_scan/unknown-3.8.1.24/2020Z0NJG1C6/dump": {
+      "kind": "full-dump",
+      "family": "seek_scan",
+      "product": "Seek Scan",
+      "version": "3.8.1.24",
+      "windowsRead": 63,
+      "windowsExpected": 63,
+      "bytesComparable": 4128768,
+      "diffBytesComparable": 0,
+      "diffRangesComparable": [],
+      "bytesUnreachable": 65536,
+      "bytesStillErased": 471910,
+      "decryptedSha256": [],
+      "profile": "modern-4x",
+      "firmwareFamily": "AES",
       "gap": null
     }
   }

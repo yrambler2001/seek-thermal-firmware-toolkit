@@ -3462,6 +3462,129 @@
       },
       "gap": null
     },
+    "custom_sensor/unknown-custom_firmware/0712Z0NNJ247/dump": {
+      "kind": "full-dump",
+      "family": "custom_sensor",
+      "product": "custom sensor",
+      "version": "3.10.1.25",
+      "identity": {
+        "vendorId": "0x289D",
+        "productId": "0x0011",
+        "manufacturerName": "Seek Thermal, Inc.",
+        "productName": "PIR324 Thermal Camera",
+        "serialNumber": null
+      },
+      "chipIdHex": "07001200c200ca000c00dd00",
+      "commands": {
+        "GetErrorCode": "ok",
+        "GetOperationMode": "ok",
+        "GetFeaturedFirmwareData(unarmed)": "ok",
+        "GetFirmwareInfo": "ok",
+        "GetChipID": "ok",
+        "BeginFirmwareUpgrade": "ok",
+        "SetFirmwareInfoFeatures": "ok",
+        "EnsureMode0": "ok"
+      },
+      "controlInBytes": {
+        "32": 32,
+        "64": 64,
+        "128": 128,
+        "256": 256,
+        "512": 512
+      },
+      "windowsConfirmed": [
+        1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+        28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+        51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
+      ],
+      "windowsMisplaced": [],
+      "windowsMisplacedTo": {},
+      "windowsRefused": [],
+      "auth": {
+        "subcmd": 5,
+        "plainAccepted": true,
+        "authAccepted": true,
+        "wrongTokenAccepted": true
+      },
+      "plan": {
+        "firmwareVersion": "3.10.1.25",
+        "profile": "modern-4x",
+        "family": {
+          "kind": "aes",
+          "name": "AES",
+          "entropy": "7.980",
+          "bytes": 8192,
+          "matchesFlash": true
+        },
+        "dumps": true,
+        "table": "modern-4x: the post-2018 BeginFirmwareUpgrade table (one table, every build)",
+        "windows": 63,
+        "confirmed": [
+          2, 3, 1, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+          27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
+          49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
+        ],
+        "misplaced": {},
+        "unread": [],
+        "armedHere": [],
+        "gaps": ["0x14060000"]
+      },
+      "gate": {
+        "firmwareVersion": "3.10.1.25",
+        "identified": true,
+        "profile": "modern-4x",
+        "refusal": null,
+        "sentBeforeIdentity": ["IN 0x4E"]
+      },
+      "staleSelector": {
+        "answers": ["3.10.1.25", "3.10.1.25"],
+        "version": "3.10.1.25"
+      },
+      "gap": null
+    },
+    "hti_ht-a1/unknown-custom_firmware/1E04Z1LG83C4/dump": {
+      "kind": "full-dump",
+      "family": "hti_ht-a1",
+      "product": "custom camera (Mosaic core)",
+      "version": "3.10.1.25",
+      "identity": {
+        "vendorId": "",
+        "productId": "",
+        "manufacturerName": null,
+        "productName": null,
+        "serialNumber": null
+      },
+      "chipIdHex": null,
+      "commands": {},
+      "controlInBytes": {},
+      "windowsConfirmed": [],
+      "windowsMisplaced": [],
+      "windowsMisplacedTo": {},
+      "windowsRefused": [],
+      "auth": {
+        "plainAccepted": false,
+        "authAccepted": false,
+        "wrongTokenAccepted": false,
+        "subcmd": 5
+      },
+      "plan": {
+        "firmwareVersion": null,
+        "profile": "",
+        "dumps": false,
+        "table": "",
+        "windows": 0,
+        "confirmed": [],
+        "misplaced": {},
+        "unread": [],
+        "armedHere": [],
+        "gaps": []
+      },
+      "gate": null,
+      "staleSelector": null,
+      "gap": {
+        "reason": "emulator for hti_ht-a1/unknown-custom_firmware/1E04Z1LG83C4/dump never answered OP_REQ_DEVLIST: connect ECONNREFUSED 127.0.0.1:<port> | USB/IP server listening on 127.0.0.1:<port>, busid 1-1 | Linux:  sudo modprobe vhci-hcd && usbip list -r 127.0.0.1 && sudo usbip attach -r 127.0.0.1 -b 1-1 | Here: "
+      }
+    },
     "mosaic/2019.11.19-09.59.21-10.9.1.31/no-serial/dump": {
       "kind": "full-dump",
       "family": "mosaic",
@@ -4043,6 +4166,86 @@
       "staleSelector": {
         "answers": ["0.0.0.0", "44.27.3.10"],
         "version": "44.27.3.10"
+      },
+      "gap": null
+    },
+    "seek_scan/unknown-3.8.1.24/2020Z0NJG1C6/dump": {
+      "kind": "full-dump",
+      "family": "seek_scan",
+      "product": "Seek Scan",
+      "version": "3.8.1.24",
+      "identity": {
+        "vendorId": "0x289D",
+        "productId": "0x0010",
+        "manufacturerName": "Seek Thermal, Inc.",
+        "productName": "PIR206 Thermal Camera",
+        "serialNumber": null
+      },
+      "chipIdHex": "200020008100b9000c00db00",
+      "commands": {
+        "GetErrorCode": "ok",
+        "GetOperationMode": "ok",
+        "GetFeaturedFirmwareData(unarmed)": "ok",
+        "GetFirmwareInfo": "ok",
+        "GetChipID": "ok",
+        "BeginFirmwareUpgrade": "ok",
+        "SetFirmwareInfoFeatures": "ok",
+        "EnsureMode0": "ok"
+      },
+      "controlInBytes": {
+        "32": 32,
+        "64": 64,
+        "128": 128,
+        "256": 256,
+        "512": 512
+      },
+      "windowsConfirmed": [
+        1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
+        28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+        51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
+      ],
+      "windowsMisplaced": [],
+      "windowsMisplacedTo": {},
+      "windowsRefused": [],
+      "auth": {
+        "subcmd": 5,
+        "plainAccepted": true,
+        "authAccepted": true,
+        "wrongTokenAccepted": true
+      },
+      "plan": {
+        "firmwareVersion": "3.8.1.24",
+        "profile": "modern-4x",
+        "family": {
+          "kind": "aes",
+          "name": "AES",
+          "entropy": "7.977",
+          "bytes": 8192,
+          "matchesFlash": true
+        },
+        "dumps": true,
+        "table": "modern-4x: the post-2018 BeginFirmwareUpgrade table (one table, every build)",
+        "windows": 63,
+        "confirmed": [
+          2, 3, 1, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+          27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
+          49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65
+        ],
+        "misplaced": {},
+        "unread": [],
+        "armedHere": [],
+        "gaps": ["0x14060000"]
+      },
+      "gate": {
+        "firmwareVersion": "3.8.1.24",
+        "identified": true,
+        "profile": "modern-4x",
+        "refusal": null,
+        "sentBeforeIdentity": ["IN 0x4E"]
+      },
+      "staleSelector": {
+        "answers": ["3.8.1.24", "3.8.1.24"],
+        "version": "3.8.1.24"
       },
       "gap": null
     }

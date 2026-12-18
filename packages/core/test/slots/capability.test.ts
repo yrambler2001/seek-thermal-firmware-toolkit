@@ -47,7 +47,7 @@ const SLOT_LENGTH = 0x10000;
 
 interface Expectation {
   /** The line the build is on: decides the bank addresses. */
-  readonly line: 'modern' | 'locked' | 'pre-0.8';
+  readonly line: 'modern' | 'locked' | 'pre-0.8' | 'aes';
   /** The staging form every bank takes, or null when nothing is written. */
   readonly staging: StagingForm | null;
   /** Whether the build is readable (supportedBuild) at all. */
@@ -91,6 +91,11 @@ const EXPECT: Readonly<Record<string, Expectation>> = {
     readable: true,
     writable: true,
   },
+  /* The 3.x line, family AES (src/profiles/aes.ts, the owner's decision of 2026-12-18): the Seek Scan
+     3.8.1.24, and 3.10.1.25 on the custom sensor (HT-201) and the HT-A1. Their bootloader and slots are
+     AES ciphertext; the slots page refuses them from the version and points to the AES tab. */
+  '3.8.1.24': { line: 'aes', staging: null, readable: false, writable: false },
+  '3.10.1.25': { line: 'aes', staging: null, readable: false, writable: false },
   '2.27.1.33': { line: 'modern', staging: 'key-a-ciphertext', readable: true, writable: true },
   '4.8.1.7': { line: 'modern', staging: 'key-a-ciphertext', readable: true, writable: true },
   '4.8.1.9': { line: 'modern', staging: 'key-a-ciphertext', readable: true, writable: true },
@@ -124,6 +129,8 @@ if (manifest === null) {
 
 const factsVersions = Object.values(facts.images).map((image) => image.version);
 const manifestVersions = manifest === null ? [] : manifest.map((entry) => entry.version);
+/** Versions only the emulator manifest holds (the AES 3.x dumps): see the stale-row check below. */
+const MANIFEST_ONLY: ReadonlySet<string> = new Set(['3.8.1.24', '3.10.1.25']);
 const corpusVersions = [...new Set([...factsVersions, ...manifestVersions])].sort();
 
 const PROFILES: Readonly<Record<string, FirmwareProfile>> = {
@@ -215,7 +222,12 @@ describe('buildSlotPlan: every corpus version has a decision', () => {
   );
 
   it('has no expectation for a version the corpus does not hold', () => {
-    const stale = Object.keys(EXPECT).filter((version) => !corpusVersions.includes(version));
+    /* The 3.x rows come from the emulator manifest only: their banks are AES ciphertext, so the
+     * firmware facts hold no decoded image of them. Without SEEK_EMU_DIR they are not stale. */
+    const stale = Object.keys(EXPECT).filter(
+      (version) =>
+        !corpusVersions.includes(version) && !(manifest === null && MANIFEST_ONLY.has(version)),
+    );
     expect(stale).toEqual([]);
   });
 });
@@ -247,6 +259,25 @@ describe.each(corpusCases)('buildSlotPlan %s under %s', (version, profileId) => 
       expect(plan.supportedBuild.supported).toBe(false);
       if (plan.supportedBuild.supported) return;
       expect(plan.supportedBuild.reason).toContain('0.8.0.0');
+      for (const slot of plan.slots) {
+        expect(slot.read).toBeNull();
+        expect(slot.write).toBeNull();
+        expect(slot.staging).toBeNull();
+        expectUnsupportedSupport(slot.dump);
+        expectUnsupportedSupport(slot.flashPlain);
+        expectUnsupportedSupport(slot.flashRaw);
+        expectUnsupportedSupport(slot.emptyBank.writable);
+      }
+    });
+    return;
+  }
+
+  if (expected.line === 'aes') {
+    it('refuses a 3.x build with the AES tab as the reason, and touches none of its slots', () => {
+      expect(plan.supportedBuild.supported).toBe(false);
+      if (plan.supportedBuild.supported) return;
+      expect(plan.supportedBuild.reason).toContain('3.x build');
+      expect(plan.supportedBuild.reason).toContain('Dump & decrypt & patch 3.x AES');
       for (const slot of plan.slots) {
         expect(slot.read).toBeNull();
         expect(slot.write).toBeNull();

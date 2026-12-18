@@ -22,7 +22,14 @@ import type {
   UsbTransport,
 } from '../../src/protocol/transport.js';
 import { type DeadlineClock, WebUsbTransport } from '../../src/protocol/webusb.js';
+import {
+  AES_ENTROPY_BYTES,
+  bootloaderEntropy,
+  entropyText,
+  threeXFamilyOf,
+} from '../../src/profiles/aes.js';
 import { authPayload } from '../../src/profiles/legacy-auth.js';
+import { parseVersion } from '../../src/profiles/version.js';
 import { buildModernWindowMap, FLASH_BASE } from '../../src/profiles/modern-4x.js';
 import { detectProfile } from '../../src/profiles/registry.js';
 import type { DeviceEvidence, WindowEntry } from '../../src/profiles/types.js';
@@ -231,11 +238,28 @@ export interface PlanWindowProbe {
   readonly probe: WindowProbe;
 }
 
+/**
+ * The 3.x / AES family, as core decides it from what the emulated camera serves (src/profiles/aes.ts).
+ * Measured on a 3.x version only, so no other row's probe gains a read.
+ */
+export interface FamilyProbe {
+  readonly kind: string | null;
+  readonly name: string | null;
+  /** Entropy of the first 8 KiB the bootloader selector served, three decimals; null on a short read. */
+  readonly entropy: string | null;
+  /** Bytes that read returned (8 KiB asked). */
+  readonly bytes: number;
+  /** The served bytes equal the emulated flash image's first 8 KiB: the dump's own ciphertext. */
+  readonly matchesFlash: boolean;
+}
+
 export interface PlanProbe {
   /** What GetFirmwareInfo said, which is what the dump plans from. */
   readonly firmwareVersion: string | null;
   /** The profile the CLI's own evidence would pick, and whether it dumps. */
   readonly profile: string;
+  /** The 3.x / AES family; present on a 3.x version only. */
+  readonly family?: FamilyProbe;
   readonly dumps: boolean;
   readonly table: string;
   readonly windows: readonly PlanWindowProbe[];
@@ -992,9 +1016,39 @@ export async function probeTier1(emu: Emulator, options: ProbeOptions): Promise<
         probe: already ?? (await probeWindow(entry)).probe,
       });
     }
+    /* ---- the 3.x line: the family from the bootloader block (src/profiles/aes.ts) ----
+     * The selector the dump arms for 0x14000000, armed again and its first 8 KiB read, then
+     * compared with the flash image the emulator serves. The corpus boots these parts with a
+     * mocked bootloader (the application is a decrypted image), but the part's flash is the
+     * whole dump, so what the selector serves must be the dump's real ciphertext. */
+    let family: FamilyProbe | undefined;
+    const bootWindow = dumpPlan?.windows.find((w) => w.address === FLASH_BASE);
+    if (parseVersion(running.version ?? undefined)?.major === 3 && dumps && bootWindow) {
+      await recover();
+      await seek.armWindow(bootWindow);
+      const read = await seek.readArmed(64, AES_ENTROPY_BYTES);
+      const truth = new Uint8Array(readFileSync(options.groundTruthPath)).subarray(
+        0,
+        AES_ENTROPY_BYTES,
+      );
+      const entropy = bootloaderEntropy(read.data);
+      const found = threeXFamilyOf({
+        ...(running.version === null ? {} : { firmwareVersion: running.version }),
+        ...(entropy === null ? {} : { bootloaderEntropy: entropy }),
+      });
+      family = {
+        kind: found?.kind ?? null,
+        name: found?.name ?? null,
+        entropy: entropy === null ? null : entropyText(entropy),
+        bytes: read.data.length,
+        matchesFlash:
+          read.data.length === truth.length && read.data.every((byte, i) => byte === truth[i]),
+      };
+    }
     const plan: PlanProbe = {
       firmwareVersion: running.version,
       profile: planProfile.id,
+      ...(family === undefined ? {} : { family }),
       dumps,
       table: dumpPlan?.table ?? 'none: no plan is made without the firmware version',
       windows: planWindows,

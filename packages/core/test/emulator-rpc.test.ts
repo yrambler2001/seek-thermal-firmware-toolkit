@@ -83,6 +83,7 @@ import { InfrastructureDefect, liveEmulatorCount, RowEmulators } from './emulato
 import {
   probeTier1,
   ProbeUnmeasurable,
+  type FamilyProbe,
   type GateProbe,
   type StaleSelectorProbe,
   type Tier1Result,
@@ -211,6 +212,8 @@ function assertIdentityRule(entryId: string, gate: GateProbe | null): void {
 export interface PlanExpectation {
   readonly firmwareVersion: string | null;
   readonly profile: string;
+  /** The 3.x / AES family core names from the served bootloader block; 3.x rows only. */
+  readonly family?: FamilyProbe;
   readonly dumps: boolean;
   readonly table: string;
   readonly windows: number;
@@ -246,6 +249,8 @@ function summarizePlan(result: Tier1Result): PlanExpectation {
   return {
     firmwareVersion: result.plan.firmwareVersion,
     profile: result.plan.profile,
+    /* The 3.x rows only (src/profiles/aes.ts): every other row carries no such key. */
+    ...(result.plan.family === undefined ? {} : { family: result.plan.family }),
     dumps: result.plan.dumps,
     table: result.plan.table,
     windows: result.plan.windows.length,
@@ -343,7 +348,13 @@ function summarize(result: Tier1Result, entry: (typeof ENTRIES)[number]): RpcExp
  */
 function gapReason(error: unknown): string {
   const text = error instanceof Error ? error.message : String(error);
-  return text.replace(/\s*\n\s*/g, ' | ').trim();
+  /* A port is the run's, not the firmware's: the HT-A1's gap once named one (TESTING.md 42.119), so a
+   * re-run moved its row. Ports are written as <port>. */
+  return text
+    .replace(/\s*\n\s*/g, ' | ')
+    .replace(/(127\.0\.0\.1|localhost):\d+/g, '$1:<port>')
+    .replace(/\bport \d+/g, 'port <port>')
+    .trim();
 }
 
 /**
@@ -559,6 +570,8 @@ describe.skipIf(EMU_DIR === null)('emulator RPC surface (tier 1)', () => {
           /* A plan that files bytes under the wrong address is a bug, not a
            * measurement to pin. */
           expect(now.plan.misplaced, 'plan windows serving bytes from another address').toEqual({});
+          /* A 3.x row: the bootloader selector serves the dump's own ciphertext (src/profiles/aes.ts). */
+          if (now.plan.family !== undefined) expect(now.plan.family.matchesFlash).toBe(true);
           assertIdentityRule(entry.id, now.gate);
           assertVersionReadRule(entry.id, now.plan.firmwareVersion, now.staleSelector);
           measured[entry.id] = now;
@@ -613,6 +626,7 @@ describe.skipIf(EMU_DIR === null)('emulator RPC surface (tier 1)', () => {
          * bytes it did not serve fails every row, whatever the pin says. */
         expect(now.plan.misplaced, 'plan windows serving bytes from another address').toEqual({});
         expect(now.plan, "the dump's own plan, measured").toEqual(want.plan);
+        if (now.plan.family !== undefined) expect(now.plan.family.matchesFlash).toBe(true);
 
         /* ---- THE TOOLKIT'S FIRST CONTACT: nothing but agreed reads before
          * identity, and a refusal when identity never comes (sec.11) ---- */
