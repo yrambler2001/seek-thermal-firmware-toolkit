@@ -15786,3 +15786,39 @@ New rows: Seek Scan 3.8.1.24 and custom sensor (HT-201) 3.10.1.25, tier 1: `mode
 - `npm run typecheck`, eslint and prettier on the changed files: clean.
 
 **6. Not done.** The page was not driven in a browser. No real 3.x camera was read by the new code (the bench has none); the entropy figures for real bootloaders are the owner's measurements, and the only real ciphertext this change read is the two corpus dumps through the emulator. The HT-A1 stays a gap until FW-V1 has a boot for it. The CLI's tab map (`seek-fw info`'s Tabs) still has no Seek Scan row, as on `scan-mosaic`. `docs/` was not rebuilt.
+
+### 42.124 Release 2.4.0 prepared: the Windows driver steps that work (composite parent shown and picked), the 3.x cameras as Seek Scan, Mosaic and HTI, the Seek Scan row in `seek-fw info`'s tab map, the CHANGELOG, the phone check on the two new tabs, and the site rebuilt (no hardware, 2026-12-18)
+
+**Summary.** Agent 42.124 (Opus 5.5), on `aes-3x` (worktree `.claude/worktrees/aes-3x`) after `da01ebf` (42.123 and the owner's follow-ups). No camera, J-Link or switch. No tag, push or merge. The Windows driver text is the owner's, confirmed on a Windows machine; the translations are by hand.
+
+**1. The Windows driver steps** [source]. The owner once followed the old steps and they did not work. Zadig hides composite parents unless _Options → Ignore Hubs or Composite Parents_ is unticked, and the old note even named `com.thermal.pir206.1`, which is the `(Interface 1)` entry, while the page claims interface 0 (`core/src/protocol/webusb.ts`). With WinUSB on the composite parent the whole device is WinUSB and Chrome claims interface 0. A single-interface camera (the `CompactPRO FF`) has no Composite Parent entry, so for it the entry named after the camera stays right. The steps now: plug in, open Zadig, tick _Options → List All Devices_, untick _Options → Ignore Hubs or Composite Parents_, pick the entry ending in **(Composite Parent)** if there is one (`PIR206 Thermal Camera (Composite Parent)`), otherwise the one named after the camera, never one ending in _(Interface N)_ nor `iAP Interface`, choose WinUSB, Replace Driver, replug, reload. Four places: `app:platform.windows` (the Info tab's note, with the tested versions and how to give the camera back) and `shared:hint.windows` (the error hint and the run log, without those two sentences) in all 20 languages, the CLI's `WINDOWS_HINT` as three numbered steps, and the README's Windows bullet; `HOW_IT_WORKS.md`'s platform row says the same in short. Zadig's names and suffixes stay English in every language; Device Manager's "Delete driver" is each language's existing term. Pinned by `safety-copy.test.tsx` (the six English sentences), `lib/hints.test.ts` and a new case in the CLI's `errors.test.ts`.
+
+**2. The 3.x cameras** [source]. The owner's wording: `info:tabs.aes.cameras` is "Cameras on 3.x firmware: Seek Scan, Mosaic, HTI." and `info:result.rangeThree` "3.x: the Seek Scan, Mosaic and HTI cameras", in all 20 languages (the names as written). No other user-facing text listed the four (the CLI, README and the AES tab do not); code comments and the CHANGELOG's corpus dump names keep HT-201 and HT-A1. No test pinned the old lists.
+
+**3. The Seek Scan row** [source]. 42.123's leftover: `seek-fw info`'s tab map gets "Seek Scan · seek-fw scan · firmware 3.8.1.24: present a Seek Scan as a Mosaic 206x156 core, and back", between the slots row and the AES row, the order of the web tabs. `camera.test.ts` pins the row.
+
+**4. CHANGELOG** [source]. Unreleased gains the README camera table and the Mosaic 3.10.1.25 frame-rate section, the Windows steps, the 3.x emulator pins as their own line (the HT-A1 a known gap) and the Scan row; the AES tab's line drops "It uses no camera", as the tab did (`da01ebf`).
+
+**5. Phone width** [measured]. `e2e/phone-layout-i18n.e2e.ts` now opens `#/scan` and `#/aes` too (15 states a language). `npm run e2e:phone:i18n`, 20 languages at 360x740: every language fits (no overflow, nothing past the edge); the seven tabs take 5 rows (cs, pl, zh-Hans), 6 or 7 rows (the rest): at this width the strip is one tab a row, and "Dump & decrypt 4.x/Nano, dump 3.x" and the AES tab's name wrap to two lines beside their icon (German and Latvian screenshots read). Long button labels wrap to two lines as before; one Latvian label takes three ("Sākt oriģinālās aparātprogrammatūras atlikšanu atpakaļ"), as before this change. Nothing changed for layout.
+
+**6. Runs** [measured]:
+
+| Run | Result |
+| --- | --- |
+| `npm run typecheck` | clean |
+| `npx vitest run --project web` | 49 files, 606 passed |
+| core by path, `--project core`, the 49 files without "emulator" in their path | 48 passed, 1 skipped (49); 1449 passed, 50 skipped, 326 s |
+| the CLI's offline tests by path (`args`, `camera`, `decrypt`, `errors`, `interrupt`, `output`, `preserve`, `reporter`, `slots`, `surface`, `scan`, `aes-3x`) | 12 files, 362 passed, 1 skipped, 183 s |
+| `npm run e2e:phone:i18n` | 1 passed, 20 languages fit |
+| eslint and `prettier --check` on the changed files | clean |
+| `npm run format:check` | 1 file failed before (`core/test/aes-family.test.ts`, from `d0801bb`), clean after `62079c5` |
+| `npm run lint` | clean |
+| `npm run build:docs` | built, see 7 |
+
+The two emulator pin suites were run on this branch before this entry (79 passed, 42.123) and not again: nothing here touches core.
+
+**7. The site** [measured]. `npm run build:docs`: `docs/index.html` changes only in the main script's hashed name; the main bundle and the 19 locale chunks get new hashed names, each with its source map (40 files removed, 40 added). The built page shows no version, so the build does not depend on the version bump; it carries the new Windows steps and camera lists. No home path in `docs/`.
+
+**8. Not done.** The Windows steps were not run here (no Windows machine); they are the owner's. The `CHANGELOG` 2.1.1 entry about the Windows note is left as released.
+
+**9. Commits** (branch `aes-3x`, not merged, not pushed): `729489a` (the Scan row), `0624c88` (the 3.x camera lists), `223de82` (the Windows steps), `aa580cd` (CHANGELOG), `396ae71` (the phone check on the two tabs), `62079c5` (`aes-family.test.ts` in prettier's form), this entry; then `docs/` and the release commit.
