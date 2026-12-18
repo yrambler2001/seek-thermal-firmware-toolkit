@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Site web',
   'intro.aes':
-    'La boîte à outils des caméras 3.x, dont le chargeur d’amorçage et les emplacements de firmware sont chiffrés en AES. Cet onglet n’utilise aucune caméra.',
+    'La boîte à outils des caméras 3.x, dont le chargeur d’amorçage et les emplacements de firmware sont chiffrés en AES.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 

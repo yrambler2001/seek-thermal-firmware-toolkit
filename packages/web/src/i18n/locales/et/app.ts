@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Veebileht',
   'intro.aes':
-    'Tööriistakomplekt 3.x kaameratele, mille alglaadur ja püsivarapesad on AES-iga krüptitud. See vahekaart ei kasuta kaamerat.',
+    'Tööriistakomplekt 3.x kaameratele, mille alglaadur ja püsivarapesad on AES-iga krüptitud.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermali püsivara — {tab} (WebUSB)',
 

@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Web',
   'intro.aes':
-    'Sada nástrojov pre kamery s 3.x, ktorých zavádzač a sloty firmvéru sú šifrované AES. Táto karta nepoužíva kameru.',
+    'Sada nástrojov pre kamery s 3.x, ktorých zavádzač a sloty firmvéru sú šifrované AES.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmvér Seek Thermal — {tab} (WebUSB)',
 

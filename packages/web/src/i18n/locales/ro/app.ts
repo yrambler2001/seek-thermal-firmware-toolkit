@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Site web',
   'intro.aes':
-    'Setul de instrumente pentru camerele 3.x, al căror bootloader și ale căror sloturi de firmware sunt criptate cu AES. Această filă nu folosește camera.',
+    'Setul de instrumente pentru camerele 3.x, al căror bootloader și ale căror sloturi de firmware sunt criptate cu AES.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 

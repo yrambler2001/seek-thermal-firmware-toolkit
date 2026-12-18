@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Weboldal',
   'intro.aes':
-    'Eszközkészlet a 3.x-es kamerákhoz, amelyek bootloadere és firmware-slotjai AES-sel titkosítottak. Ez a lap nem használ kamerát.',
+    'Eszközkészlet a 3.x-es kamerákhoz, amelyek bootloadere és firmware-slotjai AES-sel titkosítottak.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal firmware – {tab} (WebUSB)',
 

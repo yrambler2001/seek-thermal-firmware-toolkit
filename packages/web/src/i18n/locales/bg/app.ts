@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Уебсайт',
   'intro.aes':
-    'Инструментариумът за камерите с 3.x, чийто буутлоудър и слотове на фърмуера са шифровани с AES. Този раздел не използва камера.',
+    'Инструментариумът за камерите с 3.x, чийто буутлоудър и слотове на фърмуера са шифровани с AES.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Фърмуер на Seek Thermal — {tab} (WebUSB)',
 

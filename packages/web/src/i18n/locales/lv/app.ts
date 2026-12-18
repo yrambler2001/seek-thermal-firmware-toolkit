@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Tīmekļa vietne',
   'intro.aes':
-    'Rīkkopa 3.x kamerām, kuru sāknētājs un aparātprogrammatūras sloti ir šifrēti ar AES. Šī cilne neizmanto kameru.',
+    'Rīkkopa 3.x kamerām, kuru sāknētājs un aparātprogrammatūras sloti ir šifrēti ar AES.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal aparātprogrammatūra — {tab} (WebUSB)',
 

@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Strona',
   'intro.aes':
-    'Zestaw narzędzi dla kamer 3.x, których bootloader i sloty firmware są zaszyfrowane AES. Ta karta nie używa kamery.',
+    'Zestaw narzędzi dla kamer 3.x, których bootloader i sloty firmware są zaszyfrowane AES.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal Firmware — {tab} (WebUSB)',
 

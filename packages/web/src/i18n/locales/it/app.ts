@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Sito web',
   'intro.aes':
-    'Il toolkit per le termocamere 3.x, il cui bootloader e i cui slot del firmware sono cifrati con AES. Questa scheda non usa la termocamera.',
+    'Il toolkit per le termocamere 3.x, il cui bootloader e i cui slot del firmware sono cifrati con AES.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware Seek Thermal — {tab} (WebUSB)',
 

@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Website',
   'intro.aes':
-    'Das Toolkit für die 3.x-Kameras, deren Bootloader und Firmware-Slots AES-verschlüsselt sind. Dieser Reiter verwendet keine Kamera.',
+    'Das Toolkit für die 3.x-Kameras, deren Bootloader und Firmware-Slots AES-verschlüsselt sind.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal Firmware — {tab} (WebUSB)',
 

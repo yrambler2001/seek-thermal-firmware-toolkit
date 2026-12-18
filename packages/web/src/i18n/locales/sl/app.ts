@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Spletna stran',
   'intro.aes':
-    'Zbirka orodij za kamere 3.x, katerih zagonski nalagalnik in reže vdelane programske opreme so šifrirani z AES. Ta zavihek ne uporablja kamere.',
+    'Zbirka orodij za kamere 3.x, katerih zagonski nalagalnik in reže vdelane programske opreme so šifrirani z AES.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Vdelana programska oprema Seek Thermal — {tab} (WebUSB)',
 

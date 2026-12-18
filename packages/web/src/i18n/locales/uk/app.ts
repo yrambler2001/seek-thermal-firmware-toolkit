@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Сайт',
   'intro.aes':
-    'Набір інструментів для камер 3.x, у яких завантажувач і слоти прошивки зашифровано AES. Ця вкладка не використовує камеру.',
+    'Набір інструментів для камер 3.x, у яких завантажувач і слоти прошивки зашифровано AES.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Прошивка Seek Thermal — {tab} (WebUSB)',
 

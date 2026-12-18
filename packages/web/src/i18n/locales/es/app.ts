@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Sitio web',
   'intro.aes':
-    'El kit de herramientas para las cámaras 3.x, cuyo cargador de arranque y ranuras de firmware están cifrados con AES. Esta pestaña no usa ninguna cámara.',
+    'El kit de herramientas para las cámaras 3.x, cuyo cargador de arranque y ranuras de firmware están cifrados con AES.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Firmware de Seek Thermal — {tab} (WebUSB)',
 

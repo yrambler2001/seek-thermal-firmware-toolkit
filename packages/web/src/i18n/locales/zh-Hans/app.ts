@@ -31,8 +31,7 @@ export default {
   'tab.aes': '导出、解密并修补 3.x AES',
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': '网站',
-  'intro.aes':
-    '适用于 3.x 相机的工具：这些相机的引导程序和固件槽位以 AES 加密。此选项卡不使用相机。',
+  'intro.aes': '适用于 3.x 相机的工具：这些相机的引导程序和固件槽位以 AES 加密。',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal 固件 — {tab}（WebUSB）',
 

@@ -32,7 +32,7 @@ export default {
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Svetainė',
   'intro.aes':
-    'Įrankių rinkinys 3.x kameroms, kurių paleidyklė ir mikroprogramos lizdai šifruoti AES. Šis skirtukas kameros nenaudoja.',
+    'Įrankių rinkinys 3.x kameroms, kurių paleidyklė ir mikroprogramos lizdai šifruoti AES.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal mikroprograma — {tab} (WebUSB)',
 

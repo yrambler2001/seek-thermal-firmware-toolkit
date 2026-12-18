@@ -31,8 +31,7 @@ export default {
   'tab.aes': 'Iščitavanje, dešifrovanje i zakrpa 3.x AES',
   /** The AES tab's second link (the first is GitHub). */
   'aes.website': 'Veb-sajt',
-  'intro.aes':
-    'Skup alata za kamere 3.x, čiji su butloader i slotovi firmvera šifrovani AES-om. Ova kartica ne koristi kameru.',
+  'intro.aes': 'Skup alata za kamere 3.x, čiji su butloader i slotovi firmvera šifrovani AES-om.',
   /** The browser tab's title; `{tab}` is one of the labels above. */
   documentTitle: 'Seek Thermal firmver — {tab} (WebUSB)',
 
