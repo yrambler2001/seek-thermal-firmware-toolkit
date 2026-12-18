@@ -502,6 +502,8 @@ describe.skipIf(unavailable !== null)(
           ['v4', '#/v4'],
           ['decrypt', '#/decrypt'],
           ['slots', '#/slots'],
+          ['scan', '#/scan'],
+          ['aes', '#/aes'],
         ] as const) {
           await open(hash);
           if (name === 'info') {
