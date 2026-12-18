@@ -14,10 +14,9 @@ export default {
   /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
   'tabs.aes.does':
     'Посилання на набір інструментів, який знімає дамп, розшифровує і патчить прошивку 3.x, зашифровану AES.',
-  'tabs.aes.cameras':
-    'Камери з прошивкою 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.cameras': 'Камери з прошивкою 3.x: Seek Scan, Mosaic, HTI.',
   'tabs.aes.writes': 'Так.',
-  'result.rangeThree': '3.x: камери Seek Scan, Mosaic 206x156, HT-201 і HT-A1',
+  'result.rangeThree': '3.x: камери Seek Scan, Mosaic і HTI',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':
     'Для цієї камери відкрийте <tab>{tab}</tab>: цей сайт не перевіряє завантажувач і слоти камери 3.x або AES. <dump>{dump}</dump> однаково зберігає простий дамп її флеш-пам’яті.',

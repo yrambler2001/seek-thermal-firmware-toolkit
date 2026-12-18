@@ -14,10 +14,9 @@ export default {
   /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
   'tabs.aes.does':
     'Links to the toolkit that dumps, decrypts and patches the AES-encrypted 3.x firmware.',
-  'tabs.aes.cameras':
-    'Cameras on 3.x firmware: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.cameras': 'Cameras on 3.x firmware: Seek Scan, Mosaic, HTI.',
   'tabs.aes.writes': 'Yes.',
-  'result.rangeThree': '3.x: the Seek Scan, Mosaic 206x156, HT-201 and HT-A1 cameras',
+  'result.rangeThree': '3.x: the Seek Scan, Mosaic and HTI cameras',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':
     'Open <tab>{tab}</tab> for this camera: this site does not check the bootloader or the slots of a 3.x or AES camera. <dump>{dump}</dump> still saves a plain dump of its flash.',

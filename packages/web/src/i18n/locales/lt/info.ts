@@ -14,10 +14,9 @@ export default {
   /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
   'tabs.aes.does':
     'Nuorodos į įrankių rinkinį, kuris nuskaito, iššifruoja ir pataiso AES šifruotą 3.x mikroprogramą.',
-  'tabs.aes.cameras':
-    'Kameros su 3.x mikroprograma: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.cameras': 'Kameros su 3.x mikroprograma: Seek Scan, Mosaic, HTI.',
   'tabs.aes.writes': 'Taip.',
-  'result.rangeThree': '3.x: kameros Seek Scan, Mosaic 206x156, HT-201 ir HT-A1',
+  'result.rangeThree': '3.x: kameros Seek Scan, Mosaic ir HTI',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':
     'Šiai kamerai atverkite <tab>{tab}</tab>: ši svetainė netikrina 3.x ar AES kameros paleidyklės ir lizdų. <dump>{dump}</dump> vis tiek išsaugo paprastą jos atminties išklotinę.',

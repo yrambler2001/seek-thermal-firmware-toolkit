@@ -14,10 +14,9 @@ export default {
   /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
   'tabs.aes.does':
     'Lingid tööriistakomplektile, mis tõmbab, dekrüptib ja paikab AES-iga krüptitud 3.x püsivara.',
-  'tabs.aes.cameras':
-    'Kaamerad püsivaraga 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.cameras': 'Kaamerad püsivaraga 3.x: Seek Scan, Mosaic, HTI.',
   'tabs.aes.writes': 'Jah.',
-  'result.rangeThree': '3.x: kaamerad Seek Scan, Mosaic 206x156, HT-201 ja HT-A1',
+  'result.rangeThree': '3.x: kaamerad Seek Scan, Mosaic ja HTI',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':
     'Avage selle kaamera jaoks <tab>{tab}</tab>: see sait ei kontrolli 3.x- või AES-kaamera alglaadurit ega pesasid. <dump>{dump}</dump> salvestab siiski selle välkmälu lihtsa tõmmise.',

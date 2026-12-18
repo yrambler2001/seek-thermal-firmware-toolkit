@@ -14,10 +14,9 @@ export default {
   /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
   'tabs.aes.does':
     'Odkazy na sadu nástrojů, která vypisuje, dešifruje a upravuje firmware 3.x šifrovaný AES.',
-  'tabs.aes.cameras':
-    'Kamery s firmwarem 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.cameras': 'Kamery s firmwarem 3.x: Seek Scan, Mosaic, HTI.',
   'tabs.aes.writes': 'Ano.',
-  'result.rangeThree': '3.x: kamery Seek Scan, Mosaic 206x156, HT-201 a HT-A1',
+  'result.rangeThree': '3.x: kamery Seek Scan, Mosaic a HTI',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':
     'Pro tuto kameru otevřete <tab>{tab}</tab>: tento web nekontroluje zavaděč ani sloty kamery s 3.x nebo AES. <dump>{dump}</dump> přesto uloží prostý výpis její flash paměti.',

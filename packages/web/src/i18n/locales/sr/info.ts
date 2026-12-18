@@ -14,10 +14,9 @@ export default {
   /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
   'tabs.aes.does':
     'Linkovi ka skupu alata koji iščitava, dešifruje i menja firmver 3.x šifrovan AES-om.',
-  'tabs.aes.cameras':
-    'Kamere sa firmverom 3.x: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.cameras': 'Kamere sa firmverom 3.x: Seek Scan, Mosaic, HTI.',
   'tabs.aes.writes': 'Da.',
-  'result.rangeThree': '3.x: kamere Seek Scan, Mosaic 206x156, HT-201 i HT-A1',
+  'result.rangeThree': '3.x: kamere Seek Scan, Mosaic i HTI',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':
     'Za ovu kameru otvorite <tab>{tab}</tab>: ovaj sajt ne proverava butloader ni slotove kamere 3.x ili AES. <dump>{dump}</dump> i dalje čuva običnu kopiju njenog fleša.',

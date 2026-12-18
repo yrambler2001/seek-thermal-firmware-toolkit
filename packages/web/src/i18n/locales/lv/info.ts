@@ -14,10 +14,9 @@ export default {
   /* The AES tab (Dump & decrypt & patch 3.x AES) and the 3.x cameras (core profiles/aes.ts). */
   'tabs.aes.does':
     'Saites uz rīkkopu, kas nolasa, atšifrē un labo ar AES šifrētu 3.x aparātprogrammatūru.',
-  'tabs.aes.cameras':
-    'Kameras ar 3.x aparātprogrammatūru: Seek Scan, Mosaic 206x156 (3.8.1.24), HT-201, HT-A1.',
+  'tabs.aes.cameras': 'Kameras ar 3.x aparātprogrammatūru: Seek Scan, Mosaic, HTI.',
   'tabs.aes.writes': 'Jā.',
-  'result.rangeThree': '3.x: kameras Seek Scan, Mosaic 206x156, HT-201 un HT-A1',
+  'result.rangeThree': '3.x: kameras Seek Scan, Mosaic un HTI',
   /** `{tab}` is app:tab.aes and `{dump}` app:tab.v4, each a link. */
   'result.openAesTab':
     'Šai kamerai atveriet <tab>{tab}</tab>: šī vietne nepārbauda 3.x vai AES kameras sāknētāju un slotus. <dump>{dump}</dump> tomēr saglabā vienkāršu tās zibatmiņas izmeti.',
