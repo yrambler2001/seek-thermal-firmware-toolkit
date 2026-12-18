@@ -46,14 +46,16 @@ export default {
 
   /*
    * lib/hints: what to do about an error. Shown on the page (a refusal) and
-   * written to the run log in English (tEnglish). Zadig's menu and button names
-   * (Options → List All Devices, Replace Driver), "WinUSB", "udev" and the
-   * rule file stay English: they are what the program and the system show.
+   * written to the run log in English (tEnglish). Zadig's menu, option and
+   * button names (Options → List All Devices, Options → Ignore Hubs or Composite
+   * Parents, Replace Driver), its entry suffixes ((Composite Parent),
+   * (Interface N)), "WinUSB", "udev" and the rule file stay English: they are
+   * what the program and the system show.
    */
   'hint.udev':
     'On Linux the camera needs a udev rule before the browser can open it:\n\n{rule}\n\nThen unplug and replug the camera. Snap and Flatpak Chromium builds are often sandboxed away from raw USB devices; the .deb or .rpm build is the reliable one.',
   'hint.windows':
-    'Windows needs the WinUSB driver bound to the camera before any browser can reach it. Use Zadig (https://zadig.akeo.ie/): Options → List All Devices, pick the entry named after your camera — for example "CompactPRO FF" — choose WinUSB, and click Replace Driver.',
+    'Windows needs the WinUSB driver bound to the camera before any browser can reach it. Plug the camera in and open Zadig (https://zadig.akeo.ie/). Tick Options → List All Devices and untick Options → Ignore Hubs or Composite Parents. Pick your camera\'s own entry: the one ending in (Composite Parent) if there is one, for example "PIR206 Thermal Camera (Composite Parent)", otherwise the one named after your camera, for example "CompactPRO FF". Don\'t pick an entry ending in (Interface N), such as "com.thermal.pir206.1 (Interface 1)", or "iAP Interface". Choose WinUSB and click Replace Driver, then unplug and replug the camera and reload the page.',
   'hint.holding':
     'Another program or a system driver is holding the camera — only one process can hold the USB interface at a time. Quit anything else that talks to it, then unplug and replug the camera.',
   'hint.recipientFallback':

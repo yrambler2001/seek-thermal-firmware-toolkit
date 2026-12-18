@@ -54,7 +54,7 @@ export default {
   'hint.udev':
     'Operētājsistēmā Linux kamerai ir vajadzīgs udev noteikums, pirms pārlūkprogramma to var atvērt:\n\n{rule}\n\nPēc tam atvienojiet kameru un pievienojiet atkal. Snap un Flatpak Chromium būvējumi bieži ir smilškastē nošķirti no tiešas piekļuves USB ierīcēm; uzticams ir .deb vai .rpm būvējums.',
   'hint.windows':
-    'Operētājsistēmā Windows kamerai ir jāpiesaista WinUSB draiveris, pirms jebkura pārlūkprogramma tai var piekļūt. Izmantojiet Zadig (https://zadig.akeo.ie/): Options → List All Devices, izvēlieties ierakstu, kas nosaukts jūsu kameras vārdā, — piemēram, „CompactPRO FF“ —, izvēlieties WinUSB un noklikšķiniet uz Replace Driver.',
+    'Operētājsistēmā Windows kamerai ir jāpiesaista WinUSB draiveris, pirms jebkura pārlūkprogramma tai var piekļūt. Pievienojiet kameru un atveriet Zadig (https://zadig.akeo.ie/). Atzīmējiet Options → List All Devices un noņemiet atzīmi no Options → Ignore Hubs or Composite Parents. Izvēlieties jūsu kameras pašas ierakstu: to, kas beidzas ar (Composite Parent), ja tāds ir, piemēram, „PIR206 Thermal Camera (Composite Parent)“, citādi ierakstu, kas nosaukts jūsu kameras vārdā, piemēram, „CompactPRO FF“. Neizvēlieties ierakstu, kas beidzas ar (Interface N), piemēram, „com.thermal.pir206.1 (Interface 1)“, un arī ne „iAP Interface“. Izvēlieties WinUSB un noklikšķiniet uz Replace Driver, pēc tam atvienojiet un atkal pievienojiet kameru un pārlādējiet lapu.',
   'hint.holding':
     'Kameru tur cita programma vai sistēmas draiveris — USB saskarni vienlaikus var turēt tikai viens process. Aizveriet visu pārējo, kas ar to sazinās, pēc tam atvienojiet kameru un pievienojiet atkal.',
   'hint.recipientFallback':

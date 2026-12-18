@@ -58,7 +58,7 @@ export default {
   'hint.udev':
     'Em Linux, a câmara precisa de uma regra udev antes de o browser a poder abrir:\n\n{rule}\n\nDepois, desconecte a câmara e volte a conectá-la. As versões Snap e Flatpak do Chromium ficam muitas vezes isoladas dos dispositivos USB; a versão .deb ou .rpm é a fiável.',
   'hint.windows':
-    'O Windows precisa de ter o controlador WinUSB associado à câmara antes de qualquer browser lhe conseguir aceder. Use o Zadig (https://zadig.akeo.ie/): Options → List All Devices, escolha a entrada com o nome da sua câmara — por exemplo «CompactPRO FF» —, selecione WinUSB e clique em Replace Driver.',
+    'O Windows precisa de ter o controlador WinUSB associado à câmara antes de qualquer browser lhe conseguir aceder. Ligue a câmara e abra o Zadig (https://zadig.akeo.ie/). Marque Options → List All Devices e desmarque Options → Ignore Hubs or Composite Parents. Escolha a entrada própria da sua câmara: a que termina em (Composite Parent), se existir, por exemplo «PIR206 Thermal Camera (Composite Parent)», senão a que tem o nome da sua câmara, por exemplo «CompactPRO FF». Não escolha uma entrada que termine em (Interface N), como «com.thermal.pir206.1 (Interface 1)», nem «iAP Interface». Selecione WinUSB e clique em Replace Driver; depois desligue e volte a ligar a câmara e recarregue a página.',
   'hint.holding':
     'Outro programa ou um controlador do sistema está a ocupar a câmara — só um processo de cada vez pode ocupar a interface USB. Feche tudo o que comunica com ela e depois desconecte a câmara e volte a conectá-la.',
   'hint.recipientFallback':

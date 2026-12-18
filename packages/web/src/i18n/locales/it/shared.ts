@@ -54,7 +54,7 @@ export default {
   'hint.udev':
     'Su Linux la termocamera ha bisogno di una regola udev prima che il browser possa aprirla:\n\n{rule}\n\nPoi scollega e ricollega la termocamera. Le build di Chromium in Snap e Flatpak sono spesso isolate dai dispositivi USB grezzi; la build .deb o .rpm è quella affidabile.',
   'hint.windows':
-    'Windows ha bisogno del driver WinUSB associato alla termocamera prima che un browser possa raggiungerla. Usa Zadig (https://zadig.akeo.ie/): Options → List All Devices, scegli la voce che porta il nome della tua termocamera, per esempio «CompactPRO FF», scegli WinUSB e fai clic su Replace Driver.',
+    'Windows ha bisogno del driver WinUSB associato alla termocamera prima che un browser possa raggiungerla. Collega la termocamera e apri Zadig (https://zadig.akeo.ie/). Spunta Options → List All Devices e togli la spunta da Options → Ignore Hubs or Composite Parents. Scegli la voce propria della tua termocamera: quella che finisce con (Composite Parent), se c’è, per esempio «PIR206 Thermal Camera (Composite Parent)», altrimenti quella che porta il nome della tua termocamera, per esempio «CompactPRO FF». Non scegliere una voce che finisce con (Interface N), come «com.thermal.pir206.1 (Interface 1)», né «iAP Interface». Scegli WinUSB e fai clic su Replace Driver, poi scollega e ricollega la termocamera e ricarica la pagina.',
   'hint.holding':
     'Un altro programma o un driver di sistema sta tenendo occupata la termocamera: un solo processo alla volta può tenere l’interfaccia USB. Chiudi qualsiasi altro programma che la stia usando, poi scollega e ricollega la termocamera.',
   'hint.recipientFallback':

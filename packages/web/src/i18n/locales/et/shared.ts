@@ -53,7 +53,7 @@ export default {
   'hint.udev':
     'Linuxis vajab kaamera udev-reeglit, enne kui brauser selle avada saab:\n\n{rule}\n\nSeejärel eemaldage kaamera ja ühendage uuesti. Snapi ja Flatpaki Chromiumi järgud on toorestest USB-seadmetest sageli liivakastiga eraldatud; usaldusväärne on .deb- või .rpm-järk.',
   'hint.windows':
-    'Windowsis peab kaameraga olema seotud WinUSB-draiver, enne kui ükski brauser sellele ligi pääseb. Kasutage programmi Zadig (https://zadig.akeo.ie/): Options → List All Devices, valige kirje, mis kannab teie kaamera nime — näiteks „CompactPRO FF“ —, valige WinUSB ja klõpsake Replace Driver.',
+    'Windowsis peab kaameraga olema seotud WinUSB-draiver, enne kui ükski brauser sellele ligi pääseb. Ühendage kaamera ja avage programm Zadig (https://zadig.akeo.ie/). Märkige Options → List All Devices ja eemaldage märge valikult Options → Ignore Hubs or Composite Parents. Valige teie kaamera enda kirje: see, mis lõpeb osaga (Composite Parent), kui selline on, näiteks „PIR206 Thermal Camera (Composite Parent)“, muidu kirje, mis kannab teie kaamera nime, näiteks „CompactPRO FF“. Ärge valige kirjet, mis lõpeb osaga (Interface N), näiteks „com.thermal.pir206.1 (Interface 1)“, ega kirjet „iAP Interface“. Valige WinUSB ja klõpsake Replace Driver, seejärel eemaldage kaamera, ühendage see uuesti ja laadige leht uuesti.',
   'hint.holding':
     'Kaamerat hoiab mõni teine programm või süsteemidraiver — USB-liidest saab korraga hoida ainult üks protsess. Sulgege kõik muu, mis kaameraga suhtleb, seejärel eemaldage kaamera ja ühendage uuesti.',
   'hint.recipientFallback':

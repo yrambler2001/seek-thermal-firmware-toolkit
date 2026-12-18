@@ -53,7 +53,7 @@ export default {
   'hint.udev':
     'Linuxon a kamerához udev-szabály kell, mielőtt a böngésző megnyithatná:\n\n{rule}\n\nEzután húzza ki és dugja vissza a kamerát. A Snap és a Flatpak Chromium-csomagok gyakran el vannak zárva a nyers USB-eszközöktől; a .deb vagy az .rpm csomag a megbízható.',
   'hint.windows':
-    'Windowson a WinUSB illesztőprogramot kell a kamerához rendelni, mielőtt bármely böngésző elérhetné. Használja a Zadig programot (https://zadig.akeo.ie/): Options → List All Devices, válassza a kamerájáról elnevezett bejegyzést – például „CompactPRO FF” –, válassza a WinUSB-t, és kattintson a Replace Driver gombra.',
+    'Windowson a WinUSB illesztőprogramot kell a kamerához rendelni, mielőtt bármely böngésző elérhetné. Csatlakoztassa a kamerát, és nyissa meg a Zadig programot (https://zadig.akeo.ie/). Jelölje be az Options → List All Devices menüpontot, és szüntesse meg az Options → Ignore Hubs or Composite Parents jelölését. Válassza a kamerája saját bejegyzését: a (Composite Parent) végűt, ha van ilyen, például „PIR206 Thermal Camera (Composite Parent)”, különben a kamerájáról elnevezett bejegyzést, például „CompactPRO FF”. Ne válasszon (Interface N) végű bejegyzést, mint a „com.thermal.pir206.1 (Interface 1)”, és az „iAP Interface” bejegyzést se. Válassza a WinUSB-t, és kattintson a Replace Driver gombra, majd húzza ki és dugja vissza a kamerát, és töltse újra az oldalt.',
   'hint.holding':
     'Egy másik program vagy egy rendszer-illesztőprogram foglalja a kamerát – az USB-interfészt egyszerre csak egy folyamat foglalhatja le. Lépjen ki minden mással, ami kommunikál vele, majd húzza ki és dugja vissza a kamerát.',
   'hint.recipientFallback':

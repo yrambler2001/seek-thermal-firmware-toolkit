@@ -81,8 +81,15 @@ export const UDEV_HINT =
   'Then unplug and replug the camera.';
 
 export const WINDOWS_HINT =
-  'On Windows the camera needs the WinUSB driver bound to it with Zadig ' +
-  '(https://zadig.akeo.ie/) — pick the entry named after your camera, e.g. "CompactPRO FF".';
+  'On Windows the camera needs the WinUSB driver bound to it with Zadig (https://zadig.akeo.ie/):\n' +
+  '\n' +
+  '  1. Tick Options → List All Devices and untick Options → Ignore Hubs or Composite Parents.\n' +
+  "  2. Pick the camera's entry ending in (Composite Parent) if there is one, e.g.\n" +
+  '     "PIR206 Thermal Camera (Composite Parent)", otherwise the one named after the camera,\n' +
+  '     e.g. "CompactPRO FF". Never an entry ending in (Interface N), nor "iAP Interface".\n' +
+  '  3. Choose WinUSB and click Replace Driver.\n' +
+  '\n' +
+  'Then unplug and replug the camera.';
 
 /** The platform-specific "you probably cannot open the device" advice. */
 export function permissionHint(platform: string): string {

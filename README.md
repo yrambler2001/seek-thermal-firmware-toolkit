@@ -464,7 +464,7 @@ node packages/cli/dist/bin.js --help
 
 Reading a camera needs WebUSB: Chrome, Edge or another Chromium browser. On macOS it works out of the box, with no driver install and no admin rights. On Android it works in Chrome for Android with a USB-OTG cable, provided the phone can supply bus power to the camera. Safari, Firefox and every browser on iPhone and iPad have no WebUSB; they can still decrypt a file on the Decrypt File/Slot tab.
 
-- **Windows:** Windows needs the WinUSB driver bound to the camera before any browser can reach it. Use [Zadig](https://zadig.akeo.ie/): Options → List All Devices, pick the entry named after your camera — for example "CompactPRO FF" — choose WinUSB, and click Replace Driver.
+- **Windows:** Windows needs the WinUSB driver bound to the camera before any browser can reach it. Plug the camera in and open [Zadig](https://zadig.akeo.ie/). Tick _Options → List All Devices_ and untick _Options → Ignore Hubs or Composite Parents_. Pick your camera's own entry: the one ending in **(Composite Parent)** if there is one, for example `PIR206 Thermal Camera (Composite Parent)`, otherwise the one named after your camera, for example `CompactPRO FF`. Don't pick an entry ending in _(Interface N)_, such as `com.thermal.pir206.1 (Interface 1)`, or `iAP Interface`. Choose **WinUSB** and click **Replace Driver**, then unplug and replug the camera and reload the page. Tested with WinUSB 4.0.0 and 6.1.7600. To give the camera back to the vendor software, uninstall it in Device Manager with _Delete driver_, then replug.
 - **Linux:** the camera needs a udev rule before the browser or the CLI can open it:
 
   ```

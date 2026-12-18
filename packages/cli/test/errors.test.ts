@@ -10,7 +10,14 @@ import { describe, expect, it } from 'vitest';
 import { parseCli, type CommandContext } from '../src/cli.js';
 import { decryptCommand } from '../src/commands/decrypt.js';
 import { slotsCommand } from '../src/commands/slots.js';
-import { CliError, EXIT_FAILED, EXIT_USAGE, UsageError, describeError } from '../src/errors.js';
+import {
+  CliError,
+  EXIT_FAILED,
+  EXIT_USAGE,
+  UsageError,
+  describeError,
+  permissionHint,
+} from '../src/errors.js';
 import { TerminalReporter } from '../src/reporter.js';
 import { MemorySink } from '../src/sink.js';
 import { testIo } from './helpers.js';
@@ -81,5 +88,19 @@ describe('the commands that raise cli/usage themselves', () => {
     const fromSlots = await refusal(slotsCommand(contextWithoutArguments()));
     expect(fromSlots.code).toBe('cli/usage');
     expect(fromSlots.exitCode).toBe(EXIT_USAGE);
+  });
+});
+
+describe('the Windows driver steps', () => {
+  /* Zadig hides composite parents by default, and an (Interface N) entry is the wrong one: the
+   * steps confirmed on a Windows machine, the same as the page's. */
+  it('shows composite parents, picks the (Composite Parent) entry and never an (Interface N) one', () => {
+    const hint = permissionHint('win32');
+    expect(hint).toContain('zadig.akeo.ie');
+    expect(hint).toContain('untick Options → Ignore Hubs or Composite Parents');
+    expect(hint).toContain('"PIR206 Thermal Camera (Composite Parent)"');
+    expect(hint).toContain('"CompactPRO FF"');
+    expect(hint).toContain('Never an entry ending in (Interface N)');
+    expect(hint).toContain('Choose WinUSB and click Replace Driver.');
   });
 });

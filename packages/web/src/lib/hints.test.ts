@@ -39,6 +39,13 @@ describe('permissionHint', () => {
     expect(permissionHint(LINUX)).toContain('70-seek-thermal.rules');
     expect(permissionHint(LINUX)).toContain('idVendor}=="289d"');
     expect(permissionHint(WINDOWS)).toContain('zadig.akeo.ie');
+    /* Zadig hides composite parents by default, and an (Interface N) entry is not the one the
+     * page claims: the steps confirmed on a Windows machine. */
+    expect(permissionHint(WINDOWS)).toContain(
+      'Tick Options → List All Devices and untick Options → Ignore Hubs or Composite Parents.',
+    );
+    expect(permissionHint(WINDOWS)).toContain('"PIR206 Thermal Camera (Composite Parent)"');
+    expect(permissionHint(WINDOWS)).toContain("Don't pick an entry ending in (Interface N)");
     expect(permissionHint(MAC)).toContain('only one process can hold the USB interface');
   });
 

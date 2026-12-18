@@ -60,7 +60,7 @@ export default {
   'hint.udev':
     'V Linuxu kamera potrebuje pravilo udev, preden jo lahko brskalnik odpre:\n\n{rule}\n\nNato kamero odklopite in znova priklopite. Različice Chromiuma iz paketov Snap in Flatpak so pogosto v peskovniku brez dostopa do surovih naprav USB; zanesljiva je različica .deb ali .rpm.',
   'hint.windows':
-    'Windows potrebuje gonilnik WinUSB, vezan na kamero, preden jo lahko doseže kateri koli brskalnik. Uporabite Zadig (https://zadig.akeo.ie/): Options → List All Devices, izberite vnos, poimenovan po vaši kameri — na primer „CompactPRO FF“ — izberite WinUSB in kliknite Replace Driver.',
+    'Windows potrebuje gonilnik WinUSB, vezan na kamero, preden jo lahko doseže kateri koli brskalnik. Priklopite kamero in odprite Zadig (https://zadig.akeo.ie/). Označite Options → List All Devices in počistite Options → Ignore Hubs or Composite Parents. Izberite lastni vnos svoje kamere: tistega, ki se konča z (Composite Parent), če obstaja, na primer „PIR206 Thermal Camera (Composite Parent)“, sicer vnos, poimenovan po vaši kameri, na primer „CompactPRO FF“. Ne izberite vnosa, ki se konča z (Interface N), kot je „com.thermal.pir206.1 (Interface 1)“, niti vnosa „iAP Interface“. Izberite WinUSB in kliknite Replace Driver, nato kamero odklopite in znova priklopite ter znova naložite stran.',
   'hint.holding':
     'Kamero zaseda drug program ali sistemski gonilnik — vmesnik USB lahko hkrati zaseda le en proces. Zaprite vse drugo, kar komunicira z njo, nato kamero odklopite in znova priklopite.',
   'hint.recipientFallback':

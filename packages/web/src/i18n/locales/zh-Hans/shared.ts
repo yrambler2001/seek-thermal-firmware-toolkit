@@ -49,7 +49,7 @@ export default {
   'hint.udev':
     '在 Linux 上，相机需要一条 udev 规则，浏览器才能打开它：\n\n{rule}\n\n然后拔下相机再重新插上。Snap 和 Flatpak 版的 Chromium 常被沙盒隔离，无法访问原始 USB 设备；.deb 或 .rpm 版才可靠。',
   'hint.windows':
-    'Windows 需要先为相机绑定 WinUSB 驱动，浏览器才能访问它。使用 Zadig（https://zadig.akeo.ie/）：Options → List All Devices，选择以你的相机命名的条目——例如“CompactPRO FF”——选择 WinUSB，然后点击 Replace Driver。',
+    'Windows 需要先为相机绑定 WinUSB 驱动，浏览器才能访问它。插上相机，打开 Zadig（https://zadig.akeo.ie/）。勾选 Options → List All Devices，并取消勾选 Options → Ignore Hubs or Composite Parents。选择相机本身的条目：如果有以 (Composite Parent) 结尾的条目，就选它，例如 “PIR206 Thermal Camera (Composite Parent)”；否则选以你的相机命名的条目，例如 “CompactPRO FF”。不要选择以 (Interface N) 结尾的条目（例如 “com.thermal.pir206.1 (Interface 1)”），也不要选择 “iAP Interface”。选择 WinUSB 并点击 Replace Driver，然后拔下相机再重新插上，并重新加载页面。',
   'hint.holding':
     '另一个程序或系统驱动正在占用相机——同一时间只能有一个进程占用 USB 接口。请退出其他与它通信的程序，然后拔下相机再重新插上。',
   'hint.recipientFallback': '或者在读取选项中把 recipient 设为“device”，这样不需要占用接口。',

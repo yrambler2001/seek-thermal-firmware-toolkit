@@ -97,9 +97,11 @@ export default {
     "Any Seek Thermal device is offered (USB vendor `{vendor}`) — Compact, Compact PRO, Nano and so on. Pick yours in the browser's device chooser.",
 
   /* ---- platform notes (PlatformNotes.tsx) ----
-   * Zadig has an English-only interface: keep its menu and button names
-   * (Options → List All Devices, Replace Driver, WinUSB) in English. Device
-   * Manager's own names follow Windows' language. */
+   * Zadig has an English-only interface: keep its menu, option and button
+   * names (Options → List All Devices, Options → Ignore Hubs or Composite
+   * Parents, Replace Driver, WinUSB) and the suffixes it puts on entries
+   * ((Composite Parent), (Interface N)) in English. Device Manager's own names
+   * follow Windows' language. */
   'platform.title': 'Platform notes',
   'platform.macos':
     'Works out of the box in Chrome, Edge or any Chromium browser. No driver install, no admin rights. Quit any other program that is already talking to the camera first — only one process can hold the USB interface at a time.',
@@ -108,7 +110,7 @@ export default {
     'Snap and Flatpak Chromium builds are often sandboxed away from raw USB devices; the `.deb` or `.rpm` build is the reliable one.',
   /** `<zadig>…</zadig>` becomes the link to zadig.akeo.ie. */
   'platform.windows':
-    'Windows needs the WinUSB driver bound to the camera before any browser can reach it. Use <zadig>Zadig</zadig>: *Options → List All Devices*, then in the dropdown pick the entry named after your camera — for example `CompactPRO FF`, `PIR206 Thermal Camera` or `com.thermal.pir206.1` — choose **WinUSB** as the driver, and click Replace Driver. Do not pick the entry named `iAP Interface`. Tested with WinUSB 4.0.0 and 6.1.7600. This takes the device away from the vendor software until you revert it in Device Manager (*Uninstall device → Delete driver*, then replug).',
+    "Windows needs the WinUSB driver bound to the camera before any browser can reach it. Plug the camera in and open <zadig>Zadig</zadig>. Tick *Options → List All Devices* and untick *Options → Ignore Hubs or Composite Parents*. Pick your camera's own entry: the one ending in **(Composite Parent)** if there is one, for example `PIR206 Thermal Camera (Composite Parent)`, otherwise the one named after your camera, for example `CompactPRO FF`. Don't pick an entry ending in *(Interface N)*, such as `com.thermal.pir206.1 (Interface 1)`, or `iAP Interface`. Choose **WinUSB** and click **Replace Driver**, then unplug and replug the camera and reload the page. Tested with WinUSB 4.0.0 and 6.1.7600. To give the camera back to the vendor software, uninstall it in Device Manager with *Delete driver*, then replug.",
   'platform.android':
     'Works in Chrome for Android with a USB-OTG cable, provided the phone can supply bus power to the camera. Android grants USB access through its own permission dialog. The download lands in your Downloads folder like any other file.',
   'platform.ios.name': 'iPhone and iPad',

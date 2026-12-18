@@ -295,7 +295,7 @@ The page keeps one flag for the camera, so once one tab has sent the token, ever
 | --- | --- | --- |
 | **macOS** | Works out of the box in Chrome/Edge/Chromium. No driver, no admin rights. | yes |
 | **Linux** | Needs a one-line udev rule ([README](README.md#browser-and-platform-support)). | yes |
-| **Windows** | Needs WinUSB bound to the camera, via [Zadig](https://zadig.akeo.ie/) — pick the entry named after your camera, e.g. `CompactPRO FF`. | yes |
+| **Windows** | Needs WinUSB bound to the camera, via [Zadig](https://zadig.akeo.ie/): with Options → List All Devices ticked and Options → Ignore Hubs or Composite Parents unticked, pick the camera's `(Composite Parent)` entry if there is one, e.g. `PIR206 Thermal Camera (Composite Parent)`, otherwise the entry named after the camera, e.g. `CompactPRO FF`; never an `(Interface N)` entry. | yes |
 | **Android** | Works in Chrome with a USB-OTG cable, if the phone can power the camera. | yes |
 | **iPhone / iPad** | **Not possible.** See below. | yes |
 | **Firefox / Safari** | Not possible — no WebUSB. | yes |
