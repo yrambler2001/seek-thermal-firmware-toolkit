@@ -1024,6 +1024,122 @@ export const FPS_PATCH_TABLE: readonly FpsPatchSource[] = [
     },
     sibling: null,
   },
+  {
+    // nano_300-44.27.3.10-to27-latearm. Stage 1 (E1-E5, the entry nano_300-44.27.3.10-to27) plus the
+    // two-block late arm (docs/NANO300_LATE_ARM.md). The stock image captures every sensor frame (27.02
+    // Hz), but arms a frame only when the host's request (0x53) has arrived by the frame's first block,
+    // about 1.3 ms after the previous frame's end: a host that is later gets every other frame (13.46 fps
+    // on a camera); an early request tears the stream down; a TD-ring drop leaks a capture slot, and 16
+    // leaks freeze the camera. Stage 1 fixes the last two, the late arm widens the window to about 4 ms (to
+    // 2.5-3 ms after the Mac host has the last piece, measured). Measured on a camera with stage 1 + the
+    // late arm written into RAM over a stock flash (not this flash image), 2026-12-19: a synchronous Mac
+    // host gets every frame up to a 2.5 ms request delay (stage 1 alone: 0 ms; 26.93 fps at 0-2.5 ms, 13.46
+    // from 3.5 ms); Seek's seekview 13.3 -> 24.1 frames/s; on a Pixel over 240 s, Seek Nano 1.5.0 26.00 fps
+    // (stock 23.9) and the apk-patches fast-read build 26.13 fps (stock 23.75). The camera's own ceiling is
+    // about 26.05 fps, not 26.93: it never publishes about 3.3 % of sensor periods (the shutter/FFC
+    // programme), so 26 is the rate the toolkit names. A mixed-host soak froze stock in 2 minutes; stage 1
+    // ran 29 sessions with no freeze. HOST REQUIREMENTS: never resend a request after a read timeout (every
+    // request now adds a credit; reset the stream instead); queue the frame's reads before sending its
+    // request (a frame armed late at block 2 has used 3 of the 6 capture buffers, so the host must read
+    // within about 4 ms or the frame tears, junk from piece 4-24); resync on the frame header (the first
+    // piece has w0 1401, w3 0, w6 15000, w1 == w4). A host whose 26-piece count slips is no longer
+    // realigned by the stock teardown: its next request is banked and it stays misaligned (apk-patches
+    // 570e110, after about 30 s). Known good: Seek Nano 1.5.0 and apk-patches with the fast read (105ba09).
+    // The flash image (2b86b002, adjust word 0xEAA32167) is not yet run on a camera, and it is not the
+    // final one: E6 (start clear) joins it. Emulator: emu/nano300_latearm_tests.py (and nano300_latearm.py
+    // --selftest).
+    id: 'nano_300-44.27.3.10-to27-latearm',
+    family: 'nano_300',
+    version: '44.27.3.10',
+    fromHz: 13,
+    targetHz: 27,
+    stockSha256: '31f1ed53342e575edc88aada1b201a77ee82dcba6691cb58f7dee8d5ac951da9',
+    patchedSha256: '2b86b00266ec62a5147f6663be57b81787c5ac74f27c296d72e68ac646ea255f',
+    length: 44776,
+    edits: [
+      // E5 (stage 1), the credit decrement in usb_stream_frame_complete (runtime 0x10000C5C..6B) saturates
+      // at 0. Stock: cmp.w r4,#260 | itttt eq | ldreq r2,=0x1000C704 (the credit) | ldreq r3,[r2] | addeq.w
+      // r3,r3,#-1 | streq r3,[r2]. New: cmp.w r4,#260 | bne.n (the pop) | ldr r2,[pc,#12] (the same
+      // literal) | ldr r3,[r2] | subs r3,#1 | it ge | strge r3,[r2]: a frame's last piece takes one credit,
+      // only from 1 or more. Without it a frame armed on the previous frame's credit took the credit to -1,
+      // and every frame was then armed with no request (docs/NANO300_STREAM_PATCH.md sec. 2.4). 6 bytes
+      // differ.
+      {
+        offset: 0xc5c,
+        before: 'b4f5827f01bf034a136803f1ff331360',
+        after: 'b4f5827f04d1034a1368013ba8bf1360',
+      },
+      // E1 (stage 1), cmd_ImageData's credit path (runtime 0x10004000..11). Stock: bl 0x10005FB8 (runs the
+      // queued PendSV jobs inside the USB IRQ) | ldr r3,=0x1000C704 | ldr r0,[r3] | cbnz r0 (a request
+      // while the credit is non-zero: the stream teardown) | ldr r2,[r3] | adds r2,#1 | str r2,[r3] | b.n
+      // 0x1000403C. New: ldr r3,[pc,#0x58] (the same literal) | ldr r2,[r3] | movs r0,#0 (accepted) | cmp
+      // r2,#0 | it lt | movlt r2,#0 | adds r2,#1 | str r2,[r3] | b.n 0x1000403C: every request adds one
+      // credit (a negative one is first clamped to 0); no PendSV jobs in the USB IRQ, no teardown. The
+      // camera still arms a frame only on a request, so it never runs ahead of the host.
+      {
+        offset: 0x4000,
+        before: '01f0daff154b186818b91a6801321a6014e0',
+        after: '164b1a680020002ab8bf002201321a6014e0',
+      },
+      // E3 (stage 1), the slot-release stub in the teardown block E1 leaves unreachable (runtime
+      // 0x10004012..33), entered from E4 with usb_ep_submit_td's registers: if the stream TD ring has room,
+      // the stock submit path (b.w 0x10004862); else basepri_release, and when the dropped piece's callback
+      // is usb_stream_frame_complete (0x10000C45), call it (blx r9 with the TD and its capture-ring slot),
+      // so the slot and channel are released and a frame's last piece still takes its credit; then pop.w
+      // {r3-r11,pc}.
+      {
+        offset: 0x4012,
+        before: '114c206800f0e9fc78b1104a20681378012123f00103137000f0e5fc0420fcf734fc',
+        after: '1b0701d100f024bc02f0b9fd044b994502d120463946c847bde8f88f0000450c0010',
+      },
+      // E2 (stage 1), the EP1 completion dispatch (usb_ep_complete_1, runtime 0x100043E4): ldr.w
+      // r2,[r0,#0x73C] -> ldr.w r2,[r0,#0x3A4]. It reads the completing TD's own flag (the EP1 queue's
+      // active TD) instead of the EP2 queue's, so a stream TD's callback runs at once in the USB IRQ
+      // instead of being queued to PendSV.
+      { offset: 0x43e4, before: '3c27', after: 'a423' },
+      // E4 (stage 1), usb_ep_submit_td's ring-full test (runtime 0x10004856): lsls r3,r3,#28 | beq
+      // 0x10004862 -> b.w 0x10004012 (E3, which repeats the test). A full stream TD ring no longer leaks
+      // the dropped piece's capture-ring slot (16 such leaks froze the stock camera until reset).
+      { offset: 0x4856, before: '1b0703d0', after: 'fff7dcbb' },
+      // The late arm's code (emu/nano300_latearm.S linked at 0x10000114 by emu/nano300_latearm.py), 220
+      // bytes in the vector table's padding (image +0x114..+0x1EF of the 236 zero bytes past the 69th
+      // vector, referenced by nothing): la_block (S3), release, forget, late, tramp (the handler's own
+      // armed-block tail at 0x10000AAE), la_hold0 (S1), la_rel (S2), the literals 0x1000AF24 (flags14),
+      // 0x1000C704 (the credit), 0x1000C268 (the stream endpoint), and the state words n, held[0], held[1]
+      // (zero). A block 0 that finds no credit with the stream endpoint idle is held instead of released,
+      // and so is block 1; a request counted by block 1's or block 2's handler arms the frame then (the
+      // held blocks finish through the stock armed-block code, oldest first, with their own capture times);
+      // otherwise they are released and the frame is what stage 1 makes of it. The request window grows
+      // from about 1.3 ms to about 4 ms after the previous frame's end.
+      {
+        offset: 0x114,
+        before:
+          '00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
+        after:
+          'f8b501f02df932a52f6816b3afb155f82700d0e903121144b1421ad1a06868b128490878402809d127480068002813dc022f03d0ac6002202860f8bd0020286055f8040f0021002201f00af9013ff7d1f8bd00202860f8bd002008702860087940f00100087155f8040f00f003f8013ff9d1f8bd2de9ff470446124dd4e9031201eb020a00f089bc5fb12879c00708d40e48006890f8900318b90da04460012101602b46402270472046002108a31a682ab153f82230a34208bf0ef1040e00227047000024af001004c7001068c20010000000000000000000000000',
+      },
+      // Late arm S3, usb_stream_handler (runtime 0x100009C4), every block: bl 0x10001374
+      // (set_callback(td,3,1)) -> bl 0x10000114 (la_block, which makes that call first): block 0 clears the
+      // hold; at block 1 or 2 of a held frame, credit > 0 arms it late, else block 1 is held too and block
+      // 2 releases both.
+      { offset: 0x9c4, before: '00f0d6fc', after: 'fff7a6fb' },
+      // Late arm S2 (runtime 0x10000B52), before an unarmed block's release: mov r1,r2; mov r0,r4 -> bl
+      // 0x100001BC (la_rel): a held block skips the release, any other block is released as stock.
+      { offset: 0xb52, before: '11462046', after: 'fff733fb' },
+      // Late arm S1 (runtime 0x10000BF0), block 0 with no credit: ldr r3,=0x1000AF24; movs r2,#0x40 -> bl
+      // 0x1000019C (la_hold0): hold the block in an imaging mode with the frame unarmed and the stream
+      // endpoint idle; it returns the same r3 and r2, so stock still marks the frame 0x40 (unarmed) until a
+      // late arm.
+      { offset: 0xbf0, before: '084b4022', after: 'fff7d4fa' },
+    ],
+    row: {
+      label:
+        "the USB stream code: stage 1's four sites (the credit decrement +0x0C5C, cmd_ImageData and the teardown block +0x4000..+0x4033, the EP1 completion dispatch +0x43E4, the TD-ring-full test +0x4856) and the late arm (its code in the vector table's padding +0x114..+0x1EF, three calls into usb_stream_handler at +0x09C4, +0x0B52 and +0x0BF0)",
+      offset: 0x114,
+      length: 18246,
+    },
+    sibling: null,
+  },
 ];
 
 /** The corpus builds that already run at a target rate: recognised, reported, never patched (KNOWN_RATE). */
@@ -1180,7 +1296,8 @@ export const FPS_NOT_PATCHED_NOTES: readonly string[] = [
   'Earlier 32K 32 Hz blocks that dropped op 5 (1.3.0.8, 4.8.1.7, 4.8.1.9, and the FF 1.3.0.8 and 4.16.1.7 ids): withdrawn. Op 5 starts the frame and clears the mask that op 8 reads, so the picture froze (emulator: 56 to 58 of 58 to 61 steady pairs with zero changed halfwords). Replaced by the one-step block that keeps op 5 with the delivery bit, which wrote the 0xFFFF marker; the current form is the plain copy with the delivery bit.',
   'Compact 0.7.0.8 image 8b0f4781 (the 32 Hz entry as first written: operator 1, a plain word copy with no gain table): it runs at 32 Hz but its picture does not match stock (level +12 %, spread about 5x, measured on the bench) and it is not recognised here. A camera that carries it is an unknown image: restore the stock image first, then press Make 32 FPS.',
   'Mosaic 10.9.1.31: already an 18 Hz image (FRAME_RATE, emu/README.md LABEL_DECISIONS); not a 9 Hz target.',
-  'Nano 200 42.32.3.10 already publishes every capture (32 Hz); Mosaic FF and Nano 300 are not 9 Hz targets.',
+  'Nano 200 42.32.3.10 already publishes every capture (32 Hz); Mosaic FF is not a 9 Hz target.',
+  "Nano 300 44.27.3.10: no capture-program edit. It already captures and publishes every sensor frame (27.02 Hz on the camera); what a host receives is decided by the request window and the TD-ring drop, so its entry (nano_300-44.27.3.10-to27-latearm) is a stream patch of the USB core: stage 1 (docs/NANO300_STREAM_PATCH.md) and the two-block late arm (docs/NANO300_LATE_ARM.md), measured in RAM on a camera and a phone at about 26 fps, the camera's ceiling. Its from_hz 13 is a late host's rate on stock. The Nano 300 carries no no-skip branch: its arm gate is the credit, not a busy test.",
   'The no-skip branch (TESTING.md 42.97) is in the 32 Hz Compact entries only. The Compact PRO 18 Hz entries carry no such edit: there the busy test is part of the frame-arm gate itself and is the only overlap guard, and NOPing it changed nothing in the emulator (docs/NOSKIP_PATCH_ALL_FIRMWARES.md), so no PRO no-skip edit is made.',
   "No patch takes a patched image as input (the owner, TESTING.md 42.97). The 32 Hz images an earlier patch wrote (the table's 32 Hz images before the no-skip branch joined them, the 1.3.0.0 bench image d91284c6 with the withdrawn mode-6 edit, and the one-step op 5 forms; EARLIER_PATCHES) are recognised as 32 Hz and left as they are. Restore the stock image, then press Make 32 FPS to get the 32 Hz image with the USB fix.",
 ];

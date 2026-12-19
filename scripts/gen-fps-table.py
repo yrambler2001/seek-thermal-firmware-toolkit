@@ -22,7 +22,7 @@ KNOWN_RATE rows that no corpus holds. Their cases are rebuilt by the Python (fps
 image and carry `derivedFrom` (that stock image's sha256, length and the entry), so the differential test rebuilds them the
 same way. Every known row carries `earlierPatch` (fps_patch.EARLIER_PATCHES: a patch wrote it), in the table and the fixture.
 
-The FW-V1 table also holds entries the website does not offer (NOT_OFFERED_FAMILIES below). They are left out of the
+The FW-V1 table also holds entries the website does not offer (NOT_OFFERED_FAMILIES and NOT_OFFERED_KEYS below). They are left out of the
 table, the known builds and the fixture, and the notes that name them are cut to the offered entries (NOTE_CUTS), so the
 TypeScript table is the Python table restricted to what the toolkit can write.
 """
@@ -56,18 +56,28 @@ WIDTH = 108
 # only together with the website code that offers it.
 NOT_OFFERED_FAMILIES = frozenset({'seek_scan', 'custom_sensor'})
 
+# FW-V1 entries of an offered family the website does not offer, by key. nano_300-44.27.3.10-to27: the Nano 300's stage 1
+# alone (E1-E5), kept in FW-V1 as the reference and the emulator suites' baseline (FW-V1 writes it for --to 27 unless
+# --entry names the other). The website offers nano_300-44.27.3.10-to27-latearm (stage 1 + the two-block late arm), the
+# one measured on a camera and a phone (TESTING.md 42.126). The two share a stock image and a rate, and the website takes
+# the image's own entry, so its table holds one. The stage-1 image (cf198783) only ever ran in a camera's RAM, so it has
+# no known-build row.
+NOT_OFFERED_KEYS = frozenset({'nano_300-44.27.3.10-to27'})
+
 # The phrases of fps_patch.NOT_PATCHED that name a not-offered entry, cut from the website's notes. Each must occur
 # exactly once in the notes: a FW-V1 rewording stops the generator here instead of leaking into the website.
 NOTE_CUTS = (
     (' is in the 32 Hz Compact entries and the Seek Scan 32 Hz entry only.', ' is in the 32 Hz Compact entries only.'),
     (' The custom sensor 18 Hz entry has the same PRO-type arm gate and none either (docs/FPS_SCAN_CUSTOM_SENSOR.md'
      ' sec. 14).', ''),
+    (' The stage-1-only entry (nano_300-44.27.3.10-to27) stays as the reference; --to 27 writes it unless --entry names'
+     ' the late arm.', ''),
 )
 
 
 def offered(F):
     """(the PATCHES entries, the KNOWN_RATE rows, the EARLIER_32HZ rows, the NOT_PATCHED notes) the website carries."""
-    patches = [p for p in F.PATCHES if p.family not in NOT_OFFERED_FAMILIES]
+    patches = [p for p in F.PATCHES if p.family not in NOT_OFFERED_FAMILIES and p.key not in NOT_OFFERED_KEYS]
     keys = {p.key for p in patches}
     earlier_32 = getattr(F, 'EARLIER_32HZ', {})
     dropped = {sha for key, sha in earlier_32.items() if key not in keys}
@@ -80,6 +90,9 @@ def offered(F):
             raise SystemExit(f'NOTE_CUTS: {old!r} is not in exactly one NOT_PATCHED note; update NOTE_CUTS')
         notes[hits[0]] = notes[hits[0]].replace(old, new)
     for n in notes:
+        for key in NOT_OFFERED_KEYS:
+            if re.search(re.escape(key) + r'(?![\w.-])', n):
+                raise SystemExit(f'a NOT_PATCHED note still names {key!r}; add a NOTE_CUTS row: {n[:80]}...')
         for family in ('Seek Scan', 'custom sensor', 'seek_scan', 'custom_sensor'):
             if family in n:
                 raise SystemExit(f'a NOT_PATCHED note still names {family!r}; add a NOTE_CUTS row: {n[:80]}...')
@@ -108,6 +121,10 @@ def edit_comments(source):
     key = None
     pending = []
     for line in source.split('\n'):
+        if line and not line[0].isspace() and not line.startswith('#'):
+            key = None                  # a top-level line (the end of PATCHES and all after it) belongs to no entry
+            pending = []
+            continue
         m = re.search(r"key='([^']+)'", line)
         if m and line.strip().startswith(('key=', 'Patch(')) or (m and 'family=' in line):
             key = m.group(1)
@@ -268,6 +285,13 @@ def bank_cases(F, C, roots):
             ident = F.identify(stored)
             if ident.state != 'stock' or ident.patch is None or ident.patch.family in NOT_OFFERED_FAMILIES:
                 continue
+            if ident.patch.key in NOT_OFFERED_KEYS:
+                # the offered entry on the same stock image and rate (the Nano 300's late arm), or no case
+                alt = next((p for p in offered(F)[0] if p.stock_sha256 == ident.patch.stock_sha256
+                            and p.target == ident.patch.target), None)
+                if alt is None:
+                    continue
+                ident = ident._replace(patch=alt)
             new = F.apply_patch(stored, ident.patch)
             cases.append({
                 'dumpSha256': dump_sha,
