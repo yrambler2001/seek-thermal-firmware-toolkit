@@ -1,4 +1,4 @@
-# The Nano 300 frame rate: about 24 fps → about 27 fps
+# The Nano 300 frame rate: about 24 fps → 27 fps
 
 The Nano 300's sensor runs at 27 fps (26.93), but stock firmware 44.27.3.10 sends a frame only when the app has asked for it within about 1.3 ms of the previous frame's end. An app that asks later gets every other frame, about 13.5 fps; Seek's own Seek Nano app gets about 24. An app that asks too early makes the camera stop the stream, and a stream that falls behind can freeze the camera until it is unplugged.
 

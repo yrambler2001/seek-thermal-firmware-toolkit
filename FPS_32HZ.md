@@ -381,7 +381,7 @@ rate; its plan gives `fpsEarlierPatchReason`. The 16 earlier 32 Hz images (`fps_
 rebuilds each with `fps_patch.earlier_image` from its entry's stock image and writes the case with `derivedFrom`, and the
 differential test rebuilds it the other way round (entry applied, branch put back, sum word moved) and must reach the same hash.
 
-## 13. The Nano 300 44.27.3.10: a stream patch, about 24 fps → about 27 fps (TESTING.md 42.125, 42.133, 42.126, 42.136)
+## 13. The Nano 300 44.27.3.10: a stream patch, about 24 fps → 27 fps (TESTING.md 42.125, 42.133, 42.126, 42.136)
 
 The Nano 300 is not a capture-program edit like sections 2 to 6. Its sensor runs at 27.02 fps and the stock image captures every
 frame, but it **arms** a frame (sends it) only when the host's request (`0x53`, cmd_ImageData) has arrived by the frame's first
@@ -431,7 +431,7 @@ below):
 | Pixel, apk-patches 570e110 (one read at a time, no resync) | 18.44         | -                                 | 25.83, then **broken after about 29 s** (every frame rejected) |
 
 **The ceiling is about 26.05 fps, not 26.93.** The camera never publishes about 3.3 % of sensor periods (its shutter / FFC
-programme); a banking Mac host gets 26.04 to 26.06. The page names about 24 fps → 27 (the owner, 2026-12-19): 24 is what Seek's own
+programme); a banking Mac host gets 26.04 to 26.06. The page names about 24 fps → 27 fps (the owner, 2026-12-19): 24 is what Seek's own
 app gets on stock (`FPS_NAMED_FROM_HZ`; the table's from_hz is 13, an app that asks late), 27 the target, the sensor's rate. It
 named the measured 26 before (`FPS_MEASURED_HZ`, now empty).
 

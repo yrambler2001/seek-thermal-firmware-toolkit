@@ -40,7 +40,7 @@ The **Info** tab tells you which firmware a camera runs and which tab reads it.
     <tr><td>Compact PRO 4.18</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>✅ already 18 fps</td></tr>
     <tr><th colspan="5" align="left">Nano</th></tr>
     <tr><td>Nano 200</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>✅ already 32 fps</td></tr>
-    <tr><td>Nano 300 44.27.3.10</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>✅ about 24 fps → about 27 fps (stability improvements; <a href="NANO300.md">NANO300.md</a>)</td></tr>
+    <tr><td>Nano 300 44.27.3.10</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>✅ about 24 fps → 27 fps (stability improvements; <a href="NANO300.md">NANO300.md</a>)</td></tr>
     <tr><th colspan="5" align="left">Mosaic</th></tr>
     <tr><td>Mosaic 3.8.1.24</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 8 fps → 32 fps</td></tr>
     <tr><td>Seek Scan 3.8.1.24</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 8 fps → 32 fps; full resolution (103x78 → 206x156) and SDK support by turning it into a Mosaic on the Seek Scan tab</td></tr>
