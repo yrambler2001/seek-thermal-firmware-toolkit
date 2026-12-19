@@ -353,9 +353,9 @@ export const FPS_MEASURED_HZ: ReadonlyMap<string, number> = new Map<string, numb
 /** The Nano 300 entry's host requirements, in the words the page and the CLI show before the write. */
 const NANO300_HOST_NOTE =
   'The Nano 300 patch changes how the camera answers the app that shows its picture. That app must ask for each frame ' +
-  'once, and after a timeout restart the stream instead of asking again; have its reads for a frame waiting before it ' +
-  "asks for the frame; and find each frame's start by its header. Seek's Seek Nano app 1.5.0 does. An app that does " +
-  'not can lose its place in the stream and stop showing pictures until it restarts the stream.';
+  "once, and after a timeout restart the stream instead of asking again; queue the reads of all of a frame's pieces at " +
+  "once, as soon as it asks for the frame; and find each frame's start by its header. Seek's Seek Nano app 1.5.0 does. " +
+  'An app that does not can lose its place in the stream and stop showing pictures until it restarts the stream.';
 
 /**
  * What an entry asks of the app that reads the camera, as a message for the page and the CLI, or null. The Nano 300's

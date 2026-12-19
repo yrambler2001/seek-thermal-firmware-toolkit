@@ -591,7 +591,7 @@ export default {
   'fps.table.notInTable':
     'this image is not in the frame-rate patch table, so no frame-rate patch is made for this build. The table names the Compact 0.7.0.8 to 1.3.0.8 (8 Hz; 0.7.0.8 is refused by the slots code), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 and 4.16.1.7 FF builds and the Compact PRO 1.0.3.x and 4.9.x builds, and the Nano 300 44.27.3.10; no other build has an entry',
   'fps.hostNote.nano300':
-    "The Nano 300 patch changes how the camera answers the app that shows its picture. That app must ask for each frame once, and after a timeout restart the stream instead of asking again; have its reads for a frame waiting before it asks for the frame; and find each frame's start by its header. Seek's Seek Nano app 1.5.0 does. An app that does not can lose its place in the stream and stop showing pictures until it restarts the stream.",
+    "The Nano 300 patch changes how the camera answers the app that shows its picture. That app must ask for each frame once, and after a timeout restart the stream instead of asking again; queue the reads of all of a frame's pieces at once, as soon as it asks for the frame; and find each frame's start by its header. Seek's Seek Nano app 1.5.0 does. An app that does not can lose its place in the stream and stop showing pictures until it restarts the stream.",
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': "this build's plan has no {bank}",

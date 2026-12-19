@@ -652,7 +652,7 @@ export default {
   'fps.table.notInTable':
     'šī attēla nav kadru ātruma ielāpu tabulā, tāpēc šim būvējumam kadru ātruma ielāps netiek veidots. Tabulā ir Compact 0.7.0.8 līdz 1.3.0.8 (8 Hz; 0.7.0.8 slotu kods nepieņem), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 un 4.16.1.7 FF būvējumi un Compact PRO 1.0.3.x un 4.9.x būvējumi, kā arī Nano 300 44.27.3.10; nevienam citam būvējumam ieraksta nav',
   'fps.hostNote.nano300':
-    'Nano 300 ielāps maina to, kā kamera atbild lietotnei, kas rāda tās attēlu. Šai lietotnei katrs kadrs jāpieprasa tikai vienreiz un pēc noildzes straume jāpalaiž no jauna, nevis jāprasa vēlreiz; kadra nolasījumiem jābūt sagatavotiem, pirms tā pieprasa kadru; un katra kadra sākums jāatrod pēc tā galvenes. Seek lietotne Seek Nano 1.5.0 to dara. Lietotne, kas to nedara, var pazaudēt savu vietu straumē un pārstāt rādīt attēlus, līdz tā palaiž straumi no jauna.',
+    'Nano 300 ielāps maina to, kā kamera atbild lietotnei, kas rāda tās attēlu. Šai lietotnei katrs kadrs jāpieprasa tikai vienreiz un pēc noildzes straume jāpalaiž no jauna, nevis jāprasa vēlreiz; visu kadra daļu nolasījumi jāieliek rindā uzreiz, tiklīdz tā pieprasa kadru; un katra kadra sākums jāatrod pēc tā galvenes. Seek lietotne Seek Nano 1.5.0 to dara. Lietotne, kas to nedara, var pazaudēt savu vietu straumē un pārstāt rādīt attēlus, līdz tā palaiž straumi no jauna.',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'šī būvējuma plānā nav {bank:gen}',

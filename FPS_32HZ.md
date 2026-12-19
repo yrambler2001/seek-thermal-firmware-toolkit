@@ -381,14 +381,15 @@ rate; its plan gives `fpsEarlierPatchReason`. The 16 earlier 32 Hz images (`fps_
 rebuilds each with `fps_patch.earlier_image` from its entry's stock image and writes the case with `derivedFrom`, and the
 differential test rebuilds it the other way round (entry applied, branch put back, sum word moved) and must reach the same hash.
 
-## 13. The Nano 300 44.27.3.10: a stream patch, about 26 fps (TESTING.md 42.125, 42.133, 42.126)
+## 13. The Nano 300 44.27.3.10: a stream patch, about 26 fps (TESTING.md 42.125, 42.133, 42.126, 42.136)
 
 The Nano 300 is not a capture-program edit like sections 2 to 6. Its sensor runs at 27.02 fps and the stock image captures every
 frame, but it **arms** a frame (sends it) only when the host's request (`0x53`, cmd_ImageData) has arrived by the frame's first
 block, about 1.3 ms after the previous frame's end (FW-V1 `docs/STREAM_BUGS_ALL_FIRMWARES.md`, `docs/NANO300_STREAM_PATCH.md`):
 
 - **B1, the window.** A host whose next request comes later gets every other frame: 13.46 fps on the camera (13.3 in Seek's
-  seekview on a Mac). Seek's Seek Nano app on a Pixel gets about 23.9 fps, the apk-patches fast-read build 23.75.
+  seekview on a Mac). Seek's Seek Nano app on a Pixel gets about 23.9 fps, the apk-patches Nano reader 23.75 (about 26.2 once it also polls for a
+  frame's last piece, 42.136).
 - **The teardown.** A request while the credit is held tears the stream down.
 - **B2, the leak.** A piece dropped because the 16-TD stream ring is full never releases its capture slot; 16 such drops freeze the
   camera until it is unplugged. A mixed-host soak froze stock in 2 minutes.
@@ -418,33 +419,42 @@ fixed-size reader 0 of 7 frames aligned); with E6 its first piece is a header an
 scenarios are identical to the late arm's. On the camera in RAM, eight times a banking host quit mid-stream after a 300 ms
 pause and seekview started at once: 5 of 8 seekview sessions misaligned without E6, 0 of 8 with it (TESTING.md 42.135).
 
-**Measured** (all with stage 1 + the late arm written into the camera's RAM over its stock flash, 2026-12-19; FW-V1's flash image
-has not run on a camera):
+**Measured** with stage 1 + the late arm written into the camera's RAM over its stock flash (2026-12-19; from flash and with E6:
+below):
 
-| host                                                                   | stock         | stage 1                           | stage 1 + late arm                                             |
-| ---------------------------------------------------------------------- | ------------- | --------------------------------- | -------------------------------------------------------------- |
-| Mac, synchronous, request P after the last piece                       | -             | 26.93 at P = 0, 13.46 from 1.5 ms | 26.93 up to P = 2.5 ms, the edge at 3 ms, 13.46 from 3.5 ms    |
-| Mac, Seek's seekview                                                   | 13.3 frames/s | -                                 | 24.1 frames/s, 0 misaligned                                    |
-| Pixel, Seek Nano 1.5.0, 240 s                                          | 23.9          | -                                 | **26.00 fps**, credit never above 1                            |
-| Pixel, apk-patches fast read (105ba09), 240 s                          | 23.75         | -                                 | **26.13 fps**, 0 resyncs, one torn frame in 6271               |
-| Pixel, apk-patches 570e110 (reads queued after the request, no resync) | 18.44         | -                                 | 25.83, then **broken after about 29 s** (every frame rejected) |
+| host                                                       | stock         | stage 1                           | stage 1 + late arm                                             |
+| ---------------------------------------------------------- | ------------- | --------------------------------- | -------------------------------------------------------------- |
+| Mac, synchronous, request P after the last piece           | -             | 26.93 at P = 0, 13.46 from 1.5 ms | 26.93 up to P = 2.5 ms, the edge at 3 ms, 13.46 from 3.5 ms    |
+| Mac, Seek's seekview                                       | 13.3 frames/s | -                                 | 24.1 frames/s, 0 misaligned                                    |
+| Pixel, Seek Nano 1.5.0, 240 s                              | 23.9          | -                                 | **26.00 fps**, credit never above 1                            |
+| Pixel, apk-patches Nano reader (105ba09), 240 s            | 23.75         | -                                 | **26.13 fps**, 0 resyncs, one torn frame in 6271               |
+| Pixel, apk-patches 570e110 (one read at a time, no resync) | 18.44         | -                                 | 25.83, then **broken after about 29 s** (every frame rejected) |
 
 **The ceiling is about 26.05 fps, not 26.93.** The camera never publishes about 3.3 % of sensor periods (its shutter / FFC
 programme); a banking Mac host gets 26.04 to 26.06. So the page names 26 (`FPS_MEASURED_HZ`), not the table's target 27.
 
+**From flash, and with a host that polls** (42.136). The final image (stage 1 + the late arm + E6, `b978e3ed…`) written to all
+three banks with **Make 26 FPS in every bank** booted and ran from flash: a synchronous Mac host got 26.93 fps asking 0 or 2 ms
+after the last piece (stock and stage 1: 13.46 at 2 ms) and 13.46 at 4 ms. On a Pixel 8 Pro (Android 16) the apk-patches reader
+that polls for a frame's last piece (b988182) got, per 300 frames after the first, 25.7 to 26.6 fps on stock and 26.0 to 26.8
+with the patch in RAM (window by window the patch was ahead 11 times in 12). The sensor periods skipped between two pictures fell from 0 to 6 to 0 to 2 a
+window; each of those followed a last piece that reached the app 4.7 to 7.6 ms late, while one 3.7 ms late still got its frame:
+the window on that phone is about 4 to 4.7 ms. What is left is the camera's own shutter periods.
+
 **What a host must do** (the toolkit's confirm dialog and CLI plan say it in words, `fpsHostNote`):
 
 - **Never resend a request after a read timeout.** With E1 every request adds a credit; reset the stream instead.
-- **Queue the frame's reads before sending its request.** A frame armed late at block 2 has used 3 of the 6 capture buffers, so the
-  host must read within about 4 ms or the frame tears (junk from piece 4 to 24; on the camera a late frame tears from a 4 ms pause, an
+- **Queue the reads of all the frame's pieces at once, as soon as it sends its request** (not one at a time). A frame armed late at
+  block 2 has used 3 of the 6 capture buffers, so the host must read within about 4 ms or the frame tears (junk from piece 4 to 24; on the camera a late frame tears from a 4 ms pause, an
   on-time one from 6 ms).
 - **Resync on the frame header.** The first piece of a frame passes `w0 == 1401 && w3 == 0 && w6 == 15000 && w1 == w4`
   (little-endian u16).
 - **Why:** a host whose 26-piece count slips is no longer realigned by the stock teardown: its next request is banked and it stays
   misaligned for good (apk-patches 570e110 on the patched firmware after about 30 s).
-- **Known good:** Seek Nano 1.5.0, and apk-patches with the fast read (105ba09, not released yet).
+- **Known good:** Seek Nano 1.5.0, and the apk-patches Nano reader (105ba09 and later, b988182 with the last-piece polling; not
+  released yet).
 
-**Before the first flash (the owner):** a full backup (Dump & decrypt 4.x/Nano), the toolkit's write path (Work with firmware slots,
+**Before a flash** (done once, 42.136, and put back to stock over the J-Link afterwards): a full backup (Dump & decrypt 4.x/Nano), the toolkit's write path (Work with firmware slots,
 **Make 26 FPS** or `seek-fw slots patch-fps`, Key A staging, the read-back checked decrypted), a J-Link restore path to the backup,
 and a check of the boot word (which bank the camera starts) before the write. The toolkit does not decode the boot rule of the
 modern (4.x / Nano) line, so it gives no boot warning there: patch every bank, or check the word yourself.

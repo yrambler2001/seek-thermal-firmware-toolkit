@@ -661,7 +661,7 @@ export default {
   'fps.table.notInTable':
     'te slike ni v tabeli popravkov hitrosti sličic, zato za to izdajo ni narejen noben popravek hitrosti sličic. Tabela navaja izdaje Compact 0.7.0.8 do 1.3.0.8 (8 Hz; 0.7.0.8 koda za reže zavrne), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 in 4.16.1.7 FF ter izdaji Compact PRO 1.0.3.x in 4.9.x, pa tudi Nano 300 44.27.3.10; nobena druga izdaja nima vnosa',
   'fps.hostNote.nano300':
-    'Popravek za Nano 300 spremeni, kako kamera odgovarja aplikaciji, ki prikazuje njeno sliko. Ta aplikacija mora za vsako sličico zaprositi le enkrat in po preteku časovne omejitve tok znova zagnati, namesto da bi zaprosila znova; imeti branja za sličico pripravljena, preden zanjo zaprosi; in najti začetek vsake sličice po njeni glavi. Seekova aplikacija Seek Nano 1.5.0 to počne. Aplikacija, ki tega ne počne, lahko izgubi svoje mesto v toku in neha prikazovati slike, dokler toka znova ne zažene.',
+    'Popravek za Nano 300 spremeni, kako kamera odgovarja aplikaciji, ki prikazuje njeno sliko. Ta aplikacija mora za vsako sličico zaprositi le enkrat in po preteku časovne omejitve tok znova zagnati, namesto da bi zaprosila znova; postaviti branja vseh delov sličice v vrsto naenkrat, takoj ko zanjo zaprosi; in najti začetek vsake sličice po njeni glavi. Seekova aplikacija Seek Nano 1.5.0 to počne. Aplikacija, ki tega ne počne, lahko izgubi svoje mesto v toku in neha prikazovati slike, dokler toka znova ne zažene.',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'načrt te izdaje nima {bank:gen}',

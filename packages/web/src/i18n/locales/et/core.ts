@@ -718,7 +718,7 @@ export default {
   'fps.table.notInTable':
     'seda kujutist pole kaadrisageduse paikade tabelis, nii et selle järgu jaoks kaadrisageduse paika ei tehta. Tabel nimetab Compacti järgud 0.7.0.8 kuni 1.3.0.8 (8 Hz; järgust 0.7.0.8 keeldub pesade kood), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 ja 4.16.1.7 FF ning Compact PRO järgud 1.0.3.x ja 4.9.x, samuti Nano 300 44.27.3.10; ühelgi teisel järgul kirjet pole',
   'fps.hostNote.nano300':
-    'Nano 300 paik muudab seda, kuidas kaamera vastab rakendusele, mis tema pilti näitab. See rakendus peab iga kaadrit küsima ainult üks kord ja pärast ajalõppu voo uuesti käivitama, mitte uuesti küsima; hoidma kaadri lugemised valmis enne, kui ta kaadrit küsib; ja leidma iga kaadri alguse selle päise järgi. Seeki rakendus Seek Nano 1.5.0 teeb seda. Rakendus, mis seda ei tee, võib voos oma koha kaotada ja lõpetada piltide näitamise, kuni ta voo uuesti käivitab.',
+    'Nano 300 paik muudab seda, kuidas kaamera vastab rakendusele, mis tema pilti näitab. See rakendus peab iga kaadrit küsima ainult üks kord ja pärast ajalõppu voo uuesti käivitama, mitte uuesti küsima; panema kaadri kõigi osade lugemised korraga järjekorda kohe, kui ta kaadrit küsib; ja leidma iga kaadri alguse selle päise järgi. Seeki rakendus Seek Nano 1.5.0 teeb seda. Rakendus, mis seda ei tee, võib voos oma koha kaotada ja lõpetada piltide näitamise, kuni ta voo uuesti käivitab.',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'selle järgu plaanis pole {bank}',

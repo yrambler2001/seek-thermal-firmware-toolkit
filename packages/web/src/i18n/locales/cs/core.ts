@@ -648,7 +648,7 @@ export default {
   'fps.table.notInTable':
     'tento obraz není v tabulce záplat snímkové frekvence, takže se pro toto sestavení žádná záplata nevytvoří. Tabulka uvádí sestavení Compact 0.7.0.8 až 1.3.0.8 (8 Hz; 0.7.0.8 kód slotů odmítá), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 a 4.16.1.7 FF a sestavení Compact PRO 1.0.3.x a 4.9.x a také Nano 300 44.27.3.10; žádné jiné sestavení položku nemá',
   'fps.hostNote.nano300':
-    'Oprava pro Nano 300 mění, jak kamera odpovídá aplikaci, která zobrazuje její obraz. Tato aplikace musí o každý snímek požádat jen jednou a po vypršení časového limitu stream znovu spustit, místo aby žádala znovu; mít čtení snímku připravená dřív, než o snímek požádá; a najít začátek každého snímku podle jeho hlavičky. Aplikace Seek Nano 1.5.0 od Seeku to dělá. Aplikace, která to nedělá, může ve streamu ztratit své místo a přestat zobrazovat obrázky, dokud stream znovu nespustí.',
+    'Oprava pro Nano 300 mění, jak kamera odpovídá aplikaci, která zobrazuje její obraz. Tato aplikace musí o každý snímek požádat jen jednou a po vypršení časového limitu stream znovu spustit, místo aby žádala znovu; zadat čtení všech částí snímku najednou, hned jak o snímek požádá; a najít začátek každého snímku podle jeho hlavičky. Aplikace Seek Nano 1.5.0 od Seeku to dělá. Aplikace, která to nedělá, může ve streamu ztratit své místo a přestat zobrazovat obrázky, dokud stream znovu nespustí.',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'plán tohoto sestavení nemá {bank:acc}',

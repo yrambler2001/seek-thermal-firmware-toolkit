@@ -651,7 +651,7 @@ export default {
   'fps.table.notInTable':
     'šio atvaizdo nėra kadrų dažnio pataisų lentelėje, todėl šiam leidimui kadrų dažnio pataisa nekuriama. Lentelėje yra Compact 0.7.0.8–1.3.0.8 (8 Hz; 0.7.0.8 atmeta lizdų kodas), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 ir 4.16.1.7 FF leidimai bei Compact PRO 1.0.3.x ir 4.9.x leidimai, taip pat Nano 300 44.27.3.10; joks kitas leidimas įrašo neturi',
   'fps.hostNote.nano300':
-    'Nano 300 pataisa pakeičia, kaip kamera atsako programai, kuri rodo jos vaizdą. Ta programa turi kiekvieno kadro prašyti tik kartą, o pasibaigus laukimo laikui iš naujo paleisti srautą, užuot prašiusi dar kartą; turėti kadro skaitymus paruoštus prieš jo paprašydama; ir rasti kiekvieno kadro pradžią pagal jo antraštę. Seek programa Seek Nano 1.5.0 taip ir daro. Programa, kuri to nedaro, gali prarasti savo vietą sraute ir nustoti rodyti vaizdus, kol iš naujo nepaleis srauto.',
+    'Nano 300 pataisa pakeičia, kaip kamera atsako programai, kuri rodo jos vaizdą. Ta programa turi kiekvieno kadro prašyti tik kartą, o pasibaigus laukimo laikui iš naujo paleisti srautą, užuot prašiusi dar kartą; iš karto įrikiuoti visų kadro dalių skaitymus, vos jo paprašiusi; ir rasti kiekvieno kadro pradžią pagal jo antraštę. Seek programa Seek Nano 1.5.0 taip ir daro. Programa, kuri to nedaro, gali prarasti savo vietą sraute ir nustoti rodyti vaizdus, kol iš naujo nepaleis srauto.',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'šio leidimo plane nėra {bank:gen}',
