@@ -48,10 +48,11 @@
  * tears the stream down, and a dropped piece leaks a capture slot until the camera freezes. The entry
  * (nano_300-44.27.3.10-to27-latearm) is FW-V1's stage 1 (every request counts, no teardown, a dropped piece releases
  * its slot, the credit never below 0), the two-block late arm (the window grows to about 4 ms) and E6, the stream-start
- * clear (SetOperationMode disarms the frame and zeroes the credit, so a new session never starts mid-frame). Measured with the
- * same code in a camera's RAM, not yet from its flash: about 26 fps on a phone with Seek Nano 1.5.0 and the fast-read
- * app, the camera's own ceiling (it never publishes about 3.3 % of sensor periods), so the page names 26
- * (FPS_MEASURED_HZ). It asks more of the app (fpsHostNote). FW-V1's stage-1-only entry is not in this table
+ * clear (SetOperationMode disarms the frame and zeroes the credit, so a new session never starts mid-frame). Measured in a
+ * camera's RAM and from its flash: about 26 to 26.5 fps on a phone (the camera never publishes about 3.3 % of sensor
+ * periods, its shutter's), 26.93 for a Mac host that asks 2 ms late (TESTING.md 42.136). The page names about 24 fps
+ * (what Seek's own app gets on stock) to 27 (the sensor's rate) (FPS_NAMED_FROM_HZ). It asks more of the app
+ * (fpsHostNote). FW-V1's stage-1-only entry is not in this table
  * (scripts/gen-fps-table.py NOT_OFFERED_KEYS). The image is final: b978e3ed (TESTING.md 42.135).
  *
  * REFUSES, FAIL CLOSED: an image that is not a stock image of a table entry; an edit
@@ -75,8 +76,7 @@ export { FPS_NOT_PATCHED_NOTES } from './fps-patch-table.js';
 export const FPS_ADJUST_OFFSET = ADJUST_OFFSET;
 
 /**
- * The frame rates the table makes: 18 (Compact PRO), 27 (the Nano 300's stream patch; the page names the measured 26,
- * FPS_MEASURED_HZ) and 32 (Compact 32K). There is no 16 Hz patch (TESTING.md 42.26).
+ * The frame rates the table makes: 18 (Compact PRO), 27 (the Nano 300's stream patch) and 32 (Compact 32K). There is no 16 Hz patch (TESTING.md 42.26).
  */
 export const FPS_TARGET_RATES: readonly number[] = [18, 27, 32];
 
@@ -300,12 +300,24 @@ function gateOf(source: FpsPatchSource): FpsGate {
   );
 }
 
+/**
+ * The stock rate the offer names, where it differs from the table's fromHz (the byte edits and the generated table are
+ * not changed): the page's note, its confirmation and the CLI's plan read the patch's fromHz.
+ *
+ * The Nano 300 (nano_300-44.27.3.10-to27-latearm): FW-V1's from_hz is 13, what stock gives an app that asks for a frame
+ * later than about 1.3 ms after the previous one. The page names about 24, what Seek's own Seek Nano app gets on stock
+ * (TESTING.md 42.126; the owner, 2026-12-19): 24 to 27.
+ */
+export const FPS_NAMED_FROM_HZ: ReadonlyMap<string, number> = new Map<string, number>([
+  ['nano_300-44.27.3.10-to27-latearm', 24],
+]);
+
 /** The table as bytes, with each entry's gate. Built once. */
 export const FPS_PATCHES: readonly FpsPatch[] = FPS_PATCH_TABLE.map((source) => ({
   id: source.id,
   family: source.family,
   version: source.version,
-  fromHz: source.fromHz,
+  fromHz: FPS_NAMED_FROM_HZ.get(source.id) ?? source.fromHz,
   targetHz: source.targetHz,
   stockSha256: source.stockSha256,
   patchedSha256: source.patchedSha256,
@@ -330,10 +342,10 @@ export const FPS_PATCHES: readonly FpsPatch[] = FPS_PATCH_TABLE.map((source) => 
  * (the byte edits are the table's and are not changed). The offer names this rate: the page's button, its note
  * and its confirmation, and the CLI's plan, all read the plan's toHz. Entries not listed run at their target.
  *
- * One entry is listed: the Nano 300 (nano_300-44.27.3.10-to27-latearm) targets the sensor's 27 Hz, but the camera never
- * publishes about 3.3 % of sensor periods (its shutter/FFC programme), so its ceiling is about 26.05 fps. With the
- * entry's code in a camera's RAM a phone got 26.00 fps (Seek Nano 1.5.0) and 26.13 fps (the fast-read app) over
- * 240 s, and a Mac host 26.93 fps by the median frame interval (TESTING.md 42.133, 42.126). The page names 26.
+ * No entry is listed now. The Nano 300 (nano_300-44.27.3.10-to27-latearm) names its target, the sensor's 27 Hz (the
+ * owner, 2026-12-19), though the camera never publishes about 3.3 % of sensor periods (its shutter/FFC programme): with
+ * the entry a phone got 26.00 to 26.5 fps, and a Mac host 26.93 fps by the median frame interval (TESTING.md 42.126,
+ * 42.136). It named the measured 26 before.
  *
  * compact_pro-4.9.1.15 is offered at its 18 Hz target like the other Compact PRO entries
  * (owner, 2026-10-26); its camera measurement is in TESTING.md 42.32.
@@ -346,9 +358,7 @@ export const FPS_PATCHES: readonly FpsPatch[] = FPS_PATCH_TABLE.map((source) => 
  * its target (32 Hz). Since 42.97 the entry also carries the no-skip branch (image 18972f32); the branch does not
  * change the capture program, and 5313f107 is now a known earlier patch (FPS_KNOWN_BUILDS).
  */
-export const FPS_MEASURED_HZ: ReadonlyMap<string, number> = new Map<string, number>([
-  ['nano_300-44.27.3.10-to27-latearm', 26],
-]);
+export const FPS_MEASURED_HZ: ReadonlyMap<string, number> = new Map<string, number>([]);
 
 /** The Nano 300 entry's host requirements, in the words the page and the CLI show before the write. */
 const NANO300_HOST_NOTE =

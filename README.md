@@ -40,7 +40,7 @@ The **Info** tab tells you which firmware a camera runs and which tab reads it.
     <tr><td>Compact PRO 4.18</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>✅ already 18 fps</td></tr>
     <tr><th colspan="5" align="left">Nano</th></tr>
     <tr><td>Nano 200</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>✅ already 32 fps</td></tr>
-    <tr><td>Nano 300 44.27.3.10</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>✅ about 13.5 fps (about 24 in Seek's app) → about 26 fps, the camera's ceiling; written to a camera's flash and run from it (see below)</td></tr>
+    <tr><td>Nano 300 44.27.3.10</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>✅ about 24 fps → about 27 fps (stability improvements; <a href="NANO300.md">NANO300.md</a>)</td></tr>
     <tr><th colspan="5" align="left">Mosaic</th></tr>
     <tr><td>Mosaic 3.8.1.24</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 8 fps → 32 fps</td></tr>
     <tr><td>Seek Scan 3.8.1.24</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 8 fps → 32 fps; full resolution (103x78 → 206x156) and SDK support by turning it into a Mosaic on the Seek Scan tab</td></tr>
@@ -72,12 +72,6 @@ Patched, 1 in 18, 36 captures (2.0 s)  PPPPPPPPPPPPPPPPPT PPPPPPPPPPPPPPPPPT    
 ```
 
 The table's 7 → 18 fps is the usual gap between two pictures.
-
-**The Nano 300 frame rate.** Its sensor runs at 27 fps, but stock firmware 44.27.3.10 sends a frame only when the app has asked for it within about 1.3 ms of the previous frame's end. An app that asks later gets every other frame: about 13.5 fps (Seek's own Seek Nano app gets about 24). An app that asks too early makes the camera stop the stream, and a stream that falls behind can freeze the camera until it is unplugged. The Nano 300 patch changes the camera's USB code: every request counts, nothing is torn down, a dropped piece no longer leaks, a request up to about 4 ms late still gets its frame, and every session starts from a clean stream, so an app that starts right after another one quit mid-frame is not misaligned.
-
-- **Measured.** With the patch's code written into the camera's memory (RAM): over 240 s on a Pixel phone, Seek Nano 1.5.0 got 26.00 fps (stock: 23.9) and the Nano reader of [seek-thermal-apk-patches](https://github.com/yrambler2001/seek-thermal-apk-patches) 26.13 fps (stock: 23.75); on a Mac, Seek's seekview went from 13.3 to 24.1 fps. From the camera's flash (every bank written with **Make 26 FPS in every bank**), a Mac host that asks 2 ms late still gets 26.93 fps (stock: 13.46). With the apk-patches reader that also polls for a frame's last piece, a Pixel 8 Pro gets about 26.2 fps on stock and about 26.5 with the patch: the frames the camera skips between two pictures fall from up to 6 in 300 to at most 2, and those followed a request about 5 ms or more late. About 26 fps is the camera's ceiling, not 27: it never sends about 3.3 % of its sensor frames (the shutter and its calibration). In a test that mixed apps, stock froze within 2 minutes; the patch's first part ran 29 sessions without a freeze. With an app that quit mid-stream eight times, the next app (seekview) started misaligned 5 times without the clean start and never with it.
-- **What it asks of the app.** The app must ask for each frame once, and after a timeout restart the stream instead of asking again; queue the reads of all of a frame's pieces at once, as soon as it asks for the frame (a frame sent late has used half of the camera's buffers, so the app must read it within about 4 ms or it arrives torn); and find each frame's start by its header. Seek Nano 1.5.0 does, and so does the apk-patches Nano reader (not released yet). An app that does not can lose its place in the stream for good: the apk-patches build before the reader lost its place after about 30 s.
-- **Written to flash.** A Nano 300 had the patch written to all three banks with **Make 26 FPS in every bank**: each bank read back differing from the saved one only at the patch's 278 bytes, the camera booted it from bank A, and its running code held every edit. It was later put back to stock over a J-Link (the full 4 MiB flash read back byte for byte as the backup). Before writing: back up the whole flash, check which bank the camera boots, and keep a J-Link at hand to put the flash back.
 
 A Mosaic core whose sensor PCB has a gray epoxy bump and connects to the CPU PCB through a flex cable does not use AES: its firmware decrypts, but it gets no frame-rate patch. Its frame rate is limited on the sensor side by a crystal oscillator under epoxy (the gray bump in the photo), and the sensor is calibrated for that lower frequency, so raising the frequency is not straightforward.
 
@@ -442,7 +436,6 @@ CLI: `seek-fw preserve --out ./preserve-run` runs the same steps and asks before
 | Compact PRO 1.0.3.2 | 18 fps | not yet (the emulator: 17.68 Hz) |
 | Compact PRO 4.9.1.15 | 18 fps | yes, 17.70 fps (42.32) |
 | Compact PRO 4.9.2.0 | 18 fps | yes, about 17.3 fps in [the video](#compact-pro-4920--18-fps) (the emulator: 17.68 Hz) |
-| Nano 300 44.27.3.10 | 26 fps (the camera's ceiling; its sensor runs at 27) | yes: 26.00 and 26.13 fps on a phone with the patch's code in the camera's RAM, about 26.5 with the apk-patches reader; from its flash, 26.93 fps for a Mac host that asks 2 ms late (TESTING.md 42.126, 42.136, [the Nano 300 frame rate](#which-cameras)) |
 
 The 32 fps rates were measured before the USB fix for phones joined the patch (FPS_32HZ.md), except the Compact 4.8.1.20's, whose patch has carried it from its first version; the Compact 1.3.0.0 on the bench runs the current image. Any other build is refused, with the reason.
 

@@ -381,7 +381,7 @@ rate; its plan gives `fpsEarlierPatchReason`. The 16 earlier 32 Hz images (`fps_
 rebuilds each with `fps_patch.earlier_image` from its entry's stock image and writes the case with `derivedFrom`, and the
 differential test rebuilds it the other way round (entry applied, branch put back, sum word moved) and must reach the same hash.
 
-## 13. The Nano 300 44.27.3.10: a stream patch, about 26 fps (TESTING.md 42.125, 42.133, 42.126, 42.136)
+## 13. The Nano 300 44.27.3.10: a stream patch, about 24 fps → about 27 fps (TESTING.md 42.125, 42.133, 42.126, 42.136)
 
 The Nano 300 is not a capture-program edit like sections 2 to 6. Its sensor runs at 27.02 fps and the stock image captures every
 frame, but it **arms** a frame (sends it) only when the host's request (`0x53`, cmd_ImageData) has arrived by the frame's first
@@ -431,10 +431,12 @@ below):
 | Pixel, apk-patches 570e110 (one read at a time, no resync) | 18.44         | -                                 | 25.83, then **broken after about 29 s** (every frame rejected) |
 
 **The ceiling is about 26.05 fps, not 26.93.** The camera never publishes about 3.3 % of sensor periods (its shutter / FFC
-programme); a banking Mac host gets 26.04 to 26.06. So the page names 26 (`FPS_MEASURED_HZ`), not the table's target 27.
+programme); a banking Mac host gets 26.04 to 26.06. The page names about 24 fps → 27 (the owner, 2026-12-19): 24 is what Seek's own
+app gets on stock (`FPS_NAMED_FROM_HZ`; the table's from_hz is 13, an app that asks late), 27 the target, the sensor's rate. It
+named the measured 26 before (`FPS_MEASURED_HZ`, now empty).
 
 **From flash, and with a host that polls** (42.136). The final image (stage 1 + the late arm + E6, `b978e3ed…`) written to all
-three banks with **Make 26 FPS in every bank** booted and ran from flash: a synchronous Mac host got 26.93 fps asking 0 or 2 ms
+three banks with **Make 27 FPS in every bank** (then named Make 26 FPS) booted and ran from flash: a synchronous Mac host got 26.93 fps asking 0 or 2 ms
 after the last piece (stock and stage 1: 13.46 at 2 ms) and 13.46 at 4 ms. On a Pixel 8 Pro (Android 16) the apk-patches reader
 that polls for a frame's last piece (b988182) got, per 300 frames after the first, 25.7 to 26.6 fps on stock and 26.0 to 26.8
 with the patch in RAM (window by window the patch was ahead 11 times in 12). The sensor periods skipped between two pictures fell from 0 to 6 to 0 to 2 a
@@ -455,6 +457,6 @@ the window on that phone is about 4 to 4.7 ms. What is left is the camera's own 
   released yet).
 
 **Before a flash** (done once, 42.136, and put back to stock over the J-Link afterwards): a full backup (Dump & decrypt 4.x/Nano), the toolkit's write path (Work with firmware slots,
-**Make 26 FPS** or `seek-fw slots patch-fps`, Key A staging, the read-back checked decrypted), a J-Link restore path to the backup,
+**Make 27 FPS** or `seek-fw slots patch-fps`, Key A staging, the read-back checked decrypted), a J-Link restore path to the backup,
 and a check of the boot word (which bank the camera starts) before the write. The toolkit does not decode the boot rule of the
 modern (4.x / Nano) line, so it gives no boot warning there: patch every bank, or check the word yourself.

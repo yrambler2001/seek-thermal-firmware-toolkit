@@ -12,7 +12,7 @@
  * without it skips the case.
  *
  * The Nano 300 44.27.3.10 dump (TESTING.md 42.126) boots as it is: its stream patch (stage 1 + the late arm) is
- * staged under its own Key A like the 4.x line and offered on A, B and R at the measured 26 fps.
+ * staged under its own Key A like the 4.x line and offered on A, B and R, about 24 fps to 27.
  *
  * The flow is in fps-patch-banks.ts, the same for stage three: one stock boot; the refusal the table records
  * for a bank it does not offer; then each offered bank (B, A, R) through patchBankFps, with the save gate, the

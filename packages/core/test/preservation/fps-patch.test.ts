@@ -15,6 +15,7 @@ import { wordSum32 } from '../../src/image/bank.js';
 import {
   FPS_KNOWN_BUILDS,
   FPS_MEASURED_HZ,
+  FPS_NAMED_FROM_HZ,
   fpsHostNote,
   FPS_NO_PATCH_4821_REASON,
   FPS_OFFER_WITHHELD,
@@ -31,6 +32,7 @@ import {
   verifyFpsPatchedImage,
   type FpsPatch,
 } from '../../src/preservation/fps-patch.js';
+import { FPS_PATCH_TABLE } from '../../src/preservation/fps-patch-table.js';
 
 const sha = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 
@@ -208,11 +210,16 @@ describe('the rate the page names (the bench-measured rate, FPS_MEASURED_HZ)', (
     expect(FPS_MEASURED_HZ.has('compact_32k-1.3.0.0-to32')).toBe(false);
   });
 
-  it("names 26 for the Nano 300: its ceiling, measured with the entry in a camera's RAM (TESTING.md 42.126)", () => {
-    // The sensor runs 27 Hz (the target), but the camera never publishes about 3.3 % of its periods (shutter and FFC):
-    // a phone got 26.00 and 26.13 fps over 240 s, a banking Mac host 26.04 to 26.06.
-    expect([...FPS_MEASURED_HZ]).toEqual([['nano_300-44.27.3.10-to27-latearm', 26]]);
-    expect(FPS_PATCHES.find((p) => p.id === 'nano_300-44.27.3.10-to27-latearm')?.targetHz).toBe(27);
+  it("names 24 to 27 for the Nano 300: Seek's own app on stock, and the sensor's rate (the owner, 2026-12-19)", () => {
+    // The table's from_hz is 13 (an app that asks late); the page names 24, what Seek Nano gets on stock, and the
+    // target 27, the sensor's rate (a phone measured 26.00 to 26.5 fps with the entry, TESTING.md 42.126, 42.136).
+    expect([...FPS_MEASURED_HZ]).toEqual([]);
+    expect([...FPS_NAMED_FROM_HZ]).toEqual([['nano_300-44.27.3.10-to27-latearm', 24]]);
+    const nano = FPS_PATCHES.find((p) => p.id === 'nano_300-44.27.3.10-to27-latearm');
+    expect([nano?.fromHz, nano?.targetHz]).toEqual([24, 27]);
+    expect(FPS_PATCH_TABLE.find((s) => s.id === 'nano_300-44.27.3.10-to27-latearm')?.fromHz).toBe(
+      13,
+    );
   });
 
   it('says what the Nano 300 patch asks of the app, and nothing for the other entries', () => {
