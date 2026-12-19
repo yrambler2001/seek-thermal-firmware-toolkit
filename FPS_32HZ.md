@@ -393,25 +393,30 @@ block, about 1.3 ms after the previous frame's end (FW-V1 `docs/STREAM_BUGS_ALL_
 - **B2, the leak.** A piece dropped because the 16-TD stream ring is full never releases its capture slot; 16 such drops freeze the
   camera until it is unplugged. A mixed-host soak froze stock in 2 minutes.
 
-**The entry** (`nano_300-44.27.3.10-to27-latearm`, FW-V1 `emu/fps_patch.py`) is two parts, both in the USB code:
+**The entry** (`nano_300-44.27.3.10-to27-latearm`, FW-V1 `emu/fps_patch.py`) is three parts, all in the USB code:
 
-| part                  | edits                                                                          | what                                                                                                                                                                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| stage 1 (42.125)      | E1 +0x4000, E2 +0x43E4, E3 +0x4012, E4 +0x4856, E5 +0x0C5C                     | every request adds one credit (clamped at 0 first), no teardown, no PendSV jobs in the USB IRQ; the stream callbacks run in the USB IRQ; a dropped piece's callback runs, so its slot is released; the frame-end decrement stops at 0 |
-| the late arm (42.133) | 220 B at +0x114 (the vector table's padding), BLs at +0x09C4, +0x0B52, +0x0BF0 | a frame whose block 0 finds no request holds blocks 0 and 1; a request counted by block 1's or 2's handler arms the frame then: the window grows from about 1.3 ms to about 4 ms                                                      |
+| part                                | edits                                                                          | what                                                                                                                                                                                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| stage 1 (42.125)                    | E1 +0x4000, E2 +0x43E4, E3 +0x4012, E4 +0x4856, E5 +0x0C5C                     | every request adds one credit (clamped at 0 first), no teardown, no PendSV jobs in the USB IRQ; the stream callbacks run in the USB IRQ; a dropped piece's callback runs, so its slot is released; the frame-end decrement stops at 0 |
+| the late arm (42.133)               | 220 B at +0x114 (the vector table's padding), BLs at +0x09C4, +0x0B52, +0x0BF0 | a frame whose block 0 finds no request holds blocks 0 and 1; a request counted by block 1's or 2's handler arms the frame then: the window grows from about 1.3 ms to about 4 ms                                                      |
+| E6, the stream-start clear (42.135) | 14 B at +0x01F0, the BL at +0x3E22                                             | SetOperationMode zeroes the frame-arm byte and the credit before its stock cancel: every session starts from a clean stream                                                                                                           |
 
-| image                                            | sha256                                                             | +0x238     | where                                                                                                           |
-| ------------------------------------------------ | ------------------------------------------------------------------ | ---------- | --------------------------------------------------------------------------------------------------------------- |
-| stock                                            | `31f1ed53342e575edc88aada1b201a77ee82dcba6691cb58f7dee8d5ac951da9` | 0x00000000 | the corpus, FW-V1 `targets/nano_300_27hz_44_27_3_10`                                                            |
-| stage 1 only                                     | `cf198783fec0a1a63ab4dadd1434a27e596bf84876167fb3a7881479367cb8a6` | 0x24DBC51A | FW-V1's reference entry `nano_300-44.27.3.10-to27`; not in the toolkit's table                                  |
-| stage 1 + the late arm (the toolkit's entry now) | `2b86b00266ec62a5147f6663be57b81787c5ac74f27c296d72e68ac646ea255f` | 0xEAA32167 | byte for byte FW-V1 `emu/nano300_latearm.py`'s flash form                                                       |
-| **the final image**                              | **to come**: the entry plus E6, start clear                        | -          | E6 (agent 42.135, FW-V1 `nano300-startclear`) joins the entry as its last edit; the id stays and the hash moves |
+| image                                                        | sha256                                                                 | +0x238     | where                                                                                     |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------- |
+| stock                                                        | `31f1ed53342e575edc88aada1b201a77ee82dcba6691cb58f7dee8d5ac951da9`     | 0x00000000 | the corpus, FW-V1 `targets/nano_300_27hz_44_27_3_10`                                      |
+| stage 1 only                                                 | `cf198783fec0a1a63ab4dadd1434a27e596bf84876167fb3a7881479367cb8a6`     | 0x24DBC51A | FW-V1's reference entry `nano_300-44.27.3.10-to27`; not in the toolkit's table            |
+| stage 1 + the late arm (before E6; never a table image)      | `2b86b00266ec62a5147f6663be57b81787c5ac74f27c296d72e68ac646ea255f`     | 0xEAA32167 | FW-V1 `emu/nano300_latearm.py`'s flash form                                               |
+| **stage 1 + the late arm + E6 (the toolkit's entry, final)** | **`b978e3edc645eeb6335f4210102d0edb7d88bd727eaf1172b7b0bed5e73e1256`** | 0x6E8FFDF5 | byte for byte FW-V1 `emu/nano300_startclear.py`'s flash form; 278 bytes differ from stock |
 
-**E6 (approved, not in the entry yet).** A host that closes a session mid-frame leaves an armed frame (and, if it banked, a credit),
+**E6, the stream-start clear (42.135).** A host that closes a session mid-frame leaves an armed frame (and, if it banked, a credit),
 and `cmd_SetOperationMode` cancels and zeroes the credit only when a TD is pending; `stream_reset_full` zeroes the credit but does
 not disarm the frame. So the next session's first reads can start mid-frame (the stage-1 soak: seekview misaligned after a session
-closed mid-stream). E6 makes the stream start always cancel, zero the credit and disarm a frame in progress. `2b86b002` is not the
-final flash image; regenerate the table when E6 is in FW-V1's entry.
+closed mid-stream). E6 (+0x01F0, 14 bytes of code in the vector table's padding, and the call at +0x3E22 in `cmd_SetOperationMode`, which every
+host sends at session open, start and stop) zeroes the frame-arm byte and the credit, then runs the stock queue check and
+cancel. In the emulator a session that starts 2 or 20 ms after a banking host left mid-frame got a stale piece first (a
+fixed-size reader 0 of 7 frames aligned); with E6 its first piece is a header and 7 of 7 are aligned, and all 31 late-arm
+scenarios are identical to the late arm's. On the camera in RAM, eight times a banking host quit mid-stream after a 300 ms
+pause and seekview started at once: 5 of 8 seekview sessions misaligned without E6, 0 of 8 with it (TESTING.md 42.135).
 
 **Measured** (all with stage 1 + the late arm written into the camera's RAM over its stock flash, 2026-12-19; FW-V1's flash image
 has not run on a camera):

@@ -15891,6 +15891,8 @@ The codegen pre-commit guard only checks commits that touch `codegen/`, `targets
 
 **10. Commits.** FW-V1 `nano300-toolkit`: `e4250c598` (the entry, `--entry`, the tests), `20c4f5d0d` (docs). Toolkit `nano300-27fps`: `6ffa40b` (seek-fps), `f2d6883` (the table and the generator), `1c5f8f9` (the offer, the host note, 20 languages, the tests), `02f3df0` (README, FPS_32HZ, HOW_IT_WORKS, CHANGELOG), this entry.
 
+**Since then (42.135).** E6 passed on the camera and joined the entry as its last two edits: the image the toolkit writes is now the final `b978e3ed…`, not `2b86b002…` (which was never written to a flash). The placeholders of sec. 7 and 9 are replaced; see 42.135.
+
 ### 42.128 The Nano 200 42.32.3.10 against the Nano 300's stream bugs: no freeze and no inline PendSV, a 7 ms request window and a cancel on early requests, torn frames only with the no-skip branch, and a 93-byte fix measured in the emulator (no hardware, 2026-12-19)
 
 **Summary.** Agent 42.128 (Opus 5.5), on FW-V1 branch `stream-bugs-nano200` (worktree `fw-v1-sb-nano200`, from `fps-scan-ht201`), commit `fdd03e348`. No camera, J-Link, switch or phone. The question: do the stream bugs measured on the owner's Nano 300 44.27.3.10 today (B1 the request window, B2 the slot leak and freeze, B3 host pauses, B4 an armed frame finished with junk; `nano300-wip/KNOWLEDGE.md` sec. 5.s) exist in the Nano 200 42.32.3.10, and what would fix them. Write-up: FW-V1 `docs/stream_bugs/nano200.md`; harness `emu/instruments/stream_bugs/nano200_streambugs.py`.
@@ -16188,3 +16190,35 @@ past BSS: refused by the bootloader (`image_try_keys`: header.length < 0x10000).
 **4. On the phone** [measured, the orchestrator, Pixel; 42.133 sec. 6]. Stock firmware: 23.75 fps (15.85 before the change), the request 0.71 ms after the last piece (was 1.60). Stage 1 + the late arm in RAM: 26.01 fps in 80 s and 26.13 fps in 240 s, 0 early requests, 0 resyncs, the camera's ceiling. The committed app before it (570e110) broke on the late arm after about 29 s.
 
 **5. Leftovers.** The app's original loop still allocates 26 unused `UsbRequest`s a frame, which floods logcat; the fast read is not released.
+
+### 42.135 E6, the Nano 300's stream-start clear: SetOperationMode disarms the frame and zeroes the credit, so a session that follows one closed mid-frame starts at a header; proven in the emulator and on the camera in RAM, and joined to the toolkit's entry, whose image is final, `b978e3ed…` (no flash, 2026-12-19)
+
+**Summary.** Agent 42.135 (Opus 5.5), FW-V1 `nano300-startclear` (`15b6bf24f`, from `stream-bugs-all` 80b1aca39), report nano300-wip `reports/42.135-startclear.md`; the camera run by the orchestrator (nano300-wip `KNOWLEDGE.md`, "E6, the stream-start clear"); the table entry and the toolkit by agent 42.126 (FW-V1 `nano300-toolkit`, the toolkit `nano300-27fps`). No flash was written.
+
+**1. Why** [source; emulator trace]. In the stage-1 soak (42.133 sec. 6) every seekview session that followed a banking host closed mid-stream started misaligned. The path: the host leaves with its frame armed; the next host's SetOperationMode(0) runs the stock cancel and zeroes the credit, but the frame stays armed (byte18 bit 0), and its last pieces are submitted after that cancel; the standby entry's `usb_ep_cancel_all(EP1, 0)` empties the queue but the controller keeps the piece it had primed; SetOperationMode(1) sees an empty queue and does not cancel; the new host's first bulk read is that stale piece.
+
+**2. The edit** [source]. One BL: at +0x3E22 `cmd_SetOperationMode`'s `bl usb_ep_has_flag` (`00f0e3fd`) becomes `bl sc_clear` (`fcf7e5f9`); `sc_clear` (14 bytes at +0x1F0, after the late arm's block in the vector table's padding: `5fe9071300220a711a6004f0f7bb`) zeroes byte18 and the credit and tail-calls `usb_ep_has_flag`, so the stock conditional cancel follows. Every host sends SetOperationMode only at session open, start and stop (Seek's Java SDK, seekview, libseekcamera). Image (stage 1 + the late arm + E6) sha256 `b978e3edc645eeb6335f4210102d0edb7d88bd727eaf1172b7b0bed5e73e1256`, adjust word 0x6E8FFDF5, word sum 0xFFFF, 278 bytes differ from stock; `nano300_startclear.py --selftest` OK.
+
+**3. Emulator** [measured, `emu/nano300_startclear_tests.py`]. Host A banks 2 credits, reads 8 pieces and is gone; host B starts as the SDKs do (SetOperationMode(0), 100 ms, SetOperationMode(1), a request); the header test on B's first piece:
+
+| B starts after | stage 1 | late arm | E6 flash | E6 RAM form |
+| --- | --- | --- | --- | --- |
+| 2 ms (A on time / late-armed) | not a header, 1 stale, a fixed-size reader 0/7 aligned | same | **header, 0 stale, 7/7** | header, 0, 7/7 |
+| 20 ms | not a header, 1 stale, 0/7 | same | **header, 0, 7/7** | header, 0, 7/7 |
+| 1.5 s | header, 0, 7/7 | header, 0, 7/7 | header, 0, 7/7 | same |
+| 2 ms, B sends only SetOperationMode(1) | no frames | no frames | **header, 0, 7/7** | header, 0, 7/7 |
+| 20 ms or more, B sends only SetOperationMode(1) | no frames | no frames | no frames | - |
+
+Every received frame whole, no slot leaked. All 31 late-arm scenarios are identical on E6 (frame hashes, sequence, piece, request and arm times; lat0 26.976 fps, first piece at the same time). Not fixed by E6: a host that starts with only SetOperationMode(1) 20 ms or more after a host left gets nothing on every image (the cancel drops the stream TDs without their callbacks, 14 to 16 capture slots stay busy until a mode change); every Seek host and seekview send 0 at open or stop. A residual race (SetOperationMode inside an armed block) can let at most one piece out; documented, not closed.
+
+**4. On the camera** [measured, the orchestrator, Mac, RAM, 2026-12-19]. Eight pairs with no reset: host A banks one request, pauses 300 ms every 50 frames and quits mid-stream, then seekview starts at once (`--probe 150`), then a plain session:
+
+| | stage 1 + late arm | + E6 (`b978e3ed`) |
+| --- | --- | --- |
+| seekview misaligned | **5 of 8** (150/150 ×4, 62/149) | **0 of 8** (119 to 128 of about 150 processed) |
+| the next host A after a misaligned seekview | no frames (its first piece was not a header) ×3 | always 300 frames, 22.1 to 22.2 fps (its 300 ms pauses) |
+| the plain session at the end | no frames | 300 frames, 25.32 fps mean (with start-up) |
+
+**5. The table entry and the toolkit** [measured]. FW-V1 `nano300-toolkit`: `nano300-startclear` merged (`ab615d02f`; both had added a section 12 to `docs/NANO300_LATE_ARM.md`: E6 stays 12, the table entry is 13), then `5862e0edf`: the entry `nano_300-44.27.3.10-to27-latearm` (key kept) ends with E6's two edits, and its image is `b978e3ed…`, `nano300_startclear.py`'s flash form byte for byte (the unit test assembles both builders and compares all eleven edits and the image). Checks: `fps_patch_unit_tests.py` 149 OK; `nano300_startclear.py --selftest` OK; `nano300_latearm.py --selftest` PASS; `fps_patch_tests.py --only nano_300 --no-long` 2 PASS (26.520 Hz stock and patched; 1112 file bytes changed on the late-arm row, 278 a bank). The toolkit: the table regenerated (only the entry's patched hash, its two new edits, its row label and evidence, and the Nano note change; the fixture's output hash and changed bytes), and the README, FPS_32HZ sec. 13, HOW_IT_WORKS, the CHANGELOG and `fps-patch.ts` say the final state. Checks: typecheck, lint and `format:check` clean; `npx vitest run` 111 files passed, 27 skipped, 2442 tests passed, 629 skipped; the differential test with `SEEK_FPS_CORPUS` 9 passed, 1 skipped; `fps-patch.stage-two.emulator.test.ts -t "Nano 300"`: the final image written to B, A and R "at 26 Hz", read back decrypted, booted from each with the boot word 0, 1 and 2 (1 passed, 7 skipped).
+
+**6. Not done.** No camera has the image in its flash: a full backup, the toolkit's write path, a J-Link restore path and the boot word checked come first. The site (`docs/`) is rebuilt at release. The slots left busy after a cancel without a mode change (sec. 3) are not fixed.
