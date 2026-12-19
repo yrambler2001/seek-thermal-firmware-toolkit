@@ -47,12 +47,12 @@
  * frame's end, so a later app gets every other frame (about 13.5 fps; Seek's own app about 24), an early request
  * tears the stream down, and a dropped piece leaks a capture slot until the camera freezes. The entry
  * (nano_300-44.27.3.10-to27-latearm) is FW-V1's stage 1 (every request counts, no teardown, a dropped piece releases
- * its slot, the credit never below 0) plus the two-block late arm (the window grows to about 4 ms). Measured with the
+ * its slot, the credit never below 0), the two-block late arm (the window grows to about 4 ms) and E6, the stream-start
+ * clear (SetOperationMode disarms the frame and zeroes the credit, so a new session never starts mid-frame). Measured with the
  * same code in a camera's RAM, not yet from its flash: about 26 fps on a phone with Seek Nano 1.5.0 and the fast-read
  * app, the camera's own ceiling (it never publishes about 3.3 % of sensor periods), so the page names 26
  * (FPS_MEASURED_HZ). It asks more of the app (fpsHostNote). FW-V1's stage-1-only entry is not in this table
- * (scripts/gen-fps-table.py NOT_OFFERED_KEYS). One more firmware edit (E6, start clear) is approved and joins this
- * entry as its last edit; the id stays and the patched hash moves (FW-V1 regenerates the table).
+ * (scripts/gen-fps-table.py NOT_OFFERED_KEYS). The image is final: b978e3ed (TESTING.md 42.135).
  *
  * REFUSES, FAIL CLOSED: an image that is not a stock image of a table entry; an edit
  * site whose old bytes are not there; a patched image whose changed bytes are not the

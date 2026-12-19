@@ -1026,35 +1026,39 @@ export const FPS_PATCH_TABLE: readonly FpsPatchSource[] = [
   },
   {
     // nano_300-44.27.3.10-to27-latearm. Stage 1 (E1-E5, the entry nano_300-44.27.3.10-to27) plus the
-    // two-block late arm (docs/NANO300_LATE_ARM.md). The stock image captures every sensor frame (27.02
-    // Hz), but arms a frame only when the host's request (0x53) has arrived by the frame's first block,
-    // about 1.3 ms after the previous frame's end: a host that is later gets every other frame (13.46 fps
-    // on a camera); an early request tears the stream down; a TD-ring drop leaks a capture slot, and 16
-    // leaks freeze the camera. Stage 1 fixes the last two, the late arm widens the window to about 4 ms (to
-    // 2.5-3 ms after the Mac host has the last piece, measured). Measured on a camera with stage 1 + the
-    // late arm written into RAM over a stock flash (not this flash image), 2026-12-19: a synchronous Mac
-    // host gets every frame up to a 2.5 ms request delay (stage 1 alone: 0 ms; 26.93 fps at 0-2.5 ms, 13.46
-    // from 3.5 ms); Seek's seekview 13.3 -> 24.1 frames/s; on a Pixel over 240 s, Seek Nano 1.5.0 26.00 fps
-    // (stock 23.9) and the apk-patches fast-read build 26.13 fps (stock 23.75). The camera's own ceiling is
-    // about 26.05 fps, not 26.93: it never publishes about 3.3 % of sensor periods (the shutter/FFC
-    // programme), so 26 is the rate the toolkit names. A mixed-host soak froze stock in 2 minutes; stage 1
-    // ran 29 sessions with no freeze. HOST REQUIREMENTS: never resend a request after a read timeout (every
-    // request now adds a credit; reset the stream instead); queue the frame's reads before sending its
-    // request (a frame armed late at block 2 has used 3 of the 6 capture buffers, so the host must read
-    // within about 4 ms or the frame tears, junk from piece 4-24); resync on the frame header (the first
-    // piece has w0 1401, w3 0, w6 15000, w1 == w4). A host whose 26-piece count slips is no longer
-    // realigned by the stock teardown: its next request is banked and it stays misaligned (apk-patches
-    // 570e110, after about 30 s). Known good: Seek Nano 1.5.0 and apk-patches with the fast read (105ba09).
-    // The flash image (2b86b002, adjust word 0xEAA32167) is not yet run on a camera, and it is not the
-    // final one: E6 (start clear) joins it. Emulator: emu/nano300_latearm_tests.py (and nano300_latearm.py
-    // --selftest).
+    // two-block late arm (docs/NANO300_LATE_ARM.md) plus E6, the stream-start clear (sec. 12). The stock
+    // image captures every sensor frame (27.02 Hz), but arms a frame only when the host's request (0x53)
+    // has arrived by the frame's first block, about 1.3 ms after the previous frame's end: a host that is
+    // later gets every other frame (13.46 fps on a camera); an early request tears the stream down; a
+    // TD-ring drop leaks a capture slot, and 16 leaks freeze the camera. Stage 1 fixes the last two, the
+    // late arm widens the window to about 4 ms (to 2.5-3 ms after the Mac host has the last piece,
+    // measured). Measured on a camera with stage 1 + the late arm written into RAM over a stock flash (not
+    // this flash image), 2026-12-19: a synchronous Mac host gets every frame up to a 2.5 ms request delay
+    // (stage 1 alone: 0 ms; 26.93 fps at 0-2.5 ms, 13.46 from 3.5 ms); Seek's seekview 13.3 -> 24.1
+    // frames/s; on a Pixel over 240 s, Seek Nano 1.5.0 26.00 fps (stock 23.9) and the apk-patches fast-read
+    // build 26.13 fps (stock 23.75). The camera's own ceiling is about 26.05 fps, not 26.93: it never
+    // publishes about 3.3 % of sensor periods (the shutter/FFC programme), so 26 is the rate the toolkit
+    // names. A mixed-host soak froze stock in 2 minutes; stage 1 ran 29 sessions with no freeze. HOST
+    // REQUIREMENTS: never resend a request after a read timeout (every request now adds a credit; reset the
+    // stream instead); queue the frame's reads before sending its request (a frame armed late at block 2
+    // has used 3 of the 6 capture buffers, so the host must read within about 4 ms or the frame tears, junk
+    // from piece 4-24); resync on the frame header (the first piece has w0 1401, w3 0, w6 15000, w1 == w4).
+    // A host whose 26-piece count slips is no longer realigned by the stock teardown: its next request is
+    // banked and it stays misaligned (apk-patches 570e110, after about 30 s). Known good: Seek Nano 1.5.0
+    // and apk-patches with the fast read (105ba09). E6: a session that follows one closed mid-frame used to
+    // start mid-frame (the stage-1 soak: seekview misaligned); on the camera in RAM, eight times a banking
+    // host quit mid-stream after a 300 ms pause and seekview started at once: without E6 5 of 8 seekview
+    // sessions misaligned and the next host got no frames 3 times, with E6 0 of 8 (agent 42.135 and the
+    // orchestrator, 2026-12-19). The flash image (b978e3ed, adjust word 0x6E8FFDF5, 278 bytes differ from
+    // stock) is not yet run from a camera's flash. Emulator: emu/nano300_latearm_tests.py,
+    // emu/nano300_startclear_tests.py (and both builders' --selftest).
     id: 'nano_300-44.27.3.10-to27-latearm',
     family: 'nano_300',
     version: '44.27.3.10',
     fromHz: 13,
     targetHz: 27,
     stockSha256: '31f1ed53342e575edc88aada1b201a77ee82dcba6691cb58f7dee8d5ac951da9',
-    patchedSha256: '2b86b00266ec62a5147f6663be57b81787c5ac74f27c296d72e68ac646ea255f',
+    patchedSha256: 'b978e3edc645eeb6335f4210102d0edb7d88bd727eaf1172b7b0bed5e73e1256',
     length: 44776,
     edits: [
       // E5 (stage 1), the credit decrement in usb_stream_frame_complete (runtime 0x10000C5C..6B) saturates
@@ -1131,10 +1135,26 @@ export const FPS_PATCH_TABLE: readonly FpsPatchSource[] = [
       // endpoint idle; it returns the same r3 and r2, so stock still marks the frame 0x40 (unarmed) until a
       // late arm.
       { offset: 0xbf0, before: '084b4022', after: 'fff7d4fa' },
+      // E6, sc_clear (emu/nano300_startclear.S linked at 0x100001F0), 14 bytes after the late arm's block
+      // in the vector table's padding (+0x1F0..+0x1FD; +0x1FE..+0x1FF stay zero): ldrd r1,r3,[pc,#-28] (the
+      // late arm's literals: r1 = 0x1000AF24 flags14, r3 = 0x1000C704 the credit) | movs r2,#0 | strb
+      // r2,[r1,#4] (byte18 = 0: no frame armed) | str r2,[r3] (credit = 0) | b.w 0x100049EC
+      // (usb_ep_has_flag, with r0 the EP1 queue untouched, so the stock conditional cancel follows).
+      {
+        offset: 0x1f0,
+        before: '0000000000000000000000000000',
+        after: '5fe9071300220a711a6004f0f7bb',
+      },
+      // E6 site, cmd_SetOperationMode (0x3C; runtime 0x10003E22): bl 0x100049EC (usb_ep_has_flag) -> bl
+      // 0x100001F0 (sc_clear). Every host sends SetOperationMode at session open, start and stop, so every
+      // session starts with no credit and no armed frame, and the stock cancel takes what is queued: a
+      // session that follows one closed mid-frame gets a header as its first piece (before E6 a fixed-size
+      // reader stayed misaligned for good).
+      { offset: 0x3e22, before: '00f0e3fd', after: 'fcf7e5f9' },
     ],
     row: {
       label:
-        "the USB stream code: stage 1's four sites (the credit decrement +0x0C5C, cmd_ImageData and the teardown block +0x4000..+0x4033, the EP1 completion dispatch +0x43E4, the TD-ring-full test +0x4856) and the late arm (its code in the vector table's padding +0x114..+0x1EF, three calls into usb_stream_handler at +0x09C4, +0x0B52 and +0x0BF0)",
+        "the USB stream code: stage 1's four sites (the credit decrement +0x0C5C, cmd_ImageData and the teardown block +0x4000..+0x4033, the EP1 completion dispatch +0x43E4, the TD-ring-full test +0x4856) and the late arm (its code in the vector table's padding +0x114..+0x1EF, three calls into usb_stream_handler at +0x09C4, +0x0B52 and +0x0BF0) and the stream-start clear (its code at +0x1F0..+0x1FD, the call in cmd_SetOperationMode at +0x3E22)",
       offset: 0x114,
       length: 18246,
     },
@@ -1297,7 +1317,7 @@ export const FPS_NOT_PATCHED_NOTES: readonly string[] = [
   'Compact 0.7.0.8 image 8b0f4781 (the 32 Hz entry as first written: operator 1, a plain word copy with no gain table): it runs at 32 Hz but its picture does not match stock (level +12 %, spread about 5x, measured on the bench) and it is not recognised here. A camera that carries it is an unknown image: restore the stock image first, then press Make 32 FPS.',
   'Mosaic 10.9.1.31: already an 18 Hz image (FRAME_RATE, emu/README.md LABEL_DECISIONS); not a 9 Hz target.',
   'Nano 200 42.32.3.10 already publishes every capture (32 Hz); Mosaic FF is not a 9 Hz target.',
-  "Nano 300 44.27.3.10: no capture-program edit. It already captures and publishes every sensor frame (27.02 Hz on the camera); what a host receives is decided by the request window and the TD-ring drop, so its entry (nano_300-44.27.3.10-to27-latearm) is a stream patch of the USB core: stage 1 (docs/NANO300_STREAM_PATCH.md) and the two-block late arm (docs/NANO300_LATE_ARM.md), measured in RAM on a camera and a phone at about 26 fps, the camera's ceiling. Its from_hz 13 is a late host's rate on stock. The Nano 300 carries no no-skip branch: its arm gate is the credit, not a busy test.",
+  "Nano 300 44.27.3.10: no capture-program edit. It already captures and publishes every sensor frame (27.02 Hz on the camera); what a host receives is decided by the request window and the TD-ring drop, so its entry (nano_300-44.27.3.10-to27-latearm) is a stream patch of the USB core: stage 1 (docs/NANO300_STREAM_PATCH.md) and the two-block late arm and the stream-start clear (docs/NANO300_LATE_ARM.md), measured in RAM on a camera and a phone at about 26 fps, the camera's ceiling. Its from_hz 13 is a late host's rate on stock. The Nano 300 carries no no-skip branch: its arm gate is the credit, not a busy test.",
   'The no-skip branch (TESTING.md 42.97) is in the 32 Hz Compact entries only. The Compact PRO 18 Hz entries carry no such edit: there the busy test is part of the frame-arm gate itself and is the only overlap guard, and NOPing it changed nothing in the emulator (docs/NOSKIP_PATCH_ALL_FIRMWARES.md), so no PRO no-skip edit is made.',
   "No patch takes a patched image as input (the owner, TESTING.md 42.97). The 32 Hz images an earlier patch wrote (the table's 32 Hz images before the no-skip branch joined them, the 1.3.0.0 bench image d91284c6 with the withdrawn mode-6 edit, and the one-step op 5 forms; EARLIER_PATCHES) are recognised as 32 Hz and left as they are. Restore the stock image, then press Make 32 FPS to get the 32 Hz image with the USB fix.",
 ];
