@@ -26,7 +26,8 @@
  *   - stage two: the 4.x line (the Compact 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 and the Compact PRO 4.9.1.15,
  *     4.9.2.0), whose banks are staged under the camera's Key A and stored under the bank's own key. The write is
  *     checked on the read-back DECRYPTED, against the patched image (slots/fps-patch.ts). 4.8.1.20 is measured on
- *     the emulator (its dump, TESTING.md 42.117) and on a camera (bank A, TESTING.md 42.118).
+ *     the emulator (its dump, TESTING.md 42.117) and on a camera (bank A, TESTING.md 42.118). The Nano 300
+ *     44.27.3.10 (stage 1 + the late arm, below) is staged the same way under its own Key A (application-pairs.ts).
  *   - stage three: the Compact PRO 2016 keystream line (1.0.3.0 and 1.0.3.2, 9 Hz), whose banks are
  *     staged under the image's own stage key (key block 0, not Key A) and stored under block 1. The
  *     write is checked on the read-back DECRYPTED, the same way (slots/fps-patch.ts).
@@ -40,6 +41,18 @@
  * the op-5 forms), so a bank that holds one still reads as 32 Hz, and its plan says to restore the stock image
  * first (fpsEarlierPatchReason). The 4.8.1.20 entry was written with the branch, so it has no earlier image.
  * The Compact PRO entries carry no branch.
+ *
+ * THE NANO 300 44.27.3.10 (TESTING.md 42.125, 42.133, 42.126). Not a capture-program edit: the stock image captures
+ * every sensor frame (27 Hz) but arms one only when the app's request is there within about 1.3 ms of the previous
+ * frame's end, so a later app gets every other frame (about 13.5 fps; Seek's own app about 24), an early request
+ * tears the stream down, and a dropped piece leaks a capture slot until the camera freezes. The entry
+ * (nano_300-44.27.3.10-to27-latearm) is FW-V1's stage 1 (every request counts, no teardown, a dropped piece releases
+ * its slot, the credit never below 0) plus the two-block late arm (the window grows to about 4 ms). Measured with the
+ * same code in a camera's RAM, not yet from its flash: about 26 fps on a phone with Seek Nano 1.5.0 and the fast-read
+ * app, the camera's own ceiling (it never publishes about 3.3 % of sensor periods), so the page names 26
+ * (FPS_MEASURED_HZ). It asks more of the app (fpsHostNote). FW-V1's stage-1-only entry is not in this table
+ * (scripts/gen-fps-table.py NOT_OFFERED_KEYS). One more firmware edit (E6, start clear) is approved and joins this
+ * entry as its last edit; the id stays and the patched hash moves (FW-V1 regenerates the table).
  *
  * REFUSES, FAIL CLOSED: an image that is not a stock image of a table entry; an edit
  * site whose old bytes are not there; a patched image whose changed bytes are not the
@@ -61,8 +74,11 @@ export { FPS_NOT_PATCHED_NOTES } from './fps-patch-table.js';
 /** The reserved adjust word that keeps the acceptance sum (0x238, cleartext). */
 export const FPS_ADJUST_OFFSET = ADJUST_OFFSET;
 
-/** The frame rates the table makes: 18 (Compact PRO) and 32 (Compact 32K). There is no 16 Hz patch (TESTING.md 42.26). */
-export const FPS_TARGET_RATES: readonly number[] = [18, 32];
+/**
+ * The frame rates the table makes: 18 (Compact PRO), 27 (the Nano 300's stream patch; the page names the measured 26,
+ * FPS_MEASURED_HZ) and 32 (Compact 32K). There is no 16 Hz patch (TESTING.md 42.26).
+ */
+export const FPS_TARGET_RATES: readonly number[] = [18, 27, 32];
 
 export interface FpsEdit {
   /** Offset into the decrypted image. */
@@ -197,7 +213,8 @@ export const FPS_TABLE_REASON = {
     {},
     'this image is not in the frame-rate patch table, so no frame-rate patch is made for this build. ' +
       'The table names the Compact 0.7.0.8 to 1.3.0.8 (8 Hz; 0.7.0.8 is refused by the slots code), 1.3.0.8 (16 Hz FF), ' +
-      '4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 and 4.16.1.7 FF builds and the Compact PRO 1.0.3.x and 4.9.x builds; no other build has an entry',
+      '4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 and 4.16.1.7 FF builds and the Compact PRO 1.0.3.x and 4.9.x builds, ' +
+      'and the Nano 300 44.27.3.10; no other build has an entry',
   ),
 } as const;
 
@@ -224,7 +241,8 @@ export const FPS_STAGE_ONE_IDS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * The stage-two entries: the 4.x line (the Compact 4.8.x, and the Compact PRO 4.9.x at 18 Hz, TESTING.md 42.28),
+ * The stage-two entries: the 4.x line (the Compact 4.8.x, and the Compact PRO 4.9.x at 18 Hz, TESTING.md 42.28, and the
+ * Nano 300 44.27.3.10 stream patch, TESTING.md 42.126),
  * staged under the camera's Key A and stored under the bank's own key (the device re-keys the upload in
  * fw_validate_decrypt_program). Pinned by a test. Their write is checked on the read-back decrypted
  * (slots/fps-patch.ts, TESTING.md 42.22).
@@ -236,6 +254,7 @@ export const FPS_STAGE_TWO_IDS: ReadonlySet<string> = new Set([
   'compact_32k-4.8.2.1-to32',
   'compact_pro-4.9.1.15',
   'compact_pro-4.9.2.0',
+  'nano_300-44.27.3.10-to27-latearm',
 ]);
 
 /**
@@ -311,7 +330,12 @@ export const FPS_PATCHES: readonly FpsPatch[] = FPS_PATCH_TABLE.map((source) => 
  * (the byte edits are the table's and are not changed). The offer names this rate: the page's button, its note
  * and its confirmation, and the CLI's plan, all read the plan's toHz. Entries not listed run at their target.
  *
- * No entry is listed. compact_pro-4.9.1.15 is offered at its 18 Hz target like the other Compact PRO entries
+ * One entry is listed: the Nano 300 (nano_300-44.27.3.10-to27-latearm) targets the sensor's 27 Hz, but the camera never
+ * publishes about 3.3 % of sensor periods (its shutter/FFC programme), so its ceiling is about 26.05 fps. With the
+ * entry's code in a camera's RAM a phone got 26.00 fps (Seek Nano 1.5.0) and 26.13 fps (the fast-read app) over
+ * 240 s, and a Mac host 26.93 fps by the median frame interval (TESTING.md 42.133, 42.126). The page names 26.
+ *
+ * compact_pro-4.9.1.15 is offered at its 18 Hz target like the other Compact PRO entries
  * (owner, 2026-10-26); its camera measurement is in TESTING.md 42.32.
  *
  * The 1.3.0.8 32 Hz entry is not listed. 42.20 measured its earlier op-5 form (image ee8c7f0e) at 26 fps, but
@@ -322,7 +346,30 @@ export const FPS_PATCHES: readonly FpsPatch[] = FPS_PATCH_TABLE.map((source) => 
  * its target (32 Hz). Since 42.97 the entry also carries the no-skip branch (image 18972f32); the branch does not
  * change the capture program, and 5313f107 is now a known earlier patch (FPS_KNOWN_BUILDS).
  */
-export const FPS_MEASURED_HZ: ReadonlyMap<string, number> = new Map<string, number>([]);
+export const FPS_MEASURED_HZ: ReadonlyMap<string, number> = new Map<string, number>([
+  ['nano_300-44.27.3.10-to27-latearm', 26],
+]);
+
+/** The Nano 300 entry's host requirements, in the words the page and the CLI show before the write. */
+const NANO300_HOST_NOTE =
+  'The Nano 300 patch changes how the camera answers the app that shows its picture. That app must ask for each frame ' +
+  'once, and after a timeout restart the stream instead of asking again; have its reads for a frame waiting before it ' +
+  "asks for the frame; and find each frame's start by its header. Seek's Seek Nano app 1.5.0 does. An app that does " +
+  'not can lose its place in the stream and stop showing pictures until it restarts the stream.';
+
+/**
+ * What an entry asks of the app that reads the camera, as a message for the page and the CLI, or null. The Nano 300's
+ * stream patch makes every request count (no teardown, which used to realign an app that lost count) and arms a frame
+ * up to about 4 ms late (when 3 of its 6 capture buffers are already used), so the app must not resend a request
+ * after a timeout, must have its reads queued before it sends a request, and must resync on the frame header (the
+ * first piece: words 0, 3 and 6 are 1401, 0 and 15000, and word 1 equals word 4). An app that slipped its 26-piece
+ * count stayed misaligned for good (the apk-patches build 570e110, after about 30 s; TESTING.md 42.126).
+ */
+export function fpsHostNote(id: string): CoreMessage | null {
+  return id.startsWith('nano_300-')
+    ? coreMessage('fps.hostNote.nano300', {}, NANO300_HOST_NOTE)
+    : null;
+}
 
 /**
  * A corpus build that already runs at a target rate. `earlierPatch` marks an image an earlier patch wrote (FW-V1

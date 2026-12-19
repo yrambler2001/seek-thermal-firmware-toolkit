@@ -11,6 +11,9 @@
  * here: 32 Hz offered on A, B and R. Its manifest entry is on FW-V1's fps-4.8.1.20 branch; an emulator
  * without it skips the case.
  *
+ * The Nano 300 44.27.3.10 dump (TESTING.md 42.126) boots as it is: its stream patch (stage 1 + the late arm) is
+ * staged under its own Key A like the 4.x line and offered on A, B and R at the measured 26 fps.
+ *
  * The flow is in fps-patch-banks.ts, the same for stage three: one stock boot; the refusal the table records
  * for a bank it does not offer; then each offered bank (B, A, R) through patchBankFps, with the save gate, the
  * save, the write, the decrypted read-back and the check that the other banks did not change; then the
@@ -74,6 +77,11 @@ const STAGE_TWO: readonly {
     label: 'Compact PRO 4.9.2.0 dump (1215A0YZ9AA8)',
     row: 'Compact PRO 4.9.2.0',
     patchId: 'compact_pro-4.9.2.0',
+  },
+  {
+    label: 'Nano 300 44.27.3.10 dump',
+    row: 'Nano 300 44.27.3.10',
+    patchId: 'nano_300-44.27.3.10-to27-latearm',
   },
   {
     label: 'Compact 4.8.1.20 dump',

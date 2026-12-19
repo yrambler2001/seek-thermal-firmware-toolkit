@@ -7,7 +7,11 @@
 import { describe, expect, it } from 'vitest';
 import { FPS_PATCHES } from '../../src/preservation/fps-patch.js';
 import { FPS_PATCH_TABLE } from '../../src/preservation/fps-patch-table.js';
-import { fpsRowName, fpsSteadyRowIndex } from '../../src/preservation/fps-row-words.js';
+import {
+  fpsCodePart,
+  fpsRowName,
+  fpsSteadyRowIndex,
+} from '../../src/preservation/fps-row-words.js';
 
 /** The index the table's own label gives: "row 14", "record 20", "block 13", "page 13", or the self-link in a header. */
 function indexInLabel(label: string): number | null {
@@ -22,6 +26,7 @@ describe('the frame-rate rows in words', () => {
   it('names every table entry’s row, with the index its own label gives', () => {
     expect(FPS_PATCH_TABLE.length).toBeGreaterThan(0);
     for (const source of FPS_PATCH_TABLE) {
+      if (fpsCodePart(source.id) !== null) continue; // a code edit (the Nano 300), not a row: below
       const index = fpsSteadyRowIndex(source.id);
       expect(index, source.id).not.toBeNull();
       expect(indexInLabel(source.row.label), `${source.id}: ${source.row.label}`).toBe(index);
@@ -33,7 +38,8 @@ describe('the frame-rate rows in words', () => {
       const source = FPS_PATCH_TABLE[i];
       expect(patch.id).toBe(source?.id);
       expect(patch.row.name).toBe(
-        `the steady frame row (row ${String(fpsSteadyRowIndex(patch.id))})`,
+        fpsCodePart(patch.id) ??
+          `the steady frame row (row ${String(fpsSteadyRowIndex(patch.id))})`,
       );
       expect(patch.row.detail).toBe(source?.row.label);
       expect(patch.row.offset).toBe(source?.row.offset);
@@ -51,6 +57,16 @@ describe('the frame-rate rows in words', () => {
     expect(patch?.row.detail).toBe(
       'row 14, the steady self-loop (row link ee: next = alt = 14), 68-byte r2016 record',
     );
+  });
+
+  it('names the Nano 300 entry by the code it changes, with no row index', () => {
+    const nano = FPS_PATCHES.filter((entry) => entry.family === 'nano_300');
+    expect(nano.map((entry) => entry.id)).toEqual(['nano_300-44.27.3.10-to27-latearm']);
+    for (const entry of nano) {
+      expect(entry.row.name).toBe('the USB stream code');
+      expect(fpsSteadyRowIndex(entry.id)).toBeNull();
+    }
+    expect(FPS_PATCHES.filter((entry) => fpsCodePart(entry.id) !== null)).toEqual(nano);
   });
 
   it('an id the map does not hold still reads as words', () => {

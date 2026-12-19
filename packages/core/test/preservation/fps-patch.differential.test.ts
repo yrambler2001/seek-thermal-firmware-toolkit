@@ -115,7 +115,7 @@ function entryNamed(id: string): FpsPatch {
 describe('the table against the Python table (no corpus needed)', () => {
   it('has the same entries as fps_patch.py, and the same stock and patched hashes', () => {
     expect(new Set(FPS_PATCHES.map((patch) => patch.id))).toEqual(PYTHON_IDS);
-    expect(FPS_PATCHES).toHaveLength(21);
+    expect(FPS_PATCHES).toHaveLength(22);
     for (const image of FIXTURE.images) {
       for (const output of image.outputs) {
         if (output.outputSha256 === undefined) continue;
@@ -147,6 +147,7 @@ describe('the table against the Python table (no corpus needed)', () => {
       'compact_32k-4.8.2.1-to32',
       'compact_pro-4.9.1.15',
       'compact_pro-4.9.2.0',
+      'nano_300-44.27.3.10-to27-latearm',
     ]);
     expect([...FPS_STAGE_THREE_IDS].sort()).toEqual(['compact_pro-1.0.3.0', 'compact_pro-1.0.3.2']);
     for (const entry of FPS_PATCHES) {
@@ -299,7 +300,7 @@ corpusDescribe('the table against the Python tool, over the corpus (SEEK_FPS_COR
         compared++;
       }
     }
-    expect(compared).toBe(21);
+    expect(compared).toBe(22);
     expect(FIXTURE.images.filter((image) => image.derivedFrom !== undefined)).toHaveLength(16);
   });
 
@@ -327,8 +328,8 @@ corpusDescribe('the table against the Python tool, over the corpus (SEEK_FPS_COR
   it.skipIf(FPS_OFFER_WITHHELD)(
     'offers the stage-one and stage-two builds at their top rate, refuses the rest, and refuses a camera on another build',
     () => {
-      // The rate the page names: the table's target, except where FPS_MEASURED_HZ names another (none now; the
-      // 1.3.0.8 32 Hz entry is the unmeasured plain-copy form and names its target).
+      // The rate the page names: the table's target, except where FPS_MEASURED_HZ names another (the Nano 300's 26;
+      // the 1.3.0.8 32 Hz entry is the unmeasured plain-copy form and names its target).
       for (const image of FIXTURE.images.filter((candidate) => candidate.pythonState === 'stock')) {
         const bytes = imageOf(image);
         if (bytes === null) continue;

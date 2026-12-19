@@ -654,7 +654,9 @@ export default {
   'fps.table.not4821':
     'ten obraz podaje kompilację Compact 4.8.2.1 (lub Compact XR 4.8.2.1, tę samą kompilację), ale nie jest oryginalnym obrazem, dla którego napisano łatkę liczby klatek (f96ac57eda75: jego 68-bajtowe strony poleceń, stała strona 13), więc nie powstaje dla niego żadna łatka liczby klatek',
   'fps.table.notInTable':
-    'tego obrazu nie ma w tabeli łatek liczby klatek, więc dla tej kompilacji nie powstaje żadna łatka. Tabela obejmuje kompilacje Compact od 0.7.0.8 do 1.3.0.8 (8 Hz; 0.7.0.8 odrzuca kod slotów), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 i 4.16.1.7 FF oraz kompilacje Compact PRO 1.0.3.x i 4.9.x; żadna inna kompilacja nie ma pozycji',
+    'tego obrazu nie ma w tabeli łatek liczby klatek, więc dla tej kompilacji nie powstaje żadna łatka. Tabela obejmuje kompilacje Compact od 0.7.0.8 do 1.3.0.8 (8 Hz; 0.7.0.8 odrzuca kod slotów), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 i 4.16.1.7 FF oraz kompilacje Compact PRO 1.0.3.x i 4.9.x, a także Nano 300 44.27.3.10; żadna inna kompilacja nie ma pozycji',
+  'fps.hostNote.nano300':
+    'Poprawka dla Nano 300 zmienia sposób, w jaki kamera odpowiada aplikacji, która pokazuje jej obraz. Ta aplikacja musi prosić o każdą klatkę tylko raz, a po przekroczeniu czasu oczekiwania uruchomić strumień od nowa zamiast prosić ponownie; mieć przygotowane odczyty klatki, zanim o nią poprosi; i znajdować początek każdej klatki po jej nagłówku. Aplikacja Seek Nano 1.5.0 firmy Seek tak robi. Aplikacja, która tego nie robi, może zgubić swoje miejsce w strumieniu i przestać pokazywać obrazy, dopóki nie uruchomi strumienia od nowa.',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'plan tej kompilacji nie obejmuje {bank:gen}',

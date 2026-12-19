@@ -13,7 +13,20 @@
  * gives it (a row, record, block or command page). The three 4.8.1.x labels
  * (4.8.1.7, 4.8.1.9, 4.8.1.20) give no index; their header 04 0d 0d 00 does
  * (next = alt = 0x0d), and their edits name block 13.
+ *
+ * The Nano 300's entry is not a row edit: it changes the camera's USB stream code (stage 1 and the late arm), so
+ * it is named by the part it changes (CODE_PART), not by a row.
  * ==================================================================== */
+
+/** The part of the image an entry that edits code, not a frame row, changes, by table id. A test pins it. */
+const CODE_PART: Readonly<Record<string, string>> = {
+  'nano_300-44.27.3.10-to27-latearm': 'the USB stream code',
+};
+
+/** The code part a table id changes, or null for an entry that edits a frame row. */
+export function fpsCodePart(id: string): string | null {
+  return CODE_PART[id] ?? null;
+}
 
 /** The steady row's index in each entry's frame table, by table id. A test pins one per entry. */
 const STEADY_ROW_INDEX: Readonly<Record<string, number>> = {
@@ -45,8 +58,10 @@ export function fpsSteadyRowIndex(id: string): number | null {
   return STEADY_ROW_INDEX[id] ?? null;
 }
 
-/** The row a patch changes, in words: "the steady frame row (row 14)". */
+/** The row a patch changes, in words: "the steady frame row (row 14)", or the code part it changes. */
 export function fpsRowName(id: string): string {
+  const part = fpsCodePart(id);
+  if (part !== null) return part;
   const index = fpsSteadyRowIndex(id);
   return index === null ? 'the steady frame row' : `the steady frame row (row ${String(index)})`;
 }

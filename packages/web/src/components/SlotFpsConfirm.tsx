@@ -9,7 +9,7 @@
 
 import { useRef, useState, type ReactElement } from 'react';
 import { Gauge } from 'lucide-react';
-import { bootsNowMessage, type FpsBootWarning, type FpsPlan } from '@seek-fw/core';
+import { bootsNowMessage, fpsHostNote, type FpsBootWarning, type FpsPlan } from '@seek-fw/core';
 import { coreText, coreTexts } from '@/lib/core-text';
 import { nameText, useT, type NameValue } from '@/i18n';
 import { Checkbox } from './ui/field';
@@ -66,6 +66,8 @@ export function SlotFpsConfirm({
   const toHz = offer === null ? 0 : offer.toHz;
   const fromHz = offer === null ? 0 : offer.fromHz;
   const sites = offer === null ? 0 : offer.sites.length;
+  /* What the patch asks of the app that reads the camera (the Nano 300's stream patch), or null. */
+  const hostNote = offer === null ? null : fpsHostNote(offer.patch.id);
 
   return (
     <AlertDialog
@@ -114,6 +116,12 @@ export function SlotFpsConfirm({
               </p>
             ))}
           </div>
+        )}
+
+        {hostNote !== null && (
+          <p className="rounded-md border border-warn/40 bg-warn/8 px-3 py-2 text-[0.85rem] text-foreground">
+            {coreText(hostNote)}
+          </p>
         )}
 
         <AlertDialogDescription id="slot-fps-confirm-what" className="space-y-2">

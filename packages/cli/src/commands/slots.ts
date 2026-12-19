@@ -58,6 +58,7 @@ import {
   FF_VENDOR_STORED,
   flashSlotWithBackup,
   fpsBootWarningOf,
+  fpsHostNote,
   everyBankBootedLast,
   fpsEveryBankPlan,
   fpsPlanOfBank,
@@ -1510,6 +1511,12 @@ export function fpsPlanLines(
     for (const paragraph of bootWarning.paragraphs) {
       lines.push(paint(`  ! ${paragraph}`, 'yellow', color));
     }
+  }
+  /* What the patch asks of the app that reads the camera (the Nano 300's stream patch, TESTING.md 42.126). */
+  const hostNote = fpsHostNote(plan.patch.id);
+  if (hostNote !== null) {
+    lines.push('');
+    lines.push(paint(`  ! ${hostNote.text}`, 'yellow', color));
   }
   lines.push('');
   lines.push(paint(`  ! ${undoLine(key)}`, 'yellow', color));

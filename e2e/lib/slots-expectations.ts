@@ -431,10 +431,11 @@ export const SLOTS_SUBJECTS: readonly SlotsSubject[] = [
     version: '44.27.3.10',
     emulator: 'Nano 300 44.27.3.10 dump',
     banks: ALL_WRITABLE,
-    fps: NO_FPS_TABLE,
+    /* The stream patch (stage 1 + the late arm), Key A; the page names the measured 26, not the target 27 (42.126). */
+    fps: { offer: true, toHz: 26 },
     banner: 'none',
     bankVersions: { a: '44.27.3.10', b: '44.27.3.10', r: '44.27.3.10' },
-    source: '42.1 (pass), 42.5',
+    source: '42.1 (pass), 42.5, 42.126',
   },
 ];
 

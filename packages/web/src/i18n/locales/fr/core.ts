@@ -657,7 +657,9 @@ export default {
   'fps.table.not4821':
     'cette image annonce le build Compact 4.8.2.1 (ou Compact XR 4.8.2.1, le même build) mais n’est pas l’image d’origine pour laquelle le correctif de fréquence d’images a été écrit (f96ac57eda75 : ses pages de commande de 68 octets, page stable 13) : aucun correctif de fréquence d’images n’est donc fait pour elle',
   'fps.table.notInTable':
-    'cette image n’est pas dans la table des correctifs de fréquence d’images : aucun correctif n’est donc fait pour ce build. La table contient les builds Compact 0.7.0.8 à 1.3.0.8 (8 Hz ; 0.7.0.8 est refusé par le code des emplacements), 1.3.0.8 (FF 16 Hz), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 et 4.16.1.7 FF, ainsi que les builds Compact PRO 1.0.3.x et 4.9.x ; aucun autre build n’y figure',
+    'cette image n’est pas dans la table des correctifs de fréquence d’images : aucun correctif n’est donc fait pour ce build. La table contient les builds Compact 0.7.0.8 à 1.3.0.8 (8 Hz ; 0.7.0.8 est refusé par le code des emplacements), 1.3.0.8 (FF 16 Hz), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 et 4.16.1.7 FF, ainsi que les builds Compact PRO 1.0.3.x et 4.9.x, et la Nano 300 44.27.3.10 ; aucun autre build n’y figure',
+  'fps.hostNote.nano300':
+    'Le patch du Nano 300 change la façon dont la caméra répond à l’application qui affiche son image. Cette application doit demander chaque image une seule fois et, après un délai dépassé, redémarrer le flux au lieu de redemander ; avoir ses lectures d’une image en attente avant de demander cette image ; et trouver le début de chaque image par son en-tête. L’application Seek Nano 1.5.0 de Seek le fait. Une application qui ne le fait pas peut perdre sa place dans le flux et ne plus afficher d’images jusqu’à ce qu’elle redémarre le flux.',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'le plan de ce build ne comporte pas {bank:acc}',

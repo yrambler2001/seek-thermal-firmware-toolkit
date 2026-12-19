@@ -608,7 +608,9 @@ export default {
   'fps.table.not4821':
     'dieses Image meldet den Build Compact 4.8.2.1 (oder Compact XR 4.8.2.1, derselbe Build), ist aber nicht das Original-Image, für das der Bildraten-Patch geschrieben wurde (f96ac57eda75: seine 68-Byte-Befehlsseiten, stabile Seite 13), daher wird dafür kein Bildraten-Patch erstellt',
   'fps.table.notInTable':
-    'dieses Image ist nicht in der Tabelle der Bildraten-Patches, daher wird für diesen Build kein Bildraten-Patch erstellt. Die Tabelle nennt die Compact-Builds 0.7.0.8 bis 1.3.0.8 (8 Hz; 0.7.0.8 wird vom Slot-Code abgelehnt), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 und 4.16.1.7 FF sowie die Compact-PRO-Builds 1.0.3.x und 4.9.x; kein anderer Build hat einen Eintrag',
+    'dieses Image ist nicht in der Tabelle der Bildraten-Patches, daher wird für diesen Build kein Bildraten-Patch erstellt. Die Tabelle nennt die Compact-Builds 0.7.0.8 bis 1.3.0.8 (8 Hz; 0.7.0.8 wird vom Slot-Code abgelehnt), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 und 4.16.1.7 FF sowie die Compact-PRO-Builds 1.0.3.x und 4.9.x, außerdem die Nano 300 44.27.3.10; kein anderer Build hat einen Eintrag',
+  'fps.hostNote.nano300':
+    'Der Nano-300-Patch ändert, wie die Kamera der App antwortet, die ihr Bild zeigt. Diese App muss jedes Bild nur einmal anfordern und nach einer Zeitüberschreitung den Stream neu starten, statt erneut anzufordern; ihre Lesevorgänge für ein Bild bereitstellen, bevor sie es anfordert; und den Anfang jedes Bildes an seinem Header erkennen. Seeks App Seek Nano 1.5.0 tut das. Eine App, die das nicht tut, kann ihre Position im Stream verlieren und keine Bilder mehr zeigen, bis sie den Stream neu startet.',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'der Plan dieses Builds hat keinen {bank}',

@@ -15,6 +15,7 @@ import { wordSum32 } from '../../src/image/bank.js';
 import {
   FPS_KNOWN_BUILDS,
   FPS_MEASURED_HZ,
+  fpsHostNote,
   FPS_NO_PATCH_4821_REASON,
   FPS_OFFER_WITHHELD,
   FPS_PATCHES,
@@ -207,6 +208,24 @@ describe('the rate the page names (the bench-measured rate, FPS_MEASURED_HZ)', (
     expect(FPS_MEASURED_HZ.has('compact_32k-1.3.0.0-to32')).toBe(false);
   });
 
+  it("names 26 for the Nano 300: its ceiling, measured with the entry in a camera's RAM (TESTING.md 42.126)", () => {
+    // The sensor runs 27 Hz (the target), but the camera never publishes about 3.3 % of its periods (shutter and FFC):
+    // a phone got 26.00 and 26.13 fps over 240 s, a banking Mac host 26.04 to 26.06.
+    expect([...FPS_MEASURED_HZ]).toEqual([['nano_300-44.27.3.10-to27-latearm', 26]]);
+    expect(FPS_PATCHES.find((p) => p.id === 'nano_300-44.27.3.10-to27-latearm')?.targetHz).toBe(27);
+  });
+
+  it('says what the Nano 300 patch asks of the app, and nothing for the other entries', () => {
+    const note = fpsHostNote('nano_300-44.27.3.10-to27-latearm');
+    expect(note?.code).toBe('fps.hostNote.nano300');
+    expect(note?.text).toMatch(
+      /ask for each frame once[\s\S]*restart the stream[\s\S]*by its header/,
+    );
+    for (const patch of FPS_PATCHES.filter((p) => p.family !== 'nano_300')) {
+      expect(fpsHostNote(patch.id), patch.id).toBeNull();
+    }
+  });
+
   it('names the 18 Hz target for every Compact PRO entry, 4.9.1.15 included (owner, 2026-10-26)', () => {
     for (const id of [
       'compact_pro-4.9.1.15',
@@ -241,6 +260,7 @@ describe('the stages: which entries are offered (pinned, so a change is delibera
       'compact_32k-4.8.2.1-to32',
       'compact_pro-4.9.1.15',
       'compact_pro-4.9.2.0',
+      'nano_300-44.27.3.10-to27-latearm',
     ]);
     expect([...FPS_STAGE_THREE_IDS].sort()).toEqual(['compact_pro-1.0.3.0', 'compact_pro-1.0.3.2']);
     for (const id of FPS_STAGE_ONE_IDS) expect(FPS_STAGE_TWO_IDS.has(id), id).toBe(false);
@@ -317,13 +337,17 @@ describe('the no-skip branch in the 32 Hz entries, and the earlier 32 Hz images 
         expect(patch.targetHz, patch.id).toBe(32);
         expect(isBranch(last.after), patch.id).toBe(true);
         expect((last.before[1] ?? 0) & 0xfd, `${patch.id}: a cbz`).toBe(0xb1);
+      } else if (patch.family === 'nano_300') {
+        // the Nano 300's stream patch: code edits of the USB stream path, no capture program, no no-skip branch
+        expect(patch.targetHz, patch.id).toBe(27);
       } else {
         expect(patch.targetHz, patch.id).toBe(18);
         for (const edit of patch.edits) expect(isBranch(edit.after), patch.id).toBe(false);
       }
     }
     expect(FPS_PATCHES.filter((patch) => patch.family === 'compact_32k')).toHaveLength(17);
-    expect(FPS_PATCHES).toHaveLength(21);
+    expect(FPS_PATCHES.filter((patch) => patch.family === 'nano_300')).toHaveLength(1);
+    expect(FPS_PATCHES).toHaveLength(22);
     // each 32 Hz entry has one earlier image, except the ones written with the branch
     for (const id of BORN_WITH_BRANCH) {
       expect(FPS_PATCHES.find((patch) => patch.id === id)?.family, id).toBe('compact_32k');

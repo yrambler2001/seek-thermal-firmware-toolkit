@@ -154,6 +154,7 @@ import {
   stagedClauseMessage,
   FPS_TABLE_REASON,
   FPS_READ_PATCH_REASON,
+  fpsHostNote,
   VERSION_NOTE,
   COPY_WORDS,
   RESTORE_WORDS,
@@ -1326,6 +1327,9 @@ function samples(base: DeviceState): CoreMessage[] {
   }
   /* A bank that holds Preserve's temporary read patch (TESTING.md 42.115). */
   add(FPS_READ_PATCH_REASON);
+  /* What the Nano 300's stream patch asks of the app (TESTING.md 42.126). */
+  const hostNote = fpsHostNote('nano_300-44.27.3.10-to27-latearm');
+  if (hostNote !== null) add(hostNote);
 
   /* decrypt: a bank file's refusal and notes */
   add(SLOT_FILE_WORDS.wrongSize(100));

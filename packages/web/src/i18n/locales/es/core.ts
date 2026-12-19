@@ -659,7 +659,9 @@ export default {
   'fps.table.not4821':
     'esta imagen indica la compilación 4.8.2.1 de la Compact (o la de la Compact XR 4.8.2.1, la misma compilación), pero no es la imagen de serie para la que se escribió el parche de velocidad de fotogramas (f96ac57eda75: sus páginas de comandos de 68 bytes, página estable 13), así que no se crea ningún parche de velocidad de fotogramas para ella',
   'fps.table.notInTable':
-    'esta imagen no está en la tabla de parches de velocidad de fotogramas, así que no se crea ningún parche de velocidad de fotogramas para esta compilación. La tabla incluye las compilaciones de la Compact de 0.7.0.8 a 1.3.0.8 (8 Hz; el código de ranuras rechaza 0.7.0.8), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 y 4.16.1.7 FF, y las compilaciones 1.0.3.x y 4.9.x de la Compact PRO; ninguna otra compilación tiene entrada',
+    'esta imagen no está en la tabla de parches de velocidad de fotogramas, así que no se crea ningún parche de velocidad de fotogramas para esta compilación. La tabla incluye las compilaciones de la Compact de 0.7.0.8 a 1.3.0.8 (8 Hz; el código de ranuras rechaza 0.7.0.8), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 y 4.16.1.7 FF, y las compilaciones 1.0.3.x y 4.9.x de la Compact PRO, y la Nano 300 44.27.3.10; ninguna otra compilación tiene entrada',
+  'fps.hostNote.nano300':
+    'El parche del Nano 300 cambia cómo responde la cámara a la aplicación que muestra su imagen. Esa aplicación debe pedir cada fotograma una sola vez y, tras agotarse el tiempo de espera, reiniciar el flujo en lugar de volver a pedirlo; tener preparadas sus lecturas de un fotograma antes de pedirlo; y encontrar el inicio de cada fotograma por su cabecera. La aplicación Seek Nano 1.5.0 de Seek lo hace. Una aplicación que no lo haga puede perder su posición en el flujo y dejar de mostrar imágenes hasta que reinicie el flujo.',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'el plan de esta compilación no tiene {bank:acc}',

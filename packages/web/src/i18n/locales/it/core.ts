@@ -655,7 +655,9 @@ export default {
   'fps.table.not4821':
     'questa immagine indica la build Compact 4.8.2.1 (o la Compact XR 4.8.2.1, la stessa build) ma non è l’immagine originale per cui è stata scritta la patch della frequenza dei fotogrammi (f96ac57eda75: le sue pagine di comando da 68 byte, pagina stabile 13), quindi non viene creata alcuna patch della frequenza dei fotogrammi',
   'fps.table.notInTable':
-    'questa immagine non è nella tabella delle patch della frequenza dei fotogrammi, quindi per questa build non viene creata alcuna patch della frequenza dei fotogrammi. La tabella indica le build Compact da 0.7.0.8 a 1.3.0.8 (8 Hz; 0.7.0.8 è rifiutata dal codice degli slot), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 e 4.16.1.7 FF e le build Compact PRO 1.0.3.x e 4.9.x; nessun’altra build ha una voce',
+    'questa immagine non è nella tabella delle patch della frequenza dei fotogrammi, quindi per questa build non viene creata alcuna patch della frequenza dei fotogrammi. La tabella indica le build Compact da 0.7.0.8 a 1.3.0.8 (8 Hz; 0.7.0.8 è rifiutata dal codice degli slot), 1.3.0.8 (16 Hz FF), 4.8.1.7, 4.8.1.9, 4.8.1.20, 4.8.2.1 e 4.16.1.7 FF e le build Compact PRO 1.0.3.x e 4.9.x, oltre alla Nano 300 44.27.3.10; nessun’altra build ha una voce',
+  'fps.hostNote.nano300':
+    'La patch del Nano 300 cambia il modo in cui la fotocamera risponde all’app che ne mostra l’immagine. Quell’app deve chiedere ogni fotogramma una sola volta e, dopo un timeout, riavviare il flusso invece di chiederlo di nuovo; avere pronte le letture di un fotogramma prima di chiederlo; e trovare l’inizio di ogni fotogramma dalla sua intestazione. L’app Seek Nano 1.5.0 di Seek lo fa. Un’app che non lo fa può perdere la sua posizione nel flusso e smettere di mostrare immagini finché non riavvia il flusso.',
 
   /* ---- fps: why a bank's frame-rate patch is not offered, or why a patch of every bank stopped (slots/fps-patch) ---- */
   'fps.plan.noBank': 'il piano di questa build non ha {bank:acc}',
