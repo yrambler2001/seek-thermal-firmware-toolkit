@@ -15822,3 +15822,369 @@ The two emulator pin suites were run on this branch before this entry (79 passed
 **8. Not done.** The Windows steps were not run here (no Windows machine); they are the owner's. The `CHANGELOG` 2.1.1 entry about the Windows note is left as released.
 
 **9. Commits** (branch `aes-3x`, not merged, not pushed): `729489a` (the Scan row), `0624c88` (the 3.x camera lists), `223de82` (the Windows steps), `aa580cd` (CHANGELOG), `396ae71` (the phone check on the two tabs), `62079c5` (`aes-family.test.ts` in prettier's form), this entry; then `docs/` and the release commit.
+
+### 42.125 The Nano 300 44.27.3.10 stream patch in FW-V1: `nano_300-44.27.3.10-to27` (`--to 27`), every request counts, a dropped piece releases its slot, the credit never below 0; the bank form recorded as a negative result (no hardware, 2026-12-19)
+
+**Summary.** Agent 42.125 (Opus 5.5), FW-V1 branch `fps-nano300` (worktree `fw-v1-nano300`, from `fps-scan-ht201` a353496e9). No camera, J-Link or switch. The Nano 300's low rate is the host's request timing, not the sensor: a frame is armed only if a request (0x53) is there at its first block. The stock firmware also tears the stream down on a second request, and leaks a capture-ring slot for each piece dropped on a full TD ring, freezing after 16. The entry: E1 (+0x4000, every request adds one credit, a negative credit clamped to 0, no teardown, no PendSV run in the USB IRQ), E2 (+0x43E4, the EP1 completion dispatch reads the completing TD's flag), E3/E4 (+0x4012 stub, +0x4856: a dropped stream piece runs its completion), E5 (+0x0C5C, the credit decrement saturates at 0). Patched sha256 `cf198783fec0a1a63ab4dadd1434a27e596bf84876167fb3a7881479367cb8a6`, stock `31f1ed53…`, adjust word +0x238 0x24DBC51A, 60 bytes differ. from_hz 13 is provisional (Mac bench median); target 27 is what a host keeping one request outstanding gets.
+
+**1. The defects** [source, FW-V1 `docs/NANO300_STREAM_PATCH.md` sec. 2]. B1 the request window (arm test 0x10000BE2, decrement 0x10000C5C); B2 the teardown (0x10004008..37); B3 `pendsv_run` in the USB IRQ (0x10004000); B4 the dispatch reads EP2's TD flag (0x100043E2); B5 the slot leak on a dropped piece (0x10004856); B6 the PIN_INT3 spin at 32/32 slots (0x10005E0E); B7 junk pieces from 0x20000000 once the 6 capture buffers are held (a stock limit, unchanged); B8 the credit below 0 (found by 42.129 on the Mosaic FF port; E5).
+
+**2. The bank, a negative result** [measured, orchestrator, RAM, 2026-12-19]. The first E1 gave two credits to a request that found none. Junk frames: 36/390 at P = 2 ms, 395/400 at P = 10 ms. seekview stayed 10 pieces misaligned after one 16-piece frame (253/300 frames). Dropped; rebuilt only by `emu/nano300_variants.py --variant bank` (`733a40c7…`).
+
+**3. The camera, E1-E4 in RAM** [measured, orchestrator, 2026-12-19, Mac]. A banking async host: 1,500 frames, 26.93 fps median (stock stopped at frame 965). A synchronous host: as stock (26.92 at P = 0, 13.46 at P = 2 ms). 40 and 300 ms pauses every 50 frames: 1,000 frames each, leaked-slot floor 0. seekview: 0 misaligned frames. Torn frames from host pauses of 8 ms or more: about 1 in 20, stock and candidate alike. E5 and the flash image were not run.
+
+**4. Emulator** [measured, `emu/nano300_stream_tests.py`; WHAT-IF field 37,070 us]. Strict synchronous host, P = 0-20 ms: E1-E4 and the entry keep the stock pacing (26.98 / 13.49), whole frames. Stock stalled at P = 0 on a lost request. A banking host: every frame, 0 teardowns (stock lost the banked request, and tore down when the host processed 2-10 ms per frame). 40 ms pauses: stock froze (16 leaked); the entry never leaked. Restarts clean. The entry's credit was never below 0 in 11 scenarios. B8's -1 was not reproduced with E1-E4 in the emulator. A single timeout retry by the host made a standing bank, with junk frames at P = 10 ms (25/28).
+
+**5. Tests** [measured]. `fps_patch_unit_tests`: 141 pass (`Nano300Stream` 15). `fps_patch_tests.py --only nano_300-44.27.3.10@27`: PASS on E1-E4 (26.520 Hz stock and patched, factor 1).
+
+**6. For the toolkit.** Offer `cf198783…` only. A host must send exactly one request per frame wanted, or bank one on purpose and keep reading; a re-request on a timeout makes a standing bank (reset the stream with SetOperationMode instead).
+
+**Leftovers.** L1 (42.127) flash `cf198783` and measure: the P sweep, a banking host, seekview, forced 40/300 ms pauses, sessions closed mid-stream with the credit logged (E5), and the bench median for from_hz. L2 R1's reorder (call the callback before `basepri_release`). L3 FW-V1 `README.md` index line uncommitted (codegen tree-guard).
+
+**Commits** (FW-V1 `fps-nano300`): `107aba2db`, `b3b555166`, `687db74d0`, `fb55ca8e0`, `06a12344b`, `5a429ce80`.
+```
+
+**Since then (42.126).** Section 6 is superseded: the toolkit offers stage 1 + the late arm (`nano_300-44.27.3.10-to27-latearm`, image `2b86b002…`), not `cf198783…` alone, which stays in FW-V1 as the reference. L1's camera runs were done in RAM (42.133, below); the flash image of either entry has not run on a camera.
+
+### 42.126 The Nano 300 frame-rate patch made ready to flash, not flashed: FW-V1's stage 1 + late arm as the table entry `nano_300-44.27.3.10-to27-latearm` (image `2b86b002…`, the late-arm builder's flash form byte for byte), offered by Make 26 FPS and `seek-fw slots patch-fps` under Key A with what it asks of the app, written, read back and booted on A, B and R in the emulator; the README's "already 27 fps" corrected; the `seek-fps` checker no longer calls a Nano 300 unlocked (no hardware, 2026-12-19)
+
+**Summary.** Agent 42.126 (Opus 5.5). FW-V1 branch `nano300-toolkit` (worktree `fw-v1-nano300-toolkit`, from `stream-bugs-all` 80b1aca39); toolkit branch `nano300-27fps` (worktree `.claude/worktrees/nano300-27fps`, from `main` 9840b9a). No camera, J-Link, USB, adb or phone: the orchestrator had the bench. No push, no merge. **The flash itself has not been done**, and the image here is not the final one: the owner approved one more firmware edit (E6, start clear, agent 42.135), which joins this entry as its last edit.
+
+**1. FW-V1: the entry** [source; measured]. `emu/fps_patch.py` gains `nano_300-44.27.3.10-to27-latearm`: stage 1's five edits byte for byte (E5 +0x0C5C, E1 +0x4000, E3 +0x4012, E2 +0x43E4, E4 +0x4856), then the late arm (220 B at +0x114, the vector table's padding; BLs at +0x09C4, +0x0B52, +0x0BF0), each with its explanation, as static bytes; the row label covers +0x114..+0x485A. Stock `31f1ed53…`, patched `2b86b00266ec62a5147f6663be57b81787c5ac74f27c296d72e68ac646ea255f`, adjust word 0xEAA32167, sum 0xFFFF kept, 261 bytes differ (with the adjust word). It equals `emu/nano300_latearm.py`'s flash form byte for byte (a unit test assembles the block and compares). **Stage 1 stays** in the table, first, as the reference and the emulator suites' baseline (`--to 27` still writes it, so `nano300_stream_tests.py` and the late-arm suite's `stage1` are unchanged); `--entry` (and `entry=` on `identify`, `patch_bytes`, `check_rows`, without changing `PATCHES`, so threads are safe) takes the late arm. `fps_patch_tests.py` passes each row's own entry and gains the row `nano_300-44.27.3.10@27-latearm`. The approved E6 is to be added as the entry's last edit, its key kept, its sha moved; the unit test's `IMAGE` and the docs name `2b86b002` as the image before E6.
+
+**2. FW-V1: checks** [measured].
+
+| check | result |
+| --- | --- |
+| `fps_patch_unit_tests.py` | 149 tests OK (`Nano300LateArm` 8, `Nano300Stream` 15) |
+| `nano300_latearm.py --selftest` | PASS (flash image `2b86b002…`, 261 bytes, block 220 B in +0x114..+0x200) |
+| `fps_patch_tests.py --only nano_300 --no-long` | 2 PASS: stage 1 and the late arm, 26.520 Hz stock and patched (factor 1, a prompt host's rate must not move), 240 and 1044 file bytes changed, the picture steady. The first run FAILed the late arm's byte check (`_documented_changes` took stage 1 by `identify`); it passes the row's entry now |
+| `nano300_latearm_tests.py -j 8` | exit 0: 31 scenarios x 2 images (stage 1, the late arm); the request sweep: stage 1 26.98 fps up to P = 1 ms and 13.49 from 1.5 ms, the late arm 26.98 up to P = 4 ms and 13.49 from 4.5 ms, as 42.133 recorded |
+| `fps_patch.py --check <stock> --to 27 --entry nano_300-44.27.3.10-to27-latearm` | `patch applies nano_300-44.27.3.10-to27-latearm` |
+
+The codegen pre-commit guard only checks commits that touch `codegen/`, `targets/` or a root file; these commits touch `emu/` and `docs/` only, so it did not run (42.125's L3 was a root `README.md`).
+
+**3. The toolkit: the table** [measured]. `scripts/gen-fps-table.py --fw-v1 <fw-v1-nano300-toolkit>` (FW-V1 `e4250c598`), then `prettier --write`: 22 entries (21 before), 28 known builds, 10 notes; the fixture 42 images (41 before), 22 entry outputs, 42 banks. The only table changes are the new entry and the two Nano notes (FW-V1's note text since 4.8.1.20). The generator gains `NOT_OFFERED_KEYS = {'nano_300-44.27.3.10-to27'}` (stage 1 shares the late arm's stock image and rate, and the website takes the image's own entry), a `NOTE_CUTS` row for the note's stage-1 sentence and a check that no note names a left-out key, a bank case maps to the offered entry, and the comment parser stops at the end of `PATCHES` (the last entry had collected the later forms' `Edit(` lines; "entries whose Edit count differs" now says none).
+
+**4. The toolkit: the offer** [source]. `FPS_STAGE_TWO_IDS` gains the entry (Key A, like the 4.x line; the Nano 300's pair is in `application-pairs.ts`). `FPS_MEASURED_HZ` names 26 for it, so the button reads **Make 26 FPS**, the plan "13 Hz -> 26 Hz" and a written bank "Frame-rate patch applied: this image runs at 26 Hz": about 26.05 fps is the camera's ceiling, not the table's 27. `FPS_TARGET_RATES` is 18, 27, 32. `fpsRowName` names it "the USB stream code" (`fps-row-words.ts` `CODE_PART`), not a frame row. `fps.table.notInTable` names the Nano 300 44.27.3.10, in all 20 languages. **What it asks of the app** (`fpsHostNote`, message `fps.hostNote.nano300`, in all 20 languages, translated by hand): shown in the confirm dialog (`SlotFpsConfirm`, an amber box above the description) and in `seek-fw slots patch-fps`'s plan: "The Nano 300 patch changes how the camera answers the app that shows its picture. That app must ask for each frame once, and after a timeout restart the stream instead of asking again; have its reads for a frame waiting before it asks for the frame; and find each frame's start by its header. Seek's Seek Nano app 1.5.0 does. An app that does not can lose its place in the stream and stop showing pictures until it restarts the stream." The CLI usage names the Nano 300 under patch-fps. The verdict table row (`e2e/lib/slots-expectations.ts`) offers 26 fps, and the stage-two emulator suite runs the Nano 300 dump. No sha256 is shown to the user.
+
+**5. The toolkit: the emulator** [measured, `SEEK_EMU_DIR=<fw-v1-nano300-toolkit>/emu`]. `fps-patch.stage-two.emulator.test.ts -t "Nano 300"`: the Nano 300 dump booted as it is; banks B, A and R each written "at 26 Hz" through `patchBankFps` (save, Key A staging, write, read back decrypted, the other banks unchanged), then the patched flash booted with the boot word 0, 1 and 2: each bank accepts, footer ok, bootable. 1 passed, 7 skipped (the other subjects), 316 s. The frame rate is not measured there.
+
+**6. The `seek-fps` checker on the Nano 300** [source; measured on a fake camera]. The cause is in `e2e/lib/bench/seek-fps/camera.ts`: GetFirmwareInfo's major is trusted only up to `MAX_PLAUSIBLE_MAJOR` (9), so the Nano 300's 44 reads as "not a Seek build (the window bytes of an unlocked camera read this way)"; its USB product id is the Compact PRO's (0x0011), so it connects anyway with the firmware unnamed and gets the Pro init; the Nano 300 stalls the Pro init's control OUT 0x3C (SetOperationMode); and `open()` maps every init STALL to `refusedInitMessage`, "a camera unlocked by a slots command refuses the init until a power cycle". Fix (small): `TrustedFirmware.agreed` keeps the version two replies agreed on, and a major of 42 or 44 (`NANO_MAJORS`: Nano 200, Nano 300) stops the connect before the serial read and the init: "this is a Seek Nano 300 (firmware 44.27.3.10) … refuses the Pro init (control OUT 0x3C SetOperationMode is stalled), which is not a camera unlocked by a slots command. No init was sent." The Compact and Pro paths are unchanged; the checker still drives no Nano. Why the Nano refuses 0x3C was not traced on the camera (its `cmd_SetOperationMode` refuses mode 1 while the peripheral-init latch is set, FW-V1 `targets/nano_300_27hz_44_27_3_10/src/rpc_cmds.c`; which request of the Pro init sets it is not established). seek-fps unit tests: 124 passed.
+
+**7. Docs** [source]. README: the row "Nano 300 … ✅ already 27 fps" becomes "Nano 300 44.27.3.10 … ✅ about 13.5 fps (about 24 in Seek's app) → about 26 fps, the camera's ceiling; not yet written to a camera's flash", a section "The Nano 300 frame rate" under the table (stock, the patch, the measured numbers, what it asks of the app, not done yet), and its line in "Every build the patch supports". `FPS_32HZ.md` sec. 13: the defects, the entry's two parts, the images (stock, stage 1, the entry now, the final one to come with E6), the measured table, the ceiling, the host requirements, and what the first flash needs. CHANGELOG Unreleased: Added (Make 26 FPS, marked not for release yet) and Fixed (the README row, the checker). FW-V1: `docs/NANO300_LATE_ARM.md` sec. 12 and `docs/STREAM_BUGS_ALL_FIRMWARES.md` 5.2 and open item 6. TESTING.md: 42.125 and 42.128 to 42.133 are the agents' handoffs as written (42.125 with a note that its "offer `cf198783` only" is superseded); the camera and phone results are 42.133 sec. 6, from nano300-wip `KNOWLEDGE.md`; 42.134 is written from its report.
+
+**8. Toolkit checks** [measured].
+
+| check | result |
+| --- | --- |
+| `npm run typecheck` | clean (after linking the worktree's own `@seek-fw/*` packages into its `node_modules`: without them the CLI resolved `@seek-fw/core` to the main checkout's stale build) |
+| `npm run lint` | clean |
+| `npm run format:check` | clean |
+| `npx vitest run` (all packages) | 111 files passed, 27 skipped; 2442 tests passed, 629 skipped; 373 s |
+| `fps-patch.differential.test.ts` with `SEEK_FPS_CORPUS` = the generator's five roots | 9 passed, 1 skipped (the withheld-offer case) |
+| `fps-patch.stage-two.emulator.test.ts -t "Nano 300"` | 1 passed, 7 skipped, 316 s (sec. 5) |
+| seek-fps (`--config e2e/lib/bench/seek-fps/vitest.config.mjs`) | 5 files, 124 passed |
+| the generator again, then `git diff` | the table and the fixture unchanged |
+
+**9. Not done, for the owner.** The site (`docs/`) is not rebuilt: rebuild it at release, after E6. The flash: no camera has the entry in its flash. Before the first write: a full backup (Dump & decrypt 4.x/Nano), the toolkit's write path (Make 26 FPS or `seek-fw slots patch-fps <bank> --write`), a J-Link restore path to that backup, and the boot word checked (the toolkit decodes no boot rule on the modern line, so it gives no boot warning there). E6: when 42.135's bytes are in, add them to the FW-V1 entry as its last edit, update its `patched_sha256`, the unit test's `IMAGE`, `NANO300_LATE_ARM.md` sec. 12 and `FPS_32HZ.md` sec. 13, and regenerate the table. The CHANGELOG entry says not for release until then. FW-V1's `from_hz` 13 stays (a late host's rate on stock). FW-V1 text still names "TESTING.md 42.127" for stage 1's camera run; no 42.127 record is in this file (the RAM runs are 42.133 sec. 6).
+
+**10. Commits.** FW-V1 `nano300-toolkit`: `e4250c598` (the entry, `--entry`, the tests), `20c4f5d0d` (docs). Toolkit `nano300-27fps`: `6ffa40b` (seek-fps), `f2d6883` (the table and the generator), `1c5f8f9` (the offer, the host note, 20 languages, the tests), `02f3df0` (README, FPS_32HZ, HOW_IT_WORKS, CHANGELOG), this entry.
+
+### 42.128 The Nano 200 42.32.3.10 against the Nano 300's stream bugs: no freeze and no inline PendSV, a 7 ms request window and a cancel on early requests, torn frames only with the no-skip branch, and a 93-byte fix measured in the emulator (no hardware, 2026-12-19)
+
+**Summary.** Agent 42.128 (Opus 5.5), on FW-V1 branch `stream-bugs-nano200` (worktree `fw-v1-sb-nano200`, from `fps-scan-ht201`), commit `fdd03e348`. No camera, J-Link, switch or phone. The question: do the stream bugs measured on the owner's Nano 300 44.27.3.10 today (B1 the request window, B2 the slot leak and freeze, B3 host pauses, B4 an armed frame finished with junk; `nano300-wip/KNOWLEDGE.md` sec. 5.s) exist in the Nano 200 42.32.3.10, and what would fix them. Write-up: FW-V1 `docs/stream_bugs/nano200.md`; harness `emu/instruments/stream_bugs/nano200_streambugs.py`.
+
+**1. Verdicts** [source, bytes; runtime = image + 0x10000000]. B2: no (no capture slots, no drop path, the producer never waits and USB0 is above it); the inline PendSV: no (no PendSV handler). B1: yes, differently: the credit (0x1000CA1C) is a counter taken back when the armed field's capture ends, and a field arms only up to DMA group 10 of 40, so the next request must arrive within ~7.4 ms of the last piece; a request that finds a piece queued cancels the queue (0x100043AE-0x100043B8) and the host's frame cut slips. B4: not on stock (the field-start skip keeps the one frame buffer, 0x20000000, untouched while a piece waits); yes with the no-skip branch (the next field rewrites queued pieces ~23-31 ms after they were queued).
+
+**2. Calibration on the Nano 300** [measured, emulator, 37.07 ms field]. 0.5 / 1 ms after the last piece 26.98 fps, 2 ms 13.49 fps, 0 ms 4 stalls in 30 frames (request before the completion): both edges of the camera's window. A 40 ms pause: 9 pieces dropped, 9 slots leaked for good. The freeze after 16 drops was not reproduced (later pauses fell mid-frame and dropped nothing).
+
+**3. The Nano 200** [measured, emulator, 60 frames]. Stock: 32.19 fps for a host that asks within 5 ms (Seek-style processing <= 5 ms), 16.10 fps from 8 ms; a 25-40 ms pause loses one field, 300 ms nine, nothing torn; one banked request with a 10-30 ms host: 2-4 cancels, 1-3 frames cut across two fields. No-skip: the same rates, a 25 ms pause costs nothing, 40 / 300 ms pauses tear the paused frame (5 torn frames, pieces 2-3 / 2-4).
+
+**4. The fix** [measured, emulator]. Image sha256 `5ce47ee810e15c9ec359168c8cb838184b39b67836c159ea3a60b53784c3dc84` (stock `d43f8de5`, 93 bytes, sum 0x0000FFFF, adjust word 0x4DA74116): the no-skip branch (+0x59A0), `cmd_ImageData` without the cancel (+0x43A6), the arm limit at 3/4 of the field (+0x52DC), and a guard in the dead skip block (+0x59A2, called from +0x5538) that skips the rest of a field only when its next write would reach the oldest queued piece. 32.19 fps up to 20 ms of host time per frame (16.10 from 25 ms); pauses lose the fields stock loses and nothing is torn; banked or early requests never cancel; no frame ended early; one credit per request, no run-ahead.
+
+**5. Leftovers.** L1: no Nano 200 camera run (the windows in ms come from the emulator's 32K sensor model). L2: the Nano 300 freeze after 16 drops not reproduced in the emulator. L3: with ImageData 0x8200 the guard does not see past a frame's 0x680 B head piece (not run). L4: no toolkit entry; delivery would be the modern-4x Key A path (NOSKIP doc sec. 3).
+
+**6. Commit** (FW-V1 `stream-bugs-nano200`, not merged, not pushed): `fdd03e348`.
+
+### 42.129 The Nano 300's stream bugs in the Mosaic builds: FF 2.27.1.33 and 10.9.1.31 carry the same code (request window, inline PendSV, slot leak and freeze, junk pieces), harder to reach with 20-row pieces; NOSKIP's 10.9 degraded state is a negative credit; 8.108.1.19 is the 4.x stream; the Nano 300 candidate fix ported and proven on the whole FF image (emulator only, no hardware, 2026-12-19)
+
+**Summary.** Agent 42.129 (Opus 5.5), FW-V1 branch `stream-bugs-mosaic` (worktree `fw-v1-sb-mosaic`, from `fps-scan-ht201`),
+commit `828124760`. No camera, J-Link, switch or phone. Write-up: FW-V1 `docs/stream_bugs/mosaic.md`. Harness:
+`emu/instruments/stream_bugs/mosaic_stream_bugs.py` (host models in segments, device probes at each image's addresses),
+`mosaic_fix.py` (assembles the fixes, keeps the acceptance sum, re-encrypts a dump) and `mosaic_tables.py`.
+
+**1. The code** [V: objdump, sources]:
+- Mosaic FF and 10.9 are the Nano 300 44.27.3.10's credit path, drop path, IRQ completion dispatch, completion callback and
+  capture ring, moved +0x178 / +0x138. Each piece is 20 rows (13 per frame), against 10 rows (26) on the Nano.
+- Credit words: FF 0x1000D0E4, 10.9 0x1000D03C (NOSKIP watched 0x1000C724).
+- NVIC as on the Nano: PIN_INT3 0x20, USB0 0x60, PendSV 0xA0.
+- Mosaic 8.108.1.19 is the Compact 4.x / XR stream: field-start skip at 0x100028F4, cancel-on-busy in `cmd_ImageData`
+  0x10004184, an 8-TD pool that overwrites, no capture ring.
+
+**2. Calibration** [emulator vs measured]. Nano 300 stock:
+- full rate up to a 1.0 ms request delay, half from 1.3 ms (camera ≤ 0.4 ms);
+- 40 ms pauses after piece 6 drop 4 pieces each and never free the slots;
+- the 4th pause froze the camera: 32/32 busy, 16 queued, PIN_INT3 active, as the J-Link snapshot showed.
+
+**3. Results** [emulator]:
+- Full rate up to 2.0 ms (FF) and 4.5 ms (10.9).
+- A pause drops at most 2 pieces on a Mosaic, and only from 48 ms (FF) / 74 ms (10.9) at the worst phase. A dirty frame blocks
+  arming while its pieces are queued.
+- FF: 0 drops for 10/25/40 ms pauses at every phase; frozen after eight 300 ms pauses at phase 8.
+- Junk pieces after 17 ms (FF) / 26 ms (10.9).
+- 10.9 with the last piece held 5 ms: a lost request while the next frame is armed on the old credit sends the credit negative
+  (0xFFFFFFFF … 0xFFFFFFEC). Every frame is then armed and every request ignored or torn down: 2.91 fps, 14 of 30 torn.
+
+**4. The fix** [emulator]. The candidate counts one credit per request (clamped at 0), with no teardown, no inline PendSV, and
+the slot fix. The whole FF image with it (sum kept, sha256 3293fc5a…) boots:
+- 26.98 fps at 0 ms, no junk with an idle host;
+- 300 ms pauses at phase 8: 20 drops, busy ≤ 16/32, no freeze;
+- 10.9 with RAM patches, last piece held 5 ms: 17.68 fps, no teardown, credit never negative.
+
+Gap: a dropped last piece can still take the credit to −1, which arms unrequested frames until the next request.
+
+**Leftovers.**
+- Mosaic 8.108.1.19 not emulated (no corpus entry).
+- Seek-style and banked-request sweeps on stock not run (equivalent or [V]).
+- Camera-side window sizes unknown (no Mosaic on the bench).
+- The negative-credit gap in the candidate needs a design decision.
+
+### 42.130 The Nano 300 stream bugs on the Compact PRO line and the custom sensor: an ~2 ms request window on the 18 Hz builds, early requests dropped (4.x) or cancelled into a permanent one-piece misalignment (2016, custom), the inline PendSV everywhere but the 2016 chain, B2's leak paths present but not reached, B4 junk pieces on every build (emulator only, no hardware, 2026-12-19)
+
+**Summary.** Agent 42.130 (Opus 5.5), FW-V1 branch `stream-bugs-pro` (worktree `fw-v1-sb-pro`, from `fps-scan-ht201` `a353496e9`), commits `56c231f92` and `afbff8dd7`. No camera, J-Link, switch or phone. Eight PRO targets were grouped by bytes into three families:
+- the 2016 chain;
+- 4.x Nano-type (4.9.2.0 and 4.18.2.0, whose stream code is the Nano 300's byte for byte except constants);
+- PRO-worker type (the custom sensor and 4.9.1.15).
+
+One build per family was analysed in depth; the others were confirmed by bytes. The new instrument `emu/instruments/stream_bugs/pro_stream.py` was calibrated on the Nano 300: it reproduced the camera's window, its leak and its PIN_INT3 freeze.
+
+**1. B1** [measured, emulator]. On the 18 Hz builds the next request must come within ~2 ms of the last piece for the back-to-back capture pair. From 5 ms, every second frame is lost (17.68 → 8.84 fps). The 9 Hz builds lose nothing up to 20 ms. An early request:
+- 4.x: dropped; the stream stalls until the host requests again.
+- 2016 and custom: cancelled; every later frame is one piece off, with no error.
+
+The NOSKIP credit / latch race is this family: completions run in PendSV on every PRO.
+
+**2. Inline PendSV** [source]. `cmd_ImageData` drains the PendSV ring inside the USB IRQ on 4.18.2.0 (0x10004070), 4.9.2.0, 4.9.1.15 and the custom sensor. The 2016 chain does not.
+
+**3. B2** [source; measured]. Leak paths:
+- 4.x: the Nano's silent drop (0x100048C6).
+- Custom / 4.9.1.15: no full test, so a 17th TD overwrites a live one.
+- 2016: a reset.
+- Every build: `usb_ep_cancel_all` leaks the cancelled TDs' slots.
+
+No host reached them: at most 10 TDs queued, 11 slots busy, back to 0 at every request, no freeze.
+
+**4. B4** [measured]. Junk pieces from 0x20000000 in every frame paused mid-read:
+- 4.x: from piece 9.
+- 2016 and custom: from piece 7, where the source is line buffer 0.
+- 4.x with the last piece held 40 ms: it runs ahead itself, and the run-ahead frame has 8 of 13 pieces junk.
+- The custom sensor's TRANSFER_FIX: it runs ahead too, with pieces 3–8 junk.
+
+**5. Fix sketches.** The Nano 300 candidate (one credit per request, clamp, no teardown, no inline PendSV, slot fix) maps onto 4.18.2.0 / 4.9.2.0 at 0x10004070 / 0x10004068 and 0x100048C6 / 0x100048BE. On the custom sensor and the 2016 chain only the credit rewrite fits in place. The TRANSFER_FIX runs ahead and conflicts with the owner's rule. Nothing was built, flashed or added to a table.
+
+### 42.131 The Nano 300's stream bugs looked for on the Compact 4.x, the Compact XR and the Seek Scan: a 7–8 ms credit window at 32 Hz and a cancel of queued pieces (B1), no slot leak or freeze (B2), junk only on the 32 Hz + no-skip images (B4), no inline PendSV (emulator only, no hardware, 2026-12-19)
+
+**Summary.** Agent 42.131 (Opus 5.5), on FW-V1 `stream-bugs-c4x` (worktree `fw-v1-sb-c4x`, from `fps-scan-ht201`),
+commits `9d268d50a`, `057e93dc5`, `978cec4f1`, `a49893c32`. No camera, J-Link, switch or phone. The question was
+whether the four bugs measured on the owner's Nano 300 44.27.3.10 the same day (KNOWLEDGE.md 5.s) exist in the six
+4.x-line builds, stock and with their 32 Hz + no-skip entries. Answer: only B1 has a counterpart, and B4 exists only
+on the 32 Hz images. The record is FW-V1 `docs/stream_bugs/compact_4x.md`.
+
+**1. Static** [source, bytes]. The six images fall into two code groups: the trace builds 4.8.1.7, 4.8.1.9 and
+4.16.1.7 FF, and the XR form 4.8.1.20, XR 4.8.2.1 and Scan 3.8.1.24. The groups were set by normalised IDA bodies
+(`emu/instruments/stream_bugs/c4x_static.py`).
+- The credit `g_frame_busy` is a counter. `cmd_ImageData` adds one per request, with no ceiling. The publish at the
+  delivery field's last group takes one off, when the last piece is queued.
+- A frame arms in the field's first ~43 lines, and only with the stream IN queue empty.
+- A request that finds stream TDs queued calls `usb_ep_cancel_all`. There is no `set_device_mode`.
+- The ring is 8 TDs with no completion callback. A frame is 4 TDs (0x7EC0) or 5 (0x8200), so the "Ran out of buffer"
+  overwrite cannot be reached on the stream queue.
+- The PendSV vector is 0 in all six images.
+- NVIC: USB0 0x20, DMA 0x40, SysTick 0x60.
+
+**2. Emulator** [measured]. `c4x_host.py` boots each build's corpus entry with the vendor init and replaces the frame
+loop with host models: credit latency, Seek-style P 1–30 ms, read pauses of 10/25/40/300 ms, banked and early credits,
+and the 0x8200 request. Probes sit at each image's own addresses. It was calibrated first on the Nano 300 stock image:
+- request edge 1.2/1.3 ms with the camera's 37.07 ms field;
+- 8 silent drops per 40 ms pause, and the freeze after 16 drops (32/32 slots, PIN_INT3 active);
+- B4 junk from 0x20000000 in pieces 12–21.
+
+4.x results (135 runs, 0 errors):
+
+| | stock | 32 Hz + no-skip |
+|---|---|---|
+| credit latency, full rate up to | 100 ms (8 Hz), < 40 ms (FF 16 Hz) | 7 ms (16.1 fps from 8–10 ms) |
+| credit when the last piece is primed, unread | 21 cancels, 6 misaligned, 5 timeouts, 5.6 fps | the same, 25.5 fps |
+| 2 credits banked, reader idle 20 ms | 2 cancels | 2 cancels, bank lost, 16.1 fps |
+| 0x8200, credit after piece 1 | 27/27 frames misaligned (header after chunk 0) | the same |
+| read pause 40 ms / 300 ms | 4 / 48 field skips, 0 junk | 2 junk pieces in each paused frame |
+| overwrites, drops, max queue depth | 0, 0, ≤ 3 | 0, 0, ≤ 3 |
+
+**3. Fix sketches** (RAM patches, 4.8.1.20 32 Hz image). Neither runs ahead of the host or ends a frame early.
+- C, the cancel `cbz` → `b.n` (0x10003E50 `10 b1`→`02 e0`): 0 cancels; early credit 25.5 → 32.13 fps clean.
+- W, the arm limit `lsr #2` → `lsr #1` (0x100056D2 `b3 eb 92 0f`→`b3 eb 52 0f`): window 7–8 → 15–17 ms, with frames
+  whole and aligned.
+
+Sites in all six images are in the doc's sec. 5. Not flashed; the word sum was not balanced.
+
+**4. Leftovers.**
+- L1. No camera run. The 4.x credit window on a camera is known only from 1.3.0.0 (SKIP_STORMS: 6.5–7.5 ms).
+- L2. C and W were tested only on the 4.8.1.20 32 Hz image, in RAM.
+- L3. R (the 0x8200 header store) needs a cave and was not built.
+- L4. Host rule for every 4.x: send 0x53 after the last piece has been read; do not bank requests with an idle
+  reader; prefer 0x7EC0; keep a read posted on 32 Hz images.
+
+### 42.132 The Nano 300 stream bugs looked for in the Compact 2014 chain (0.3.0.1 to 1.3.0.8, 1.3.0.8 FF): no slot leak, no freeze, no inline PendSV; a ~7 ms request window; a request with transfers still queued cancels them and leaves a fixed-size reader misaligned; the 32 Hz + no-skip images tear after host pauses longer than ~23 ms (bytes and emulator, no hardware, 2026-12-19)
+
+**Summary.** Agent 42.132 (Opus 5.5) worked on FW-V1 `stream-bugs-c2014` (worktree `fw-v1-sb-c2014`) after
+`a353496e9`. No camera, J-Link, switch or phone. The question was whether the bugs measured on the owner's Nano 300
+(44.27.3.10, `nano300-wip/KNOWLEDGE.md` sec. 5.s) exist in the eighteen 2014-chain Compact builds:
+- B1, the request window;
+- B2, the slot leak that freezes the camera;
+- the PendSV jobs run inside the USB interrupt;
+- B4, an armed frame finished with junk.
+
+Each build was checked stock, with its 32 Hz entry, and with that entry's no-skip branch. The record is FW-V1
+`docs/stream_bugs/compact_2014.md`.
+
+**1. The groups** [V bytes]. `emu/instruments/stream_bugs/c2014_static.py` compares the stream functions of all 18
+images with layout-dependent bytes masked:
+- G1: 0.3.0.1;
+- G2: 0.5.x;
+- G3: 0.6.0.4, 0.7.0.7, 0.7.0.8;
+- G4: 0.8.0.0 to 1.3.0.0;
+- G5: 1.3.0.8 and FF.
+
+G4's `cmd_ImageData` (164 B), `stream_push_chunk` and USB layer are byte-identical across its nine builds.
+
+**2. B1** [V source and bytes; emulator].
+- A frame is armed in any of the first ~10 row groups of a field, while the credit is non-zero and the IN queue is
+  empty. On 1.3.0.0 the arm is `STRB` at 0x10085D82.
+- The credit is taken back when the frame's last chunk is queued (0x10086012), not when it completes.
+- The window is ~7 ms. The emulator gives 32.19 fps with the request 7 ms after the last transfer and 16.1 fps from
+  8 ms. The bench camera measured 6.5-7.5 ms (`SKIP_STORMS.md`). The Nano 300's window is ≤ 0.4 ms.
+- A request that finds a credit just adds one: no teardown.
+- A request that finds transfers queued cancels them (`usb_ep_cancel_all` + ResetEP). In the emulator a host that sent
+  its next request with the last transfer queued then received 30 of 30 frames joined from two device frames
+  (14 of 14 stock).
+
+**3. B2 and the inline PendSV** [V; emulator].
+- There is no slot pool: the chunks are sent from the one frame pool, the queue count is retired in the USB0 IRQ, and
+  a frame starts only with the queue empty (the deepest queue seen was 2).
+- The producer (DMA 0x40) never waits, and USB0 (0x20) preempts it.
+- PendSV is not used.
+- The 1000 ms IN TD timeout is inert in a USB stream (state cell 240, the check needs 241).
+
+**4. B4** [V; emulator].
+- Stock and 32 Hz-only images blank fields while transfers are queued and never tear.
+- The 32 Hz + no-skip images (the bench Compact's `edeabb71` included) tear when a transfer is read more than about
+  23 ms after it was queued. The band is rows of the next field.
+- Emulator, 40 ms host pauses: a torn frame per pause (2 transfers) on 1.3.0.0, 1.3.0.8, 1.0.0.0, 0.7.0.8 and 0.7.0.7
+  + branch. None at 25 ms.
+
+**5. The harness** [emulator]. `emu/instruments/stream_bugs/c2014_hostmodels.py` covers request latency, Seek-style
+hosts, pauses, banked and early requests, and torn and mixed counts. It reproduces, on the Nano 300 stock image:
+- the window (1.0-1.3 ms);
+- a leaked slot per dropped piece;
+- the PIN_INT3 freeze at 16 cumulative drops;
+- the 0x20000000 junk pieces.
+
+**6. Fix sketches** (none built):
+- a late skip for the no-skip images (blank a field only when its copy reaches a still-queued transfer's rows);
+- no firmware change for the cancel (host rule: no request before the last byte);
+- B1 stays a host rule.
+
+Nothing runs ahead and nothing ends a frame early.
+
+**Leftovers.**
+- No camera test.
+- 0.5.x and 0.6.0.4 do not stream in the emulator (bytes only).
+- 1.3.0.8 FF was not run.
+- The late-skip sketch was not built.
+- The tear check on a camera (NOSKIP doc sec. 6) is still open; it is now the B4 check.
+
+### 42.133 The Nano 300 two-block late arm on top of stage 1: the design, its Thumb-2 code, a RAM-test script and a flash form in the vector table's padding, proven against stage 1 in the emulator (emulator only, no hardware, 2026-12-19)
+
+**Summary.** Agent 42.133 (Opus 5.5), FW-V1 `nano300-latearm` from `fps-nano300` (5a429ce80). No camera, J-Link, switch,
+adb or phone. No table entry, no push, no merge. A frame whose block 0 finds no request now holds blocks 0 and 1 and is
+armed at block 1's or 2's handler if a request has come, the held blocks going through the handler's own armed tail; if
+none comes, the frame is stage 1's. The emulator's request window grows from 1 ms to 4 ms after the host has the last
+piece, every late-armed frame byte-identical to its on-time counterpart; the junk margin of a late frame is shorter
+(threshold 4-7 ms against 7-10 ms on time).
+
+**1. The code** [source]. `emu/nano300_latearm.S` (220 B), three BLs: +0x09C4 (S3, every block), +0x0B52 (S2, the
+release of an unarmed block), +0x0BF0 (S1, block 0 without credit). The flash form at +0x114 (vector padding), image
+`2b86b00266ec62a5147f6663be57b81787c5ac74f27c296d72e68ac646ea255f`, adjust 0xEAA32167; the RAM form at 0x10091000.
+`emu/nano300_latearm.py --selftest` PASS.
+
+**2. Flash room** [source]. Vector padding 236 B: works. Mode 7's ramp: host-reachable (SetIPMode accepts 7). An image
+past BSS: refused by the bootloader (`image_try_keys`: header.length < 0x10000).
+
+**3. Emulator** [measured, `emu/nano300_latearm_tests.py`]: the tables of `docs/NANO300_LATE_ARM.md` sec. 7.
+
+**4. Camera** [not run]. `emu/nano300_latearm_ram.py --apply` on stock firmware, then the plan of report 42.133.
+
+**5. Runs** [measured]:
+
+| Run | Result |
+| --- | --- |
+| `nano300_latearm.py --selftest` | PASS (sites, BL decodes, room, sum, sha256 `2b86b002...`) |
+| `nano300_latearm_ram_mock.py` | apply, idempotent re-apply, revert, three refusals: as designed |
+| `nano300_latearm_tests.py` sweep (25 scenarios x stage 1, late arm) | window 1 ms -> 4 ms; late frames = on-time frames |
+| the same, pauses and sessions (13 x 2) | junk threshold 7-10 ms on time, 4-7 ms late; next session 12 frames, no leak |
+| the same, RAM form (7 x 2) | equal to the flash form |
+| the same, 330 frames (2 x 2) | FFC cycle at the on-time counters, 330/330 frames identical |
+| the same, code-region probe (2 x 3) | only 0x100000BC written below 0x10008F1C (plus the flash form's held[] words) |
+
+**6. On the camera and the phone** [measured, the orchestrator, 2026-12-19; stage 1 + the late arm written into the camera's RAM over its stock flash by `emu/nano300_latearm_ram.py --apply`, each run from a camera reset; nano300-wip `KNOWLEDGE.md`, from "Stage 1 soak in RAM" to the end; FW-V1 `docs/STREAM_BUGS_ALL_FIRMWARES.md` sec. 5.2]. The flash image `2b86b002…` was not run.
+
+- **The stage-1 soak** (`STAGE1=1`, image `cf198783` at all five sites): 29 sessions back to back with no camera reset (a banking host, synchronous hosts, 7 and 300 ms stalls, seekview), leakmon throughout. No freeze: the leaked-slot floor was 0 every minute and the credit stayed 0 to 3. But session starts failed after a banking host closed mid-stream: seekview misaligned from frame 1 (300/300, 125/299, 269/299 and 300/300 frames), the next banking session got no frames, and one session's first control request failed with LIBUSB_ERROR_IO. Mechanism [source + leakmon]: a session closed mid-frame leaves an armed frame (and a banked credit); `cmd_SetOperationMode` cancels and zeroes the credit only when a TD is pending, and `stream_reset_full` zeroes the credit but does not disarm the frame. Stock has the same path; stage 1 widens it. The owner chose the firmware fix (E6, start clear, agent 42.135).
+- **Stock under the same mix** froze in the first cycle, at 133 s, after the 300 ms stall session (leakmon: 32 busy, 16 leaked, 16 TDs: B2).
+- **Init failures** at `SUBI_SetFactorySettingsFeatures` (timeout or IO): 1 in 15 cycles on stock, stage 1 and the late arm alike: a host or setup flake, not the patches.
+- **The Mac, a synchronous host** (one request P after the last piece, no banking):
+
+| P | stage 1 | stage 1 + late arm |
+| --- | --- | --- |
+| 0 | 26.93 | 26.93 |
+| 1 ms | (init failed) | 26.93 |
+| 1.5 ms | 13.46 | (init failed) |
+| 2 ms | 13.46 | **26.93** |
+| 2.5 ms | (init failed) | **26.92** |
+| 3 ms | 13.46 | 14.0 median, 16.8 mean (the edge) |
+| 3.5 to 5 ms | 13.46 | 13.46 |
+| seekview | 13.3 frames/s | **24.1 frames/s**, 0 read failures, 0 misaligned |
+
+  Junk image frames 0 to 2 of 279 at full rate; the FFC frame types (6, 1, 20) are there. The camera's window on this host is about 2.5 to 3 ms after the host has the last piece (the emulator said 4 ms; the difference is the Mac's request latency).
+- **The late arm's junk margin** (a pause of X ms right after the request, every 5th frame; torn following frames / pauses): X = 3 ms 0/15 on time, 0/40 late; 4 ms 0/5 and 8/17; 6 ms 26/59 and 52/59; 7 ms 44/59 and 54/59. Junk always starts at piece 6. A late frame tears from about 4 ms, an on-time one from about 6 ms (the emulator: 4.3 against 7.1 ms).
+- **The Pixel** (camera on the phone, J-Link on the Mac; each run a reset, the variant into RAM, the app picked, `latmon`):
+
+| app | firmware | fps | request delay after the ideal end, median / p90 |
+| --- | --- | --- | --- |
+| Seek Nano 1.5.0 | stock | 23.88 | 0.79 / 1.36 ms |
+| Seek Nano 1.5.0 | late arm, 80 s | 25.41 | 0.72 / 1.21 ms, no banking |
+| Seek Nano 1.5.0 | late arm, **240 s** | **26.00** | credit never above 1 |
+| apk-patches fast read | stock | 23.75 (was 15.85 before the fast read) | 1.00 / 1.57 ms |
+| apk-patches fast read | late arm, 80 s | 26.01 | 1.00 / 1.54 ms, 0 resyncs |
+| apk-patches fast read | late arm, **240 s** | **26.13** | 0 early requests, 0 resyncs, one torn frame in 6271 |
+| apk-patches 570e110 | stock | 18.44 | - |
+| apk-patches 570e110 | late arm | 25.83, **broken after about 29 s** | 2.18 / 3.77 ms |
+
+- **The ceiling is about 26.05 fps, not 26.93.** The camera never publishes about 3.3 % of sensor periods (shutter / FFC programme frames); a banking Mac host gets 26.04 to 26.06, and the low-delay "misses" of every run are these (the fast read + late arm lost 73 of 2154 periods, in clusters of 1 to 3). So the fast read + late arm is at the ceiling and Seek Nano at 97.5 % of it in 80 s, at the ceiling over 240 s.
+- **Why 570e110 breaks on the late arm** [camera data]: it requests at the window's edge (2.2 / 3.8 ms) and queues its 26 reads only after the request; a frame armed late at block 2 has used 3 of the 6 capture buffers, so its reads come late and the frame tears (B4 junk from piece 4 to 24, also seen on the Mac at P = 3.5 and 5 ms). One tear that dropped pieces left its 26-piece count about 5 off, so its next request landed mid-frame (credit 1 → 2). Stock tears the stream down there, which happens to realign it; stage 1 banks the request, and the app stays misaligned for good: libseekip rejected every frame (1403, 27 a second) to the end. The fast-read app queues its reads before it requests and resyncs on the header, and hit neither.
+- **The fast read's restart path:** one slow relaunch and five quick force-stop and relaunch cycles each gave a clean first frame with no stale pieces: the setup's cancel cleared the queue, so the soak's mid-frame start did not reproduce on the phone.
+- **The bench after these runs:** the camera reset to stock (the RAM patch gone, `--check` says stock).
+
+### 42.134 The apk-patches Nano reader asks the Nano 300 for its next frame the moment the last piece is in, and starts every frame at its header (the agent: no hardware; the phone runs: the orchestrator, 2026-12-19)
+
+**Summary.** Agent 42.134 (Opus 5.5), apk-patches worktree `apk-patches-fastread`, branch `nano-fastread` from `nano300-exact` (570e110). No adb, phone, camera or J-Link for the agent. The change later landed on apk-patches `nano300-exact` as `105ba09` (not released). Report: nano300-wip `reports/42.134-app-fastread.md`.
+
+**1. Where the time went** [source, the decompiled 2.3.4, read only]. After the last piece's `requestWait` the app copied all 26 chunks into the frame buffer, handed the frame over, woke the DAQ thread and posted a new read runnable to its handler thread before it sent the next 0x53: two thread wake-ups and a 178 KB copy, about 1.1 ms on the phone, past the stock firmware's request window.
+
+**2. The change** [source]. A reader thread in `seekpatch.Nano`: from a stream's second frame on it sends the app's own 0x53, queues the reads of all 26 pieces at once into one of three frames allocated once, and when the 26th piece is reaped sends the next 0x53 before anything else, then publishes the frame. The app's frame thread is unchanged; its 0x53 is not sent and its reads are filled from the newest whole frame; a frame the app has not taken is dropped. The follow-up (sec. 9 of the report): reads that start mid-frame are resynced on the frame header, `w0 == 1401 && w3 == 0 && w6 == 15000 && w1 == w4` (little-endian u16) on the first piece.
+
+**3. Checks** [measured]. The apk (`com.tyriansystems.SeekThermal.fastread`, "Seek (fast read)", the default set plus `--nano-app`) sha256 `d76f79b2…` (before the follow-up). 248 tests pass, 1 skipped, ruff clean; the 8 `tests/test_native.py` tests error at setup (the Mac's `cc` cannot link: a `tapi` arm64e error in MacOSX27.2.sdk), unrelated. The orchestrator's check of the header test on 1001 frames of three seekview recordings: it passes on piece 0 of every frame type seen (1, 3, 4, 6, 7, 8, 9, 14, 20, 25, 26, 27); its two mid-frame matches are real headers inside short frames.
+
+**4. On the phone** [measured, the orchestrator, Pixel; 42.133 sec. 6]. Stock firmware: 23.75 fps (15.85 before the change), the request 0.71 ms after the last piece (was 1.60). Stage 1 + the late arm in RAM: 26.01 fps in 80 s and 26.13 fps in 240 s, 0 early requests, 0 resyncs, the camera's ceiling. The committed app before it (570e110) broke on the late arm after about 29 s.
+
+**5. Leftovers.** The app's original loop still allocates 26 unused `UsbRequest`s a frame, which floods logcat; the fast read is not released.
