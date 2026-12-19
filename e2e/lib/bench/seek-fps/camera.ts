@@ -189,6 +189,38 @@ export interface TrustedFirmware {
   readonly outcome: FirmwareReadOutcome;
   /** One sentence for the user: what the camera answered and what the checker made of it. */
   readonly note: string;
+  /**
+   * The version two consecutive replies agreed on, trusted or not (a Nano's 42.x or 44.x is not trusted, being above
+   * MAX_PLAUSIBLE_MAJOR), or null when none agreed. `nanoModelOf` reads it.
+   */
+  readonly agreed?: string | null;
+}
+
+/**
+ * The Seek Nano builds, by the firmware major they report: the Nano 200 (42.32.3.10) and the Nano 300 (44.27.3.10).
+ * The Nano 300 enumerates with the Compact PRO's product id (0x0011), so the checker would drive it as a Pro, but it
+ * is not one: it refuses the Pro init's SetOperationMode (control OUT 0x3C), and that refusal used to be reported as
+ * a camera unlocked by a slots command (TESTING.md 42.126). The checker drives no Nano.
+ */
+export const NANO_MAJORS: ReadonlyMap<number, string> = new Map([
+  [42, 'Nano 200'],
+  [44, 'Nano 300'],
+]);
+
+/** The Nano model a firmware version names (its major), or null. */
+export function nanoModelOf(version: string | null | undefined): string | null {
+  if (version === null || version === undefined) return null;
+  return NANO_MAJORS.get(Number(version.split('.')[0])) ?? null;
+}
+
+/** The connect's message for a Seek Nano: the checker sends it no init. */
+export function nanoMessage(model: string, version: string): string {
+  return (
+    `this is a Seek ${model} (firmware ${version}). It answers GetFirmwareInfo like the cameras the checker drives, ` +
+    "but it takes another init: the Nano 300 has the Compact PRO's USB product id (0x0011) and refuses the Pro " +
+    'init (control OUT 0x3C SetOperationMode is stalled), which is not a camera unlocked by a slots command. No init ' +
+    'was sent. The checker drives the Compact, the Compact XR and the Compact PRO; measure a Nano with its own app.'
+  );
 }
 
 /**
@@ -235,6 +267,7 @@ export async function readTrustedFirmware(
           version,
           outcome: 'trusted',
           note: `GetFirmwareInfo answered ${version} twice in a row`,
+          agreed: version,
         };
       }
       return {
@@ -243,6 +276,7 @@ export async function readTrustedFirmware(
         note:
           `GetFirmwareInfo answered ${version} twice in a row, and major ${String(major)} is not ` +
           'a Seek build (the window bytes of an unlocked camera read this way)',
+        agreed: version,
       };
     }
     previous = version;
@@ -499,6 +533,12 @@ export class SeekCamera {
       /* No read got a reply: the camera is off the bus or still starting, and no init is sent to it (TESTING.md 42.58). */
       if (firmware.outcome === 'no-answer') {
         throw new Error(noAnswerMessage(firmware.note));
+      }
+      /* A Nano (42.x, 44.x) is above MAX_PLAUSIBLE_MAJOR, so its reply is not trusted, and the Nano 300's product id
+       * is the Pro's: it used to get the Pro init, refuse 0x3C, and be called unlocked. It gets no init. */
+      const nano = nanoModelOf(firmware.agreed);
+      if (nano !== null) {
+        throw new Error(nanoMessage(nano, firmware.agreed ?? '?'));
       }
       /* A Pro's init does not depend on the version, so it connects with the firmware unnamed. A Compact's does,
        * so a reply that is not trusted stops the connect before anything is sent. */

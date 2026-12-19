@@ -5,6 +5,7 @@ import {
   CHECKER_REQUESTS_IN,
   CHECKER_REQUESTS_OUT,
   REQUESTS,
+  nanoModelOf,
   SEEK_MODE,
   SeekCamera,
   chipIdHex,
@@ -173,6 +174,23 @@ describe('the firmware reply the init is chosen from', () => {
     expect(camera.compactOnPro).toBe(false);
     expect(outs(fake.log).some((r) => r.request === REQUESTS.INIT_54)).toBe(true);
     await camera.disconnect();
+  });
+
+  it('a Nano 300 (product 0x0011, firmware 44.x) is named and gets no init, not called unlocked', async () => {
+    const fake = new FakeCamera({
+      productId: 0x0011,
+      firmwareHeads: [[44, 27, 3, 10, 0, 0, 0, 0]],
+      refuseOut: [REQUESTS.SET_OPERATION_MODE],
+    });
+    const connect = SeekCamera.connect(linkFor(fake));
+    await expect(connect).rejects.toThrow(
+      /Seek Nano 300 \(firmware 44\.27\.3\.10\)[\s\S]*No init was sent/,
+    );
+    await expect(connect).rejects.not.toThrow(/refused an init request/);
+    expect(outs(fake.log)).toEqual([]);
+    expect(fake.opened).toBe(false);
+    expect(nanoModelOf('42.32.3.10')).toBe('Nano 200');
+    expect(nanoModelOf('4.9.1.15')).toBeNull();
   });
 
   it('a camera that refuses one of its init requests is reported as unlocked until a power cycle', async () => {
