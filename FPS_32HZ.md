@@ -380,3 +380,66 @@ The known rows carry `earlierPatch` (`fps_patch.EARLIER_PATCHES`, 42.97): an ima
 rate; its plan gives `fpsEarlierPatchReason`. The 16 earlier 32 Hz images (`fps_patch.EARLIER_32HZ`) are in no corpus: the script
 rebuilds each with `fps_patch.earlier_image` from its entry's stock image and writes the case with `derivedFrom`, and the
 differential test rebuilds it the other way round (entry applied, branch put back, sum word moved) and must reach the same hash.
+
+## 13. The Nano 300 44.27.3.10: a stream patch, about 26 fps (TESTING.md 42.125, 42.133, 42.126)
+
+The Nano 300 is not a capture-program edit like sections 2 to 6. Its sensor runs at 27.02 fps and the stock image captures every
+frame, but it **arms** a frame (sends it) only when the host's request (`0x53`, cmd_ImageData) has arrived by the frame's first
+block, about 1.3 ms after the previous frame's end (FW-V1 `docs/STREAM_BUGS_ALL_FIRMWARES.md`, `docs/NANO300_STREAM_PATCH.md`):
+
+- **B1, the window.** A host whose next request comes later gets every other frame: 13.46 fps on the camera (13.3 in Seek's
+  seekview on a Mac). Seek's Seek Nano app on a Pixel gets about 23.9 fps, the apk-patches fast-read build 23.75.
+- **The teardown.** A request while the credit is held tears the stream down.
+- **B2, the leak.** A piece dropped because the 16-TD stream ring is full never releases its capture slot; 16 such drops freeze the
+  camera until it is unplugged. A mixed-host soak froze stock in 2 minutes.
+
+**The entry** (`nano_300-44.27.3.10-to27-latearm`, FW-V1 `emu/fps_patch.py`) is two parts, both in the USB code:
+
+| part                  | edits                                                                          | what                                                                                                                                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| stage 1 (42.125)      | E1 +0x4000, E2 +0x43E4, E3 +0x4012, E4 +0x4856, E5 +0x0C5C                     | every request adds one credit (clamped at 0 first), no teardown, no PendSV jobs in the USB IRQ; the stream callbacks run in the USB IRQ; a dropped piece's callback runs, so its slot is released; the frame-end decrement stops at 0 |
+| the late arm (42.133) | 220 B at +0x114 (the vector table's padding), BLs at +0x09C4, +0x0B52, +0x0BF0 | a frame whose block 0 finds no request holds blocks 0 and 1; a request counted by block 1's or 2's handler arms the frame then: the window grows from about 1.3 ms to about 4 ms                                                      |
+
+| image                                            | sha256                                                             | +0x238     | where                                                                                                           |
+| ------------------------------------------------ | ------------------------------------------------------------------ | ---------- | --------------------------------------------------------------------------------------------------------------- |
+| stock                                            | `31f1ed53342e575edc88aada1b201a77ee82dcba6691cb58f7dee8d5ac951da9` | 0x00000000 | the corpus, FW-V1 `targets/nano_300_27hz_44_27_3_10`                                                            |
+| stage 1 only                                     | `cf198783fec0a1a63ab4dadd1434a27e596bf84876167fb3a7881479367cb8a6` | 0x24DBC51A | FW-V1's reference entry `nano_300-44.27.3.10-to27`; not in the toolkit's table                                  |
+| stage 1 + the late arm (the toolkit's entry now) | `2b86b00266ec62a5147f6663be57b81787c5ac74f27c296d72e68ac646ea255f` | 0xEAA32167 | byte for byte FW-V1 `emu/nano300_latearm.py`'s flash form                                                       |
+| **the final image**                              | **to come**: the entry plus E6, start clear                        | -          | E6 (agent 42.135, FW-V1 `nano300-startclear`) joins the entry as its last edit; the id stays and the hash moves |
+
+**E6 (approved, not in the entry yet).** A host that closes a session mid-frame leaves an armed frame (and, if it banked, a credit),
+and `cmd_SetOperationMode` cancels and zeroes the credit only when a TD is pending; `stream_reset_full` zeroes the credit but does
+not disarm the frame. So the next session's first reads can start mid-frame (the stage-1 soak: seekview misaligned after a session
+closed mid-stream). E6 makes the stream start always cancel, zero the credit and disarm a frame in progress. `2b86b002` is not the
+final flash image; regenerate the table when E6 is in FW-V1's entry.
+
+**Measured** (all with stage 1 + the late arm written into the camera's RAM over its stock flash, 2026-12-19; FW-V1's flash image
+has not run on a camera):
+
+| host                                                                   | stock         | stage 1                           | stage 1 + late arm                                             |
+| ---------------------------------------------------------------------- | ------------- | --------------------------------- | -------------------------------------------------------------- |
+| Mac, synchronous, request P after the last piece                       | -             | 26.93 at P = 0, 13.46 from 1.5 ms | 26.93 up to P = 2.5 ms, the edge at 3 ms, 13.46 from 3.5 ms    |
+| Mac, Seek's seekview                                                   | 13.3 frames/s | -                                 | 24.1 frames/s, 0 misaligned                                    |
+| Pixel, Seek Nano 1.5.0, 240 s                                          | 23.9          | -                                 | **26.00 fps**, credit never above 1                            |
+| Pixel, apk-patches fast read (105ba09), 240 s                          | 23.75         | -                                 | **26.13 fps**, 0 resyncs, one torn frame in 6271               |
+| Pixel, apk-patches 570e110 (reads queued after the request, no resync) | 18.44         | -                                 | 25.83, then **broken after about 29 s** (every frame rejected) |
+
+**The ceiling is about 26.05 fps, not 26.93.** The camera never publishes about 3.3 % of sensor periods (its shutter / FFC
+programme); a banking Mac host gets 26.04 to 26.06. So the page names 26 (`FPS_MEASURED_HZ`), not the table's target 27.
+
+**What a host must do** (the toolkit's confirm dialog and CLI plan say it in words, `fpsHostNote`):
+
+- **Never resend a request after a read timeout.** With E1 every request adds a credit; reset the stream instead.
+- **Queue the frame's reads before sending its request.** A frame armed late at block 2 has used 3 of the 6 capture buffers, so the
+  host must read within about 4 ms or the frame tears (junk from piece 4 to 24; on the camera a late frame tears from a 4 ms pause, an
+  on-time one from 6 ms).
+- **Resync on the frame header.** The first piece of a frame passes `w0 == 1401 && w3 == 0 && w6 == 15000 && w1 == w4`
+  (little-endian u16).
+- **Why:** a host whose 26-piece count slips is no longer realigned by the stock teardown: its next request is banked and it stays
+  misaligned for good (apk-patches 570e110 on the patched firmware after about 30 s).
+- **Known good:** Seek Nano 1.5.0, and apk-patches with the fast read (105ba09, not released yet).
+
+**Before the first flash (the owner):** a full backup (Dump & decrypt 4.x/Nano), the toolkit's write path (Work with firmware slots,
+**Make 26 FPS** or `seek-fw slots patch-fps`, Key A staging, the read-back checked decrypted), a J-Link restore path to the backup,
+and a check of the boot word (which bank the camera starts) before the write. The toolkit does not decode the boot rule of the
+modern (4.x / Nano) line, so it gives no boot warning there: patch every bank, or check the word yourself.

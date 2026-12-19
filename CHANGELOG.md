@@ -4,6 +4,15 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- **Make 26 FPS** and `seek-fw slots patch-fps` offer the Nano 300 44.27.3.10 (`nano_300-44.27.3.10-to27-latearm`, under Key A). The patch changes the camera's USB stream code: every request counts, an early request no longer tears the stream down, a dropped piece no longer leaks a capture slot (stock can freeze), and a request up to about 4 ms late still gets its frame (stock: about 1.3 ms). Measured with the same code in the camera's RAM, not yet from its flash: 26.00 fps with Seek Nano 1.5.0 and 26.13 fps with the apk-patches fast-read build on a phone over 240 s (stock 23.9 and 23.75; an app that asks late gets about 13.5 on stock), about the camera's own ceiling of 26.05 fps. The confirm dialog and the CLI plan say what it asks of the app that reads the camera, in all 20 languages. **Not for release yet:** no camera has had it written to flash, and one more firmware edit (start clear) joins the image first (TESTING.md 42.126).
+
+### Fixed
+
+- The README's camera table said the Nano 300 already runs at 27 fps. Stock gives about 13.5 fps to an app that asks for a frame later than about 1.3 ms after the previous one, about 24 to Seek's app, and can freeze; the row now gives the patch's measured rate.
+- The `seek-fps` bench checker called a Nano 300 "unlocked by a slots command": its firmware major (44) is above the checker's plausible majors and its USB product id is the Compact PRO's, so it got the Pro init and refused control OUT 0x3C. It now names a Nano 200 or 300 and sends it no init.
+
 ## [2.4.0] - 2026-12-18
 
 ### Added
