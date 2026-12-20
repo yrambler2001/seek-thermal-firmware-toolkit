@@ -44,6 +44,7 @@ The **Info** tab tells you which firmware a camera runs and which tab reads it.
     <tr><th colspan="5" align="left">Mosaic</th></tr>
     <tr><td>Mosaic 3.8.1.24</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 8 fps → 32 fps</td></tr>
     <tr><td>Seek Scan 3.8.1.24</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 8 fps → 32 fps; full resolution (103x78 → 206x156) and SDK support by turning it into a Mosaic on the Seek Scan tab</td></tr>
+    <tr><td>Mosaic 3.9.2.0</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 9 fps → 18 fps</td></tr>
     <tr><td>Mosaic 3.10.1.25</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>✅ 7 fps → 18 fps; the temperature is measured on frames that are not displayed: every 0.5 s or every 1 s (see below)</td></tr>
     <tr><td>Other Mosaics not listed here (CPU PCB glued to the sensor PCB, or no gray epoxy bump on the sensor PCB)</td><td>yes, Dump 3.x + Dump &amp; decrypt &amp; patch 3.x AES</td><td>yes</td><td>yes</td><td>open a GitHub issue</td></tr>
     <tr><td>Mosaic (CPU PCB connected through a flex cable to a sensor PCB with a gray epoxy bump, see the photo below)</td><td>yes, Dump &amp; decrypt 4.x/Nano</td><td>yes</td><td>yes</td><td>❌ no patch: the sensor sets the frame rate (see below)</td></tr>
